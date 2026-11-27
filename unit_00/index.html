@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>物理基礎パターンドリル導入：物理数学カリキュラム概要</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">物理基礎パターンドリル導入：物理数学カリキュラム概要</h1>
+<p class="subtitle">臨床工学技士養成校
+補講用テキスト（高校物理未履修者向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><span class="nav-disabled">&#9664; 先頭ページ</span></div>
+  <div><span class="nav-disabled">カリキュラム概要</span></div>
+  <div><a href="01_si_prefixes_and_units.html">次へ（第1単元：SI接頭語と単位換算） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この補講教材の目的"
+id="toc-この補講教材の目的">この補講教材の目的</a></li>
+<li><a href="#学習の進め方全単元共通"
+id="toc-学習の進め方全単元共通">学習の進め方（全単元共通）</a></li>
+<li><a href="#単元一覧と学習の目安"
+id="toc-単元一覧と学習の目安">単元一覧と学習の目安</a></li>
+<li><a href="#各単元の概要" id="toc-各単元の概要">各単元の概要</a></li>
+<li><a href="#power-apps-確認テスト運用の目安"
+id="toc-power-apps-確認テスト運用の目安">Power Apps
+確認テスト運用の目安</a></li>
+</ul>
+</nav>
+<h1 id="この補講教材の目的">この補講教材の目的</h1>
+<p>本教材は、高校で物理を履修していない学生や、物理の計算に不安がある学生が、文英堂（シグマベスト）の『物理基礎パターンドリル』にスムーズに取り組めるようにするための
+<strong>導入教材（物理数学）</strong> です。</p>
+<p>物理の問題でつまずく原因の多くは、物理の法則そのものよりも、その手前にある「単位の換算」「指数（<span
+class="math inline">\(10^n\)</span>）の計算」「文字式の変形」「グラフや三角比の扱い」にあります。さらに、これらは臨床工学技士（CE）の専門科目（生体計測装置学、生体機能代行装置学、医用電気工学など）や国家試験の計算問題でもそのまま必要になる一生モノの基礎力です。</p>
+<p>パターンドリルを始める前に、まずこの全7単元を順番にクリアして計算の土台を固めましょう。</p>
+<h1 id="学習の進め方全単元共通">学習の進め方（全単元共通）</h1>
+<p>各単元は、自分のペースでいつでも取り組める構成になっています。以下の5ステップで進めてください。</p>
+<ol>
+<li><strong>目標とつながりを読む</strong>:
+その単元で何ができるようになるか、臨床工学のどの場面で役立つかを確認する。</li>
+<li><strong>解説を読み、例題を自力で解く</strong>:
+解説の途中式を追い、例題は解答を隠して自分の手で計算してみる。</li>
+<li><strong>練習問題を解く</strong>:
+基礎問題〔A〕から始め、慣れたら応用・物理接続問題〔B〕へ進む。必ずノートに途中式を書く。</li>
+<li><strong>解答と解説で丸つけをする</strong>:
+間違えた問題は、なぜ間違えたか（符号、小数点、移項など）を確認して解き直す。</li>
+<li><strong>Power Apps の確認テストを受ける</strong>:
+各単元の「単元セルフチェック」をすべて満たしたら、Power Apps
+の確認テストを受験し、合格基準に達したら次の単元へ進む。</li>
+</ol>
+<pre><code>[解説・例題] ─→ [練習問題 A・B] ─→ [丸つけ・復習] ─→ [セルフチェック] ─→ [Power Apps 確認テスト]
+                                                                               │
+                                                    不合格なら復習 ◄───────────┴───► 合格で次の単元へ
+</code></pre>
+<h1 id="単元一覧と学習の目安">単元一覧と学習の目安</h1>
+<table>
+<thead>
+<tr>
+<th>単元</th>
+<th>単元名（リンク）</th>
+<th>目安時間</th>
+<th>対応する物理基礎の主な分野</th>
+<th>臨床工学（CE）との関連例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第1単元</td>
+<td><a href="01_si_prefixes_and_units.html">SI接頭語と単位換算</a></td>
+<td>40〜60分</td>
+<td>全分野（力学・熱・波・電気）</td>
+<td>電流(<span class="math inline">\(\mathrm{mA},
+\mu\mathrm{A}\)</span>)、抵抗(<span
+class="math inline">\(\mathrm{k\Omega}\)</span>)、輸液流量(<span
+class="math inline">\(\mathrm{mL/min}\)</span>)</td>
+</tr>
+<tr>
+<td>第2単元</td>
+<td><a
+href="02_exponents_and_scientific_notation.html">指数の計算と科学的表記</a></td>
+<td>40〜60分</td>
+<td>全分野（特に電気・波・原子）</td>
+<td>周波数(<span class="math inline">\(\mathrm{kHz},
+\mathrm{MHz}\)</span>)、波長、オームの法則、電力計算</td>
+</tr>
+<tr>
+<td>第3単元</td>
+<td><a
+href="03_significant_figures.html">有効数字と四捨五入・計算のルール</a></td>
+<td>30〜45分</td>
+<td>全分野（実験・数値計算）</td>
+<td>測定機器の誤差と有効桁数、データ処理</td>
+</tr>
+<tr>
+<td>第4単元</td>
+<td><a
+href="04_equations_and_formula_manipulation.html">一次方程式と文字式の変形</a></td>
+<td>50〜70分</td>
+<td>全分野（等加速度運動・熱・電気）</td>
+<td>公式変形による未知数の算出（抵抗、熱量、圧力など）</td>
+</tr>
+<tr>
+<td>第5単元</td>
+<td><a
+href="05_roots_and_proportions.html">平方根・三平方の定理・比例と反比例</a></td>
+<td>40〜60分</td>
+<td>落体の運動・エネルギー・電気</td>
+<td>電力 <span class="math inline">\(P = I^2
+R\)</span>、回路パラメータ変化の影響予測</td>
+</tr>
+<tr>
+<td>第6単元</td>
+<td><a
+href="06_graphs_slope_and_area.html">グラフの読み取り（傾きと面積）</a></td>
+<td>40〜60分</td>
+<td>運動(<span
+class="math inline">\(v\text{-}t\)</span>グラフ)・ばね・電気</td>
+<td>心電図や呼吸機能・モニタ波形の読み取り、特性曲線</td>
+</tr>
+<tr>
+<td>第7単元</td>
+<td><a
+href="07_trigonometry_and_vectors.html">簡単な三角比と力の分解</a></td>
+<td>50〜70分</td>
+<td>力のつり合い・斜面上の運動</td>
+<td>ベクトル（電界・磁界・力・血流速度の成分分解）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>合計学習時間の目安：*約 5〜7
+時間*（1日1〜2単元ずつ進めれば1週間程度で完了します）</li>
+</ul>
+<h1 id="各単元の概要">各単元の概要</h1>
+<ul>
+<li><strong><a
+href="01_si_prefixes_and_units.html">第1単元：SI接頭語と単位換算</a></strong>
+<span class="math inline">\(\mathrm{M}, \mathrm{k}, \mathrm{c},
+\mathrm{m}, \mu, \mathrm{n}\)</span>
+の意味と換算手順を学びます。面積（<span
+class="math inline">\(\mathrm{cm^2} \leftrightarrow
+\mathrm{m^2}\)</span>）、体積（<span class="math inline">\(\mathrm{mL}
+\leftrightarrow \mathrm{L}\)</span>）、速さ（<span
+class="math inline">\(\mathrm{km/h} \leftrightarrow
+\mathrm{m/s}\)</span>）の変換も整理します。</li>
+<li><strong><a
+href="02_exponents_and_scientific_notation.html">第2単元：指数の計算と科学的表記</a></strong>
+<span class="math inline">\(10^3\)</span> や <span
+class="math inline">\(10^{-6}\)</span> などの指数法則、<span
+class="math inline">\(a \times 10^n\)</span>
+の表記法、接頭語を含んだかけ算・わり算のコツを学びます。</li>
+<li><strong><a
+href="03_significant_figures.html">第3単元：有効数字と四捨五入・計算のルール</a></strong>
+物理の解答で必須となる「有効数字2桁・3桁」の数え方、四捨五入、かけ算・わり算における桁数の合わせ方を学びます。</li>
+<li><strong><a
+href="04_equations_and_formula_manipulation.html">第4単元：一次方程式と文字式の変形</a></strong>
+<span class="math inline">\(v = v_0 + at\)</span> や <span
+class="math inline">\(P = \frac{F}{S}\)</span>、<span
+class="math inline">\(Q = mc\Delta T\)</span>
+など、物理基礎の公式を「求めたい文字＝〜」の形に変形する練習を行います。</li>
+<li><strong><a
+href="05_roots_and_proportions.html">第5単元：平方根・三平方の定理・比例と反比例</a></strong>
+2乗を外す計算（<span class="math inline">\(\frac{1}{2}gt^2 = h\)</span>
+など）、三平方の定理による直交する力の合成、「2倍・半分になると他の量がどう変わるか」という比例・反比例の感覚を養います。</li>
+<li><strong><a
+href="06_graphs_slope_and_area.html">第6単元：グラフの読み取り（傾きと面積）</a></strong>
+グラフの傾きと縦軸・横軸で囲まれた面積の求め方を学び、<span
+class="math inline">\(v\text{-}t\)</span>
+グラフ（傾き＝加速度、面積＝移動距離）や <span
+class="math inline">\(V\text{-}I\)</span>
+グラフの読み取りへつなげます。</li>
+<li><strong><a
+href="07_trigonometry_and_vectors.html">第7単元：簡単な三角比と力の分解</a></strong>
+直角三角形の <span class="math inline">\(\sin\theta, \cos\theta,
+\tan\theta\)</span> と有名角（<span class="math inline">\(30^\circ,
+45^\circ,
+60^\circ\)</span>）の値を整理し、斜め向きの力や斜面上の重力を成分に分ける方法を身につけます。</li>
+</ul>
+<h1 id="power-apps-確認テスト運用の目安">Power Apps
+確認テスト運用の目安</h1>
+<ul>
+<li>各単元の学習と練習問題が終わったら、Power Apps
+上の該当単元の確認テストを受験してください。</li>
+<li>合格ラインの目安は <strong>80%以上</strong>
+です。不合格となった場合は、該当箇所の解説と練習問題を復習してから再受験してください。</li>
+<li>第1〜第7単元をすべて合格した段階で、『物理基礎パターンドリル』の第1章へ進みます。</li>
+<li>途中でどうしてもつまずいた単元がある場合は、質問対応窓口（Teams
+チャット等）で遠慮なく教員に相談してください。</li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><span class="nav-disabled">&#9664; 先頭ページ</span></div>
+  <div><span class="nav-disabled">カリキュラム概要</span></div>
+  <div><a href="01_si_prefixes_and_units.html">次へ（第1単元：SI接頭語と単位換算） &#9654;</a></div>
+</nav>
+</body>
+</html>

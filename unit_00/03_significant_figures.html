@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第3単元：有効数字と四捨五入・計算のルール</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第3単元：有効数字と四捨五入・計算のルール</h1>
+<p class="subtitle">物理基礎パターンドリル導入：物理数学</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="02_exponents_and_scientific_notation.html">&#9664; 前へ（第2単元：指数と科学的表記）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="04_equations_and_formula_manipulation.html">次へ（第4単元：一次方程式と式変形） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#有効数字の桁数の数え方" id="toc-有効数字の桁数の数え方">1.
+有効数字の桁数の数え方</a></li>
+<li><a href="#指定桁数への四捨五入と表し方"
+id="toc-指定桁数への四捨五入と表し方">2.
+指定桁数への四捨五入と表し方</a></li>
+<li><a href="#かけ算わり算のルール物理で最もよく使う"
+id="toc-かけ算わり算のルール物理で最もよく使う">3.
+かけ算・わり算のルール（物理で最もよく使う）</a></li>
+<li><a href="#参考足し算引き算のルール"
+id="toc-参考足し算引き算のルール">4.
+（参考）足し算・引き算のルール</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用物理臨床工学接続問題"
+id="toc-b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用物理臨床工学接続問題の解答"
+id="toc-b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />数値（小数や <span
+class="math inline">\(0\)</span>
+を含む数）を見て、有効数字が何桁あるかを正しく数えられる。</label></li>
+<li><label><input
+type="checkbox" />計算結果を指定された有効数字の桁数（2桁または3桁）に四捨五入し、必要に応じて
+<span class="math inline">\(a \times 10^n\)</span>
+で表せる。</label></li>
+<li><label><input
+type="checkbox" />かけ算・わり算において、答えの有効数字を何桁にそろえるべきか判断できる。</label></li>
+<li><label><input
+type="checkbox" />途中計算では丸めすぎず、最後に四捨五入する理由と手順を理解している。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>数学では <span class="math inline">\(\frac{10}{3}\)</span>
+のように分数で答えますが、物理や医療の現場では定規・電子天秤・電圧計・血液ガス分析装置など「測定器」で測った値を扱います。測定器には必ず読み取れる限界（精度）があるため、電卓で出た
+`3.33333333…`
+をそのまま書くことは意味がなく、場合によっては誤った精度を示してしまいます。
+「どこまでの桁が信頼できる数字か」を示すのが <strong>有効数字</strong>
+です。パターンドリルの計算問題でも「有効数字2桁で答えよ」という指示が毎回のように登場しますし、臨床工学の実験レポートや国家試験の計算問題でも必須の知識です。</p>
+<h1 id="解説">解説</h1>
+<h2 id="有効数字の桁数の数え方">1. 有効数字の桁数の数え方</h2>
+<p>「測定値として意味のある数字が何桁並んでいるか」を
+<strong>有効数字の桁数</strong>
+といいます。ルールはとてもシンプルです。</p>
+<ol>
+<li>*<span class="math inline">\(0\)</span>
+以外の数字から数え始める*（先頭の `0.` や `0.00` の `0` は
+*数えない*）。</li>
+<li>*途中に挟まれた `0` は数える*。</li>
+<li>*末尾（右側）にある `0` は数える*（小数点以下にあえて `0`
+を書いているのは「そこまで正確に測った」という意思表示だからです）。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>数値</th>
+<th>有効数字の桁数</th>
+<th>理由・見分け方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>`25`</td>
+<td>2桁</td>
+<td>`2`, `5` の2つ</td>
+</tr>
+<tr>
+<td>`2.50`</td>
+<td>3桁</td>
+<td>`2`, `5`, 末尾の `0` の3つ（`2.5` と区別するため）</td>
+</tr>
+<tr>
+<td>`0.25`</td>
+<td>2桁</td>
+<td>先頭の `0` は数えず、`2`, `5` の2つ</td>
+</tr>
+<tr>
+<td>`0.0040`</td>
+<td>2桁</td>
+<td>左側の `0.00` は数えず、`4` と末尾の `0` の2つ</td>
+</tr>
+<tr>
+<td>`105`</td>
+<td>3桁</td>
+<td>`1`, 間の `0`, `5` の3つ</td>
+</tr>
+<tr>
+<td>`3.0 × 10^8`</td>
+<td>2桁</td>
+<td><span class="math inline">\(10^n\)</span>
+の前の部分（`3.0`）だけを見て 2桁</td>
+</tr>
+</tbody>
+</table>
+<h3 id="注意1200-のような整数の末尾の-0-はどう扱う">注意：`1200`
+のような整数の末尾の `0` はどう扱う？</h3>
+<p>`1200` だけ書かれていると、有効数字が 2桁（`1.2 × 10^3`）なのか
+3桁（`1.20 × 10^3`）なのか 4桁（`1.200 ×
+10^3`）なのか区別がつきません。そのため物理では、*有効数字の桁数をはっきりさせるために
+<span class="math inline">\(a \times 10^n\)</span> の形を使う*
+のです。</p>
+<h2 id="指定桁数への四捨五入と表し方">2.
+指定桁数への四捨五入と表し方</h2>
+<p>答えを「有効数字2桁」にするとは、*上から数えて2桁目までを残し、3桁目を四捨五入する*
+ことです（有効数字3桁なら、4桁目を四捨五入します）。</p>
+<ul>
+<li>例1：`3.46` を有効数字2桁にする → 3桁目の `6` を四捨五入 →
+`3.5`</li>
+<li>例2：`0.0483` を有効数字2桁にする → 先頭の `0.0` は数えない。`4`,
+`8` が1, 2桁目。3桁目の `3` を切り捨て → `0.048`（または `4.8 ×
+10^-2`）</li>
+<li>例3：`2.96` を有効数字2桁にする → 3桁目の `6` を繰り上げると `3.0`
+になる。*2桁であることを示すため、末尾の `.0` を消さずに `3.0`
+と書く！*</li>
+<li>例4：`1240` を有効数字2桁にする → 上2桁は `1` と `2`、3桁目の `4`
+を切り捨てて、`1200` ではなく <strong><span class="math inline">\(1.2
+\times 10^3\)</span></strong> と表す。</li>
+</ul>
+<pre><code>0 . 0 4 8 3
+─ ─ ↑ ↑ ↑
+数えない  1桁目 2桁目 3桁目（ここを四捨五入！）  ─→  0.048  または  4.8 × 10^-2
+</code></pre>
+<h2 id="かけ算わり算のルール物理で最もよく使う">3.
+かけ算・わり算のルール（物理で最もよく使う）</h2>
+<p>物理の公式のほとんどはかけ算とわり算でできています。このときのルールはただ
+1 つです。</p>
+<ul>
+<li><strong>ルール</strong>:
+計算に使う数値のうち、*最も有効数字の桁数が少ないものに合わせる*。
+<ul>
+<li>例：<span class="math inline">\(2.0\)</span>（2桁）<span
+class="math inline">\(\times 3.14\)</span>（3桁）<span
+class="math inline">\(=\)</span> 答えは <strong>2桁</strong>
+にそろえる（<span class="math inline">\(6.28 \to 6.3\)</span>）。</li>
+<li>例：<span class="math inline">\(12.5\)</span>（3桁）<span
+class="math inline">\(\div 2.5\)</span>（2桁）<span
+class="math inline">\(=\)</span> 答えは <strong>2桁</strong>
+にそろえる（<span class="math inline">\(5 \to 5.0\)</span>）。</li>
+</ul></li>
+<li><strong>例外（公式の定数）</strong>: <span
+class="math inline">\(\frac{1}{2}mv^2\)</span> の「<span
+class="math inline">\(\frac{1}{2}\)</span>」や、<span
+class="math inline">\(2\pi r\)</span> の「<span
+class="math inline">\(2\)</span>」、個数の「<span
+class="math inline">\(3\)</span>
+個」などは測定値ではなく正確な数（桁数無限大）なので、桁数を決める対象には含めません。</li>
+</ul>
+<h3 id="途中計算のコツ1桁多く残す">途中計算のコツ：1桁多く残す！</h3>
+<p>計算が 2
+段階以上あるとき、途中の段階で答えの桁数に丸めてしまうと誤差が大きくなります（丸め誤差）。
+<strong>途中計算では最終的な桁数より「1桁多く」残して計算し、最後の答えを出すときに四捨五入</strong>
+しましょう。</p>
+<h3
+id="例題1かけ算わり算と有効数字">例題1（かけ算・わり算と有効数字）</h3>
+<p>縦 <span class="math inline">\(3.25\,\mathrm{m}\)</span>、横 <span
+class="math inline">\(1.4\,\mathrm{m}\)</span>
+の長方形の面積を求めよ。</p>
+<p><strong>考え方と解答</strong>:</p>
+<ul>
+<li><span class="math inline">\(3.25\)</span> は有効数字 3桁、<span
+class="math inline">\(1.4\)</span> は有効数字 2桁。</li>
+<li>少ない方の <strong>2桁</strong> に合わせる。</li>
+<li>筆算すると <span class="math inline">\(3.25 \times 1.4 =
+4.55\)</span>。</li>
+<li>上から 3桁目の `5` を四捨五入して、*<span
+class="math inline">\(4.6\,\mathrm{m^2}\)</span>*。</li>
+</ul>
+<h2 id="参考足し算引き算のルール">4. （参考）足し算・引き算のルール</h2>
+<p>かけ算・わり算と違い、足し算・引き算は「有効数字の桁数」ではなく
+<strong>「小数点以下の位（末位）」</strong>
+に注目し、もっとも粗い（位が高い）ものに合わせます。</p>
+<ul>
+<li>例：<span class="math inline">\(12.3\,\mathrm{g} + 1.25\,\mathrm{g}
+= 13.55\,\mathrm{g} \to\)</span> 粗い方（<span
+class="math inline">\(12.3\)</span> は小数第1位まで）に合わせて *<span
+class="math inline">\(13.6\,\mathrm{g}\)</span>*。</li>
+</ul>
+<p>※
+高校の物理基礎では主に「かけ算・わり算のルール」を使います。まずはかけ算・わり算のルールを完璧に身につけましょう。</p>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>次の数値の有効数字は何桁か。 (1) `3.14` (2) `0.052` (3) `4.00` (4)
+`0.0080` (5) `1.05 × 10^4`</li>
+<li>次の数値を、指定された有効数字の桁数に四捨五入して表せ（必要なら
+<span class="math inline">\(a \times 10^n\)</span> を用いよ）。 (1)
+`5.47`（2桁） (2) `0.0364`（2桁） (3) `4.98`（2桁） (4) `2460`（2桁）
+(5) `1.345 × 10^-3`（3桁）</li>
+<li>次の計算の結果を、有効数字に注意して答えよ。 (1) <span
+class="math inline">\(2.4 \times 1.50\)</span> (2) <span
+class="math inline">\(10.0 \div 4.0\)</span> (3) <span
+class="math inline">\(3.14 \times 2.0^2\)</span> (4) <span
+class="math inline">\(1.25 \times 3.20\)</span></li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</h2>
+<ol>
+<li>時速 <span
+class="math inline">\(50\,\mathrm{km/h}\)</span>（有効数字2桁とみなす）を秒速
+<span class="math inline">\(\mathrm{m/s}\)</span>
+に換算し、適切な有効数字の桁数で答えよ。 （※ 換算に使う <span
+class="math inline">\(1000\)</span> や <span
+class="math inline">\(3600\)</span>、<span
+class="math inline">\(3.6\)</span>
+は定義値なので正確な数として扱う）</li>
+<li>ある抵抗器に <span class="math inline">\(V =
+12.0\,\mathrm{V}\)</span> の電圧をかけたところ、<span
+class="math inline">\(I = 0.040\,\mathrm{A}\)</span>
+の電流が流れた。抵抗値 <span class="math inline">\(R =
+\frac{V}{I}\)</span>
+を、適切な有効数字の桁数で求めよ（答えが整数になる場合も桁数がわかるように表すこと）。</li>
+<li>円形の医療用電極の半径が <span class="math inline">\(r =
+1.5\,\mathrm{cm}\)</span> である。面積 <span class="math inline">\(S =
+\pi r^2\)</span>（<span class="math inline">\(\pi = 3.14\)</span>
+とする）を求め、適切な有効数字の桁数で答えよ。</li>
+<li>輸液ボトルから <span
+class="math inline">\(480\,\mathrm{mL}\)</span>（有効数字2桁）の薬液を
+<span class="math inline">\(6.0\,\mathrm{h}\)</span>
+かけて点滴する。1時間あたりの投与量（<span
+class="math inline">\(\mathrm{mL/h}\)</span>）を適切な有効数字で答えよ。</li>
+<li>質量 <span class="math inline">\(m = 2.50\,\mathrm{kg}\)</span>
+の物体が速さ <span class="math inline">\(v = 3.0\,\mathrm{m/s}\)</span>
+で動いている。運動エネルギー <span class="math inline">\(K =
+\frac{1}{2}mv^2\)</span> を、適切な有効数字の桁数で求めよ。</li>
+<li><span class="math inline">\(15.2\,\mathrm{mL}\)</span> と <span
+class="math inline">\(0.48\,\mathrm{mL}\)</span> と <span
+class="math inline">\(2.1\,\mathrm{mL}\)</span>
+をすべて足し合わせた合計量を、足し算の有効数字ルールに従って求めよ。</li>
+<li>「<span class="math inline">\(2.0\,\mathrm{m/s}\)</span>」と「<span
+class="math inline">\(2.00\,\mathrm{m/s}\)</span>」は算数では同じ大きさだが、物理や計測の現場では意味が異なる。何が違うか、一言で説明せよ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>有効数字の桁数： (1) *3桁*（`3`, `1`, `4`） (2) *2桁*（先頭の `0.0`
+は数えず、`5`, `2` のみ） (3) *3桁*（末尾の `0` もすべて数える） (4)
+*2桁*（左の `0.00` は数えず、`8` と末尾の `0`） (5) *3桁*（`1`, 間の
+`0`, `5`）</li>
+<li>四捨五入： (1) 3桁目の `7` を繰り上げて <strong>`5.5`</strong> (2)
+`3`, `6` が上2桁、次の `4` を切り捨てて *`0.036`*（または `3.6 ×
+10^-2`） (3) 3桁目の `8` を繰り上げると `5.0`。2桁を表すため `.0`
+を残して <strong>`5.0`</strong> (4) 上2桁の次の `6` を繰り上げると
+`2500`。桁数を明確にするため <strong>`2.5 × 10^3`</strong> (5) 4桁目の
+`5` を繰り上げて <strong>`1.35 × 10^-3`</strong></li>
+<li>かけ算・わり算の計算： (1) 桁数：2桁 <span
+class="math inline">\(\times\)</span> 3桁 → 2桁にそろえる。<span
+class="math inline">\(2.4 \times 1.50 = 3.60 \to\)</span>
+<strong>`3.6`</strong> (2) 桁数：3桁 <span
+class="math inline">\(\div\)</span> 2桁 → 2桁にそろえる。<span
+class="math inline">\(10.0 \div 4.0 = 2.5 \to\)</span>
+<strong>`2.5`</strong> (3) 桁数：3桁 <span
+class="math inline">\(\times\)</span> 2桁 <span
+class="math inline">\(\times\)</span> 2桁 → 2桁にそろえる。<span
+class="math inline">\(3.14 \times 4.00 = 12.56 \to\)</span>
+*`13`*（または `1.3 × 10^1`） (4) 桁数：3桁 <span
+class="math inline">\(\times\)</span> 3桁 → 3桁にそろえる。<span
+class="math inline">\(1.25 \times 3.20 = 4.000 \to\)</span>
+3桁を示すため <strong>`4.00`</strong></li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</h2>
+<ol>
+<li><span class="math inline">\(50 \div 3.6 =
+13.888\dots\)</span>。<span class="math inline">\(50\)</span>
+が有効数字2桁なので、3桁目の `8` を四捨五入して *<span
+class="math inline">\(14\,\mathrm{m/s}\)</span>*。</li>
+<li><span class="math inline">\(V = 12.0\)</span>（3桁）、<span
+class="math inline">\(I = 0.040\)</span>（2桁）なので、答えは
+<strong>2桁*。 <span class="math inline">\(R = \frac{12.0}{0.040} =
+300\,\Omega\)</span>。有効数字2桁をはっきりさせるため、*<span
+class="math inline">\(3.0 \times 10^2\,\Omega\)</span></strong>
+と答える（`300 Ω` と書くと3桁に見えてしまうため）。</li>
+<li><span class="math inline">\(r = 1.5\)</span>（2桁）、<span
+class="math inline">\(\pi = 3.14\)</span>（3桁）なので、答えは *2桁*。
+<span class="math inline">\(S = 3.14 \times 1.5^2 = 3.14 \times 2.25 =
+7.065\,\mathrm{cm^2}\)</span>。3桁目の `6` を四捨五入して *<span
+class="math inline">\(7.1\,\mathrm{cm^2}\)</span>*。</li>
+<li><span class="math inline">\(480\)</span>（2桁）<span
+class="math inline">\(\div 6.0\)</span>（2桁）<span
+class="math inline">\(= 80\,\mathrm{mL/h}\)</span>。<span
+class="math inline">\(80\)</span> は2桁に見えるが、誤解を避けるなら
+*<span class="math inline">\(8.0 \times
+10^1\,\mathrm{mL/h}\)</span>*（または `80 mL/h`）。</li>
+<li><span class="math inline">\(m = 2.50\)</span>（3桁）、<span
+class="math inline">\(v = 3.0\)</span>（2桁）、<span
+class="math inline">\(\frac{1}{2}\)</span> は定数なので、答えは *2桁*。
+<span class="math inline">\(K = \frac{1}{2} \times 2.50 \times 3.0^2 =
+1.25 \times 9.0 = 11.25\,\mathrm{J}\)</span>。3桁目の `2` を切り捨てて
+*<span class="math inline">\(11\,\mathrm{J}\)</span>*。</li>
+<li>足し算の末位：`15.2`（小数第1位）、`0.48`（小数第2位）、`2.1`（小数第1位）。
+もっとも粗い小数第1位に合わせる。<span class="math inline">\(15.2 + 0.48
++ 2.1 = 17.78 \to\)</span> *<span
+class="math inline">\(17.8\,\mathrm{mL}\)</span>*。</li>
+<li>【解答例】「測定の精度（有効数字の桁数）が異なる」。`2.0`
+は有効数字2桁（小数第1位まで信頼できる）、`2.00`
+は有効数字3桁（小数第2位までより精密に測った）ことを表す。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<p>Power Apps
+の第3単元確認テストを受ける前に、以下をすべて確認してください。</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />`0.030`
+の有効数字が「4桁」ではなく「2桁」であると即答できる。</label></li>
+<li><label><input type="checkbox" />`2.97` を有効数字2桁に丸めると `3`
+ではなく `3.0` と書く理由がわかる。</label></li>
+<li><label><input
+type="checkbox" />かけ算・わり算では「計算に使う数のうち最も桁数が少ないもの」に答えの桁数を合わせられる。</label></li>
+<li><label><input type="checkbox" />`300` を有効数字2桁で表すとき、`3.0
+× 10^2` と表記できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="02_exponents_and_scientific_notation.html">&#9664; 前へ（第2単元：指数と科学的表記）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="04_equations_and_formula_manipulation.html">次へ（第4単元：一次方程式と式変形） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

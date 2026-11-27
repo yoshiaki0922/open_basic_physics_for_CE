@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第7単元：簡単な三角比と力の分解</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第7単元：簡単な三角比と力の分解</h1>
+<p class="subtitle">物理基礎パターンドリル導入：物理数学</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="06_graphs_slope_and_area.html">&#9664; 前へ（第6単元：グラフの読み取り）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><span class="nav-disabled">最終単元 &#9654;</span></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#直角三角形と-sintheta-costheta-tantheta-の定義"
+id="toc-直角三角形と-sintheta-costheta-tantheta-の定義">1. 直角三角形と
+<span class="math inline">\(\sin\theta, \cos\theta, \tan\theta\)</span>
+の定義</a></li>
+<li><a href="#必ず覚える有名角30circ-45circ-60circの三角比"
+id="toc-必ず覚える有名角30circ-45circ-60circの三角比">2.
+必ず覚える有名角（<span class="math inline">\(30^\circ, 45^\circ,
+60^\circ\)</span>）の三角比</a></li>
+<li><a href="#斜辺から底辺と高さを求める公式超重要"
+id="toc-斜辺から底辺と高さを求める公式超重要">3.
+斜辺から「底辺」と「高さ」を求める公式（超重要！）</a></li>
+<li><a href="#斜面上の重力の分解パターンドリル力学の山場"
+id="toc-斜面上の重力の分解パターンドリル力学の山場">4.
+斜面上の重力の分解（パターンドリル力学の山場）</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用物理臨床工学接続問題"
+id="toc-b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用物理臨床工学接続問題の解答"
+id="toc-b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />直角三角形の図を見て、<span
+class="math inline">\(\sin\theta, \cos\theta, \tan\theta\)</span>
+を辺の比（分数）で表せる。</label></li>
+<li><label><input type="checkbox" />有名角（<span
+class="math inline">\(30^\circ, 45^\circ, 60^\circ\)</span>）の <span
+class="math inline">\(\sin, \cos, \tan\)</span>
+の値を表を見ずに書ける。</label></li>
+<li><label><input type="checkbox" />斜辺の長さ <span
+class="math inline">\(r\)</span> と角度 <span
+class="math inline">\(\theta\)</span> から、横の辺（<span
+class="math inline">\(r\cos\theta\)</span>）と縦の辺（<span
+class="math inline">\(r\sin\theta\)</span>）を求められる。</label></li>
+<li><label><input type="checkbox" />斜め向きの力 <span
+class="math inline">\(F\)</span> や、斜面上の重力 <span
+class="math inline">\(mg\)</span> を 2
+つの垂直な方向に分解できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>物理では「力」や「速度」に大きさだけでなく <strong>向き</strong>
+があります（ベクトルといいます）。斜め向きにはたらく力を「横方向」と「縦方向」に分けて考えると、つり合いの式がとても簡単になります。
+臨床工学の分野でも、交流回路の位相差や有効電力（<span
+class="math inline">\(P =
+VI\cos\theta\)</span>）、超音波ドプラ法で血管にプローブを斜めに当てたときの血流速度の補正（<span
+class="math inline">\(v = \frac{\Delta f \cdot c}{2 f_0
+\cos\theta}\)</span>）、心電図の電気軸など、<span
+class="math inline">\(\sin\)</span> や <span
+class="math inline">\(\cos\)</span>
+が必ず登場します。ここで「直角三角形の感覚」を身につけておけば、物理基礎の力学も専門科目も怖くありません。</p>
+<h1 id="解説">解説</h1>
+<h2 id="直角三角形と-sintheta-costheta-tantheta-の定義">1. 直角三角形と
+<span class="math inline">\(\sin\theta, \cos\theta, \tan\theta\)</span>
+の定義</h2>
+<p>左下を基準の角度 <span
+class="math inline">\(\theta\)</span>（シータ）、右下を直角（<span
+class="math inline">\(90^\circ\)</span>）にした直角三角形を考えます。3つの辺の名前を次のように決めます。</p>
+<ul>
+<li>*斜辺*（<span
+class="math inline">\(r\)</span>）：直角の向かいにある一番長い辺</li>
+<li>*底辺*（<span class="math inline">\(x\)</span>）：角度 <span
+class="math inline">\(\theta\)</span> と直角をつなぐ横の辺</li>
+<li>*高さ*（<span class="math inline">\(y\)</span>）：角度 <span
+class="math inline">\(\theta\)</span> の向かい側にある縦の辺</li>
+</ul>
+<pre><code>          /|
+         / |
+斜辺 r  /  |  高さ y
+       /   |
+      /θ  _|
+     /____|_|
+       底辺 x
+</code></pre>
+<p>このとき、<span
+class="math inline">\(\sin\theta\)</span>（サイン）、<span
+class="math inline">\(\cos\theta\)</span>（コサイン）、<span
+class="math inline">\(\tan\theta\)</span>（タンジェント）は次のように定義されます。</p>
+<p><span class="math display">\[
+\sin\theta = \frac{\text{高さ}}{\text{斜辺}} = \frac{y}{r}, \qquad
+\cos\theta = \frac{\text{底辺}}{\text{斜辺}} = \frac{x}{r}, \qquad
+\tan\theta = \frac{\text{高さ}}{\text{底辺}} = \frac{y}{x}
+\]</span></p>
+<h3 id="覚え方のコツ筆記体の-sct-のイメージ">覚え方のコツ（筆記体の
+s・c・t のイメージ）</h3>
+<p>図の角 <span class="math inline">\(\theta\)</span>
+を左下に置いたとき、</p>
+<ul>
+<li><strong>s</strong>
+in：斜辺の上から左下へ下りて、さらに縦（高さ）に抜けるイメージ（<span
+class="math inline">\(\frac{\text{高さ}}{\text{斜辺}}\)</span>）</li>
+<li><strong>c</strong> os：斜辺の上から角 <span
+class="math inline">\(\theta\)</span>
+を囲むように底辺を通るイメージ（<span
+class="math inline">\(\frac{\text{底辺}}{\text{斜辺}}\)</span>）</li>
+<li><strong>t</strong> an：底辺を通って高さを上るイメージ（<span
+class="math inline">\(\frac{\text{高さ}}{\text{底辺}}\)</span>）</li>
+</ul>
+<h2 id="必ず覚える有名角30circ-45circ-60circの三角比">2.
+必ず覚える有名角（<span class="math inline">\(30^\circ, 45^\circ,
+60^\circ\)</span>）の三角比</h2>
+<p>物理基礎で計算に使う角度はほとんどが <span
+class="math inline">\(30^\circ, 45^\circ, 60^\circ\)</span> です。辺の比
+<span class="math inline">\(1:2:\sqrt{3}\)</span> と <span
+class="math inline">\(1:1:\sqrt{2}\)</span>
+からすぐ作れますが、下の表はすぐ出てくるようにしておきましょう。</p>
+<table>
+<thead>
+<tr>
+<th>角度 <span class="math inline">\(\theta\)</span></th>
+<th><span class="math inline">\(0^\circ\)</span>（参考）</th>
+<th><span class="math inline">\(30^\circ\)</span></th>
+<th><span class="math inline">\(45^\circ\)</span></th>
+<th><span class="math inline">\(60^\circ\)</span></th>
+<th><span class="math inline">\(90^\circ\)</span>（参考）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(\sin\theta\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(\frac{1}{2}\)</span></td>
+<td><span class="math inline">\(\frac{1}{\sqrt{2}}\)</span>（<span
+class="math inline">\(\approx 0.71\)</span>）</td>
+<td><span class="math inline">\(\frac{\sqrt{3}}{2}\)</span>（<span
+class="math inline">\(\approx 0.87\)</span>）</td>
+<td><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\cos\theta\)</span></td>
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(\frac{\sqrt{3}}{2}\)</span>（<span
+class="math inline">\(\approx 0.87\)</span>）</td>
+<td><span class="math inline">\(\frac{1}{\sqrt{2}}\)</span>（<span
+class="math inline">\(\approx 0.71\)</span>）</td>
+<td><span class="math inline">\(\frac{1}{2}\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\tan\theta\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(\frac{1}{\sqrt{3}}\)</span>（<span
+class="math inline">\(\approx 0.58\)</span>）</td>
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(\sqrt{3}\)</span>（<span
+class="math inline">\(\approx 1.73\)</span>）</td>
+<td>定義なし</td>
+</tr>
+</tbody>
+</table>
+<p>※ <span class="math inline">\(\frac{1}{\sqrt{2}} =
+\frac{\sqrt{2}}{2}\)</span>、<span
+class="math inline">\(\frac{1}{\sqrt{3}} = \frac{\sqrt{3}}{3}\)</span>
+と有理化して書いても同じ値です。物理では <span
+class="math inline">\(\frac{1}{\sqrt{2}}\)</span>
+のまま使うことも多いです。</p>
+<h2 id="斜辺から底辺と高さを求める公式超重要">3.
+斜辺から「底辺」と「高さ」を求める公式（超重要！）</h2>
+<p>定義の式 <span class="math inline">\(\cos\theta =
+\frac{x}{r}\)</span>、<span class="math inline">\(\sin\theta =
+\frac{y}{r}\)</span> の両辺に <span class="math inline">\(r\)</span>
+を掛けると、次の <strong>成分分解の基本公式</strong> が得られます。</p>
+<p><span class="math display">\[
+\text{角度 }\theta\text{ をはさむ辺（底辺）} \, x = r\cos\theta
+\]</span> <span class="math display">\[
+\text{角度 }\theta\text{ の向かい側の辺（高さ）} \, y = r\sin\theta
+\]</span></p>
+<pre><code>     /|
+    / |
+r  /  |  r sinθ   ← θ の向かい側（離れる側）は sin
+  /   |
+ /θ  _|
+/____|_|
+ r cosθ           ← θ をはさむ側（くっつく側）は cos
+</code></pre>
+<p>*覚え方*：「角度 <span class="math inline">\(\theta\)</span> を
+<strong>はさむ側</strong> が <span
+class="math inline">\(\cos\theta\)</span>、角度 <span
+class="math inline">\(\theta\)</span> の <strong>向かい側</strong> が
+<span class="math inline">\(\sin\theta\)</span>」！
+このルールを覚えておくと、三角形の向きが回転して斜めになっても絶対に迷いません。</p>
+<h3 id="例題1斜めに引く力の分解">例題1（斜めに引く力の分解）</h3>
+<p>水平な床の上にある荷物を、斜め上向き（水平から <span
+class="math inline">\(30^\circ\)</span>）に <span
+class="math inline">\(F = 20\,\mathrm{N}\)</span>
+の力で引いた。この力の水平成分 <span class="math inline">\(F_x\)</span>
+と鉛直成分 <span class="math inline">\(F_y\)</span> を求めよ。</p>
+<p><strong>考え方と解答</strong>:</p>
+<ul>
+<li>水平方向は角度 <span class="math inline">\(30^\circ\)</span>
+をはさむ側なので <span class="math inline">\(\cos
+30^\circ\)</span>、鉛直方向は向かい側なので <span
+class="math inline">\(\sin 30^\circ\)</span> を使います。</li>
+<li><span class="math inline">\(F_x = F\cos 30^\circ = 20 \times
+\frac{\sqrt{3}}{2} = \mathbf{10\sqrt{3}\,\mathrm{N}}\)</span>（<span
+class="math inline">\(\approx 17.3\,\mathrm{N}\)</span>）</li>
+<li><span class="math inline">\(F_y = F\sin 30^\circ = 20 \times
+\frac{1}{2} = \mathbf{10\,\mathrm{N}}\)</span></li>
+</ul>
+<h2 id="斜面上の重力の分解パターンドリル力学の山場">4.
+斜面上の重力の分解（パターンドリル力学の山場）</h2>
+<p>傾角 <span class="math inline">\(\theta\)</span>
+の斜面の上にある物体（重さ <span
+class="math inline">\(mg\)</span>）の重力を、「斜面に平行な成分」と「斜面に垂直な成分」に分解します。ここが物理基礎で最も多くの人が混乱する場所ですが、角度
+<span class="math inline">\(\theta\)</span>
+がどこに現れるかを確かめれば簡単です。</p>
+<pre><code>             ／|
+           ／  |
+         ／ □ |       □：物体
+       ／ ／|  |
+     ／ ／θ|  |
+   ／ ／    |  |
+ ／θ ───────┴──|
+        mg (真下)
+
+【拡大図：重力の分解】
+        ／
+      ／ 物体
+    ／  *＼  斜面に垂直な方向
+  ／  ／│  ＼
+    ／  │   F⊥ = mg cosθ   ← ここが θ をはさむ側！
+  ／    │
+F∥     ▼  真下：mg
+(斜面に平行 = mg sinθ)
+</code></pre>
+<p>真下の矢印（<span
+class="math inline">\(mg\)</span>）と斜面に垂直な点線のなす角が、斜面の傾角
+<span class="math inline">\(\theta\)</span>
+と等しくなります（直感チェック：斜面をどんどん水平 <span
+class="math inline">\(\theta \to 0^\circ\)</span>
+に近づけると、斜面に垂直な線は真下と重なり、間の角も <span
+class="math inline">\(0^\circ\)</span> になります）。 したがって、「角度
+<span class="math inline">\(\theta\)</span> をはさむ側が <span
+class="math inline">\(\cos\)</span>、向かい側が <span
+class="math inline">\(\sin\)</span>」のルールそのままに：</p>
+<ul>
+<li><strong>斜面に平行な成分（滑り落とそうとする力）</strong>:
+<strong><span class="math inline">\(mg\sin\theta\)</span></strong></li>
+<li><strong>斜面に垂直な成分（斜面を押しつける力）</strong>:
+<strong><span class="math inline">\(mg\cos\theta\)</span></strong></li>
+</ul>
+<h3 id="例題2斜面上の重力の分解">例題2（斜面上の重力の分解）</h3>
+<p>傾角 <span class="math inline">\(30^\circ\)</span> の斜面上に、重力
+<span class="math inline">\(mg = 40\,\mathrm{N}\)</span>
+を受ける物体が置かれている。重力の斜面に平行な成分と、斜面に垂直な成分の大きさを求めよ。</p>
+<p><strong>考え方と解答</strong>:</p>
+<ul>
+<li>斜面に平行な成分：<span class="math inline">\(mg\sin 30^\circ = 40
+\times \frac{1}{2} = \mathbf{20\,\mathrm{N}}\)</span></li>
+<li>斜面に垂直な成分：<span class="math inline">\(mg\cos 30^\circ = 40
+\times \frac{\sqrt{3}}{2} =
+\mathbf{20\sqrt{3}\,\mathrm{N}}\)</span>（<span
+class="math inline">\(\approx 34.6\,\mathrm{N}\)</span>）</li>
+</ul>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>下の直角三角形について、<span class="math inline">\(\sin\theta,
+\cos\theta, \tan\theta\)</span> の値をそれぞれ分数で答えよ。</li>
+</ol>
+<pre><code>     /|
+    / |
+5  /  |  3
+  /   |
+ /θ  _|
+/____|_|
+   4
+</code></pre>
+<ol>
+<li>次の三角比の値を答えよ（<span
+class="math inline">\(\sqrt{\quad}\)</span>
+が入るときはそのまま分数で書いてよい）。 (1) <span
+class="math inline">\(\sin 30^\circ\)</span> (2) <span
+class="math inline">\(\cos 30^\circ\)</span> (3) <span
+class="math inline">\(\sin 45^\circ\)</span> (4) <span
+class="math inline">\(\cos 60^\circ\)</span> (5) <span
+class="math inline">\(\tan 45^\circ\)</span> (6) <span
+class="math inline">\(\tan 60^\circ\)</span></li>
+<li>次の直角三角形において、<span class="math inline">\(x\)</span> と
+<span class="math inline">\(y\)</span> の長さを求めよ。 (1) 斜辺 <span
+class="math inline">\(r = 10\)</span>、角度 <span
+class="math inline">\(\theta = 30^\circ\)</span> のとき、底辺 <span
+class="math inline">\(x\)</span> と高さ <span
+class="math inline">\(y\)</span> (2) 斜辺 <span class="math inline">\(r
+= 8.0\)</span>、角度 <span class="math inline">\(\theta =
+45^\circ\)</span> のとき、底辺 <span class="math inline">\(x\)</span>
+と高さ <span class="math inline">\(y\)</span> (3) 斜辺 <span
+class="math inline">\(r = 12\)</span>、角度 <span
+class="math inline">\(\theta = 60^\circ\)</span> のとき、底辺 <span
+class="math inline">\(x\)</span> と高さ <span
+class="math inline">\(y\)</span></li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</h2>
+<ol>
+<li>右向きを正として、水平方向から斜め上向き <span
+class="math inline">\(60^\circ\)</span> に <span class="math inline">\(F
+= 10\,\mathrm{N}\)</span> の力で引っ張っている。 (1) 水平成分 <span
+class="math inline">\(F_x\)</span> は何 <span
+class="math inline">\(\mathrm{N}\)</span> か。 (2) 鉛直成分 <span
+class="math inline">\(F_y\)</span> は何 <span
+class="math inline">\(\mathrm{N}\)</span> か（<span
+class="math inline">\(\sqrt{3} = 1.73\)</span>
+として小数でも求めよ）。</li>
+<li>傾角 <span class="math inline">\(30^\circ\)</span>
+のなめらかな斜面に、質量 <span class="math inline">\(m =
+2.0\,\mathrm{kg}\)</span> の物体が置かれている。重力加速度を <span
+class="math inline">\(g = 9.8\,\mathrm{m/s^2}\)</span> とするとき、 (1)
+物体にはたらく重力 <span class="math inline">\(mg\)</span> は何 <span
+class="math inline">\(\mathrm{N}\)</span> か。 (2)
+重力の「斜面に平行な成分」は何 <span
+class="math inline">\(\mathrm{N}\)</span> か。</li>
+<li>傾角 <span class="math inline">\(45^\circ\)</span> の斜面に、重力
+<span class="math inline">\(mg = 20\,\mathrm{N}\)</span>
+を受ける物体が置かれている。重力の「斜面に平行な成分」と「斜面に垂直な成分」をそれぞれ求めよ（<span
+class="math inline">\(\sqrt{2} = 1.41\)</span>
+として小数の近似値も答えよ）。</li>
+<li><span class="math inline">\(3:4:5\)</span>
+の直角三角形の角度を使って近似計算を行う問題である。斜辺 <span
+class="math inline">\(F = 50\,\mathrm{N}\)</span>
+の力が、ある直角三角形の斜辺に沿ってはたらいている（底辺が <span
+class="math inline">\(4\)</span>、高さが <span
+class="math inline">\(3\)</span> の割合で傾いている、角を <span
+class="math inline">\(\theta\)</span> とする）。<span
+class="math inline">\(\sin\theta = \frac{3}{5}\)</span>、<span
+class="math inline">\(\cos\theta = \frac{4}{5}\)</span>
+を用いて、水平成分と鉛直成分を求めよ。</li>
+<li>病院の玄関にあるスロープの傾角が、高さ <span
+class="math inline">\(1.0\,\mathrm{m}\)</span> に対して水平距離 <span
+class="math inline">\(10\,\mathrm{m}\)</span>
+であった。このスロープの傾角 <span class="math inline">\(\theta\)</span>
+について、<span class="math inline">\(\tan\theta\)</span>
+の値はいくらか。</li>
+<li>交流回路において、電圧 <span class="math inline">\(V =
+100\,\mathrm{V}\)</span>、電流 <span class="math inline">\(I =
+2.0\,\mathrm{A}\)</span>、電圧と電流の位相差が <span
+class="math inline">\(\theta = 60^\circ\)</span> のとき、有効電力は
+<span class="math inline">\(P = VI\cos\theta\)</span>
+で求められる（<span class="math inline">\(\cos\theta\)</span>
+を力率という）。有効電力 <span class="math inline">\(P\)</span> は何
+<span class="math inline">\(\mathrm{W}\)</span> か。</li>
+<li>超音波ドプラ法で血流速を測るとき、プローブの向きと血流の向きのなす角を
+<span class="math inline">\(\theta\)</span> とすると、得られる速度成分は
+<span class="math inline">\(v_{\text{測}} =
+v_{\text{真}}\cos\theta\)</span> に比例する。<span
+class="math inline">\(\theta = 60^\circ\)</span>
+の角度で当てたとき、<span class="math inline">\(\cos 60^\circ\)</span>
+はいくらか。また、<span class="math inline">\(\theta =
+90^\circ\)</span>（血管に対して真横に垂直に当てたとき）には <span
+class="math inline">\(\cos 90^\circ = 0\)</span>
+となるが、測定値はどうなるか。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>斜辺 <span class="math inline">\(= 5\)</span>、底辺 <span
+class="math inline">\(= 4\)</span>、高さ <span class="math inline">\(=
+3\)</span> なので、
+<ul>
+<li><span class="math inline">\(\sin\theta = \frac{3}{5}\)</span>（<span
+class="math inline">\(= 0.6\)</span>）</li>
+<li><span class="math inline">\(\cos\theta = \frac{4}{5}\)</span>（<span
+class="math inline">\(= 0.8\)</span>）</li>
+<li><span class="math inline">\(\tan\theta = \frac{3}{4}\)</span>（<span
+class="math inline">\(= 0.75\)</span>）</li>
+</ul></li>
+<li>(1) <span class="math inline">\(\mathbf{\frac{1}{2}}\)</span>　(2)
+<span class="math inline">\(\mathbf{\frac{\sqrt{3}}{2}}\)</span>　(3)
+<span class="math inline">\(\mathbf{\frac{1}{\sqrt{2}}}\)</span>　(4)
+<span class="math inline">\(\mathbf{\frac{1}{2}}\)</span>　(5) <span
+class="math inline">\(\mathbf{1}\)</span>　(6) <span
+class="math inline">\(\mathbf{\sqrt{3}}\)</span></li>
+<li>(1) <span class="math inline">\(x = 10\cos 30^\circ = 10 \times
+\frac{\sqrt{3}}{2} = \mathbf{5\sqrt{3}}\)</span>、<span
+class="math inline">\(y = 10\sin 30^\circ = 10 \times \frac{1}{2} =
+\mathbf{5.0}\)</span> (2) <span class="math inline">\(x = 8.0\cos
+45^\circ = 8.0 \times \frac{1}{\sqrt{2}} =
+\mathbf{4\sqrt{2}}\)</span>、<span class="math inline">\(y = 8.0\sin
+45^\circ = \mathbf{4\sqrt{2}}\)</span>（<span
+class="math inline">\(\frac{8.0}{\sqrt{2}} = \frac{8\sqrt{2}}{2} =
+4\sqrt{2}\)</span>） (3) <span class="math inline">\(x = 12\cos 60^\circ
+= 12 \times \frac{1}{2} = \mathbf{6.0}\)</span>、<span
+class="math inline">\(y = 12\sin 60^\circ = 12 \times \frac{\sqrt{3}}{2}
+= \mathbf{6\sqrt{3}}\)</span></li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</h2>
+<ol>
+<li>(1) <span class="math inline">\(F_x = 10\cos 60^\circ = 10 \times
+\frac{1}{2} = \mathbf{5.0\,\mathrm{N}}\)</span> (2) <span
+class="math inline">\(F_y = 10\sin 60^\circ = 10 \times
+\frac{\sqrt{3}}{2} = \mathbf{5\sqrt{3}\,\mathrm{N}} \approx 5 \times
+1.73 = \mathbf{8.65\,\mathrm{N}}\)</span>（有効数字2桁なら <span
+class="math inline">\(8.7\,\mathrm{N}\)</span>）</li>
+<li>(1) <span class="math inline">\(mg = 2.0 \times 9.8 =
+\mathbf{19.6\,\mathrm{N}}\)</span> (2) 斜面に平行な成分 <span
+class="math inline">\(= mg\sin 30^\circ = 19.6 \times \frac{1}{2} =
+\mathbf{9.8\,\mathrm{N}}\)</span></li>
+<li>斜面に平行：<span class="math inline">\(20\sin 45^\circ = 20 \times
+\frac{1}{\sqrt{2}} = \mathbf{10\sqrt{2}\,\mathrm{N}} \approx 10 \times
+1.41 = \mathbf{14.1\,\mathrm{N}}\)</span>（有効数字2桁なら <span
+class="math inline">\(14\,\mathrm{N}\)</span>） 斜面に垂直：<span
+class="math inline">\(20\cos 45^\circ = \mathbf{10\sqrt{2}\,\mathrm{N}}
+\approx \mathbf{14.1\,\mathrm{N}}\)</span>（<span
+class="math inline">\(45^\circ\)</span>
+なので同じ大きさになります）</li>
+<li>水平成分 <span class="math inline">\(= F\cos\theta = 50 \times
+\frac{4}{5} = \mathbf{40\,\mathrm{N}}\)</span>、鉛直成分 <span
+class="math inline">\(= F\sin\theta = 50 \times \frac{3}{5} =
+\mathbf{30\,\mathrm{N}}\)</span>。 （※ 有名角でなくても、<span
+class="math inline">\(\sin\theta\)</span> と <span
+class="math inline">\(\cos\theta\)</span>
+の分数が与えられれば同じ公式で計算できます！）</li>
+<li><span class="math inline">\(\tan\theta =
+\frac{\text{高さ}}{\text{底辺}} = \frac{1.0}{10} =
+\mathbf{0.10}\)</span>。（勾配 <span class="math inline">\(10\%\)</span>
+に相当します）</li>
+<li><span class="math inline">\(P = 100 \times 2.0 \times \cos 60^\circ
+= 200 \times \frac{1}{2} = \mathbf{100\,\mathrm{W}}\)</span>。</li>
+<li><span class="math inline">\(\cos 60^\circ =
+\mathbf{\frac{1}{2}}\)</span>（<span class="math inline">\(=
+\mathbf{0.5}\)</span>）。また <span class="math inline">\(\theta =
+90^\circ\)</span> のときは <span class="math inline">\(\cos 90^\circ =
+0\)</span> になるため、*血流速度は <span
+class="math inline">\(0\)</span>
+と表示され、測ることができなくなります*（実際の超音波検査でもプローブ角度を
+<span class="math inline">\(60^\circ\)</span>
+以下に保つ理由です）。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<p>Power Apps
+の第7単元確認テストを受ける前に、以下をすべて確認してください。</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />直角三角形の 3 辺の長さから <span
+class="math inline">\(\sin\theta, \cos\theta, \tan\theta\)</span>
+を分数で表せる。</label></li>
+<li><label><input type="checkbox" /><span
+class="math inline">\(30^\circ, 45^\circ, 60^\circ\)</span> の <span
+class="math inline">\(\sin, \cos, \tan\)</span>
+の値を何も見ずに書き出せる。</label></li>
+<li><label><input type="checkbox" />「角度 <span
+class="math inline">\(\theta\)</span> をはさむ側が <span
+class="math inline">\(r\cos\theta\)</span>、向かい側が <span
+class="math inline">\(r\sin\theta\)</span>」を使って成分分解できる。</label></li>
+<li><label><input type="checkbox" />傾角 <span
+class="math inline">\(\theta\)</span> の斜面上の重力 <span
+class="math inline">\(mg\)</span> について、斜面に平行が <span
+class="math inline">\(mg\sin\theta\)</span>、垂直が <span
+class="math inline">\(mg\cos\theta\)</span>
+であることを理解している。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="06_graphs_slope_and_area.html">&#9664; 前へ（第6単元：グラフの読み取り）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><span class="nav-disabled">最終単元 &#9654;</span></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

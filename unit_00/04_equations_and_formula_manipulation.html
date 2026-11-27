@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第4単元：一次方程式と文字式の変形</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第4単元：一次方程式と文字式の変形</h1>
+<p class="subtitle">物理基礎パターンドリル導入：物理数学</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="03_significant_figures.html">&#9664; 前へ（第3単元：有効数字）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="05_roots_and_proportions.html">次へ（第5単元：平方根と比例） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#一次方程式の-3-つの基本操作"
+id="toc-一次方程式の-3-つの基本操作">1. 一次方程式の 3
+つの基本操作</a></li>
+<li><a href="#ある文字について解く手順文字式の変形"
+id="toc-ある文字について解く手順文字式の変形">2.
+「ある文字について解く」手順（文字式の変形）</a></li>
+<li><a href="#物理基礎で必ず使う公式の変形まとめ"
+id="toc-物理基礎で必ず使う公式の変形まとめ">3.
+物理基礎で必ず使う公式の変形まとめ</a></li>
+<li><a href="#数値代入のコツ先に文字で変形あとから代入"
+id="toc-数値代入のコツ先に文字で変形あとから代入">4.
+数値代入のコツ：「先に文字で変形、あとから代入」</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題一次方程式と文字式変形"
+id="toc-a基礎問題一次方程式と文字式変形">〔A〕基礎問題（一次方程式と文字式変形）</a></li>
+<li><a href="#b応用物理臨床工学接続問題"
+id="toc-b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用物理臨床工学接続問題の解答"
+id="toc-b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />移項や両辺の乗除を使って、一次方程式を正確に解ける。</label></li>
+<li><label><input
+type="checkbox" />物理の公式を「指定された文字＝〜」の形に変形できる（分母に文字がある場合も含む）。</label></li>
+<li><label><input
+type="checkbox" />公式に数値を代入する前に文字式を変形して、計算ミスを減らす手順を身につける。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>臨床工学の現場や国家試験では、同じ1つの公式を使って異なる量を求める場面が頻繁にあります。たとえばオームの法則
+<span class="math inline">\(V = RI\)</span> は、「電圧 <span
+class="math inline">\(V\)</span> を求める」だけでなく「抵抗 <span
+class="math inline">\(R\)</span> から電流 <span
+class="math inline">\(I\)</span> を逆算する」「安全規格から許容抵抗
+<span class="math inline">\(R\)</span>
+を求める」といった形で使われます。 また、熱量 <span
+class="math inline">\(Q = mc\Delta
+T\)</span>（加温器や血液温度管理）、圧力 <span class="math inline">\(P =
+\frac{F}{S}\)</span>（人工呼吸器の気道内圧や血圧計）、波の式 <span
+class="math inline">\(v =
+f\lambda\)</span>（超音波診断装置）など、公式を毎回3通りずつ暗記する必要はありません。「基本公式を
+1
+つ覚えて、あとは一次方程式のルールで変形する」力さえあれば、すべての計算に対応できます。</p>
+<h1 id="解説">解説</h1>
+<h2 id="一次方程式の-3-つの基本操作">1. 一次方程式の 3 つの基本操作</h2>
+<p>等式（<span class="math inline">\(=\)</span>
+で結ばれた式）は「左右のバランスがつり合ったてんびん」です。てんびんがつり合ったまま保つルールは次の
+3 つだけです。</p>
+<ol>
+<li><strong>移項</strong>: <span class="math inline">\(+\)</span> や
+<span class="math inline">\(-\)</span>
+でつながった項を反対側へ移すとき、*符号（<span
+class="math inline">\(+\)</span> と <span
+class="math inline">\(-\)</span>）を逆にする*。
+<ul>
+<li>例：<span class="math inline">\(x + 5 = 12 \implies x = 12 - 5
+\implies x = 7\)</span></li>
+<li>例：<span class="math inline">\(v = v_0 + at \implies v - v_0 =
+at\)</span>（<span class="math inline">\(v_0\)</span>
+を左辺へ移項）</li>
+</ul></li>
+<li><strong>両辺に同じ数を掛ける・同じ数（0以外）で割る</strong>:
+<ul>
+<li>例：<span class="math inline">\(3x = 15 \implies\)</span> 両辺を
+<span class="math inline">\(3\)</span> で割る <span
+class="math inline">\(\implies x = 5\)</span></li>
+<li>例：<span class="math inline">\(\frac{x}{4} = 6 \implies\)</span>
+両辺に <span class="math inline">\(4\)</span> を掛ける <span
+class="math inline">\(\implies x = 24\)</span></li>
+</ul></li>
+<li><strong>左辺と右辺を丸ごと入れ替える</strong>:
+<ul>
+<li><span class="math inline">\(A = B\)</span> と <span
+class="math inline">\(B = A\)</span>
+はまったく同じ意味です。求めたい文字が右辺にあるときは、最後に左右を入れ替えます。</li>
+</ul></li>
+</ol>
+<h2 id="ある文字について解く手順文字式の変形">2.
+「ある文字について解く」手順（文字式の変形）</h2>
+<p>「<span class="math inline">\(v = v_0 + at\)</span> を <span
+class="math inline">\(t\)</span> について解け」とは、*「<span
+class="math inline">\(t =
+\text{（残りの文字の式）}\)</span>」の形にせよ*
+という意味です。数がすべて文字になっても、やり方は一次方程式とまったく同じです。</p>
+<h3 id="手順のテンプレート">手順のテンプレート</h3>
+<ol>
+<li>*分母があれば、まず両辺に分母を掛けて分数をなくす*。</li>
+<li>*求めたい文字を含む項だけを片側に集め、それ以外を反対側へ移項する*。</li>
+<li>*求めたい文字に掛かっている文字（係数）で両辺を割る*。</li>
+<li>*求めたい文字が左辺にくるよう整理する*。</li>
+</ol>
+<h3
+id="例題1等加速度直線運動の公式-v-v_0-at">例題1（等加速度直線運動の公式
+<span class="math inline">\(v = v_0 + at\)</span>）</h3>
+<p><span class="math inline">\(v = v_0 + at\)</span> を、(1) <span
+class="math inline">\(t\)</span> について解け。(2) <span
+class="math inline">\(a\)</span> について解け。</p>
+<p><strong>考え方と解答</strong>:</p>
+<ul>
+<li>(1) <span class="math inline">\(t\)</span> について解く：
+<ol>
+<li><span class="math inline">\(v_0\)</span> を左辺へ移項する：<span
+class="math inline">\(v - v_0 = at\)</span></li>
+<li>両辺を <span class="math inline">\(a\)</span> で割る：<span
+class="math inline">\(\frac{v - v_0}{a} = t\)</span></li>
+<li>左右を入れ替える：<strong><span class="math inline">\(t = \frac{v -
+v_0}{a}\)</span></strong></li>
+</ol></li>
+<li>(2) <span class="math inline">\(a\)</span> について解く：
+<ol>
+<li><span class="math inline">\(v_0\)</span> を左辺へ移項する：<span
+class="math inline">\(v - v_0 = at\)</span></li>
+<li>両辺を <span class="math inline">\(t\)</span>
+で割って左右を入れ替える：*<span class="math inline">\(a = \frac{v -
+v_0}{t}\)</span>*</li>
+</ol></li>
+</ul>
+<h3
+id="例題2分母に求めたい文字があるとき圧力-p-fracfs">例題2（分母に求めたい文字があるとき：圧力
+<span class="math inline">\(P = \frac{F}{S}\)</span>）</h3>
+<p><span class="math inline">\(P = \frac{F}{S}\)</span> を、(1) <span
+class="math inline">\(F\)</span> について解け。(2) <span
+class="math inline">\(S\)</span> について解け。</p>
+<p><strong>よくある間違い</strong>: <span class="math inline">\(P =
+\frac{F}{S}\)</span> からいきなり <span class="math inline">\(S =
+\frac{P}{F}\)</span> としてしまうミスが非常に多いです！
+<strong>分母にある文字を求めたいときは、必ず「両辺に分母を掛ける」ところから始めましょう。</strong></p>
+<p><strong>考え方と解答</strong>:</p>
+<ul>
+<li>(1) <span class="math inline">\(F\)</span> について解く： 両辺に
+<span class="math inline">\(S\)</span> を掛けると <span
+class="math inline">\(PS = F\)</span>。左右を入れ替えて *<span
+class="math inline">\(F = PS\)</span>*。</li>
+<li>(2) <span class="math inline">\(S\)</span> について解く：
+<ol>
+<li>両辺に <span class="math inline">\(S\)</span>
+を掛けて分母を払う：<span class="math inline">\(PS = F\)</span></li>
+<li>両辺を <span class="math inline">\(P\)</span> で割る：*<span
+class="math inline">\(S = \frac{F}{P}\)</span>*</li>
+</ol></li>
+</ul>
+<pre><code>P = F / S
+    │  × S (両辺に分母 S を掛けて分数を消す)
+    ▼
+P S = F
+    │  ÷ P (S 以外の文字 P で割る)
+    ▼
+  S = F / P
+</code></pre>
+<h2 id="物理基礎で必ず使う公式の変形まとめ">3.
+物理基礎で必ず使う公式の変形まとめ</h2>
+<table>
+<thead>
+<tr>
+<th>公式名</th>
+<th>元の式</th>
+<th>よく求める文字と変形後の式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>オームの法則</td>
+<td><span class="math inline">\(V = RI\)</span></td>
+<td><span class="math inline">\(I = \frac{V}{R}\)</span>, <span
+class="math inline">\(R = \frac{V}{I}\)</span></td>
+</tr>
+<tr>
+<td>ばねの弾性力（フックの法則）</td>
+<td><span class="math inline">\(F = kx\)</span></td>
+<td><span class="math inline">\(k = \frac{F}{x}\)</span>, <span
+class="math inline">\(x = \frac{F}{k}\)</span></td>
+</tr>
+<tr>
+<td>波の基本式</td>
+<td><span class="math inline">\(v = f\lambda\)</span></td>
+<td><span class="math inline">\(f = \frac{v}{\lambda}\)</span>, <span
+class="math inline">\(\lambda = \frac{v}{f}\)</span></td>
+</tr>
+<tr>
+<td>熱量の式</td>
+<td><span class="math inline">\(Q = mc\Delta T\)</span></td>
+<td><span class="math inline">\(c = \frac{Q}{m\Delta T}\)</span>, <span
+class="math inline">\(\Delta T = \frac{Q}{mc}\)</span></td>
+</tr>
+<tr>
+<td>仕事と仕事率</td>
+<td><span class="math inline">\(P = \frac{W}{t}\)</span></td>
+<td><span class="math inline">\(W = Pt\)</span>, <span
+class="math inline">\(t = \frac{W}{P}\)</span></td>
+</tr>
+<tr>
+<td>運動方程式</td>
+<td><span class="math inline">\(F = ma\)</span></td>
+<td><span class="math inline">\(a = \frac{F}{m}\)</span>, <span
+class="math inline">\(m = \frac{F}{a}\)</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="数値代入のコツ先に文字で変形あとから代入">4.
+数値代入のコツ：「先に文字で変形、あとから代入」</h2>
+<p>たとえば「<span class="math inline">\(Q = mc\Delta T\)</span>
+において <span class="math inline">\(Q = 4200\,\mathrm{J}\)</span>,
+<span class="math inline">\(m = 0.50\,\mathrm{kg}\)</span>, <span
+class="math inline">\(c = 4200\,\mathrm{J/(kg\cdot K)}\)</span> のとき
+<span class="math inline">\(\Delta T\)</span>
+を求めよ」という問題では、先に文字のまま <span
+class="math inline">\(\Delta T = \frac{Q}{mc}\)</span>
+と変形してから数値を代入しましょう。約分（<span
+class="math inline">\(4200\)</span>
+同士が消える）が見つけやすくなり、計算ミスも減ります。</p>
+<p><span class="math display">\[
+\Delta T = \frac{Q}{mc} = \frac{4200}{0.50 \times 4200} = \frac{1}{0.50}
+= 2.0\,\mathrm{K}
+\]</span></p>
+<h1 id="練習問題">練習問題</h1>
+<h2
+id="a基礎問題一次方程式と文字式変形">〔A〕基礎問題（一次方程式と文字式変形）</h2>
+<ol>
+<li>次の一次方程式を <span class="math inline">\(x\)</span>
+について解け。 (1) <span class="math inline">\(x - 7 = 12\)</span> (2)
+<span class="math inline">\(4x + 5 = 25\)</span> (3) <span
+class="math inline">\(18 - 3x = 6\)</span> (4) <span
+class="math inline">\(\frac{2}{5}x = 8\)</span> (5) <span
+class="math inline">\(\frac{12}{x} = 3\)</span></li>
+<li>次の等式を〔　〕内の文字について解け。 (1) <span
+class="math inline">\(V = RI\)</span>　〔<span
+class="math inline">\(I\)</span>〕 (2) <span class="math inline">\(F =
+kx\)</span>　〔<span class="math inline">\(x\)</span>〕 (3) <span
+class="math inline">\(v = f\lambda\)</span>　〔<span
+class="math inline">\(\lambda\)</span>〕 (4) <span
+class="math inline">\(Q = mc\Delta T\)</span>　〔<span
+class="math inline">\(c\)</span>〕 (5) <span class="math inline">\(P =
+\frac{W}{t}\)</span>　〔<span class="math inline">\(t\)</span>〕 (6)
+<span class="math inline">\(y = \frac{a + b}{2}t\)</span>　〔<span
+class="math inline">\(a\)</span>〕</li>
+<li>次の等式を〔　〕内の文字について解け（移項を含む）。 (1) <span
+class="math inline">\(v = v_0 + at\)</span>　〔<span
+class="math inline">\(v_0\)</span>〕 (2) <span class="math inline">\(v^2
+- v_0^2 = 2ax\)</span>　〔<span class="math inline">\(x\)</span>〕 (3)
+<span class="math inline">\(E = K + U\)</span> ただし <span
+class="math inline">\(K = \frac{1}{2}mv^2\)</span>（<span
+class="math inline">\(E = \frac{1}{2}mv^2 + mgh\)</span>）　〔<span
+class="math inline">\(h\)</span>〕 (4) <span
+class="math inline">\(\Delta U = Q + W\)</span>　〔<span
+class="math inline">\(W\)</span>〕</li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</h2>
+<ol>
+<li>等加速度直線運動の式 <span class="math inline">\(v = v_0 +
+at\)</span> を用いる。初速度 <span class="math inline">\(v_0 =
+4.0\,\mathrm{m/s}\)</span>、加速度 <span class="math inline">\(a =
+2.0\,\mathrm{m/s^2}\)</span> で動く物体が、速さ <span
+class="math inline">\(v = 16\,\mathrm{m/s}\)</span> に達するまでの時間
+<span class="math inline">\(t\)</span> は何 <span
+class="math inline">\(\mathrm{s}\)</span> か。</li>
+<li>ばねの伸びの公式 <span class="math inline">\(F = kx\)</span>
+において、<span class="math inline">\(F = 12\,\mathrm{N}\)</span>
+の力で引いたところ <span class="math inline">\(x =
+0.040\,\mathrm{m}\)</span>（<span
+class="math inline">\(4.0\,\mathrm{cm}\)</span>）伸びた。ばね定数 <span
+class="math inline">\(k\)</span> は何 <span
+class="math inline">\(\mathrm{N/m}\)</span> か。</li>
+<li>圧力 <span class="math inline">\(P = \frac{F}{S}\)</span>
+において、<span class="math inline">\(P = 2.0 \times
+10^4\,\mathrm{Pa}\)</span> の圧力で <span class="math inline">\(F =
+100\,\mathrm{N}\)</span> の力を生み出すとき、面積 <span
+class="math inline">\(S\)</span> は何 <span
+class="math inline">\(\mathrm{m^2}\)</span> か。</li>
+<li>電流による発熱量（ジュール熱）は <span class="math inline">\(Q =
+VIt\)</span> で表される。<span class="math inline">\(V =
+10\,\mathrm{V}\)</span>、<span class="math inline">\(I =
+2.0\,\mathrm{A}\)</span> の電気回路で <span class="math inline">\(Q =
+6000\,\mathrm{J}\)</span> の熱が発生するまでにかかる時間 <span
+class="math inline">\(t\)</span> は何 <span
+class="math inline">\(\mathrm{s}\)</span> か（何分か）。</li>
+<li>熱量の式 <span class="math inline">\(Q = mc\Delta T\)</span>
+において、質量 <span class="math inline">\(m =
+0.20\,\mathrm{kg}\)</span> の物質に <span class="math inline">\(Q =
+840\,\mathrm{J}\)</span> の熱を加えたところ、温度が <span
+class="math inline">\(\Delta T = 10\,\mathrm{K}\)</span>
+上昇した。この物質の比熱 <span class="math inline">\(c\)</span> は何
+<span class="math inline">\(\mathrm{J/(kg\cdot K)}\)</span> か。</li>
+<li>仕事率 <span class="math inline">\(P = \frac{W}{t}\)</span>
+を用いる。<span class="math inline">\(P = 500\,\mathrm{W}\)</span>
+の医療機器を連続使用して <span class="math inline">\(W = 3.0 \times
+10^5\,\mathrm{J}\)</span> の仕事をした。使用した時間 <span
+class="math inline">\(t\)</span> は何 <span
+class="math inline">\(\mathrm{s}\)</span> か（何分か）。</li>
+<li>気体の状態方程式 <span class="math inline">\(PV = nRT\)</span> を
+<span class="math inline">\(T\)</span> について解け。また <span
+class="math inline">\(V\)</span> について解け。</li>
+<li>速度と距離の関係 <span class="math inline">\(x = v_0 t +
+\frac{1}{2}at^2\)</span> を <span class="math inline">\(a\)</span>
+について解け。</li>
+<li>並列抵抗の合成抵抗 <span class="math inline">\(R\)</span> の式 <span
+class="math inline">\(\frac{1}{R} = \frac{1}{R_1} +
+\frac{1}{R_2}\)</span> を <span class="math inline">\(R\)</span>
+について解け（通分してから逆数をとる）。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>一次方程式： (1) <span class="math inline">\(x = 12 + 7 \implies
+\mathbf{x = 19}\)</span> (2) <span class="math inline">\(4x = 25 - 5 =
+20 \implies \mathbf{x = 5}\)</span> (3) <span class="math inline">\(-3x
+= 6 - 18 = -12 \implies \mathbf{x = 4}\)</span>（または <span
+class="math inline">\(18 - 6 = 3x \implies 12 = 3x \implies x =
+4\)</span>） (4) 両辺に <span class="math inline">\(5\)</span> を掛けて
+<span class="math inline">\(2x = 40 \implies \mathbf{x = 20}\)</span>
+(5) 両辺に <span class="math inline">\(x\)</span> を掛けて <span
+class="math inline">\(12 = 3x \implies \mathbf{x = 4}\)</span></li>
+<li>文字式の変形： (1) 両辺を <span class="math inline">\(R\)</span>
+で割る：*<span class="math inline">\(I = \frac{V}{R}\)</span>* (2)
+両辺を <span class="math inline">\(k\)</span> で割る：*<span
+class="math inline">\(x = \frac{F}{k}\)</span>* (3) 両辺を <span
+class="math inline">\(f\)</span> で割る：*<span
+class="math inline">\(\lambda = \frac{v}{f}\)</span>* (4) 両辺を <span
+class="math inline">\(m\Delta T\)</span> で割る：*<span
+class="math inline">\(c = \frac{Q}{m\Delta T}\)</span>* (5) 両辺に <span
+class="math inline">\(t\)</span> を掛けて <span class="math inline">\(Pt
+= W\)</span>、両辺を <span class="math inline">\(P\)</span>
+で割る：*<span class="math inline">\(t = \frac{W}{P}\)</span>* (6)
+両辺に <span class="math inline">\(2\)</span> を掛けて <span
+class="math inline">\(2y = (a + b)t\)</span>、両辺を <span
+class="math inline">\(t\)</span> で割って <span
+class="math inline">\(\frac{2y}{t} = a + b\)</span>、<span
+class="math inline">\(b\)</span> を移項して *<span
+class="math inline">\(a = \frac{2y}{t} - b\)</span>*（通分して <span
+class="math inline">\(a = \frac{2y - bt}{t}\)</span> でも正解）</li>
+<li>移項を含む変形： (1) <span class="math inline">\(at\)</span>
+を左辺へ移項して左右を入れ替える：*<span class="math inline">\(v_0 = v -
+at\)</span>* (2) 両辺を <span class="math inline">\(2a\)</span>
+で割る：*<span class="math inline">\(x = \frac{v^2 -
+v_0^2}{2a}\)</span>* (3) <span
+class="math inline">\(\frac{1}{2}mv^2\)</span> を左辺へ移項し <span
+class="math inline">\(E - \frac{1}{2}mv^2 = mgh\)</span>、両辺を <span
+class="math inline">\(mg\)</span> で割る：*<span class="math inline">\(h
+= \frac{E - \frac{1}{2}mv^2}{mg}\)</span>*（分子を通分して <span
+class="math inline">\(h = \frac{2E - mv^2}{2mg}\)</span> でも可） (4)
+<span class="math inline">\(Q\)</span> を左辺へ移項する：*<span
+class="math inline">\(W = \Delta U - Q\)</span>*</li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</h2>
+<ol>
+<li><span class="math inline">\(t = \frac{v - v_0}{a} = \frac{16 -
+4.0}{2.0} = \frac{12}{2.0} = \mathbf{6.0\,\mathrm{s}}\)</span></li>
+<li><span class="math inline">\(k = \frac{F}{x} = \frac{12}{0.040} =
+\frac{12}{4.0 \times 10^{-2}} = 3.0 \times
+10^2\,\mathrm{N/m}\)</span>（*<span
+class="math inline">\(300\,\mathrm{N/m}\)</span>*）</li>
+<li><span class="math inline">\(S = \frac{F}{P} = \frac{100}{2.0 \times
+10^4} = \frac{1.0 \times 10^2}{2.0 \times 10^4} = 0.50 \times 10^{-2} =
+\mathbf{5.0 \times 10^{-3}\,\mathrm{m^2}}\)</span>（<span
+class="math inline">\(= 50\,\mathrm{cm^2}\)</span>）</li>
+<li><span class="math inline">\(t = \frac{Q}{VI} = \frac{6000}{10 \times
+2.0} = \frac{6000}{20} = \mathbf{300\,\mathrm{s}}\)</span>（<span
+class="math inline">\(= \mathbf{5.0\,\mathrm{min}}\)</span>）</li>
+<li><span class="math inline">\(c = \frac{Q}{m\Delta T} =
+\frac{840}{0.20 \times 10} = \frac{840}{2.0} =
+\mathbf{420\,\mathrm{J/(kg\cdot K)}}\)</span>（<span
+class="math inline">\(= 4.2 \times 10^2\,\mathrm{J/(kg\cdot
+K)}\)</span>）</li>
+<li><span class="math inline">\(t = \frac{W}{P} = \frac{3.0 \times
+10^5}{500} = \frac{3.0 \times 10^5}{5.0 \times 10^2} = 0.60 \times 10^3
+= \mathbf{600\,\mathrm{s}}\)</span>（<span class="math inline">\(=
+\mathbf{10\,\mathrm{min}}\)</span>）</li>
+<li><span class="math inline">\(T\)</span> について：両辺を <span
+class="math inline">\(nR\)</span> で割って *<span
+class="math inline">\(T = \frac{PV}{nR}\)</span>*。 <span
+class="math inline">\(V\)</span> について：両辺を <span
+class="math inline">\(P\)</span> で割って *<span class="math inline">\(V
+= \frac{nRT}{P}\)</span>*。</li>
+<li><span class="math inline">\(v_0 t\)</span> を移項して <span
+class="math inline">\(x - v_0 t = \frac{1}{2}at^2\)</span>。両辺に <span
+class="math inline">\(2\)</span> を掛けて <span
+class="math inline">\(2(x - v_0 t) = at^2\)</span>。両辺を <span
+class="math inline">\(t^2\)</span> で割って *<span
+class="math inline">\(a = \frac{2(x - v_0 t)}{t^2}\)</span>*。</li>
+<li>右辺を通分すると <span class="math inline">\(\frac{1}{R} = \frac{R_2
++ R_1}{R_1 R_2}\)</span>。両辺の逆数をとる（分母と分子をひっくり返す）と
+*<span class="math inline">\(R = \frac{R_1 R_2}{R_1 +
+R_2}\)</span>*。（「和分の積」と呼ばれる、電気回路で頻出の変形です！）</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<p>Power Apps
+の第4単元確認テストを受ける前に、以下をすべて確認してください。</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />移項するときに、項の符号（<span
+class="math inline">\(+\)</span> と <span
+class="math inline">\(-\)</span>）を忘れず反転できる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(P =
+\frac{F}{S}\)</span> のように分母に求めたい文字があるとき、「両辺に
+<span class="math inline">\(S\)</span> を掛けて分母を払う」手順で <span
+class="math inline">\(S = \frac{F}{P}\)</span> を導ける。</label></li>
+<li><label><input
+type="checkbox" />公式に数字をいきなり入れるのではなく、「先に文字で変形してから代入する」手順が実践できる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(v = v_0
++ at\)</span> や <span class="math inline">\(Q = mc\Delta T\)</span>
+から、どの文字についても自在に解き直せる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="03_significant_figures.html">&#9664; 前へ（第3単元：有効数字）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="05_roots_and_proportions.html">次へ（第5単元：平方根と比例） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

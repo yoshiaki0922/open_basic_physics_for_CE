@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第5単元：平方根・三平方の定理・比例と反比例</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第5単元：平方根・三平方の定理・比例と反比例</h1>
+<p class="subtitle">物理基礎パターンドリル導入：物理数学</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="04_equations_and_formula_manipulation.html">&#9664; 前へ（第4単元：一次方程式と式変形）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="06_graphs_slope_and_area.html">次へ（第6単元：グラフの読み取り） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#平方根sqrtquadの基本と-x2-a-の解き方"
+id="toc-平方根sqrtquadの基本と-x2-a-の解き方">1. 平方根（<span
+class="math inline">\(\sqrt{\quad}\)</span>）の基本と <span
+class="math inline">\(x^2 = a\)</span> の解き方</a></li>
+<li><a href="#三平方の定理ピタゴラスの定理"
+id="toc-三平方の定理ピタゴラスの定理">2.
+三平方の定理（ピタゴラスの定理）</a></li>
+<li><a href="#比例反比例二乗に比例の感覚"
+id="toc-比例反比例二乗に比例の感覚">3.
+比例・反比例・二乗に比例の感覚</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用物理臨床工学接続問題"
+id="toc-b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用物理臨床工学接続問題の解答"
+id="toc-b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />平方根（<span
+class="math inline">\(\sqrt{\quad}\)</span>）を含む計算ができ、よく使う近似値（<span
+class="math inline">\(\sqrt{2}, \sqrt{3},
+\sqrt{5}\)</span>）を使って小数の値に直せる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(x^2 =
+a\)</span> の形の方程式（<span class="math inline">\(y =
+\frac{1}{2}gt^2\)</span> や <span class="math inline">\(\frac{1}{2}mv^2
+= E\)</span> など）を解ける。</label></li>
+<li><label><input type="checkbox" />三平方の定理（<span
+class="math inline">\(a^2 + b^2 = c^2\)</span>）と代表的な比（<span
+class="math inline">\(3:4:5\)</span>, <span
+class="math inline">\(1:1:\sqrt{2}\)</span>, <span
+class="math inline">\(1:2:\sqrt{3}\)</span>）を使って直角三角形の辺の長さを求められる。</label></li>
+<li><label><input type="checkbox" />「ある量が 2 倍・3
+倍になると別の量が何倍になるか」（比例・反比例・二乗に比例）を公式から読み取れる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>電気回路の電力の公式 <span class="math inline">\(P = I^2 R\)</span>
+では、電流 <span class="math inline">\(I\)</span> が 2
+倍になると発熱量（電力 <span class="math inline">\(P\)</span>）は
+<strong>4 倍</strong> になります。この「2
+乗に比例する」感覚は、医療機器の過電流による発熱事故や安全対策を理解するうえで不可欠です。逆に「必要な電力から電流を求める」ときには
+<span
+class="math inline">\(\sqrt{\quad}\)</span>（ルート）を外す計算が登場します。また、交流回路のインピーダンス
+<span class="math inline">\(Z = \sqrt{R^2 + X^2}\)</span>
+では三平方の定理そのものを使います。比例・反比例・2
+乗の関係をつかむことで、数式が表す物理現象のイメージがぐっと鮮明になります。</p>
+<h1 id="解説">解説</h1>
+<h2 id="平方根sqrtquadの基本と-x2-a-の解き方">1. 平方根（<span
+class="math inline">\(\sqrt{\quad}\)</span>）の基本と <span
+class="math inline">\(x^2 = a\)</span> の解き方</h2>
+<p>2 乗すると <span class="math inline">\(a\)</span> になる正の数を
+<span class="math inline">\(\sqrt{a}\)</span>（ルート <span
+class="math inline">\(a\)</span>）と書きます。</p>
+<ul>
+<li><span class="math inline">\(\sqrt{4} = 2\)</span>（<span
+class="math inline">\(2^2 = 4\)</span> だから）</li>
+<li><span class="math inline">\(\sqrt{9} = 3\)</span>、<span
+class="math inline">\(\sqrt{16} = 4\)</span>、<span
+class="math inline">\(\sqrt{25} = 5\)</span>、<span
+class="math inline">\(\sqrt{100} = 10\)</span></li>
+</ul>
+<p>物理基礎の計算でよく登場する 3
+つの近似値（語呂合わせ）は覚えておくと便利です。</p>
+<ul>
+<li><span class="math inline">\(\sqrt{2} \approx
+1.41\)</span>（ひとよひとよに……）</li>
+<li><span class="math inline">\(\sqrt{3} \approx
+1.73\)</span>（ひとなみにおごれや）</li>
+<li><span class="math inline">\(\sqrt{5} \approx
+2.24\)</span>（ふじさんろく……）</li>
+</ul>
+<h3 id="ルートの外し方整理のコツ">ルートの外し方・整理のコツ</h3>
+<ul>
+<li><span class="math inline">\(\sqrt{a^2 \times b} =
+a\sqrt{b}\)</span>（中に 2 乗のペアができたら外に出す）
+<ul>
+<li>例：<span class="math inline">\(\sqrt{8} = \sqrt{4 \times 2} =
+\sqrt{2^2 \times 2} = 2\sqrt{2} \approx 2 \times 1.41 =
+2.82\)</span></li>
+<li>例：<span class="math inline">\(\sqrt{12} = \sqrt{4 \times 3} =
+2\sqrt{3} \approx 2 \times 1.73 = 3.46\)</span></li>
+</ul></li>
+<li>小数や <span class="math inline">\(10^n\)</span>
+を含むルート：偶数乗（<span class="math inline">\(10^2, 10^4, 10^{-2},
+10^{-4}\)</span>）にすると外しやすい！
+<ul>
+<li><span class="math inline">\(\sqrt{10^4} = 10^2 = 100\)</span>、<span
+class="math inline">\(\sqrt{10^{-4}} = 10^{-2} = 0.01\)</span></li>
+<li>例：<span class="math inline">\(\sqrt{0.04} = \sqrt{4 \times
+10^{-2}} = 2 \times 10^{-1} = 0.2\)</span></li>
+</ul></li>
+</ul>
+<h3 id="物理で使う-x2-a-の解き方">物理で使う <span
+class="math inline">\(x^2 = a\)</span> の解き方</h3>
+<p>数学では <span class="math inline">\(x^2 = 9\)</span> の解は <span
+class="math inline">\(x = \pm 3\)</span> ですが、物理で「時間 <span
+class="math inline">\(t\)</span>（<span class="math inline">\(t &gt;
+0\)</span>）」や「速さ <span class="math inline">\(v\)</span>（<span
+class="math inline">\(v \ge
+0\)</span>）」を求めるときは、プラスの値だけをとります。</p>
+<h3 id="例題1自由落下の時間と速さ">例題1（自由落下の時間と速さ）</h3>
+<p>(1) 自由落下の式 <span class="math inline">\(h =
+\frac{1}{2}gt^2\)</span> において、<span class="math inline">\(h =
+19.6\,\mathrm{m}\)</span>、<span class="math inline">\(g =
+9.8\,\mathrm{m/s^2}\)</span> のとき、落下時間 <span
+class="math inline">\(t\)</span>（<span class="math inline">\(t &gt;
+0\)</span>）を求めよ。 (2) 運動エネルギー <span class="math inline">\(K
+= \frac{1}{2}mv^2\)</span> を、速さ <span
+class="math inline">\(v\)</span>（<span class="math inline">\(v \ge
+0\)</span>）について解け。</p>
+<p><strong>考え方と解答</strong>:</p>
+<ul>
+<li>(1) まず <span class="math inline">\(t^2\)</span> について解くと
+<span class="math inline">\(t^2 =
+\frac{2h}{g}\)</span>。数値を代入すると： <span class="math display">\[
+t^2 = \frac{2 \times 19.6}{9.8} = 2 \times 2 = 4.0
+\]</span> <span class="math inline">\(t &gt; 0\)</span> なので、<span
+class="math inline">\(t = \sqrt{4.0} =
+\mathbf{2.0\,\mathrm{s}}\)</span>。</li>
+<li>(2) 両辺に <span class="math inline">\(2\)</span> を掛けて <span
+class="math inline">\(2K = mv^2\)</span>。<span
+class="math inline">\(m\)</span> で割って <span
+class="math inline">\(v^2 = \frac{2K}{m}\)</span>。<span
+class="math inline">\(v \ge 0\)</span> より平方根をとって： <span
+class="math display">\[
+\mathbf{v = \sqrt{\frac{2K}{m}}}
+\]</span></li>
+</ul>
+<h2 id="三平方の定理ピタゴラスの定理">2.
+三平方の定理（ピタゴラスの定理）</h2>
+<p>直角三角形において、直角をはさむ 2 辺の長さを <span
+class="math inline">\(a, b\)</span>、もっとも長い斜辺の長さを <span
+class="math inline">\(c\)</span> とすると、次の関係が成り立ちます。
+<span class="math display">\[
+a^2 + b^2 = c^2 \quad \Longleftrightarrow \quad c = \sqrt{a^2 + b^2}
+\]</span></p>
+<pre><code>    |\
+    | \
+    |  \  斜辺 c = √(a^2 + b^2)
+a   |   \
+    |____\
+      b
+</code></pre>
+<p>物理で頻出の「特別な直角三角形の辺の比」を 3
+パターン覚えておくと計算が一瞬で終わります。</p>
+<ol>
+<li>*<span class="math inline">\(3 : 4 : 5\)</span>*（例：<span
+class="math inline">\(3, 4, 5\)</span> や <span class="math inline">\(6,
+8, 10\)</span> や <span class="math inline">\(0.3, 0.4,
+0.5\)</span>）</li>
+<li>*<span class="math inline">\(1 : 1 : \sqrt{2}\)</span>*（<span
+class="math inline">\(45^\circ\)</span> の直角二等辺三角形）</li>
+<li>*<span class="math inline">\(1 : 2 : \sqrt{3}\)</span>*（<span
+class="math inline">\(30^\circ, 60^\circ, 90^\circ\)</span>
+の三角形。斜辺が <span class="math inline">\(2\)</span>、最短辺が <span
+class="math inline">\(1\)</span>、残りが <span
+class="math inline">\(\sqrt{3}\)</span>）</li>
+</ol>
+<h3 id="例題2直交する2つの力の合力">例題2（直交する2つの力の合力）</h3>
+<p>東向きに <span class="math inline">\(6.0\,\mathrm{N}\)</span>
+の力と、北向きに <span class="math inline">\(8.0\,\mathrm{N}\)</span>
+の力が同時にはたらいている。合力の大きさ <span
+class="math inline">\(F\)</span> は何 <span
+class="math inline">\(\mathrm{N}\)</span> か。</p>
+<p><strong>考え方と解答</strong>: 直角をなす 2 辺が <span
+class="math inline">\(6.0\)</span> と <span
+class="math inline">\(8.0\)</span> の直角三角形の斜辺が合力 <span
+class="math inline">\(F\)</span> にあたります。</p>
+<ul>
+<li>三平方の定理より：<span class="math inline">\(F = \sqrt{6.0^2 +
+8.0^2} = \sqrt{36 + 64} = \sqrt{100} =
+\mathbf{10\,\mathrm{N}}\)</span>。（<span
+class="math inline">\(3:4:5\)</span> の 2 倍と気づけば即座に <span
+class="math inline">\(10\,\mathrm{N}\)</span> とわかります！）</li>
+</ul>
+<h2 id="比例反比例二乗に比例の感覚">3.
+比例・反比例・二乗に比例の感覚</h2>
+<p>物理の公式を見たら、「片方が 2
+倍になったらもう片方はどう変わるか」をすぐ読み取れるようにしましょう。</p>
+<table>
+<thead>
+<tr>
+<th>関係の種類</th>
+<th>式の形（<span class="math inline">\(k\)</span> は定数）</th>
+<th><span class="math inline">\(x\)</span> が <span
+class="math inline">\(2\)</span> 倍になると <span
+class="math inline">\(y\)</span> は？</th>
+<th><span class="math inline">\(x\)</span> が <span
+class="math inline">\(3\)</span> 倍になると <span
+class="math inline">\(y\)</span> は？</th>
+<th>物理の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>比例</td>
+<td><span class="math inline">\(y = kx\)</span></td>
+<td><strong><span class="math inline">\(2\)</span> 倍</strong></td>
+<td><strong><span class="math inline">\(3\)</span> 倍</strong></td>
+<td><span class="math inline">\(V = RI\)</span>（<span
+class="math inline">\(R\)</span> 一定のとき <span
+class="math inline">\(I\)</span> と <span
+class="math inline">\(V\)</span>）</td>
+</tr>
+<tr>
+<td>反比例</td>
+<td><span class="math inline">\(y = \frac{k}{x}\)</span></td>
+<td><strong><span class="math inline">\(\frac{1}{2}\)</span>
+倍</strong></td>
+<td><strong><span class="math inline">\(\frac{1}{3}\)</span>
+倍</strong></td>
+<td><span class="math inline">\(I = \frac{V}{R}\)</span>（<span
+class="math inline">\(V\)</span> 一定のとき <span
+class="math inline">\(R\)</span> と <span
+class="math inline">\(I\)</span>）</td>
+</tr>
+<tr>
+<td>2乗に比例</td>
+<td><span class="math inline">\(y = kx^2\)</span></td>
+<td><strong><span class="math inline">\(2^2 = 4\)</span>
+倍</strong></td>
+<td><strong><span class="math inline">\(3^2 = 9\)</span>
+倍</strong></td>
+<td><span class="math inline">\(K = \frac{1}{2}mv^2\)</span>、<span
+class="math inline">\(P = I^2 R\)</span></td>
+</tr>
+<tr>
+<td>2乗に反比例</td>
+<td><span class="math inline">\(y = \frac{k}{x^2}\)</span></td>
+<td><strong><span class="math inline">\(\frac{1}{2^2} =
+\frac{1}{4}\)</span> 倍</strong></td>
+<td><strong><span class="math inline">\(\frac{1}{3^2} =
+\frac{1}{9}\)</span> 倍</strong></td>
+<td>万有引力、クーロン力、音の強さと距離</td>
+</tr>
+</tbody>
+</table>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>次の値を簡単な形（整数、または <span
+class="math inline">\(a\sqrt{b}\)</span>）で表せ。 (1) <span
+class="math inline">\(\sqrt{36}\)</span> (2) <span
+class="math inline">\(\sqrt{20}\)</span> (3) <span
+class="math inline">\(\sqrt{50}\)</span> (4) <span
+class="math inline">\(\sqrt{0.09}\)</span> (5) <span
+class="math inline">\(\sqrt{9.0 \times 10^4}\)</span></li>
+<li><span class="math inline">\(\sqrt{2} = 1.41\)</span>、<span
+class="math inline">\(\sqrt{3} = 1.73\)</span>、<span
+class="math inline">\(\sqrt{5} = 2.24\)</span>
+として、次の値の近似値を小数第2位まで求めよ（途中の有効数字を意識して計算すること）。
+(1) <span class="math inline">\(2\sqrt{3}\)</span> (2) <span
+class="math inline">\(\sqrt{18}\)</span> (3) <span
+class="math inline">\(\sqrt{45}\)</span></li>
+<li>次の方程式を <span class="math inline">\(x &gt; 0\)</span>
+の範囲で解け。 (1) <span class="math inline">\(x^2 = 49\)</span> (2)
+<span class="math inline">\(2x^2 = 18\)</span> (3) <span
+class="math inline">\(\frac{1}{2}x^2 = 8\)</span></li>
+<li>直角三角形の 2 辺が次の長さのとき、残りの 1 辺 <span
+class="math inline">\(x\)</span> を求めよ（<span
+class="math inline">\(c\)</span> は斜辺とする）。 (1) 直角をはさむ 2 辺
+<span class="math inline">\(a = 3\)</span>, <span
+class="math inline">\(b = 4\)</span> のとき、斜辺 <span
+class="math inline">\(c\)</span> (2) 斜辺 <span class="math inline">\(c
+= 13\)</span>, 他の 1 辺 <span class="math inline">\(a = 5\)</span>
+のとき、残りの辺 <span class="math inline">\(b\)</span> (3) 直角をはさむ
+2 辺 <span class="math inline">\(a = 5\)</span>, <span
+class="math inline">\(b = 5\)</span> のとき、斜辺 <span
+class="math inline">\(c\)</span></li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</h2>
+<ol>
+<li>高さ <span class="math inline">\(h = 44.1\,\mathrm{m}\)</span>
+のビルの屋上から小球を静かに落とした。自由落下の式 <span
+class="math inline">\(h = \frac{1}{2}gt^2\)</span>（<span
+class="math inline">\(g =
+9.8\,\mathrm{m/s^2}\)</span>）を用いて、地面に達するまでの時間 <span
+class="math inline">\(t\)</span> を求めよ。</li>
+<li>運動エネルギーの式 <span class="math inline">\(K =
+\frac{1}{2}mv^2\)</span> において、質量 <span class="math inline">\(m =
+2.0\,\mathrm{kg}\)</span>、運動エネルギー <span class="math inline">\(K
+= 25\,\mathrm{J}\)</span> のとき、速さ <span
+class="math inline">\(v\)</span> は何 <span
+class="math inline">\(\mathrm{m/s}\)</span> か。</li>
+<li>電力の公式 <span class="math inline">\(P = I^2 R\)</span>
+において、抵抗 <span class="math inline">\(R = 10\,\Omega\)</span>
+の電熱線が消費する電力が <span class="math inline">\(P =
+40\,\mathrm{W}\)</span> であった。このとき流れている電流 <span
+class="math inline">\(I\)</span>（<span class="math inline">\(I &gt;
+0\)</span>）は何 <span class="math inline">\(\mathrm{A}\)</span>
+か。</li>
+<li>交流回路で、抵抗 <span class="math inline">\(R = 30\,\Omega\)</span>
+とリアクタンス <span class="math inline">\(X = 40\,\Omega\)</span>
+が直列につながっている。インピーダンスの大きさは <span
+class="math inline">\(Z = \sqrt{R^2 + X^2}\)</span> で表される。<span
+class="math inline">\(Z\)</span> は何 <span
+class="math inline">\(\Omega\)</span> か。</li>
+<li>次の問いに「何倍になるか」で答えよ。 (1) 抵抗 <span
+class="math inline">\(R\)</span> が一定の回路で、流れる電流 <span
+class="math inline">\(I\)</span> が <span
+class="math inline">\(3\)</span> 倍になると、電力 <span
+class="math inline">\(P = I^2 R\)</span> は何倍になるか。 (2) 質量 <span
+class="math inline">\(m\)</span> が一定の物体の速さ <span
+class="math inline">\(v\)</span> が半分（<span
+class="math inline">\(\frac{1}{2}\)</span> 倍）になると、運動エネルギー
+<span class="math inline">\(K = \frac{1}{2}mv^2\)</span>
+は何倍になるか。 (3) 電圧 <span class="math inline">\(V\)</span>
+が一定のとき、抵抗 <span class="math inline">\(R\)</span> を <span
+class="math inline">\(4\)</span> 倍にすると、流れる電流 <span
+class="math inline">\(I = \frac{V}{R}\)</span> は何倍になるか。</li>
+<li>電源電圧 <span class="math inline">\(V\)</span> が一定の回路に抵抗
+<span class="math inline">\(R\)</span> がつながっている。電力は <span
+class="math inline">\(P = \frac{V^2}{R}\)</span> でも表される。電圧
+<span class="math inline">\(V\)</span> を変えずに抵抗 <span
+class="math inline">\(R\)</span> を <span
+class="math inline">\(2\)</span> 倍にすると、電力 <span
+class="math inline">\(P\)</span> は何倍になるか。また、抵抗 <span
+class="math inline">\(R\)</span> を変えずに電圧 <span
+class="math inline">\(V\)</span> を <span
+class="math inline">\(2\)</span> 倍にすると、電力 <span
+class="math inline">\(P\)</span> は何倍になるか。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(1) <span class="math inline">\(\sqrt{6^2} = \mathbf{6}\)</span> (2)
+<span class="math inline">\(\sqrt{4 \times 5} =
+\mathbf{2\sqrt{5}}\)</span> (3) <span class="math inline">\(\sqrt{25
+\times 2} = \mathbf{5\sqrt{2}}\)</span> (4) <span
+class="math inline">\(\sqrt{0.3^2} = \mathbf{0.3}\)</span>（<span
+class="math inline">\(9 \times 10^{-2}\)</span> のルートで <span
+class="math inline">\(3 \times 10^{-1} = 0.3\)</span>） (5) <span
+class="math inline">\(\sqrt{9.0} \times \sqrt{10^4} = 3.0 \times 10^2 =
+\mathbf{300}\)</span>（<span class="math inline">\(3.0 \times
+10^2\)</span>）</li>
+<li>(1) <span class="math inline">\(2 \times 1.73 =
+\mathbf{3.46}\)</span> (2) <span class="math inline">\(\sqrt{18} =
+3\sqrt{2} \approx 3 \times 1.41 = \mathbf{4.23}\)</span> (3) <span
+class="math inline">\(\sqrt{45} = 3\sqrt{5} \approx 3 \times 2.24 =
+\mathbf{6.72}\)</span></li>
+<li>(1) <span class="math inline">\(x = \sqrt{49} = \mathbf{7}\)</span>
+(2) <span class="math inline">\(x^2 = 9 \implies x = \sqrt{9} =
+\mathbf{3}\)</span> (3) <span class="math inline">\(x^2 = 16 \implies x
+= \sqrt{16} = \mathbf{4}\)</span></li>
+<li>(1) <span class="math inline">\(c = \sqrt{3^2 + 4^2} = \sqrt{9 + 16}
+= \sqrt{25} = \mathbf{5}\)</span> (2) <span class="math inline">\(5^2 +
+b^2 = 13^2 \implies b^2 = 169 - 25 = 144 \implies b = \sqrt{144} =
+\mathbf{12}\)</span>（<span class="math inline">\(5:12:13\)</span>
+もよく出る直角三角形です） (3) <span class="math inline">\(c = \sqrt{5^2
++ 5^2} = \sqrt{25 \times 2} = \mathbf{5\sqrt{2}}\)</span>（<span
+class="math inline">\(1:1:\sqrt{2}\)</span> の比より即答可）</li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</h2>
+<ol>
+<li><span class="math inline">\(t^2 = \frac{2h}{g} = \frac{2 \times
+44.1}{9.8} = \frac{88.2}{9.8} = 9.0\)</span>。<span
+class="math inline">\(t &gt; 0\)</span> より *<span
+class="math inline">\(t = 3.0\,\mathrm{s}\)</span>*。</li>
+<li><span class="math inline">\(v^2 = \frac{2K}{m} = \frac{2 \times
+25}{2.0} = 25\)</span>。<span class="math inline">\(v &gt; 0\)</span>
+より *<span class="math inline">\(v = 5.0\,\mathrm{m/s}\)</span>*。</li>
+<li><span class="math inline">\(I^2 = \frac{P}{R} = \frac{40}{10} =
+4.0\)</span>。<span class="math inline">\(I &gt; 0\)</span> より *<span
+class="math inline">\(I = 2.0\,\mathrm{A}\)</span>*。</li>
+<li><span class="math inline">\(Z = \sqrt{30^2 + 40^2} = \sqrt{900 +
+1600} = \sqrt{2500} = \mathbf{50\,\Omega}\)</span>。（<span
+class="math inline">\(3:4:5\)</span> の 10 倍）</li>
+<li>(1) <span class="math inline">\(P = I^2 R\)</span> より、<span
+class="math inline">\(I\)</span> が <span
+class="math inline">\(3\)</span> 倍になると <span
+class="math inline">\(P\)</span> は <span class="math inline">\(3^2 =
+\mathbf{9}\)</span> 倍。 (2) <span class="math inline">\(K =
+\frac{1}{2}mv^2\)</span> より、<span class="math inline">\(v\)</span> が
+<span class="math inline">\(\frac{1}{2}\)</span> 倍になると <span
+class="math inline">\(K\)</span> は <span
+class="math inline">\(\left(\frac{1}{2}\right)^2 =
+\mathbf{\frac{1}{4}}\)</span> 倍。 (3) <span class="math inline">\(I =
+\frac{V}{R}\)</span> より、<span class="math inline">\(R\)</span> が
+<span class="math inline">\(4\)</span> 倍になると <span
+class="math inline">\(I\)</span> は <span
+class="math inline">\(\mathbf{\frac{1}{4}}\)</span> 倍。</li>
+<li><span class="math inline">\(P = \frac{V^2}{R}\)</span>
+に注目します。
+<ul>
+<li><span class="math inline">\(V\)</span> 一定で <span
+class="math inline">\(R\)</span> を <span
+class="math inline">\(2\)</span> 倍にすると、分母が 2 倍になるので <span
+class="math inline">\(P\)</span> は *<span
+class="math inline">\(\frac{1}{2}\)</span> 倍*。</li>
+<li><span class="math inline">\(R\)</span> 一定で <span
+class="math inline">\(V\)</span> を <span
+class="math inline">\(2\)</span> 倍にすると、分子が <span
+class="math inline">\(2^2 = 4\)</span> 倍になるので <span
+class="math inline">\(P\)</span> は *<span
+class="math inline">\(4\)</span> 倍*。</li>
+</ul></li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<p>Power Apps
+の第5単元確認テストを受ける前に、以下をすべて確認してください。</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><span class="math inline">\(x^2 =
+\frac{2h}{g}\)</span> のような式から、<span class="math inline">\(x =
+\sqrt{\frac{2h}{g}}\)</span> を導いて数値を計算できる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(\sqrt{8}
+= 2\sqrt{2}\)</span> や <span class="math inline">\(\sqrt{10^4} =
+10^2\)</span> のように平方根を簡単に整理できる。</label></li>
+<li><label><input type="checkbox" />直角三角形の辺の比 <span
+class="math inline">\(3:4:5\)</span> や <span
+class="math inline">\(1:1:\sqrt{2}\)</span>
+を使い、三平方の定理の計算ができる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(P = I^2
+R\)</span> や <span class="math inline">\(I = \frac{V}{R}\)</span>
+の式を見て、「ある文字を 2
+倍にしたら結果が何倍になるか」を即座に判断できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="04_equations_and_formula_manipulation.html">&#9664; 前へ（第4単元：一次方程式と式変形）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="06_graphs_slope_and_area.html">次へ（第6単元：グラフの読み取り） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

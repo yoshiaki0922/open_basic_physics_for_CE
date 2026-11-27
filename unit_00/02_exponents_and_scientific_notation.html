@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第2単元：指数の計算と科学的表記</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第2単元：指数の計算と科学的表記</h1>
+<p class="subtitle">物理基礎パターンドリル導入：物理数学</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="01_si_prefixes_and_units.html">&#9664; 前へ（第1単元：SI接頭語と単位換算）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="03_significant_figures.html">次へ（第3単元：有効数字） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#指数の基本正の指数0乗負の指数"
+id="toc-指数の基本正の指数0乗負の指数">1.
+指数の基本（正の指数・0乗・負の指数）</a></li>
+<li><a href="#指数法則かけ算わり算累乗"
+id="toc-指数法則かけ算わり算累乗">2.
+指数法則（かけ算・わり算・累乗）</a></li>
+<li><a href="#科学的表記a-times-10n-の形"
+id="toc-科学的表記a-times-10n-の形">3. 科学的表記（<span
+class="math inline">\(a \times 10^n\)</span> の形）</a></li>
+<li><a href="#si-接頭語を含んだ乗除の計算手順"
+id="toc-si-接頭語を含んだ乗除の計算手順">4. SI
+接頭語を含んだ乗除の計算手順</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用物理臨床工学接続問題"
+id="toc-b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用物理臨床工学接続問題の解答"
+id="toc-b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />正の指数（<span
+class="math inline">\(10^3\)</span>）と負の指数（<span
+class="math inline">\(10^{-3}\)</span>）、および <span
+class="math inline">\(10^0 = 1\)</span>
+の意味を説明できる。</label></li>
+<li><label><input
+type="checkbox" />指数法則（かけ算・わり算・累乗）を使って <span
+class="math inline">\(10^a \times 10^b\)</span> や <span
+class="math inline">\(\frac{10^a}{10^b}\)</span>
+を計算できる。</label></li>
+<li><label><input type="checkbox" />どんな大きな数や小さな数も、<span
+class="math inline">\(a \times 10^n\)</span>（<span
+class="math inline">\(1 \le a &lt;
+10\)</span>）の形（科学的表記）に直せる。</label></li>
+<li><label><input type="checkbox" /><span
+class="math inline">\(\mathrm{k}\)</span> や <span
+class="math inline">\(\mathrm{m}, \mu\)</span> などの SI
+接頭語を含むかけ算・わり算を <span class="math inline">\(10^n\)</span>
+を使って正確に計算できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>第1単元で見たように、<span
+class="math inline">\(10\,\mu\mathrm{A}\)</span> は <span
+class="math inline">\(0.00001\,\mathrm{A}\)</span>、<span
+class="math inline">\(13.56\,\mathrm{MHz}\)</span> は <span
+class="math inline">\(13{,}560{,}000\,\mathrm{Hz}\)</span> です。<span
+class="math inline">\(0\)</span>
+をたくさん並べて書くと、数え間違いや転記ミスが起きやすくなります。
+物理や臨床工学の計算では、<span class="math inline">\(0\)</span>
+を並べる代わりに <strong><span
+class="math inline">\(10^n\)</span>（10の累乗）</strong>
+を使います。たとえば「<span class="math inline">\(R =
+2.0\,\mathrm{k\Omega}\)</span>、<span class="math inline">\(I =
+3.0\,\mathrm{mA}\)</span> のときの電圧 <span
+class="math inline">\(V\)</span>」を求めるとき、<span
+class="math inline">\(2.0 \times 10^3 \times 3.0 \times 10^{-3}\)</span>
+と指数で書けば、<span class="math inline">\(10^3\)</span> と <span
+class="math inline">\(10^{-3}\)</span> が打ち消し合って暗算レベルで
+<span class="math inline">\(6.0\,\mathrm{V}\)</span>
+と求まります。電気回路、電磁波、超音波（波長と周波数）、放射線・医療安全などあらゆる計算の基本となる単元です。</p>
+<h1 id="解説">解説</h1>
+<h2 id="指数の基本正の指数0乗負の指数">1.
+指数の基本（正の指数・0乗・負の指数）</h2>
+<p>同じ数を何回か掛け合わせる書き方を <strong>累乗（指数）</strong>
+といいます。<span class="math inline">\(10^n\)</span> の右上の小さな数
+<span class="math inline">\(n\)</span> が <strong>指数</strong>
+です。</p>
+<ul>
+<li><strong>正の指数</strong>: <span class="math inline">\(10\)</span>
+を何回掛けるかを表します。
+<ul>
+<li><span class="math inline">\(10^1 = 10\)</span></li>
+<li><span class="math inline">\(10^2 = 10 \times 10 = 100\)</span></li>
+<li><span class="math inline">\(10^3 = 10 \times 10 \times 10 =
+1000\)</span></li>
+</ul></li>
+<li><strong><span class="math inline">\(0\)</span> 乗</strong>:
+どんな数（<span class="math inline">\(0\)</span> を除く）も <span
+class="math inline">\(0\)</span> 乗すると <strong><span
+class="math inline">\(1\)</span></strong> になります。
+<ul>
+<li><span class="math inline">\(10^0 = 1\)</span></li>
+</ul></li>
+<li><strong>負の指数</strong>: 「<span
+class="math inline">\(10^n\)</span>
+で割る（逆数にする）」ことを表します。マイナスの符号がついても、*値そのものがマイナス（負の数）になるわけではない*
+ので注意してください！
+<ul>
+<li><span class="math inline">\(10^{-1} = \frac{1}{10^1} = \frac{1}{10}
+= 0.1\)</span></li>
+<li><span class="math inline">\(10^{-2} = \frac{1}{10^2} = \frac{1}{100}
+= 0.01\)</span></li>
+<li><span class="math inline">\(10^{-3} = \frac{1}{10^3} =
+\frac{1}{1000} = 0.001\)</span></li>
+</ul></li>
+</ul>
+<pre><code>10^3 = 1000   (÷10)
+10^2 = 100    (÷10)
+10^1 = 10     (÷10)
+10^0 = 1      (÷10)   ← 指数が 1 減るごとに 1/10 倍になる規則性！
+10^-1 = 0.1   (÷10)
+10^-2 = 0.01  (÷10)
+10^-3 = 0.001
+</code></pre>
+<h2 id="指数法則かけ算わり算累乗">2.
+指数法則（かけ算・わり算・累乗）</h2>
+<p>底（下の数、ここでは <span
+class="math inline">\(10\)</span>）が同じとき、次の 3
+つのルールだけで計算できます。</p>
+<ol>
+<li><strong>かけ算は指数の足し算</strong>: <span class="math display">\[
+  10^a \times 10^b = 10^{a + b}
+  \]</span>
+<ul>
+<li>例：<span class="math inline">\(10^3 \times 10^2 = 10^{3+2} =
+10^5\)</span></li>
+<li>例：<span class="math inline">\(10^3 \times 10^{-6} = 10^{3 + (-6)}
+= 10^{-3}\)</span></li>
+<li>例：<span class="math inline">\(10^3 \times 10^{-3} = 10^{3-3} =
+10^0 = 1\)</span></li>
+</ul></li>
+<li><strong>わり算は指数の引き算</strong>: <span class="math display">\[
+  \frac{10^a}{10^b} = 10^a \div 10^b = 10^{a - b}
+  \]</span>
+<ul>
+<li>例：<span class="math inline">\(\frac{10^5}{10^2} = 10^{5-2} =
+10^3\)</span></li>
+<li>例：<span class="math inline">\(\frac{10^2}{10^{-3}} = 10^{2 - (-3)}
+= 10^{2+3} =
+10^5\)</span>（<strong>マイナスを引くとプラスになる</strong>
+のが最重要ポイント！）</li>
+<li>例：<span class="math inline">\(\frac{10^{-6}}{10^{-3}} = 10^{-6 -
+(-3)} = 10^{-6+3} = 10^{-3}\)</span></li>
+</ul></li>
+<li><strong>カッコの累乗は指数のかけ算</strong>: <span
+class="math display">\[
+  (10^a)^b = 10^{a \times b}
+  \]</span>
+<ul>
+<li>例：<span class="math inline">\((10^{-2})^2 = 10^{-2 \times 2} =
+10^{-4}\)</span>（面積 <span class="math inline">\(1\,\mathrm{cm^2} =
+(10^{-2}\,\mathrm{m})^2 = 10^{-4}\,\mathrm{m^2}\)</span>
+の根拠です）</li>
+<li>例：<span class="math inline">\((10^3)^2 = 10^{3 \times 2} =
+10^6\)</span></li>
+</ul></li>
+</ol>
+<h3 id="例題1指数法則の基本">例題1（指数法則の基本）</h3>
+<p>次を計算して <span class="math inline">\(10^n\)</span>
+の形（または整数）で表せ。 (1) <span class="math inline">\(10^4 \times
+10^{-2}\)</span> (2) <span
+class="math inline">\(\frac{10^{-2}}{10^3}\)</span> (3) <span
+class="math inline">\(\frac{10^4}{10^{-2}}\)</span></p>
+<p><strong>考え方と解答</strong>:</p>
+<ul>
+<li>(1) <span class="math inline">\(10^{4 + (-2)} = 10^2\)</span>（<span
+class="math inline">\(= 100\)</span>）</li>
+<li>(2) <span class="math inline">\(10^{-2 - 3} = 10^{-5}\)</span></li>
+<li>(3) <span class="math inline">\(10^{4 - (-2)} = 10^{4 + 2} =
+10^6\)</span></li>
+</ul>
+<h2 id="科学的表記a-times-10n-の形">3. 科学的表記（<span
+class="math inline">\(a \times 10^n\)</span> の形）</h2>
+<p>物理の計算結果を書くときは、先頭の数字部分 <span
+class="math inline">\(a\)</span> を <strong><span
+class="math inline">\(1\)</span> 以上 <span
+class="math inline">\(10\)</span> 未満（<span class="math inline">\(1
+\le a &lt; 10\)</span>）</strong> にした <strong><span
+class="math inline">\(a \times 10^n\)</span></strong>
+の形で表すのが標準です。たとえば <span class="math inline">\(0.25 \times
+10^3\)</span> や <span class="math inline">\(25 \times 10^3\)</span>
+ではなく、<span class="math inline">\(2.5 \times 10^2\)</span> や <span
+class="math inline">\(2.5 \times 10^4\)</span> に直します。</p>
+<h3
+id="小数点の移動と指数の増減ルール">小数点の移動と指数の増減ルール</h3>
+<p>元の数値全体を変えないために、次のようにバランスをとります。</p>
+<ul>
+<li><p>小数点を <strong>左に <span class="math inline">\(k\)</span>
+桁</strong> 動かす（数字を小さくする）→ 指数を <strong><span
+class="math inline">\(+\,k\)</span></strong> する（大きくする）</p></li>
+<li><p>小数点を <strong>右に <span class="math inline">\(k\)</span>
+桁</strong> 動かす（数字を大きくする）→ 指数を <strong><span
+class="math inline">\(-\,k\)</span></strong> する（小さくする）</p></li>
+<li><p>例：<span class="math inline">\(3500 = 3.5 \times
+10^3\)</span>（小数点を左に 3 桁動かしたので指数は <span
+class="math inline">\(+3\)</span>）</p></li>
+<li><p>例：<span class="math inline">\(0.0042 = 4.2 \times
+10^{-3}\)</span>（小数点を右に 3 桁動かしたので指数は <span
+class="math inline">\(-3\)</span>）</p></li>
+<li><p>例：<span class="math inline">\(25 \times 10^3 = 2.5 \times 10^1
+\times 10^3 = 2.5 \times 10^4\)</span></p></li>
+<li><p>例：<span class="math inline">\(0.40 \times 10^{-2} = 4.0 \times
+10^{-1} \times 10^{-2} = 4.0 \times 10^{-3}\)</span></p></li>
+</ul>
+<h2 id="si-接頭語を含んだ乗除の計算手順">4. SI
+接頭語を含んだ乗除の計算手順</h2>
+<p>第1単元で学んだ SI 接頭語は、<span
+class="math inline">\(10^n\)</span> と相性が抜群です。</p>
+<ul>
+<li><span class="math inline">\(\mathrm{M} = 10^6\)</span>、<span
+class="math inline">\(\mathrm{k} = 10^3\)</span>、<span
+class="math inline">\(\mathrm{c} = 10^{-2}\)</span>、<span
+class="math inline">\(\mathrm{m} = 10^{-3}\)</span>、<span
+class="math inline">\(\mu = 10^{-6}\)</span>、<span
+class="math inline">\(\mathrm{n} = 10^{-9}\)</span></li>
+</ul>
+<p>接頭語を含む計算は、次の 3 ステップで必ず解けます。</p>
+<ol>
+<li><strong>接頭語をすべて <span class="math inline">\(10^n\)</span>
+に書き換える</strong></li>
+<li><strong>「数字部分」と「<span class="math inline">\(10^n\)</span>
+の部分」に分けて別々に計算する</strong></li>
+<li><strong>答えを <span class="math inline">\(a \times
+10^n\)</span>（<span class="math inline">\(1 \le a &lt;
+10\)</span>）または適切な単位に整える</strong></li>
+</ol>
+<h3
+id="例題2オームの法則と接頭語計算">例題2（オームの法則と接頭語計算）</h3>
+<p>抵抗 <span class="math inline">\(R = 4.0\,\mathrm{k\Omega}\)</span>
+に電流 <span class="math inline">\(I = 2.5\,\mathrm{mA}\)</span>
+が流れている。電圧 <span class="math inline">\(V = R \times I\)</span>
+は何 <span class="math inline">\(\mathrm{V}\)</span> か。</p>
+<p><strong>考え方と解答</strong>:</p>
+<ol>
+<li>接頭語を <span class="math inline">\(10^n\)</span> に直す：<span
+class="math inline">\(R = 4.0 \times 10^3\,\Omega\)</span>、<span
+class="math inline">\(I = 2.5 \times 10^{-3}\,\mathrm{A}\)</span></li>
+<li>数字部分と <span class="math inline">\(10^n\)</span>
+部分に分けて計算： <span class="math display">\[
+  V = (4.0 \times 10^3) \times (2.5 \times 10^{-3}) = (4.0 \times 2.5)
+\times (10^3 \times 10^{-3}) = 10 \times 10^0 = 10 \times 1 =
+10\,\mathrm{V}
+  \]</span> （有効数字2桁で書く場合は <span class="math inline">\(1.0
+\times 10^1\,\mathrm{V}\)</span> と表します）</li>
+</ol>
+<h3 id="例題3わり算を含む計算">例題3（わり算を含む計算）</h3>
+<p>波長 <span class="math inline">\(\lambda = \frac{v}{f}\)</span>
+の式で、速さ <span class="math inline">\(v = 3.0 \times
+10^8\,\mathrm{m/s}\)</span>、周波数 <span class="math inline">\(f =
+1.5\,\mathrm{MHz}\)</span> のときの波長 <span
+class="math inline">\(\lambda\)</span> は何 <span
+class="math inline">\(\mathrm{m}\)</span> か。</p>
+<p><strong>考え方と解答</strong>:</p>
+<ol>
+<li><span class="math inline">\(f = 1.5\,\mathrm{MHz} = 1.5 \times
+10^6\,\mathrm{Hz}\)</span></li>
+<li>数字部分と指数部分に分ける： <span class="math display">\[
+  \lambda = \frac{3.0 \times 10^8}{1.5 \times 10^6} =
+\left(\frac{3.0}{1.5}\right) \times \left(\frac{10^8}{10^6}\right) = 2.0
+\times 10^{8-6} = 2.0 \times 10^2\,\mathrm{m} \quad (= 200\,\mathrm{m})
+  \]</span></li>
+</ol>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>次の指数計算の結果を <span class="math inline">\(10^n\)</span>
+の形（<span class="math inline">\(n\)</span> は整数）で表せ。 (1) <span
+class="math inline">\(10^2 \times 10^5\)</span> (2) <span
+class="math inline">\(10^6 \times 10^{-2}\)</span> (3) <span
+class="math inline">\(10^{-3} \times 10^{-4}\)</span> (4) <span
+class="math inline">\(10^4 \times 10^{-4}\)</span></li>
+<li>次の指数計算の結果を <span class="math inline">\(10^n\)</span>
+の形で表せ。 (1) <span class="math inline">\(\frac{10^7}{10^3}\)</span>
+(2) <span class="math inline">\(\frac{10^3}{10^7}\)</span> (3) <span
+class="math inline">\(\frac{10^3}{10^{-2}}\)</span> (4) <span
+class="math inline">\(\frac{10^{-6}}{10^{-2}}\)</span> (5) <span
+class="math inline">\((10^{-3})^2\)</span></li>
+<li>次の数値を <span class="math inline">\(a \times 10^n\)</span>（<span
+class="math inline">\(1 \le a &lt; 10\)</span>）の形で表せ。 (1) <span
+class="math inline">\(4800\)</span> (2) <span
+class="math inline">\(0.0056\)</span> (3) <span class="math inline">\(32
+\times 10^4\)</span> (4) <span class="math inline">\(0.75 \times
+10^{-3}\)</span></li>
+<li>次の計算をし、結果を <span class="math inline">\(a \times
+10^n\)</span>（<span class="math inline">\(1 \le a &lt;
+10\)</span>）の形で表せ。 (1) <span class="math inline">\((2.0 \times
+10^3) \times (4.0 \times 10^2)\)</span> (2) <span
+class="math inline">\((3.0 \times 10^5) \times (5.0 \times
+10^{-2})\)</span> (3) <span class="math inline">\(\frac{8.4 \times
+10^6}{2.1 \times 10^2}\)</span> (4) <span
+class="math inline">\(\frac{6.0 \times 10^{-3}}{1.5 \times
+10^{-6}}\)</span></li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</h2>
+<ol>
+<li>次の単位換算を、<span class="math inline">\(a \times
+10^n\)</span>（<span class="math inline">\(1 \le a &lt;
+10\)</span>）の形で表せ。 (1) <span
+class="math inline">\(50\,\mu\mathrm{A}\)</span> を <span
+class="math inline">\(\mathrm{A}\)</span> に直せ。 (2) <span
+class="math inline">\(3.6\,\mathrm{M\Omega}\)</span> を <span
+class="math inline">\(\Omega\)</span> に直せ。 (3) <span
+class="math inline">\(40\,\mathrm{cm^2}\)</span> を <span
+class="math inline">\(\mathrm{m^2}\)</span> に直せ。</li>
+<li>電気回路で、抵抗 <span class="math inline">\(R =
+5.0\,\mathrm{k\Omega}\)</span> に電流 <span class="math inline">\(I =
+4.0\,\mathrm{mA}\)</span> が流れている。電圧 <span
+class="math inline">\(V = R \times I\)</span> は何 <span
+class="math inline">\(\mathrm{V}\)</span> か。</li>
+<li>電源電圧 <span class="math inline">\(V = 12\,\mathrm{V}\)</span>
+を抵抗 <span class="math inline">\(R = 4.0\,\mathrm{k\Omega}\)</span>
+に加えた。流れる電流 <span class="math inline">\(I =
+\frac{V}{R}\)</span> は何 <span
+class="math inline">\(\mathrm{A}\)</span> か（<span
+class="math inline">\(a \times 10^n\)</span> で表せ）。また、それは何
+<span class="math inline">\(\mathrm{mA}\)</span> か。</li>
+<li>コンデンサの蓄える電荷 <span class="math inline">\(Q = C \times
+V\)</span> を求める。静電容量 <span class="math inline">\(C =
+2.0\,\mu\mathrm{F}\)</span>、電圧 <span class="math inline">\(V =
+300\,\mathrm{V}\)</span> のとき、<span class="math inline">\(Q\)</span>
+は何 <span
+class="math inline">\(\mathrm{C}\)</span>（クーロン）か（<span
+class="math inline">\(a \times 10^n\)</span> で表せ）。</li>
+<li>電力 <span class="math inline">\(P = V \times I\)</span>
+を求める。<span class="math inline">\(V =
+100\,\mathrm{V}\)</span>、<span class="math inline">\(I =
+250\,\mu\mathrm{A}\)</span> のとき、<span
+class="math inline">\(P\)</span> は何 <span
+class="math inline">\(\mathrm{W}\)</span>（ワット）か（<span
+class="math inline">\(a \times 10^n\)</span> で表せ）。また何 <span
+class="math inline">\(\mathrm{mW}\)</span> か。</li>
+<li>超音波診断装置で使われる超音波の音速を <span class="math inline">\(v
+= 1.5 \times 10^3\,\mathrm{m/s}\)</span>、周波数を <span
+class="math inline">\(f = 5.0\,\mathrm{MHz}\)</span> とする。波長 <span
+class="math inline">\(\lambda = \frac{v}{f}\)</span> は何 <span
+class="math inline">\(\mathrm{m}\)</span> か（<span
+class="math inline">\(a \times 10^n\)</span> で表せ）。また何 <span
+class="math inline">\(\mathrm{mm}\)</span> か。</li>
+<li>面積 <span class="math inline">\(S = 2.0\,\mathrm{cm^2}\)</span>
+の面に垂直に <span class="math inline">\(F = 40\,\mathrm{N}\)</span>
+の力がはたらいている。圧力 <span class="math inline">\(P =
+\frac{F}{S}\)</span> は何 <span
+class="math inline">\(\mathrm{Pa}\)</span>（<span
+class="math inline">\(=\,\mathrm{N/m^2}\)</span>）か（<span
+class="math inline">\(a \times 10^n\)</span> で表せ）。</li>
+<li><span class="math inline">\(1\)</span> 日（<span
+class="math inline">\(24\)</span> 時間）を秒（<span
+class="math inline">\(\mathrm{s}\)</span>）で表し、<span
+class="math inline">\(a \times 10^n\)</span>（<span
+class="math inline">\(1 \le a &lt; 10\)</span>）の形で答えよ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>かけ算は指数の足し算： (1) <span class="math inline">\(10^{2+5} =
+\mathbf{10^7}\)</span> (2) <span class="math inline">\(10^{6+(-2)} =
+\mathbf{10^4}\)</span> (3) <span class="math inline">\(10^{-3+(-4)} =
+\mathbf{10^{-7}}\)</span> (4) <span class="math inline">\(10^{4+(-4)} =
+\mathbf{10^0}\)</span>（<span
+class="math inline">\(=\mathbf{1}\)</span>）</li>
+<li>わり算は指数の引き算、カッコの累乗はかけ算： (1) <span
+class="math inline">\(10^{7-3} = \mathbf{10^4}\)</span> (2) <span
+class="math inline">\(10^{3-7} = \mathbf{10^{-4}}\)</span> (3) <span
+class="math inline">\(10^{3-(-2)} = 10^{3+2} = \mathbf{10^5}\)</span>
+(4) <span class="math inline">\(10^{-6-(-2)} = 10^{-6+2} =
+\mathbf{10^{-4}}\)</span> (5) <span class="math inline">\(10^{-3 \times
+2} = \mathbf{10^{-6}}\)</span></li>
+<li>科学的表記への変換： (1) <span class="math inline">\(4800 =
+\mathbf{4.8 \times 10^3}\)</span>（左に 3 桁） (2) <span
+class="math inline">\(0.0056 = \mathbf{5.6 \times
+10^{-3}}\)</span>（右に 3 桁） (3) <span class="math inline">\(32 \times
+10^4 = (3.2 \times 10^1) \times 10^4 = \mathbf{3.2 \times 10^5}\)</span>
+(4) <span class="math inline">\(0.75 \times 10^{-3} = (7.5 \times
+10^{-1}) \times 10^{-3} = \mathbf{7.5 \times 10^{-4}}\)</span></li>
+<li>指数を含む乗除： (1) <span class="math inline">\((2.0 \times 4.0)
+\times (10^3 \times 10^2) = \mathbf{8.0 \times 10^5}\)</span> (2) <span
+class="math inline">\((3.0 \times 5.0) \times (10^5 \times 10^{-2}) = 15
+\times 10^3 = \mathbf{1.5 \times 10^4}\)</span> (3) <span
+class="math inline">\(\frac{8.4}{2.1} \times \frac{10^6}{10^2} = 4.0
+\times 10^{6-2} = \mathbf{4.0 \times 10^4}\)</span> (4) <span
+class="math inline">\(\frac{6.0}{1.5} \times \frac{10^{-3}}{10^{-6}} =
+4.0 \times 10^{-3 - (-6)} = \mathbf{4.0 \times 10^3}\)</span></li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</h2>
+<ol>
+<li>(1) <span class="math inline">\(50\,\mu\mathrm{A} = 50 \times
+10^{-6}\,\mathrm{A} = \mathbf{5.0 \times 10^{-5}\,\mathrm{A}}\)</span>
+(2) <span class="math inline">\(3.6\,\mathrm{M\Omega} = \mathbf{3.6
+\times 10^6\,\Omega}\)</span> (3) <span
+class="math inline">\(40\,\mathrm{cm^2} = 40 \times
+10^{-4}\,\mathrm{m^2} = \mathbf{4.0 \times
+10^{-3}\,\mathrm{m^2}}\)</span></li>
+<li><span class="math inline">\(V = (5.0 \times 10^3) \times (4.0 \times
+10^{-3}) = 20 \times 10^0 = \mathbf{20\,\mathrm{V}}\)</span>（<span
+class="math inline">\(2.0 \times 10^1\,\mathrm{V}\)</span>）</li>
+<li><span class="math inline">\(I = \frac{12}{4.0 \times 10^3} =
+\frac{12}{4.0} \times 10^{-3} = \mathbf{3.0 \times
+10^{-3}\,\mathrm{A}}\)</span>。<span
+class="math inline">\(10^{-3}\,\mathrm{A} = 1\,\mathrm{mA}\)</span>
+なので、*<span class="math inline">\(3.0\,\mathrm{mA}\)</span>*。</li>
+<li><span class="math inline">\(C = 2.0 \times
+10^{-6}\,\mathrm{F}\)</span>、<span class="math inline">\(V = 3.0 \times
+10^2\,\mathrm{V}\)</span>。 <span class="math inline">\(Q = (2.0 \times
+10^{-6}) \times (3.0 \times 10^2) = 6.0 \times 10^{-6+2} = \mathbf{6.0
+\times 10^{-4}\,\mathrm{C}}\)</span>。</li>
+<li><span class="math inline">\(I = 250 \times 10^{-6}\,\mathrm{A} = 2.5
+\times 10^{-4}\,\mathrm{A}\)</span>、<span class="math inline">\(V = 1.0
+\times 10^2\,\mathrm{V}\)</span>。 <span class="math inline">\(P = (1.0
+\times 10^2) \times (2.5 \times 10^{-4}) = \mathbf{2.5 \times
+10^{-2}\,\mathrm{W}}\)</span>（<span class="math inline">\(=
+0.025\,\mathrm{W}\)</span>）。 <span
+class="math inline">\(\mathrm{mW}\)</span> に直すと、<span
+class="math inline">\(2.5 \times 10^{-2}\,\mathrm{W} = 25 \times
+10^{-3}\,\mathrm{W} = \mathbf{25\,\mathrm{mW}}\)</span>。</li>
+<li><span class="math inline">\(f = 5.0 \times
+10^6\,\mathrm{Hz}\)</span>。 <span class="math inline">\(\lambda =
+\frac{1.5 \times 10^3}{5.0 \times 10^6} = 0.30 \times 10^{3-6} = 0.30
+\times 10^{-3}\,\mathrm{m} = \mathbf{3.0 \times
+10^{-4}\,\mathrm{m}}\)</span>。 <span
+class="math inline">\(\mathrm{mm}\)</span> に直すと、<span
+class="math inline">\(0.30 \times 10^{-3}\,\mathrm{m} =
+\mathbf{0.30\,\mathrm{mm}}\)</span>。（医療用超音波の波長はサブミリメートル領域であり、高い空間分解能が得られます）</li>
+<li><span class="math inline">\(S = 2.0\,\mathrm{cm^2} = 2.0 \times
+10^{-4}\,\mathrm{m^2}\)</span>。 <span class="math inline">\(P =
+\frac{40}{2.0 \times 10^{-4}} = \frac{40}{2.0} \times \frac{1}{10^{-4}}
+= 20 \times 10^4 = \mathbf{2.0 \times 10^5\,\mathrm{Pa}}\)</span>。
+（分母の <span class="math inline">\(10^{-4}\)</span>
+が分子にくると符号が反転して <span
+class="math inline">\(10^{+4}\)</span> になる点に注意！）</li>
+<li><span class="math inline">\(1\)</span> 日 <span
+class="math inline">\(= 24 \times 3600 = 86{,}400\,\mathrm{s} =
+\mathbf{8.64 \times 10^4\,\mathrm{s}}\)</span>。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<p>Power Apps
+の第2単元確認テストを受ける前に、以下をすべて確認してください。</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><span
+class="math inline">\(10^{-3}\)</span> が「マイナスの数」ではなく「<span
+class="math inline">\(\frac{1}{1000}\)</span>」であることを理解している。</label></li>
+<li><label><input type="checkbox" /><span
+class="math inline">\(\frac{10^a}{10^{-b}} = 10^{a +
+b}\)</span>（分母の負の指数を分子に上げると符号がプラスになる）を間違えずに計算できる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(0.25
+\times 10^{-3}\)</span> や <span class="math inline">\(30 \times
+10^4\)</span> を、正しく <span class="math inline">\(a \times
+10^n\)</span>（<span class="math inline">\(1 \le a &lt;
+10\)</span>）に直せる。</label></li>
+<li><label><input type="checkbox" /><span
+class="math inline">\(\mathrm{k\Omega}\)</span> と <span
+class="math inline">\(\mathrm{mA}\)</span> の掛け算・割り算を <span
+class="math inline">\(10^n\)</span>
+に変換してスムーズに計算できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="01_si_prefixes_and_units.html">&#9664; 前へ（第1単元：SI接頭語と単位換算）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="03_significant_figures.html">次へ（第3単元：有効数字） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>
