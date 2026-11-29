@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第10単元：微分基礎（瞬間の変化率と接線の傾き）</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第10単元：微分基礎（瞬間の変化率と接線の傾き）</h1>
+<p class="subtitle">物理基礎パターンドリル導入・発展：物理数学</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="09_complex_numbers.html">&#9664; 前へ（第9単元：複素数と交流インピーダンス）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="11_integral_basics.html">次へ（第11単元：積分基礎） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#微分とは何か平均の変化率から接線の傾きへ"
+id="toc-微分とは何か平均の変化率から接線の傾きへ">1.
+微分とは何か：平均の変化率から「接線の傾き」へ</a></li>
+<li><a href="#必ず覚える微分の基本ルール多項式"
+id="toc-必ず覚える微分の基本ルール多項式">2.
+必ず覚える微分の基本ルール（多項式）</a></li>
+<li><a href="#物理臨床工学でよく使う関数の微分一覧"
+id="toc-物理臨床工学でよく使う関数の微分一覧">3.
+物理・臨床工学でよく使う関数の微分一覧</a></li>
+<li><a href="#物理電気の公式とのつながり"
+id="toc-物理電気の公式とのつながり">4.
+物理・電気の公式とのつながり</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用物理臨床工学接続問題"
+id="toc-b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用物理臨床工学接続問題の解答"
+id="toc-b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />微分の意味が「グラフの接線の傾き（瞬間の変化率）」であることを説明できる。</label></li>
+<li><label><input type="checkbox" /><span
+class="math inline">\(\frac{dy}{dx}\)</span> や <span
+class="math inline">\(y&#39;, f&#39;(x)\)</span>
+の記号の意味を読み取れる。</label></li>
+<li><label><input type="checkbox" />多項式（<span
+class="math inline">\(x^n\)</span>
+の足し算・引き算）の微分を公式で計算できる。</label></li>
+<li><label><input type="checkbox" />三角関数（<span
+class="math inline">\(\sin, \cos\)</span>）と指数関数（<span
+class="math inline">\(e^x\)</span>）の基本微分を使って、物理・電気の式を微分できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>グラフがまっすぐな直線なら「傾き」はいつも同じですが、現実の物体の動きや生体信号は曲線を描きます。曲線のある一瞬の勢い（*瞬間の変化率*）を取り出す道具が
+<strong>微分</strong> です。</p>
+<ul>
+<li><strong>力学</strong>: 位置 <span class="math inline">\(x\)</span>
+を時間 <span class="math inline">\(t\)</span> で微分すると速度 <span
+class="math inline">\(v = \frac{dx}{dt}\)</span>、速度を微分すると加速度
+<span class="math inline">\(a = \frac{dv}{dt}\)</span> になります。</li>
+<li><strong>医用電気工学</strong>:
+コンデンサに流れる電流は電圧の変化率に比例し、*<span
+class="math inline">\(i = C\frac{dv}{dt}\)</span>*
+と表されます。また、コイルに発生する電圧は電流の変化率に比例し、*<span
+class="math inline">\(v = L\frac{di}{dt}\)</span>* となります。</li>
+<li><strong>循環・呼吸計測</strong>: 心室内の圧力変化率の最大値（<span
+class="math inline">\(\max
+dP/dt\)</span>）は心臓の収縮力の指標になりますし、呼吸の流量は肺気量の時間微分（<span
+class="math inline">\(\frac{dV}{dt}\)</span>）です。</li>
+</ul>
+<h1 id="解説">解説</h1>
+<h2 id="微分とは何か平均の変化率から接線の傾きへ">1.
+微分とは何か：平均の変化率から「接線の傾き」へ</h2>
+<p>第6単元で学んだ直線の傾きは <span class="math inline">\(\frac{\Delta
+y}{\Delta x}\)</span> でした。曲線上の 2 点をどんどん近づけて、幅 <span
+class="math inline">\(\Delta x\)</span> を限りなく <span
+class="math inline">\(0\)</span>
+に近づけたときの「その点ぴったりの接線の傾き」を
+<strong>微分係数</strong> といい、その傾きを表す関数を
+*導関数*（微分した式）といいます。</p>
+<pre><code>y ▲           ／ 接線（この点での「瞬間の傾き」＝微分！）
+  │         ／  *
+  │       ／  ／
+  │     ●──／   ← 曲線の傾きは場所ごとに変わる
+  │   ／  ／
+  │ ／ ／
+0 ┼┴───────────► x
+</code></pre>
+<h3 id="微分の記号の読み方">微分の記号の読み方</h3>
+<p>関数 <span class="math inline">\(y = f(x)\)</span> を <span
+class="math inline">\(x\)</span>
+で微分したものは、次のように書きます（すべて同じ意味です）。</p>
+<ul>
+<li>*<span class="math inline">\(y&#39;\)</span> や <span
+class="math inline">\(f&#39;(x)\)</span>*（ワイダッシュ、エフダッシュエックス）</li>
+<li>*<span class="math inline">\(\frac{dy}{dx}\)</span> や <span
+class="math inline">\(\frac{df}{dx}\)</span>*（「ディーワイ・ディーエックス」と読み、「<span
+class="math inline">\(y\)</span> を <span
+class="math inline">\(x\)</span> で微分する」という意味。分数ではなく 1
+つの記号です）</li>
+<li>物理で時間 <span class="math inline">\(t\)</span> で微分するときは
+<strong><span class="math inline">\(\frac{dx}{dt}, \frac{dv}{dt},
+\frac{dq}{dt}\)</span></strong> のように分母が <span
+class="math inline">\(dt\)</span> になります。</li>
+</ul>
+<h2 id="必ず覚える微分の基本ルール多項式">2.
+必ず覚える微分の基本ルール（多項式）</h2>
+<ol>
+<li>*定数の微分は <span
+class="math inline">\(0\)</span>*（定数グラフは水平なので傾きが <span
+class="math inline">\(0\)</span>）： <span class="math display">\[
+  (c)&#39; = 0 \qquad \text{（例：\((5)&#39; = 0\)）}
+  \]</span></li>
+<li>*<span class="math inline">\(x^n\)</span> の微分*：「肩の数 <span
+class="math inline">\(n\)</span> を前に出して、肩を <span
+class="math inline">\(1\)</span> 減らす」 <span class="math display">\[
+  (x^n)&#39; = n x^{n-1}
+  \]</span>
+<ul>
+<li><span class="math inline">\((x^1)&#39; = 1 \cdot x^0 =
+1\)</span>（<span class="math inline">\(y = x\)</span> の傾きはつねに
+<span class="math inline">\(1\)</span>）</li>
+<li><span class="math inline">\((x^2)&#39; = 2x\)</span></li>
+<li><span class="math inline">\((x^3)&#39; = 3x^2\)</span></li>
+</ul></li>
+<li>*定数倍と足し算・引き算は、各項ごとに微分すればよい*：
+<ul>
+<li><span class="math inline">\((a f(x) + b g(x))&#39; = a f&#39;(x) + b
+g&#39;(x)\)</span></li>
+</ul></li>
+</ol>
+<h3
+id="例題1多項式の微分と接線の傾き">例題1（多項式の微分と接線の傾き）</h3>
+<p><span class="math inline">\(y = 2x^3 - 5x^2 + 4x - 7\)</span>
+について、 (1) 微分した式 <span
+class="math inline">\(\frac{dy}{dx}\)</span> を求めよ。 (2) <span
+class="math inline">\(x = 1\)</span> における接線の傾きを求めよ。</p>
+<p><strong>考え方と解答</strong>:</p>
+<ul>
+<li>(1) 各項を順番に微分します： <span class="math display">\[
+\frac{dy}{dx} = 2 \cdot (3x^2) - 5 \cdot (2x) + 4 \cdot 1 - 0 =
+\mathbf{6x^2 - 10x + 4}
+\]</span></li>
+<li>(2) <span class="math inline">\(x = 1\)</span> を代入します：<span
+class="math inline">\(6(1)^2 - 10(1) + 4 = 6 - 10 + 4 =
+\mathbf{0}\)</span>。（傾きが <span class="math inline">\(0\)</span>
+なので、グラフが山または谷の頂点になっている場所です！）</li>
+</ul>
+<h2 id="物理臨床工学でよく使う関数の微分一覧">3.
+物理・臨床工学でよく使う関数の微分一覧</h2>
+<p>以下の 3 つの関数（三角関数・自然指数関数 <span
+class="math inline">\(e^x\)</span>）は公式として押さえておくと、交流回路や減衰波形（CR回路の放電など）の理解が一気に進みます。（※
+<span class="math inline">\(e \approx 2.718\)</span>
+は自然対数の底、<span class="math inline">\(\sin x, \cos x\)</span> の
+<span class="math inline">\(x\)</span> はラジアンです）</p>
+<table>
+<thead>
+<tr>
+<th>元の関数 <span class="math inline">\(f(x)\)</span></th>
+<th>微分 <span class="math inline">\(f&#39;(x)\)</span></th>
+<th>覚え方・ポイント</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(x^n\)</span></td>
+<td><span class="math inline">\(nx^{n-1}\)</span></td>
+<td>指数を前に出し、1減らす</td>
+</tr>
+<tr>
+<td><span class="math inline">\(\sin x\)</span></td>
+<td><span class="math inline">\(\cos x\)</span></td>
+<td>サインの微分はコサイン</td>
+</tr>
+<tr>
+<td><span class="math inline">\(\cos x\)</span></td>
+<td><span class="math inline">\(-\sin x\)</span></td>
+<td>コサインの微分は <strong>マイナス</strong> サイン</td>
+</tr>
+<tr>
+<td><span class="math inline">\(e^x\)</span></td>
+<td><span class="math inline">\(e^x\)</span></td>
+<td>微分しても形が変わらない特別な関数！</td>
+</tr>
+<tr>
+<td><span class="math inline">\(\sin(\omega t)\)</span></td>
+<td><span class="math inline">\(\omega\cos(\omega t)\)</span></td>
+<td>中の係数 <span class="math inline">\(\omega\)</span>
+が前に飛び出す（合成関数の微分）</td>
+</tr>
+<tr>
+<td><span class="math inline">\(e^{-at}\)</span></td>
+<td><span class="math inline">\(-a e^{-at}\)</span></td>
+<td>中の係数 <span class="math inline">\(-a\)</span> が前に飛び出す</td>
+</tr>
+</tbody>
+</table>
+<h2 id="物理電気の公式とのつながり">4. 物理・電気の公式とのつながり</h2>
+<ul>
+<li><strong>等加速度直線運動の公式</strong>: 位置の式 <span
+class="math inline">\(x(t) = v_0 t + \frac{1}{2}at^2\)</span> を時間
+<span class="math inline">\(t\)</span> で微分すると： <span
+class="math display">\[
+v(t) = \frac{dx}{dt} = v_0 \cdot 1 + \frac{1}{2}a \cdot (2t) =
+\mathbf{v_0 + at}
+\]</span> さらに速度 <span class="math inline">\(v(t) = v_0 +
+at\)</span> を <span class="math inline">\(t\)</span> で微分すると <span
+class="math inline">\(\frac{dv}{dt} =
+a\)</span>（一定の加速度）になります！</li>
+<li><strong>コンデンサの電流</strong>: <span class="math inline">\(i =
+C\frac{dv}{dt}\)</span>。電圧が急に変化するほど（<span
+class="math inline">\(\frac{dv}{dt}\)</span>
+が大きいほど）大きな電流が流れます。逆に直流で電圧が一定（<span
+class="math inline">\(\frac{dv}{dt} = 0\)</span>）なら電流は <span
+class="math inline">\(0\)</span> になります。</li>
+</ul>
+<h3
+id="例題2コンデンサに流れる電流">例題2（コンデンサに流れる電流）</h3>
+<p>静電容量 <span class="math inline">\(C = 4.0\,\mu\mathrm{F}\)</span>
+のコンデンサにかかる電圧が <span class="math inline">\(v(t) = 50
+t^2\,[\mathrm{V}]\)</span> と変化している。時刻 <span
+class="math inline">\(t = 2.0\,\mathrm{s}\)</span> に流れる電流 <span
+class="math inline">\(i = C\frac{dv}{dt}\)</span> は何 <span
+class="math inline">\(\mathrm{mA}\)</span> か。</p>
+<p><strong>考え方と解答</strong>:</p>
+<ol>
+<li>まず <span class="math inline">\(v(t)\)</span> を <span
+class="math inline">\(t\)</span> で微分する：<span
+class="math inline">\(\frac{dv}{dt} = 50 \times 2t = 100
+t\,[\mathrm{V/s}]\)</span></li>
+<li><span class="math inline">\(t = 2.0\,\mathrm{s}\)</span>
+を代入すると：<span class="math inline">\(\frac{dv}{dt} = 100 \times 2.0
+= 200\,\mathrm{V/s}\)</span></li>
+<li><span class="math inline">\(i = C\frac{dv}{dt} = (4.0 \times
+10^{-6}) \times 200 = 8.0 \times 10^{-4}\,\mathrm{A} =
+\mathbf{0.80\,\mathrm{mA}}\)</span></li>
+</ol>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>次の関数を <span class="math inline">\(x\)</span>（(3)は <span
+class="math inline">\(t\)</span>）で微分せよ。 (1) <span
+class="math inline">\(y = x^3\)</span> (2) <span class="math inline">\(y
+= 5x^2 - 4x + 7\)</span> (3) <span class="math inline">\(y = 2t^4 - 3t +
+1\)</span></li>
+<li>曲線 <span class="math inline">\(y = x^2 - 2x\)</span>
+について、<span class="math inline">\(x = 3\)</span>
+における接線の傾きを求めよ。</li>
+<li>次の関数を微分せよ。 (1) <span class="math inline">\(y = \sin
+x\)</span> (2) <span class="math inline">\(y = \cos x\)</span> (3) <span
+class="math inline">\(y = e^x\)</span> (4) <span class="math inline">\(y
+= \sin(2t)\)</span>（<span class="math inline">\(t\)</span>
+で微分）</li>
+<li>指数関数 <span class="math inline">\(y = 10 e^{-2t}\)</span> を
+<span class="math inline">\(t\)</span> で微分せよ。</li>
+<li>放物線 <span class="math inline">\(y = -t^2 + 6t + 2\)</span>
+の接線の傾きが <span class="math inline">\(0\)</span>
+になる（最大値をとる）<span class="math inline">\(t\)</span>
+の値と、そのときの <span class="math inline">\(y\)</span>
+の値を求めよ。</li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</h2>
+<ol>
+<li>一直線上を動く物体の時刻 <span
+class="math inline">\(t\,[\mathrm{s}]\)</span> における位置が <span
+class="math inline">\(x(t) = 2t^2 + 3t + 1\,[\mathrm{m}]\)</span>
+で表されている。 (1) 時刻 <span class="math inline">\(t\)</span>
+における速度 <span class="math inline">\(v(t) = \frac{dx}{dt}\)</span>
+の式を求めよ。 (2) <span class="math inline">\(t =
+2.0\,\mathrm{s}\)</span> における速度は何 <span
+class="math inline">\(\mathrm{m/s}\)</span> か。 (3) 加速度 <span
+class="math inline">\(a(t) = \frac{dv}{dt}\)</span> は何 <span
+class="math inline">\(\mathrm{m/s^2}\)</span> か。</li>
+<li>物理基礎で学ぶ式 <span class="math inline">\(x(t) = v_0 t +
+\frac{1}{2}at^2\)</span>（<span class="math inline">\(v_0, a\)</span>
+は定数）を時間 <span class="math inline">\(t\)</span> で微分し、速度
+<span class="math inline">\(v(t)\)</span>
+の公式が得られることを確かめよ。</li>
+<li>ある導線の断面を通過する電荷の総量が <span
+class="math inline">\(q(t) = 3t^2 + 2t\,[\mathrm{C}]\)</span>
+で表されるとき、時刻 <span class="math inline">\(t\)</span>
+に流れる電流は <span class="math inline">\(i(t) = \frac{dq}{dt}\)</span>
+で与えられる。<span class="math inline">\(i(t)\)</span>
+の式を求め、<span class="math inline">\(t = 1.0\,\mathrm{s}\)</span>
+における電流は何 <span class="math inline">\(\mathrm{A}\)</span>
+か。</li>
+<li>静電容量 <span class="math inline">\(C = 2.0\,\mu\mathrm{F}\)</span>
+のコンデンサにかかる電圧が、一定の割合 <span
+class="math inline">\(\frac{dv}{dt} = 5.0 \times
+10^3\,\mathrm{V/s}\)</span>
+で直線的に上昇している。このときコンデンサに流れる電流 <span
+class="math inline">\(i = C\frac{dv}{dt}\)</span> は何 <span
+class="math inline">\(\mathrm{mA}\)</span> か。</li>
+<li>交流電源の電圧が <span class="math inline">\(v(t) = 100\sin(\omega
+t)\,[\mathrm{V}]\)</span> で表されている。 (1) <span
+class="math inline">\(\frac{dv}{dt}\)</span> を求めよ。 (2)
+この電源に静電容量 <span class="math inline">\(C\)</span>
+のコンデンサをつないだとき、流れる電流 <span class="math inline">\(i(t)
+= C\frac{dv}{dt}\)</span> を式で表せ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(1) <span class="math inline">\(y&#39; = \mathbf{3x^2}\)</span> (2)
+<span class="math inline">\(y&#39; = 5(2x) - 4(1) + 0 = \mathbf{10x -
+4}\)</span> (3) <span class="math inline">\(\frac{dy}{dt} = 2(4t^3) -
+3(1) + 0 = \mathbf{8t^3 - 3}\)</span></li>
+<li>まず微分すると <span class="math inline">\(y&#39; = 2x -
+2\)</span>。<span class="math inline">\(x = 3\)</span>
+を代入して、接線の傾き <span class="math inline">\(= 2(3) - 2 =
+\mathbf{4}\)</span>。</li>
+<li>(1) <span class="math inline">\(\mathbf{\cos x}\)</span>　(2) <span
+class="math inline">\(\mathbf{-\sin x}\)</span>　(3) <span
+class="math inline">\(\mathbf{e^x}\)</span>　(4) <span
+class="math inline">\(\mathbf{2\cos(2t)}\)</span></li>
+<li>指数部分の係数 <span class="math inline">\(-2\)</span>
+が前に出るので、<span class="math inline">\(\frac{dy}{dt} = 10 \times
+(-2)e^{-2t} = \mathbf{-20e^{-2t}}\)</span>。</li>
+<li>微分すると <span class="math inline">\(y&#39; = -2t +
+6\)</span>。傾き <span class="math inline">\(0\)</span> より <span
+class="math inline">\(-2t + 6 = 0 \implies \mathbf{t = 3}\)</span>。
+このとき <span class="math inline">\(y = -(3)^2 + 6(3) + 2 = -9 + 18 + 2
+= \mathbf{11}\)</span>。</li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</h2>
+<ol>
+<li>(1) <span class="math inline">\(v(t) = \frac{dx}{dt} = 2(2t) + 3 =
+\mathbf{4t + 3\,[\mathrm{m/s}]}\)</span> (2) <span
+class="math inline">\(t = 2.0\)</span> を代入して <span
+class="math inline">\(v(2.0) = 4(2.0) + 3 =
+\mathbf{11\,\mathrm{m/s}}\)</span> (3) <span class="math inline">\(a(t)
+= \frac{dv}{dt} = \mathbf{4\,\mathrm{m/s^2}}\)</span>（一定加速度）</li>
+<li><span class="math inline">\(v_0 t\)</span> を <span
+class="math inline">\(t\)</span> で微分すると <span
+class="math inline">\(v_0\)</span>、<span
+class="math inline">\(\frac{1}{2}at^2\)</span> を <span
+class="math inline">\(t\)</span> で微分すると <span
+class="math inline">\(\frac{1}{2}a \cdot (2t) = at\)</span>。よって
+<span class="math inline">\(v(t) = \mathbf{v_0 + at}\)</span>。</li>
+<li><span class="math inline">\(i(t) = \frac{dq}{dt} = \mathbf{6t +
+2\,[\mathrm{A}]}\)</span>。<span class="math inline">\(t =
+1.0\,\mathrm{s}\)</span> を代入して <span class="math inline">\(i(1.0) =
+6(1.0) + 2 = \mathbf{8.0\,\mathrm{A}}\)</span>。</li>
+<li><span class="math inline">\(i = (2.0 \times 10^{-6}) \times (5.0
+\times 10^3) = 10 \times 10^{-3}\,\mathrm{A} =
+\mathbf{10\,\mathrm{mA}}\)</span>（<span class="math inline">\(1.0
+\times 10^{-2}\,\mathrm{A}\)</span>）。</li>
+<li>(1) <span class="math inline">\(\frac{dv}{dt} = 100 \cdot
+\omega\cos(\omega t) = \mathbf{100\omega\cos(\omega t)}\)</span> (2)
+<span class="math inline">\(i(t) = C\frac{dv}{dt} = \mathbf{100\omega
+C\cos(\omega t)}\)</span>（ここで <span
+class="math inline">\(\sin(\omega t)\)</span> が <span
+class="math inline">\(\cos(\omega t)\)</span>
+に変わるため、コンデンサの電流は電圧より位相が <span
+class="math inline">\(90^\circ\)</span>
+進むことが数学的にもわかります！）</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<p>Power Apps
+の第10単元確認テストを受ける前に、以下をすべて確認してください。</p>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />微分の意味が「接線の傾き（瞬間の変化率）」であることを理解している。</label></li>
+<li><label><input type="checkbox" /><span
+class="math inline">\((x^n)&#39; = nx^{n-1}\)</span>
+を使って多項式を正確に微分し、指定した点での傾きを求められる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(\sin x,
+\cos x, e^x\)</span> の微分を覚えている。</label></li>
+<li><label><input type="checkbox" />位置 <span
+class="math inline">\(x(t)\)</span> を微分すると速度 <span
+class="math inline">\(v(t)\)</span>、電荷 <span
+class="math inline">\(q(t)\)</span> を微分すると電流 <span
+class="math inline">\(i(t)\)</span> になることを使える。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="09_complex_numbers.html">&#9664; 前へ（第9単元：複素数と交流インピーダンス）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="11_integral_basics.html">次へ（第11単元：積分基礎） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

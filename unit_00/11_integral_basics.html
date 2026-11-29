@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第11単元：積分基礎（不定積分・定積分と面積）</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第11単元：積分基礎（不定積分・定積分と面積）</h1>
+<p class="subtitle">物理基礎パターンドリル導入・発展：物理数学</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="10_differential_basics.html">&#9664; 前へ（第10単元：微分基礎）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="12_chain_rule.html">次へ（第12単元：合成関数の微分） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#積分の-2-つの意味" id="toc-積分の-2-つの意味">1. 積分の 2
+つの意味</a></li>
+<li><a href="#必ず覚える積分の公式" id="toc-必ず覚える積分の公式">2.
+必ず覚える積分の公式</a></li>
+<li><a href="#定積分の計算手順面積の求め方"
+id="toc-定積分の計算手順面積の求め方">3.
+定積分の計算手順（面積の求め方）</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用物理臨床工学接続問題"
+id="toc-b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用物理臨床工学接続問題の解答"
+id="toc-b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />積分には「微分の逆演算（不定積分）」と「グラフの下の面積（定積分）」の
+2 つの顔があることを理解する。</label></li>
+<li><label><input type="checkbox" />多項式の不定積分 <span
+class="math inline">\(\int x^n\,dx = \frac{1}{n+1}x^{n+1} + C\)</span>
+を計算し、微分で検算できる。</label></li>
+<li><label><input type="checkbox" />定積分 <span
+class="math inline">\(\int_a^b f(x)\,dx = [F(x)]_a^b = F(b) -
+F(a)\)</span>
+を計算し、曲線と横軸で囲まれた面積を求められる。</label></li>
+<li><label><input
+type="checkbox" />速度の積分から移動距離、電流の積分から電荷量、流量の積分から体積（換気量など）を求められる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>第6単元で「<span class="math inline">\(v\text{-}t\)</span>
+グラフの面積＝移動距離」「人工呼吸器の流量グラフの面積＝1回換気量」を学びました。あのときは直線グラフ（長方形・三角形・台形）しか扱えませんでしたが、実際の生体波形はなめらかな曲線です。曲線で囲まれた面積を細長い短冊の足し算として厳密に求める道具が
+<strong>積分</strong> です。</p>
+<ul>
+<li><strong>呼吸療法</strong>: 吸気流量 <span
+class="math inline">\(Q(t)\)</span> を時間積分すると 1 回換気量 <span
+class="math inline">\(V_T = \int Q(t)\,dt\)</span> になります。</li>
+<li><strong>循環計測</strong>:
+熱希釈法による心拍出量測定では、温度変化曲線の面積（AUC：曲線下面積）を積分して血流量を算出します。</li>
+<li><strong>医用電気</strong>: 電流 <span
+class="math inline">\(i(t)\)</span> を積分すると総電荷量 <span
+class="math inline">\(q = \int i(t)\,dt\)</span>、電力 <span
+class="math inline">\(P(t)\)</span> を積分すると電力量 <span
+class="math inline">\(W = \int P(t)\,dt\)</span> になります。</li>
+</ul>
+<h1 id="解説">解説</h1>
+<h2 id="積分の-2-つの意味">1. 積分の 2 つの意味</h2>
+<h3 id="意味1不定積分-微分の逆算">意味1：不定積分 ＝「微分の逆算」</h3>
+<p>「微分したら <span class="math inline">\(f(x)\)</span> になる元の関数
+<span class="math inline">\(F(x)\)</span> を探すこと」を
+<strong>積分（不定積分）</strong> といい、インテグラル記号 <span
+class="math inline">\(\int\)</span> を使って次のように書きます。 <span
+class="math display">\[
+\int f(x)\,dx = F(x) + C
+\]</span> ここで <strong><span class="math inline">\(C\)</span>
+は積分定数</strong> と呼びます。たとえば <span
+class="math inline">\(x^2\)</span> も <span class="math inline">\(x^2 +
+3\)</span> も <span class="math inline">\(x^2 - 10\)</span>
+も、微分するとすべて <span class="math inline">\(2x\)</span>
+になるため（定数の微分は <span class="math inline">\(0\)</span>
+だから）、元の定数が何だったかを代表して <span class="math inline">\(+
+C\)</span> を必ず書きます。</p>
+<h3 id="意味2定積分-グラフと横軸の間の面積">意味2：定積分
+＝「グラフと横軸の間の面積」</h3>
+<p>区間 <span class="math inline">\(a\)</span> から <span
+class="math inline">\(b\)</span> までの細長い長方形（高さ <span
+class="math inline">\(f(x)\)</span>、幅 <span
+class="math inline">\(dx\)</span>）をすべて足し合わせる（Sum の S
+を縦に引き伸ばしたのが <span
+class="math inline">\(\int\)</span>）と、グラフ下の面積になります。</p>
+<pre><code>y ▲        y = f(x)
+  │       ／‾‾‾＼
+  │     ／│││││＼    ← 細長い短冊（面積 f(x)・dx）を a から b まで足す
+  │   ／  │││││  ＼
+  │ ／    │││││    ＼
+0 ┼────────a─────b─────► x
+      面積 S = ∫[a→b] f(x) dx
+</code></pre>
+<h2 id="必ず覚える積分の公式">2. 必ず覚える積分の公式</h2>
+<h3 id="多項式の不定積分n-neq--1">多項式の不定積分（<span
+class="math inline">\(n \neq -1\)</span>）</h3>
+<p>「*肩の数を <span class="math inline">\(1\)</span>
+増やして、その新しい数で割る*」（微分のちょうど逆の手順！） <span
+class="math display">\[
+\int x^n\,dx = \frac{1}{n + 1}x^{n+1} + C
+\]</span></p>
+<ul>
+<li><span class="math inline">\(\int k\,dx = kx + C\)</span>（例：<span
+class="math inline">\(\int 5\,dx = 5x + C\)</span>）</li>
+<li><span class="math inline">\(\int x\,dx = \frac{1}{2}x^2 +
+C\)</span></li>
+<li><span class="math inline">\(\int x^2\,dx = \frac{1}{3}x^3 +
+C\)</span></li>
+<li><strong>検算のコツ</strong>:
+答えが出たら頭の中で「微分」してみてください。元の式に戻れば 100%
+正解です！</li>
+</ul>
+<h3 id="参考よく使う関数の不定積分">（参考）よく使う関数の不定積分</h3>
+<table>
+<thead>
+<tr>
+<th>関数 <span class="math inline">\(f(x)\)</span></th>
+<th>不定積分 <span class="math inline">\(\int f(x)\,dx\)</span></th>
+<th>確認（右辺を微分すると？）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(x^n\)</span>（<span
+class="math inline">\(n \neq -1\)</span>）</td>
+<td><span class="math inline">\(\frac{1}{n+1}x^{n+1} + C\)</span></td>
+<td><span class="math inline">\(x^n\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\cos x\)</span></td>
+<td><span class="math inline">\(\sin x + C\)</span></td>
+<td><span class="math inline">\((\sin x)&#39; = \cos x\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(\sin x\)</span></td>
+<td><span class="math inline">\(-\cos x + C\)</span></td>
+<td><span class="math inline">\((-\cos x)&#39; = -(-\sin x) = \sin
+x\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(e^x\)</span></td>
+<td><span class="math inline">\(e^x + C\)</span></td>
+<td><span class="math inline">\((e^x)&#39; = e^x\)</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="例題1不定積分">例題1（不定積分）</h3>
+<p>次の不定積分を求めよ。 (1) <span class="math inline">\(\int (3x^2 -
+4x + 2)\,dx\)</span>　　(2) <span class="math inline">\(\int
+6t\,dt\)</span></p>
+<p><strong>考え方と解答</strong>:</p>
+<ul>
+<li>(1) <span class="math inline">\(3 \cdot \frac{1}{3}x^3 - 4 \cdot
+\frac{1}{2}x^2 + 2x + C = \mathbf{x^3 - 2x^2 + 2x +
+C}\)</span>（微分すると <span class="math inline">\(3x^2 - 4x +
+2\)</span> で一致！）</li>
+<li>(2) <span class="math inline">\(6 \cdot \frac{1}{2}t^2 + C =
+\mathbf{3t^2 + C}\)</span></li>
+</ul>
+<h2 id="定積分の計算手順面積の求め方">3.
+定積分の計算手順（面積の求め方）</h2>
+<p>積分の範囲（下端 <span class="math inline">\(a\)</span>、上端 <span
+class="math inline">\(b\)</span>）がついたものを <strong>定積分</strong>
+といいます。手順は次の 2 ステップです（定積分では引き算で <span
+class="math inline">\(C\)</span> が消えるので積分定数 <span
+class="math inline">\(C\)</span> は書きません）。 <span
+class="math display">\[
+\int_a^b f(x)\,dx = \Big[ F(x) \Big]_a^b = F(b) - F(a)
+\]</span></p>
+<ol>
+<li>不定積分 <span class="math inline">\(F(x)\)</span> を求める（カッコ
+<span class="math inline">\(\Big[ \quad \Big]_a^b\)</span>
+で囲む）。</li>
+<li><strong>上の数 <span class="math inline">\(b\)</span>
+を代入した値</strong> から <strong>下の数 <span
+class="math inline">\(a\)</span> を代入した値</strong> を引く。</li>
+</ol>
+<h3 id="例題2定積分と-vtext-t-グラフ">例題2（定積分と <span
+class="math inline">\(v\text{-}t\)</span> グラフ）</h3>
+<p>(1) 定積分 <span class="math inline">\(\int_1^3 2x\,dx\)</span>
+を計算せよ。 (2) 時刻 <span class="math inline">\(t =
+0\,\mathrm{s}\)</span> から <span class="math inline">\(t =
+4.0\,\mathrm{s}\)</span> まで速さが <span class="math inline">\(v(t) =
+2t + 1\,[\mathrm{m/s}]\)</span> で変化するとき、進んだ距離 <span
+class="math inline">\(x = \int_0^{4.0} v(t)\,dt\)</span> を求めよ。</p>
+<p><strong>考え方と解答</strong>:</p>
+<ul>
+<li>(1) <span class="math inline">\(\int_1^3 2x\,dx = \Big[ x^2
+\Big]_1^3 = 3^2 - 1^2 = 9 - 1 = \mathbf{8}\)</span>。</li>
+<li>(2) <span class="math inline">\(x = \int_0^{4.0} (2t + 1)\,dt =
+\Big[ t^2 + t \Big]_0^{4.0} = (4.0^2 + 4.0) - (0 + 0) = 16 + 4.0 =
+\mathbf{20\,\mathrm{m}}\)</span>。 （※
+第6単元の台形の面積で確認すると、上底 <span
+class="math inline">\(v(0)=1\)</span>、下底 <span
+class="math inline">\(v(4)=9\)</span>、高さ <span
+class="math inline">\(4.0\)</span> なので <span
+class="math inline">\(\frac{(1+9)\times 4.0}{2} =
+20\,\mathrm{m}\)</span> とぴったり一致します！）</li>
+</ul>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>次の不定積分を求めよ（<span class="math inline">\(C\)</span>
+を積分定数とする）。 (1) <span class="math inline">\(\int
+3x^2\,dx\)</span> (2) <span class="math inline">\(\int (4x +
+5)\,dx\)</span> (3) <span class="math inline">\(\int (6t^2 - 2t +
+1)\,dt\)</span></li>
+<li>次の定積分を計算せよ。 (1) <span class="math inline">\(\int_0^3
+2x\,dx\)</span> (2) <span class="math inline">\(\int_1^3 (3x^2 +
+1)\,dx\)</span></li>
+<li>次の定積分を計算せよ。 (1) <span class="math inline">\(\int_0^4
+5\,dt\)</span> (2) <span class="math inline">\(\int_0^2 (6t -
+t^2)\,dt\)</span></li>
+<li>次の不定積分を求めよ（<span class="math inline">\(C\)</span>
+を積分定数とする）。 (1) <span class="math inline">\(\int \cos
+x\,dx\)</span> (2) <span class="math inline">\(\int \sin x\,dx\)</span>
+(3) <span class="math inline">\(\int e^x\,dx\)</span></li>
+<li>放物線 <span class="math inline">\(y = x^2\)</span> と <span
+class="math inline">\(x\)</span> 軸、および直線 <span
+class="math inline">\(x = 0\)</span>, <span class="math inline">\(x =
+3\)</span> で囲まれた部分の面積 <span class="math inline">\(S\)</span>
+を定積分で求めよ。</li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</h2>
+<ol>
+<li>一直線上を動く物体の速さが <span class="math inline">\(v(t) = 4t +
+2\,[\mathrm{m/s}]\)</span> で表される。時刻 <span
+class="math inline">\(t = 0\,\mathrm{s}\)</span> から <span
+class="math inline">\(t = 3.0\,\mathrm{s}\)</span>
+までに物体が進んだ距離 <span class="math inline">\(x = \int_0^{3.0}
+v(t)\,dt\)</span> を求めよ。</li>
+<li>ある物体の速度が <span class="math inline">\(v(t) =
+6t\,[\mathrm{m/s}]\)</span> で与えられている。位置 <span
+class="math inline">\(x(t)\)</span> は <span
+class="math inline">\(v(t)\)</span> の不定積分で表され、さらに時刻 <span
+class="math inline">\(t = 0\,\mathrm{s}\)</span> での初期位置が <span
+class="math inline">\(x(0) = 5.0\,\mathrm{m}\)</span> であるとき、<span
+class="math inline">\(x(t)\)</span> の式を求めよ（初期条件から積分定数
+<span class="math inline">\(C\)</span> を決める問題）。</li>
+<li>回路に流れる電流が <span class="math inline">\(i(t) = 2t +
+1\,[\mathrm{A}]\)</span> で変化している。<span class="math inline">\(t =
+0\,\mathrm{s}\)</span> から <span class="math inline">\(t =
+4.0\,\mathrm{s}\)</span> までに導線を通過した総電荷量 <span
+class="math inline">\(q = \int_0^{4.0} i(t)\,dt\)</span> は何 <span
+class="math inline">\(\mathrm{C}\)</span> か。</li>
+<li>人工呼吸器の吸気相（<span class="math inline">\(0 \le t \le
+1.0\,\mathrm{s}\)</span>）において、気道に流れる空気の流量が <span
+class="math inline">\(Q(t) = 1.2 t\,[\mathrm{L/s}]\)</span>
+で表されるとき、この吸気で患者に送られた 1 回換気量 <span
+class="math inline">\(V_T = \int_0^{1.0} Q(t)\,dt\)</span> は何 <span
+class="math inline">\(\mathrm{L}\)</span> か（何 <span
+class="math inline">\(\mathrm{mL}\)</span> か）。</li>
+<li>ヒータの消費電力が <span class="math inline">\(P(t) = 100
+t\,[\mathrm{W}]\)</span>（<span class="math inline">\(0 \le t \le
+4.0\,\mathrm{s}\)</span>）で変化している。この 4.0
+秒間に消費された総電力量（エネルギー）<span class="math inline">\(W =
+\int_0^{4.0} P(t)\,dt\)</span> は何 <span
+class="math inline">\(\mathrm{J}\)</span> か。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(1) <span class="math inline">\(3 \cdot \frac{1}{3}x^3 + C =
+\mathbf{x^3 + C}\)</span> (2) <span class="math inline">\(4 \cdot
+\frac{1}{2}x^2 + 5x + C = \mathbf{2x^2 + 5x + C}\)</span> (3) <span
+class="math inline">\(6 \cdot \frac{1}{3}t^3 - 2 \cdot \frac{1}{2}t^2 +
+t + C = \mathbf{2t^3 - t^2 + t + C}\)</span></li>
+<li>(1) <span class="math inline">\(\Big[ x^2 \Big]_0^3 = 3^2 - 0^2 =
+\mathbf{9}\)</span> (2) <span class="math inline">\(\Big[ x^3 + x
+\Big]_1^3 = (3^3 + 3) - (1^3 + 1) = 30 - 2 = \mathbf{28}\)</span></li>
+<li>(1) <span class="math inline">\(\Big[ 5t \Big]_0^4 = 5 \times 4 - 0
+= \mathbf{20}\)</span> (2) <span class="math inline">\(\Big[ 3t^2 -
+\frac{1}{3}t^3 \Big]_0^2 = \left(3 \times 4 - \frac{8}{3}\right) - 0 =
+12 - \frac{8}{3} = \mathbf{\frac{28}{3}}\)</span></li>
+<li>(1) <span class="math inline">\(\mathbf{\sin x + C}\)</span>　(2)
+<span class="math inline">\(\mathbf{-\cos x + C}\)</span>　(3) <span
+class="math inline">\(\mathbf{e^x + C}\)</span></li>
+<li><span class="math inline">\(S = \int_0^3 x^2\,dx = \Big[
+\frac{1}{3}x^3 \Big]_0^3 = \frac{1}{3} \times 27 - 0 =
+\mathbf{9}\)</span>。</li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</h2>
+<ol>
+<li><span class="math inline">\(x = \int_0^{3.0} (4t + 2)\,dt = \Big[
+2t^2 + 2t \Big]_0^{3.0} = (2 \times 9.0 + 2 \times 3.0) - 0 = 18 + 6.0 =
+\mathbf{24\,\mathrm{m}}\)</span>。</li>
+<li>不定積分をとると <span class="math inline">\(x(t) = \int 6t\,dt =
+3t^2 + C\)</span>。 <span class="math inline">\(t = 0\)</span> のとき
+<span class="math inline">\(x(0) = 5.0\)</span> より <span
+class="math inline">\(3(0)^2 + C = 5.0 \implies C = 5.0\)</span>。
+したがって *<span class="math inline">\(x(t) = 3t^2 +
+5.0\,[\mathrm{m}]\)</span>*。（これが物理で学ぶ等加速度運動の位置の公式
+<span class="math inline">\(x = x_0 + \frac{1}{2}at^2\)</span>
+の導出方法そのものです！）</li>
+<li><span class="math inline">\(q = \int_0^{4.0} (2t + 1)\,dt = \Big[
+t^2 + t \Big]_0^{4.0} = (16 + 4.0) - 0 =
+\mathbf{20\,\mathrm{C}}\)</span>。</li>
+<li><span class="math inline">\(V_T = \int_0^{1.0} 1.2 t\,dt = \Big[
+0.60 t^2 \Big]_0^{1.0} = 0.60 \times 1.0^2 - 0 =
+\mathbf{0.60\,\mathrm{L}}\)</span>（<span class="math inline">\(=
+\mathbf{600\,\mathrm{mL}}\)</span>）。</li>
+<li><span class="math inline">\(W = \int_0^{4.0} 100 t\,dt = \Big[ 50
+t^2 \Big]_0^{4.0} = 50 \times 4.0^2 - 0 = 50 \times 16 =
+\mathbf{800\,\mathrm{J}}\)</span>。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<p>Power Apps
+の第11単元確認テストを受ける前に、以下をすべて確認してください。</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />不定積分 <span
+class="math inline">\(\int x^n\,dx = \frac{1}{n+1}x^{n+1} + C\)</span>
+を計算し、微分して検算できる。</label></li>
+<li><label><input type="checkbox" />定積分 <span
+class="math inline">\(\int_a^b f(x)\,dx = F(b) - F(a)\)</span>
+を計算し、曲線下の面積を求められる。</label></li>
+<li><label><input type="checkbox" />速度 <span
+class="math inline">\(v(t)\)</span> の定積分が移動距離、電流 <span
+class="math inline">\(i(t)\)</span>
+の定積分が電荷量になることを使える。</label></li>
+<li><label><input
+type="checkbox" />第1〜第11単元のすべてを振り返り、物理基礎・臨床工学専門科目の計算への自信がついた。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="10_differential_basics.html">&#9664; 前へ（第10単元：微分基礎）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="12_chain_rule.html">次へ（第12単元：合成関数の微分） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

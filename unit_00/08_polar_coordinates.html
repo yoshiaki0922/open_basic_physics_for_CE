@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第8単元：極座標と弧度法（ラジアン）</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第8単元：極座標と弧度法（ラジアン）</h1>
+<p class="subtitle">物理基礎パターンドリル導入・発展：物理数学</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="07_trigonometry_and_vectors.html">&#9664; 前へ（第7単元：三角比と力の分解）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="09_complex_numbers.html">次へ（第9単元：複素数と交流インピーダンス） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#直交座標と極座標" id="toc-直交座標と極座標">1.
+直交座標と極座標</a></li>
+<li><a href="#極座標と直交座標の変換公式"
+id="toc-極座標と直交座標の変換公式">2.
+極座標と直交座標の変換公式</a></li>
+<li><a href="#弧度法ラジアンmathrmrad"
+id="toc-弧度法ラジアンmathrmrad">3. 弧度法（ラジアン：<span
+class="math inline">\(\mathrm{rad}\)</span>）</a></li>
+<li><a href="#角速度-omega-と周波数-f交流円運動"
+id="toc-角速度-omega-と周波数-f交流円運動">4. 角速度 <span
+class="math inline">\(\omega\)</span> と周波数 <span
+class="math inline">\(f\)</span>（交流・円運動）</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用物理臨床工学接続問題"
+id="toc-b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用物理臨床工学接続問題の解答"
+id="toc-b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />極座標 <span
+class="math inline">\((r, \theta)\)</span> と直交座標 <span
+class="math inline">\((x, y)\)</span>
+の意味を図で説明できる。</label></li>
+<li><label><input
+type="checkbox" />極座標と直交座標を相互に変換できる（第2〜第4象限の角度を含む）。</label></li>
+<li><label><input type="checkbox" />度数法（<span
+class="math inline">\(^\circ\)</span>）と弧度法（<span
+class="math inline">\(\mathrm{rad}\)</span>：ラジアン）を相互に変換できる。</label></li>
+<li><label><input type="checkbox" />角速度 <span
+class="math inline">\(\omega = 2\pi f\)</span>
+の意味を理解し、交流の周波数や位相角を計算できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>第7単元までは「横と縦（<span class="math inline">\(x,
+y\)</span>）」で位置や力を表してきましたが、臨床工学の専門科目では「*長さと角度*（<span
+class="math inline">\(r, \theta\)</span>）」で表す
+<strong>極座標</strong> の方が圧倒的に便利な場面が数多くあります。</p>
+<ul>
+<li><strong>交流回路（フェーザ表示）</strong>: <span
+class="math inline">\(100\,\mathrm{V}\)</span>、位相差 <span
+class="math inline">\(30^\circ\)</span>
+のように「大きさと位相角」で電圧や電流を扱います。</li>
+<li><strong>心電図の電気軸</strong>:
+心臓の起電力ベクトルを「大きさと角度（例：<span
+class="math inline">\(+30^\circ\)</span> や <span
+class="math inline">\(-45^\circ\)</span>）」で評価します。</li>
+<li><strong>商用電源と生体信号の周波数</strong>: <span
+class="math inline">\(50\,\mathrm{Hz}\)</span> や <span
+class="math inline">\(60\,\mathrm{Hz}\)</span>
+の正弦波は、角度の進み方である角速度 <span class="math inline">\(\omega
+= 2\pi f\,[\mathrm{rad/s}]\)</span> を使って <span
+class="math inline">\(\sin(\omega t)\)</span> と表します。</li>
+</ul>
+<h1 id="解説">解説</h1>
+<h2 id="直交座標と極座標">1. 直交座標と極座標</h2>
+<p>平面上の点 <span class="math inline">\(P\)</span> の位置を表す方法は
+2 通りあります。</p>
+<ul>
+<li>*直交座標 <span class="math inline">\((x, y)\)</span>*：原点 <span
+class="math inline">\(O\)</span> から「右に <span
+class="math inline">\(x\)</span>、上に <span
+class="math inline">\(y\)</span>」と進む表し方。</li>
+<li>*極座標 <span class="math inline">\((r, \theta)\)</span>*：原点
+<span class="math inline">\(O\)</span> からの「距離 <span
+class="math inline">\(r\)</span>（動径：<span class="math inline">\(r
+\ge 0\)</span>）」と、<span class="math inline">\(x\)</span>
+軸の正の向きから反時計回りに測った「角度 <span
+class="math inline">\(\theta\)</span>（偏角）」で表す方法。</li>
+</ul>
+<pre><code>   y
+   ▲         P (x, y) または (r, θ)
+   │        /|
+   │   r   / |
+   │      /  | y = r sinθ
+   │     /   |
+   │    / θ _|
+───O───┴─────┴────► x
+       x = r cosθ
+</code></pre>
+<h2 id="極座標と直交座標の変換公式">2. 極座標と直交座標の変換公式</h2>
+<p>第7単元で学んだ直角三角形の公式そのものです！</p>
+<h3 id="極座標-r-theta-直交座標-x-y">(1) 極座標 <span
+class="math inline">\((r, \theta)\)</span> → 直交座標 <span
+class="math inline">\((x, y)\)</span></h3>
+<p><span class="math display">\[
+x = r\cos\theta, \qquad y = r\sin\theta
+\]</span></p>
+<h3 id="直交座標-x-y-極座標-r-theta">(2) 直交座標 <span
+class="math inline">\((x, y)\)</span> → 極座標 <span
+class="math inline">\((r, \theta)\)</span></h3>
+<ul>
+<li>距離 <span class="math inline">\(r\)</span>（三平方の定理より）：
+<span class="math display">\[
+r = \sqrt{x^2 + y^2}
+\]</span></li>
+<li>角度 <span class="math inline">\(\theta\)</span>：<span
+class="math inline">\(\tan\theta = \frac{y}{x}\)</span>（および点 <span
+class="math inline">\((x, y)\)</span>
+がどの象限にあるかを図に描いて決めます）</li>
+</ul>
+<h3
+id="注意第2第4象限の角度を間違えないコツ">注意：第2〜第4象限の角度を間違えないコツ！</h3>
+<p>たとえば <span class="math inline">\((-1, \sqrt{3})\)</span> と <span
+class="math inline">\((1, -\sqrt{3})\)</span> は、どちらも <span
+class="math inline">\(\frac{y}{x} = -\sqrt{3}\)</span>
+ですが、位置がまったく違います。*直交座標から極座標に直すときは、必ず簡単な図を描いて点の位置（第何象限か）を確かめる*
+のが鉄則です。</p>
+<h3 id="例題1座標の相互変換">例題1（座標の相互変換）</h3>
+<p>(1) 極座標 <span class="math inline">\((4.0, 60^\circ)\)</span>
+を直交座標 <span class="math inline">\((x, y)\)</span> に直せ。 (2)
+直交座標 <span class="math inline">\((-1, \sqrt{3})\)</span> を極座標
+<span class="math inline">\((r, \theta)\)</span>（<span
+class="math inline">\(0^\circ \le \theta &lt;
+360^\circ\)</span>）に直せ。</p>
+<p><strong>考え方と解答</strong>:</p>
+<ul>
+<li>(1) <span class="math inline">\(x = 4.0\cos 60^\circ = 4.0 \times
+\frac{1}{2} = \mathbf{2.0}\)</span>、<span class="math inline">\(y =
+4.0\sin 60^\circ = 4.0 \times \frac{\sqrt{3}}{2} =
+\mathbf{2\sqrt{3}}\)</span>。 よって *<span
+class="math inline">\((\mathbf{2.0},
+\mathbf{2\sqrt{3}})\)</span>*。</li>
+<li>(2) <span class="math inline">\(r = \sqrt{(-1)^2 + (\sqrt{3})^2} =
+\sqrt{1 + 3} = \sqrt{4} = \mathbf{2}\)</span>。 点 <span
+class="math inline">\((-1, \sqrt{3})\)</span> は「左に <span
+class="math inline">\(1\)</span>、上に <span
+class="math inline">\(\sqrt{3}\)</span>」なので <strong>第2象限</strong>
+にあり、<span class="math inline">\(x\)</span> 軸の負側と <span
+class="math inline">\(60^\circ\)</span> の三角形を作ります。よって <span
+class="math inline">\(x\)</span> 軸の正の向きから測った角は <span
+class="math inline">\(180^\circ - 60^\circ =
+\mathbf{120^\circ}\)</span>。 よって *<span
+class="math inline">\((\mathbf{2}, \mathbf{120^\circ})\)</span>*。</li>
+</ul>
+<h2 id="弧度法ラジアンmathrmrad">3. 弧度法（ラジアン：<span
+class="math inline">\(\mathrm{rad}\)</span>）</h2>
+<p><span class="math inline">\(360^\circ\)</span>
+のような「度数法」は人間が便宜上決めた数字ですが、物理・電気・微分積分では半径
+<span class="math inline">\(1\)</span> の円弧の長さで角度を表す
+<strong>弧度法（単位：ラジアン <span
+class="math inline">\(\mathrm{rad}\)</span>）</strong> を使います。</p>
+<p>基準はたった 1 つです：*半周 <span class="math inline">\(180^\circ =
+\pi\,\mathrm{rad}\)</span>*（1周 <span class="math inline">\(360^\circ =
+2\pi\,\mathrm{rad}\)</span>）。</p>
+<ul>
+<li>度数 → ラジアン：*<span class="math inline">\(\times
+\frac{\pi}{180^\circ}\)</span>*</li>
+<li>ラジアン → 度数：*<span class="math inline">\(\pi\)</span> を <span
+class="math inline">\(180^\circ\)</span> に置き換える*（または <span
+class="math inline">\(\times \frac{180^\circ}{\pi}\)</span>）</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>度数法</th>
+<th><span class="math inline">\(0^\circ\)</span></th>
+<th><span class="math inline">\(30^\circ\)</span></th>
+<th><span class="math inline">\(45^\circ\)</span></th>
+<th><span class="math inline">\(60^\circ\)</span></th>
+<th><span class="math inline">\(90^\circ\)</span></th>
+<th><span class="math inline">\(120^\circ\)</span></th>
+<th><span class="math inline">\(180^\circ\)</span></th>
+<th><span class="math inline">\(270^\circ\)</span></th>
+<th><span class="math inline">\(360^\circ\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>弧度法（<span class="math inline">\(\mathrm{rad}\)</span>）</td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(\frac{\pi}{6}\)</span></td>
+<td><span class="math inline">\(\frac{\pi}{4}\)</span></td>
+<td><span class="math inline">\(\frac{\pi}{3}\)</span></td>
+<td><span class="math inline">\(\frac{\pi}{2}\)</span></td>
+<td><span class="math inline">\(\frac{2\pi}{3}\)</span></td>
+<td><span class="math inline">\(\pi\)</span></td>
+<td><span class="math inline">\(\frac{3\pi}{2}\)</span></td>
+<td><span class="math inline">\(2\pi\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>※ 半径 <span class="math inline">\(r\)</span>、中心角 <span
+class="math inline">\(\theta\,[\mathrm{rad}]\)</span> の扇形の弧の長さ
+<span class="math inline">\(l\)</span> は <strong><span
+class="math inline">\(l = r\theta\)</span></strong>
+と非常にシンプルに表せます。</p>
+<h2 id="角速度-omega-と周波数-f交流円運動">4. 角速度 <span
+class="math inline">\(\omega\)</span> と周波数 <span
+class="math inline">\(f\)</span>（交流・円運動）</h2>
+<p>1秒間に回転する角度（<span
+class="math inline">\(\mathrm{rad/s}\)</span>）を
+<strong>角速度（角周波数）<span
+class="math inline">\(\omega\)</span>（オメガ）</strong> といいます。
+1秒間に <span class="math inline">\(f\)</span> 回（<span
+class="math inline">\(f\,[\mathrm{Hz}]\)</span>）回転すると、1周が <span
+class="math inline">\(2\pi\,\mathrm{rad}\)</span>
+なので、次の重要公式が成り立ちます。</p>
+<p><span class="math display">\[
+\omega = 2\pi f = \frac{2\pi}{T}, \qquad \theta = \omega t
+\]</span> （<span class="math inline">\(T = \frac{1}{f}\)</span> は 1
+回転にかかる時間＝周期です）</p>
+<h3 id="例題2商用電源の角周波数">例題2（商用電源の角周波数）</h3>
+<p>東日本の商用交流電源の周波数は <span class="math inline">\(f =
+50\,\mathrm{Hz}\)</span> である。角周波数 <span
+class="math inline">\(\omega\)</span> は何 <span
+class="math inline">\(\mathrm{rad/s}\)</span> か（<span
+class="math inline">\(\pi\)</span> を用いた形と、<span
+class="math inline">\(\pi = 3.14\)</span>
+とした近似値の両方で求めよ）。</p>
+<p><strong>考え方と解答</strong>: <span class="math display">\[
+\omega = 2\pi f = 2\pi \times 50 = \mathbf{100\pi\,\mathrm{rad/s}}
+\approx 100 \times 3.14 = \mathbf{314\,\mathrm{rad/s}}
+\]</span></p>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>次の極座標 <span class="math inline">\((r, \theta)\)</span>
+を直交座標 <span class="math inline">\((x, y)\)</span> に変換せよ。 (1)
+<span class="math inline">\((10, 30^\circ)\)</span> (2) <span
+class="math inline">\((6.0, 45^\circ)\)</span> (3) <span
+class="math inline">\((8.0, 90^\circ)\)</span></li>
+<li>次の角度を弧度法（<span
+class="math inline">\(\mathrm{rad}\)</span>）で表せ（<span
+class="math inline">\(\pi\)</span> を用いた分数の形で答えよ）。 (1)
+<span class="math inline">\(60^\circ\)</span> (2) <span
+class="math inline">\(135^\circ\)</span> (3) <span
+class="math inline">\(270^\circ\)</span></li>
+<li>次の弧度法の角度を度数法（<span
+class="math inline">\(^\circ\)</span>）に直せ。 (1) <span
+class="math inline">\(\frac{\pi}{6}\)</span> (2) <span
+class="math inline">\(\frac{2\pi}{3}\)</span> (3) <span
+class="math inline">\(\frac{5\pi}{4}\)</span></li>
+<li>次の直交座標 <span class="math inline">\((x, y)\)</span> を極座標
+<span class="math inline">\((r, \theta)\)</span>（<span
+class="math inline">\(r &gt; 0\)</span>, <span
+class="math inline">\(0^\circ \le \theta &lt;
+360^\circ\)</span>）に変換せよ。 (1) <span
+class="math inline">\((\sqrt{3}, 1)\)</span> (2) <span
+class="math inline">\((-2, 2)\)</span> (3) <span
+class="math inline">\((0, -5)\)</span></li>
+<li>次の三角比の値を求めよ。 (1) <span
+class="math inline">\(\cos\frac{\pi}{3}\)</span> (2) <span
+class="math inline">\(\sin\frac{\pi}{4}\)</span></li>
+<li>半径 <span class="math inline">\(r = 2.0\,\mathrm{m}\)</span>
+の円周上を、中心角 <span class="math inline">\(\theta =
+\frac{\pi}{4}\,\mathrm{rad}\)</span> だけ移動したときの弧の長さ <span
+class="math inline">\(l = r\theta\)</span> は何 <span
+class="math inline">\(\mathrm{m}\)</span> か（<span
+class="math inline">\(\pi = 3.14\)</span> として小数でも答えよ）。</li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</h2>
+<ol>
+<li>西日本の商用交流電源の周波数は <span class="math inline">\(f =
+60\,\mathrm{Hz}\)</span> である。角周波数 <span
+class="math inline">\(\omega = 2\pi f\)</span> は何 <span
+class="math inline">\(\mathrm{rad/s}\)</span> か（<span
+class="math inline">\(\pi\)</span> を用いた形と、<span
+class="math inline">\(\pi = 3.14\)</span> とした近似値で答えよ）。</li>
+<li>角周波数 <span class="math inline">\(\omega =
+100\pi\,\mathrm{rad/s}\)</span> の交流信号がある。時刻 <span
+class="math inline">\(t = 0\,\mathrm{s}\)</span> から <span
+class="math inline">\(t = \frac{1}{300}\,\mathrm{s}\)</span>
+経過したとき、位相角 <span class="math inline">\(\theta = \omega
+t\)</span> は何 <span class="math inline">\(\mathrm{rad}\)</span>
+か。また何度（<span class="math inline">\(^\circ\)</span>）か。</li>
+<li>心電図の電気軸を簡易モデルで考える。横方向（I誘導成分）が <span
+class="math inline">\(x =
++3.0\,\mathrm{mV}\)</span>、下方向を正とした縦方向（aVF誘導成分）が
+<span class="math inline">\(y = +\sqrt{3}\,\mathrm{mV}\)</span>
+であった。この合成起電力ベクトルの大きさ <span
+class="math inline">\(r\)</span>（<span
+class="math inline">\(\mathrm{mV}\)</span>）と電気軸の角度 <span
+class="math inline">\(\theta\)</span>（<span
+class="math inline">\(^\circ\)</span>）を求めよ。</li>
+<li>交流電圧を極座標（フェーザ）で表すと大きさ <span
+class="math inline">\(r = 10\,\mathrm{V}\)</span>、位相角 <span
+class="math inline">\(\theta = 150^\circ\)</span>
+であった。このベクトルの横成分 <span class="math inline">\(x =
+r\cos\theta\)</span> と縦成分 <span class="math inline">\(y =
+r\sin\theta\)</span> を求めよ。（ヒント：<span
+class="math inline">\(150^\circ\)</span> は第2象限で、<span
+class="math inline">\(\cos 150^\circ = -\cos 30^\circ\)</span>, <span
+class="math inline">\(\sin 150^\circ = \sin 30^\circ\)</span>）</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(1) <span class="math inline">\(x = 10\cos 30^\circ = 10 \times
+\frac{\sqrt{3}}{2} = 5\sqrt{3}\)</span>、<span class="math inline">\(y =
+10\sin 30^\circ = 10 \times \frac{1}{2} = 5.0\)</span> → <strong><span
+class="math inline">\((\mathbf{5\sqrt{3}},
+\mathbf{5.0})\)</span></strong> (2) <span class="math inline">\(x =
+6.0\cos 45^\circ = \frac{6.0}{\sqrt{2}} = 3\sqrt{2}\)</span>、<span
+class="math inline">\(y = 6.0\sin 45^\circ = 3\sqrt{2}\)</span> →
+<strong><span class="math inline">\((\mathbf{3\sqrt{2}},
+\mathbf{3\sqrt{2}})\)</span></strong> (3) <span class="math inline">\(x
+= 8.0\cos 90^\circ = 0\)</span>、<span class="math inline">\(y = 8.0\sin
+90^\circ = 8.0\)</span> → <strong><span
+class="math inline">\((\mathbf{0}, \mathbf{8.0})\)</span></strong></li>
+<li>(1) <span class="math inline">\(60^\circ \times
+\frac{\pi}{180^\circ} = \mathbf{\frac{\pi}{3}}\)</span> (2) <span
+class="math inline">\(135^\circ \times \frac{\pi}{180^\circ} =
+\mathbf{\frac{3\pi}{4}}\)</span>（<span class="math inline">\(45^\circ
+\times 3\)</span> と考えてもよい） (3) <span
+class="math inline">\(270^\circ \times \frac{\pi}{180^\circ} =
+\mathbf{\frac{3\pi}{2}}\)</span></li>
+<li><span class="math inline">\(\pi = 180^\circ\)</span>
+を代入すると速いです： (1) <span
+class="math inline">\(\frac{180^\circ}{6} = \mathbf{30^\circ}\)</span>
+(2) <span class="math inline">\(\frac{2 \times 180^\circ}{3} =
+\mathbf{120^\circ}\)</span> (3) <span class="math inline">\(\frac{5
+\times 180^\circ}{4} = 5 \times 45^\circ =
+\mathbf{225^\circ}\)</span></li>
+<li>(1) <span class="math inline">\(r = \sqrt{(\sqrt{3})^2 + 1^2} =
+\sqrt{4} = 2\)</span>。第1象限で <span class="math inline">\(\tan\theta
+= \frac{1}{\sqrt{3}}\)</span> より <span class="math inline">\(\theta =
+30^\circ\)</span> → <strong><span class="math inline">\((\mathbf{2},
+\mathbf{30^\circ})\)</span></strong> (2) <span class="math inline">\(r =
+\sqrt{(-2)^2 + 2^2} = \sqrt{8} =
+2\sqrt{2}\)</span>。第2象限（左に2、上に2）なので <span
+class="math inline">\(\theta = 180^\circ - 45^\circ = 135^\circ\)</span>
+→ <strong><span class="math inline">\((\mathbf{2\sqrt{2}},
+\mathbf{135^\circ})\)</span></strong> (3) 真下方向（<span
+class="math inline">\(y\)</span> 軸の負の向き）に距離 <span
+class="math inline">\(5\)</span> なので <strong><span
+class="math inline">\((\mathbf{5},
+\mathbf{270^\circ})\)</span></strong></li>
+<li>(1) <span class="math inline">\(\frac{\pi}{3} = 60^\circ\)</span>
+なので <span class="math inline">\(\cos 60^\circ =
+\mathbf{\frac{1}{2}}\)</span> (2) <span
+class="math inline">\(\frac{\pi}{4} = 45^\circ\)</span> なので <span
+class="math inline">\(\sin 45^\circ =
+\mathbf{\frac{1}{\sqrt{2}}}\)</span></li>
+<li><span class="math inline">\(l = 2.0 \times \frac{\pi}{4} =
+\mathbf{\frac{\pi}{2}\,\mathrm{m}} \approx \frac{3.14}{2} =
+\mathbf{1.57\,\mathrm{m}}\)</span></li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</h2>
+<ol>
+<li><span class="math inline">\(\omega = 2\pi \times 60 =
+\mathbf{120\pi\,\mathrm{rad/s}} \approx 120 \times 3.14 = \mathbf{376.8
+\approx 377\,\mathrm{rad/s}}\)</span></li>
+<li><span class="math inline">\(\theta = \omega t = 100\pi \times
+\frac{1}{300} =
+\mathbf{\frac{\pi}{3}\,\mathrm{rad}}\)</span>。度数に直すと <span
+class="math inline">\(\frac{180^\circ}{3} =
+\mathbf{60^\circ}\)</span>。</li>
+<li><span class="math inline">\(r = \sqrt{3.0^2 + (\sqrt{3})^2} =
+\sqrt{9 + 3} = \sqrt{12} =
+\mathbf{2\sqrt{3}\,\mathrm{mV}}\)</span>（<span
+class="math inline">\(\approx 3.46\,\mathrm{mV}\)</span>）。 <span
+class="math inline">\(\tan\theta = \frac{\sqrt{3}}{3} =
+\frac{1}{\sqrt{3}}\)</span>（第1象限）なので、電気軸は *<span
+class="math inline">\(\mathbf{30^\circ}\)</span>*（正常電気軸の範囲です）。</li>
+<li><span class="math inline">\(x = 10\cos 150^\circ = 10 \times
+\left(-\frac{\sqrt{3}}{2}\right) =
+\mathbf{-5\sqrt{3}\,\mathrm{V}}\)</span>（<span
+class="math inline">\(\approx -8.65\,\mathrm{V}\)</span>） <span
+class="math inline">\(y = 10\sin 150^\circ = 10 \times \frac{1}{2} =
+\mathbf{5.0\,\mathrm{V}}\)</span></li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<p>Power Apps
+の第8単元確認テストを受ける前に、以下をすべて確認してください。</p>
+<ul class="task-list">
+<li><label><input type="checkbox" />極座標 <span
+class="math inline">\((r, \theta)\)</span> から <span
+class="math inline">\(x = r\cos\theta\)</span>, <span
+class="math inline">\(y = r\sin\theta\)</span>
+を迷わず計算できる。</label></li>
+<li><label><input
+type="checkbox" />第2・第3・第4象限にある点を、図を描いて正しい偏角
+<span class="math inline">\(\theta\)</span>
+の極座標に直せる。</label></li>
+<li><label><input type="checkbox" /><span
+class="math inline">\(180^\circ = \pi\,\mathrm{rad}\)</span>
+を使って、よく出る角度を度数法と弧度法で変換できる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(\omega =
+2\pi f\)</span> を使って周波数 <span class="math inline">\(f\)</span>
+から角速度 <span class="math inline">\(\omega\)</span> と位相角 <span
+class="math inline">\(\theta = \omega t\)</span>
+を求められる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="07_trigonometry_and_vectors.html">&#9664; 前へ（第7単元：三角比と力の分解）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="09_complex_numbers.html">次へ（第9単元：複素数と交流インピーダンス） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

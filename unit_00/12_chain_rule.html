@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第12単元：合成関数の微分（連鎖律）</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第12単元：合成関数の微分（連鎖律）</h1>
+<p class="subtitle">物理基礎パターンドリル導入・発展：物理数学</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="11_integral_basics.html">&#9664; 前へ（第11単元：積分基礎）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><span class="nav-disabled">最終単元 &#9654;</span></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#合成関数とは何か外側と内側の見分け方"
+id="toc-合成関数とは何か外側と内側の見分け方">1.
+合成関数とは何か（外側と内側の見分け方）</a></li>
+<li><a href="#合成関数の微分公式連鎖律チェーンルール"
+id="toc-合成関数の微分公式連鎖律チェーンルール">2.
+合成関数の微分公式（連鎖律：チェーンルール）</a></li>
+<li><a href="#物理臨床工学で頻出の-4-パターン一覧"
+id="toc-物理臨床工学で頻出の-4-パターン一覧">3. 物理・臨床工学で頻出の 4
+パターン一覧</a></li>
+<li><a href="#臨床工学の実践例題cr-回路の放電"
+id="toc-臨床工学の実践例題cr-回路の放電">4. 臨床工学の実践例題（CR
+回路の放電）</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用物理臨床工学接続問題"
+id="toc-b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用物理臨床工学接続問題の解答"
+id="toc-b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />2つの関数が入れ子になった「合成関数」の構造（外側と内側）を見分けられる。</label></li>
+<li><label><input type="checkbox" />合成関数の微分公式（連鎖律）<span
+class="math inline">\(\frac{dy}{dx} = \frac{dy}{du} \cdot
+\frac{du}{dx}\)</span> を使って計算できる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\((ax +
+b)^n\)</span>、<span class="math inline">\(\sin(\omega t +
+\phi)\)</span>、<span class="math inline">\(e^{-t/\tau}\)</span>、<span
+class="math inline">\(\sqrt{ax + b}\)</span>
+の微分をミスなく行える。</label></li>
+<li><label><input type="checkbox" />CR
+回路の充放電電流や交流電圧の変化率など、専門科目の数式に適用できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>第10単元では <span class="math inline">\(\sin x\)</span> や <span
+class="math inline">\(e^x\)</span>
+などシンプルな形の微分を学びましたが、臨床工学の現場で実際に登場する式は、中身のカッコが
+<span class="math inline">\(1\)</span> 文字ではなく
+<strong>入れ子（合成関数）</strong> になっています。</p>
+<ul>
+<li><strong>交流回路</strong>: 電圧 <span class="math inline">\(v(t) =
+V_m \sin(\omega t + \phi)\)</span>（<span
+class="math inline">\(\sin\)</span> の中身が <span
+class="math inline">\(\omega t + \phi\)</span>）</li>
+<li><strong>CR
+回路の充放電（生体計測装置のフィルタ・除細動器）</strong>: 電圧 <span
+class="math inline">\(v(t) = V_0 e^{-t/\tau}\)</span>（<span
+class="math inline">\(e\)</span> の肩が <span
+class="math inline">\(-t/\tau\)</span>）</li>
+<li><strong>薬物動態・人工透析の濃度変化</strong>: 血中濃度 <span
+class="math inline">\(C(t) = C_0 e^{-kt}\)</span></li>
+</ul>
+<p>これらはすべて「外側の関数」の中に「内側の関数」が組み合わさった
+<strong>合成関数</strong>
+です。この単元の計算が身につくと、交流や過渡現象の式を自分の手で展開し、意味を深く理解できるようになります。</p>
+<h1 id="解説">解説</h1>
+<h2 id="合成関数とは何か外側と内側の見分け方">1.
+合成関数とは何か（外側と内側の見分け方）</h2>
+<p>たとえば <span class="math inline">\(y = (2x + 3)^4\)</span>
+という式は、2段階のステップで計算されています。</p>
+<ol>
+<li>まず内側の計算：<span class="math inline">\(u = 2x + 3\)</span></li>
+<li>次に外側の計算：<span class="math inline">\(y = u^4\)</span></li>
+</ol>
+<p>このように、関数の中に別の関数が入り込んでいるものを
+<strong>合成関数</strong> といいます。</p>
+<pre><code>入力 x  ──► [ 内側の箱 u = g(x) ] ──► [ 外側の箱 y = f(u) ] ──► 出力 y
+             例：u = 2x + 3           例：y = u^4
+</code></pre>
+<h2 id="合成関数の微分公式連鎖律チェーンルール">2.
+合成関数の微分公式（連鎖律：チェーンルール）</h2>
+<p>合成関数 <span class="math inline">\(y = f(g(x))\)</span> を <span
+class="math inline">\(x\)</span> で微分するときは、*外側の微分* と
+<strong>内側の微分</strong> を掛け合わせます。これを
+<strong>連鎖律（チェーンルール）</strong> と呼びます。</p>
+<p><span class="math display">\[
+\frac{dy}{dx} = \frac{dy}{du} \cdot \frac{du}{dx}
+\]</span></p>
+<ul>
+<li><strong>合言葉</strong>: 「*外側を微分（中身はそのまま） ×
+中身を微分*」</li>
+</ul>
+<h3
+id="最重要ポイントよくある間違い">最重要ポイント（よくある間違い）</h3>
+<p>たとえば <span class="math inline">\((2x + 3)^4\)</span>
+を微分するとき、<span class="math inline">\(4(2x + 3)^3\)</span>
+で終わってしまうミスが非常に多く見られます。*最後に必ず「中身 <span
+class="math inline">\(2x + 3\)</span> の微分（<span
+class="math inline">\(2\)</span>）」を掛ける*
+ことを忘れないでください！</p>
+<h3 id="例題1カッコのべき乗の微分">例題1（カッコのべき乗の微分）</h3>
+<p>次の関数を <span class="math inline">\(x\)</span> で微分せよ。 (1)
+<span class="math inline">\(y = (3x + 2)^4\)</span>　　(2) <span
+class="math inline">\(y = (x^2 + 1)^5\)</span></p>
+<p><strong>考え方と解答</strong>:</p>
+<ul>
+<li>(1) 内側を <span class="math inline">\(u = 3x +
+2\)</span>（微分すると <span class="math inline">\(3\)</span>）、外側を
+<span class="math inline">\(u^4\)</span>（微分すると <span
+class="math inline">\(4u^3\)</span>）とみます。 <span
+class="math display">\[
+y&#39; = 4(3x + 2)^3 \cdot (3x + 2)&#39; = 4(3x + 2)^3 \cdot 3 =
+\mathbf{12(3x + 2)^3}
+\]</span></li>
+<li>(2) 内側を <span class="math inline">\(u = x^2 +
+1\)</span>（微分すると <span class="math inline">\(2x\)</span>）、外側を
+<span class="math inline">\(u^5\)</span>（微分すると <span
+class="math inline">\(5u^4\)</span>）とみます。 <span
+class="math display">\[
+y&#39; = 5(x^2 + 1)^4 \cdot (x^2 + 1)&#39; = 5(x^2 + 1)^4 \cdot 2x =
+\mathbf{10x(x^2 + 1)^4}
+\]</span></li>
+</ul>
+<h2 id="物理臨床工学で頻出の-4-パターン一覧">3. 物理・臨床工学で頻出の 4
+パターン一覧</h2>
+<p>次の 4 パターンを「外側 ×
+内側」の意識で整理しておくと、あらゆる場面で即座に計算できます。</p>
+<table>
+<thead>
+<tr>
+<th>パターン</th>
+<th>元の式 <span class="math inline">\(y\)</span></th>
+<th>微分 <span class="math inline">\(y&#39;\)</span>（「外側微分 ×
+中身微分」）</th>
+<th>主な登場場面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① べき乗</td>
+<td><span class="math inline">\((ax + b)^n\)</span></td>
+<td><span class="math inline">\(n(ax + b)^{n-1} \cdot a = an(ax +
+b)^{n-1}\)</span></td>
+<td>位置・面積・エネルギー変化</td>
+</tr>
+<tr>
+<td>② 三角関数</td>
+<td><span class="math inline">\(\sin(\omega t + \phi)\)</span></td>
+<td><span class="math inline">\(\cos(\omega t + \phi) \cdot \omega =
+\omega\cos(\omega t + \phi)\)</span></td>
+<td>交流波形・単振動</td>
+</tr>
+<tr>
+<td>③ 指数関数</td>
+<td><span class="math inline">\(e^{kt}\)</span>（や <span
+class="math inline">\(e^{-t/\tau}\)</span>）</td>
+<td><span class="math inline">\(e^{kt} \cdot k = k e^{kt}\)</span>（や
+<span class="math inline">\(-\frac{1}{\tau} e^{-t/\tau}\)</span>）</td>
+<td>CR回路充放電・薬物動態・減衰</td>
+</tr>
+<tr>
+<td>④ 平方根・逆数</td>
+<td><span class="math inline">\(\sqrt{ax + b} = (ax +
+b)^{1/2}\)</span></td>
+<td><span class="math inline">\(\frac{1}{2}(ax + b)^{-1/2} \cdot a =
+\frac{a}{2\sqrt{ax + b}}\)</span></td>
+<td>物理量・インピーダンスの変化率</td>
+</tr>
+</tbody>
+</table>
+<p>※ ④のように、<span class="math inline">\(\sqrt{u}\)</span> は *<span
+class="math inline">\(u^{1/2}\)</span>*、<span
+class="math inline">\(\frac{1}{u}\)</span> は <strong><span
+class="math inline">\(u^{-1}\)</span></strong>
+という指数の形に直してから <span class="math inline">\((u^n)&#39; =
+nu^{n-1}\)</span>
+を使うと、新しい公式を覚えずにそのまま微分できます。</p>
+<ul>
+<li><span class="math inline">\(\left(\frac{1}{ax+b}\right)&#39; =
+\left((ax+b)^{-1}\right)&#39; = -1(ax+b)^{-2} \cdot a =
+-\frac{a}{(ax+b)^2}\)</span></li>
+</ul>
+<h2 id="臨床工学の実践例題cr-回路の放電">4. 臨床工学の実践例題（CR
+回路の放電）</h2>
+<h3
+id="例題2コンデンサの放電電圧の変化率">例題2（コンデンサの放電電圧の変化率）</h3>
+<p>抵抗とコンデンサの回路（CR 回路）において、コンデンサの放電電圧が
+<span class="math inline">\(v(t) = 10
+e^{-t/2.0}\,[\mathrm{V}]\)</span>（時定数 <span
+class="math inline">\(\tau = 2.0\,\mathrm{s}\)</span>）で表されている。
+(1) 電圧の時間変化率 <span class="math inline">\(\frac{dv}{dt}\)</span>
+の式を求めよ。 (2) 放電開始直後（<span class="math inline">\(t =
+0\,\mathrm{s}\)</span>）における変化率は何 <span
+class="math inline">\(\mathrm{V/s}\)</span> か。</p>
+<p><strong>考え方と解答</strong>:</p>
+<ul>
+<li>(1) 内側は <span class="math inline">\(u = -\frac{t}{2.0} =
+-0.50\,t\)</span> なので、中身の微分は <span
+class="math inline">\(-0.50\)</span>（<span class="math inline">\(=
+-\frac{1}{2.0}\)</span>）です。 <span class="math display">\[
+\frac{dv}{dt} = 10 e^{-t/2.0} \cdot \left(-\frac{1}{2.0}\right) =
+\mathbf{-5.0 e^{-t/2.0}\,[\mathrm{V/s}]}
+\]</span></li>
+<li>(2) <span class="math inline">\(t = 0\)</span> を代入すると <span
+class="math inline">\(e^0 = 1\)</span> なので、<span
+class="math inline">\(\frac{dv}{dt}\Big|_{t=0} = -5.0 \times 1 =
+\mathbf{-5.0\,\mathrm{V/s}}\)</span>。（最初は 1 秒あたり <span
+class="math inline">\(5.0\,\mathrm{V}\)</span>
+のペースで電圧が下がり始めることがわかります）</li>
+</ul>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>次の関数を <span class="math inline">\(x\)</span> で微分せよ。 (1)
+<span class="math inline">\(y = (2x + 1)^3\)</span> (2) <span
+class="math inline">\(y = (4x - 5)^2\)</span> (3) <span
+class="math inline">\(y = (x^2 + 3)^4\)</span></li>
+<li>次の三角関数を <span class="math inline">\(t\)</span> で微分せよ。
+(1) <span class="math inline">\(y = \sin(5t)\)</span> (2) <span
+class="math inline">\(y = \cos(3t)\)</span> (3) <span
+class="math inline">\(y = \sin\left(2t +
+\frac{\pi}{4}\right)\)</span></li>
+<li>次の指数関数を <span class="math inline">\(t\)</span> で微分せよ。
+(1) <span class="math inline">\(y = e^{4t}\)</span> (2) <span
+class="math inline">\(y = e^{-0.5t}\)</span> (3) <span
+class="math inline">\(y = 10 e^{-t/2}\)</span></li>
+<li>指数の形（<span class="math inline">\(u^{1/2}\)</span> や <span
+class="math inline">\(u^{-1}\)</span>）に直して、次の関数を <span
+class="math inline">\(x\)</span> で微分せよ。 (1) <span
+class="math inline">\(y = \sqrt{2x + 3}\)</span> (2) <span
+class="math inline">\(y = \frac{1}{3x + 1}\)</span></li>
+<li>曲線 <span class="math inline">\(y = (2x - 1)^3\)</span>
+について、<span class="math inline">\(x = 1\)</span>
+における接線の傾きを求めよ。</li>
+<li>単振動をする物体の位置が <span class="math inline">\(x(t) =
+4\sin(3t)\,[\mathrm{m}]\)</span> で表されるとき、時刻 <span
+class="math inline">\(t\)</span> における速度 <span
+class="math inline">\(v(t) = \frac{dx}{dt}\)</span> と加速度 <span
+class="math inline">\(a(t) = \frac{dv}{dt}\)</span> を求めよ。</li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</h2>
+<ol>
+<li>交流電源の電圧が <span class="math inline">\(v(t) =
+100\sin\left(100\pi t + \frac{\pi}{6}\right)\,[\mathrm{V}]\)</span>
+で表されている。電圧の時間変化率 <span
+class="math inline">\(\frac{dv}{dt}\)</span> を求めよ。</li>
+<li>CR 回路の放電電圧が <span class="math inline">\(v(t) = V_0
+e^{-t/\tau}\)</span>（<span class="math inline">\(V_0, \tau\)</span>
+は正の定数）で表されるとき、<span
+class="math inline">\(\frac{dv}{dt}\)</span> を求めよ。また、<span
+class="math inline">\(t = 0\)</span> における変化率を <span
+class="math inline">\(V_0, \tau\)</span> を用いて表せ。</li>
+<li>静電容量 <span class="math inline">\(C = 100\,\mu\mathrm{F}\)</span>
+のコンデンサを充電するとき、電圧が <span class="math inline">\(v(t) =
+12(1 - e^{-t/0.50})\,[\mathrm{V}]\)</span> と変化した。 (1) <span
+class="math inline">\(\frac{dv}{dt}\)</span>
+の式を求めよ（ヒント：展開して <span class="math inline">\(v(t) = 12 -
+12 e^{-2.0t}\)</span> として微分する）。 (2) 充電開始直後（<span
+class="math inline">\(t =
+0\,\mathrm{s}\)</span>）にコンデンサへ流れる電流 <span
+class="math inline">\(i(0) = C\frac{dv}{dt}\Big|_{t=0}\)</span> は何
+<span class="math inline">\(\mathrm{mA}\)</span> か。</li>
+<li>静脈内投与された薬剤の血中濃度が <span class="math inline">\(C(t) =
+20 e^{-0.20 t}\,[\mathrm{mg/L}]\)</span>（<span
+class="math inline">\(t\)</span> は経過時間 <span
+class="math inline">\([\mathrm{h}]\)</span>）で表されている。時刻 <span
+class="math inline">\(t\)</span> における濃度の変化率 <span
+class="math inline">\(\frac{dC}{dt}\)</span> を求め、<span
+class="math inline">\(t = 0\,\mathrm{h}\)</span> の時点で 1 時間あたり何
+<span class="math inline">\(\mathrm{mg/L}\)</span>
+の速さで減少しているか答えよ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(1) <span class="math inline">\(y&#39; = 3(2x + 1)^2 \cdot 2 =
+\mathbf{6(2x + 1)^2}\)</span> (2) <span class="math inline">\(y&#39; =
+2(4x - 5) \cdot 4 = \mathbf{8(4x - 5)}\)</span> (3) <span
+class="math inline">\(y&#39; = 4(x^2 + 3)^3 \cdot 2x = \mathbf{8x(x^2 +
+3)^3}\)</span></li>
+<li>(1) <span class="math inline">\(y&#39; = \cos(5t) \cdot 5 =
+\mathbf{5\cos(5t)}\)</span> (2) <span class="math inline">\(y&#39; =
+-\sin(3t) \cdot 3 = \mathbf{-3\sin(3t)}\)</span> (3) <span
+class="math inline">\(2t + \frac{\pi}{4}\)</span> の微分は <span
+class="math inline">\(2\)</span> なので、<span
+class="math inline">\(y&#39; = \mathbf{2\cos\left(2t +
+\frac{\pi}{4}\right)}\)</span></li>
+<li>(1) <span class="math inline">\(\mathbf{4e^{4t}}\)</span> (2) <span
+class="math inline">\(\mathbf{-0.5e^{-0.5t}}\)</span> (3) <span
+class="math inline">\(10 \cdot \left(-\frac{1}{2}\right)e^{-t/2} =
+\mathbf{-5e^{-t/2}}\)</span></li>
+<li>(1) <span class="math inline">\(y = (2x + 3)^{1/2}\)</span>
+より、<span class="math inline">\(y&#39; = \frac{1}{2}(2x + 3)^{-1/2}
+\cdot 2 = (2x + 3)^{-1/2} = \mathbf{\frac{1}{\sqrt{2x + 3}}}\)</span>
+(2) <span class="math inline">\(y = (3x + 1)^{-1}\)</span> より、<span
+class="math inline">\(y&#39; = -1(3x + 1)^{-2} \cdot 3 =
+\mathbf{-\frac{3}{(3x + 1)^2}}\)</span></li>
+<li>まず微分すると <span class="math inline">\(y&#39; = 3(2x - 1)^2
+\cdot 2 = 6(2x - 1)^2\)</span>。 <span class="math inline">\(x =
+1\)</span> を代入すると <span class="math inline">\(6(2 \times 1 - 1)^2
+= 6 \times 1^2 = \mathbf{6}\)</span>。</li>
+<li>1階微分（速度）：<span class="math inline">\(v(t) = \frac{dx}{dt} =
+4\cos(3t) \cdot 3 = \mathbf{12\cos(3t)\,[\mathrm{m/s}]}\)</span>
+2階微分（加速度）：<span class="math inline">\(a(t) = \frac{dv}{dt} =
+12(-\sin(3t)) \cdot 3 = \mathbf{-36\sin(3t)\,[\mathrm{m/s^2}]}\)</span>
+（※ ここで <span class="math inline">\(a(t) = -9x(t) = -\omega^2
+x(t)\)</span> となり、単振動の基本性質が確認できます！）</li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</h2>
+<ol>
+<li>中身 <span class="math inline">\(100\pi t + \frac{\pi}{6}\)</span>
+を <span class="math inline">\(t\)</span> で微分すると <span
+class="math inline">\(100\pi\)</span> なので、 <span
+class="math display">\[
+  \frac{dv}{dt} = 100 \cdot 100\pi \cos\left(100\pi t +
+\frac{\pi}{6}\right) = \mathbf{10000\pi \cos\left(100\pi t +
+\frac{\pi}{6}\right)\,[\mathrm{V/s}]}
+  \]</span></li>
+<li><span class="math inline">\(\frac{dv}{dt} = V_0 e^{-t/\tau} \cdot
+\left(-\frac{1}{\tau}\right) = \mathbf{-\frac{V_0}{\tau}
+e^{-t/\tau}}\)</span>。 <span class="math inline">\(t = 0\)</span>
+のとき <span class="math inline">\(e^0 = 1\)</span> より、変化率は
+*<span class="math inline">\(\mathbf{-\frac{V_0}{\tau}}\)</span>*。</li>
+<li>(1) <span class="math inline">\(v(t) = 12 - 12 e^{-t/0.50} = 12 - 12
+e^{-2.0 t}\)</span> と展開して微分すると、 <span class="math display">\[
+  \frac{dv}{dt} = 0 - 12(-2.0) e^{-2.0 t} = \mathbf{24 e^{-2.0
+t}\,[\mathrm{V/s}]}
+  \]</span> (2) <span class="math inline">\(t = 0\)</span> で <span
+class="math inline">\(\frac{dv}{dt}\Big|_{t=0} = 24 \times 1 =
+24\,\mathrm{V/s}\)</span>。 <span class="math inline">\(C =
+100\,\mu\mathrm{F} = 1.0 \times 10^{-4}\,\mathrm{F}\)</span> より、
+<span class="math display">\[
+  i(0) = (1.0 \times 10^{-4}) \times 24 = 2.4 \times 10^{-3}\,\mathrm{A}
+= \mathbf{2.4\,\mathrm{mA}}
+  \]</span></li>
+<li><span class="math inline">\(\frac{dC}{dt} = 20(-0.20)e^{-0.20 t} =
+\mathbf{-4.0 e^{-0.20 t}\,[\mathrm{mg/(L\cdot h)}]}\)</span>。 <span
+class="math inline">\(t = 0\)</span> のとき <span
+class="math inline">\(\frac{dC}{dt}\Big|_{t=0} =
+-4.0\,\mathrm{mg/(L\cdot h)}\)</span> なので、1時間あたり <strong><span
+class="math inline">\(\mathbf{4.0\,\mathrm{mg/L}}\)</span></strong>
+の速さで減少しています。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<p>Power Apps
+の第12単元確認テストを受ける前に、以下をすべて確認してください。</p>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />合成関数の微分が「外側を微分（中身そのまま） ×
+中身を微分」であることを説明できる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\((ax +
+b)^n\)</span> や <span class="math inline">\((x^2 + 1)^n\)</span>
+を微分するとき、中身の微分を掛け忘れずに計算できる。</label></li>
+<li><label><input type="checkbox" /><span
+class="math inline">\(\sin(\omega t + \phi)\)</span> や <span
+class="math inline">\(e^{-t/\tau}\)</span>
+のような交流・過渡現象の式を正しく微分できる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(\sqrt{ax
++ b}\)</span> や <span class="math inline">\(\frac{1}{ax + b}\)</span>
+を指数の形に直して微分できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="11_integral_basics.html">&#9664; 前へ（第11単元：積分基礎）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><span class="nav-disabled">最終単元 &#9654;</span></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

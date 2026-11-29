@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第9単元：複素数と交流インピーダンスの基礎</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第9単元：複素数と交流インピーダンスの基礎</h1>
+<p class="subtitle">物理基礎パターンドリル導入・発展：物理数学</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="08_polar_coordinates.html">&#9664; 前へ（第8単元：極座標と弧度法）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="10_differential_basics.html">次へ（第10単元：微分基礎） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#虚数単位-j-とその計算ルール"
+id="toc-虚数単位-j-とその計算ルール">1. 虚数単位 <span
+class="math inline">\(j\)</span> とその計算ルール</a></li>
+<li><a href="#複素数-z-a-jb-と四則演算"
+id="toc-複素数-z-a-jb-と四則演算">2. 複素数 <span
+class="math inline">\(z = a + jb\)</span> と四則演算</a></li>
+<li><a href="#複素平面と絶対値極形式第8単元の極座標との合体"
+id="toc-複素平面と絶対値極形式第8単元の極座標との合体">3.
+複素平面と絶対値・極形式（第8単元の極座標との合体）</a></li>
+<li><a href="#交流回路のインピーダンス-z-r-jx"
+id="toc-交流回路のインピーダンス-z-r-jx">4. 交流回路のインピーダンス
+<span class="math inline">\(Z = R + jX\)</span></a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用物理臨床工学接続問題"
+id="toc-b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用物理臨床工学接続問題の解答"
+id="toc-b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />虚数単位 <span
+class="math inline">\(j\)</span>（<span class="math inline">\(j^2 =
+-1\)</span>）の性質と、<span class="math inline">\(j^3, j^4,
+\frac{1}{j}\)</span> の計算ができる。</label></li>
+<li><label><input type="checkbox" />複素数 <span class="math inline">\(a
++ jb\)</span>
+の足し算・引き算・かけ算、および共役複素数を使ったわり算ができる。</label></li>
+<li><label><input type="checkbox" />複素数 <span class="math inline">\(a
++ jb\)</span> を複素平面上に図示し、絶対値 <span
+class="math inline">\(|z| = \sqrt{a^2 + b^2}\)</span> と偏角 <span
+class="math inline">\(\theta\)</span>（極形式）を求められ
+る。</label></li>
+<li><label><input type="checkbox" />交流回路のインピーダンス <span
+class="math inline">\(Z = R + jX\)</span> の意味と、その大きさ <span
+class="math inline">\(|Z|\)</span> を計算できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>臨床工学技士の国家試験や「医用電気工学」「生体物性学」で避けて通れないのが
+<strong>交流回路の複素数計算（記号法）</strong> です。
+交流回路には、電気をそのまま熱に変える「抵抗 <span
+class="math inline">\(R\)</span>」だけでなく、電気をためたり戻したりして電流と電圧のタイミング（位相）を
+<span class="math inline">\(90^\circ\)</span> ずらす「コイル（<span
+class="math inline">\(X_L\)</span>）」「コンデンサ（<span
+class="math inline">\(X_C\)</span>）」が登場します。この「<span
+class="math inline">\(90^\circ\)</span>
+ずれた成分」を縦軸（虚軸）として扱うのが複素数 <span
+class="math inline">\(Z = R + jX\)</span> です。
+また、体組成計（筋肉量や体脂肪率の測定）で使われる「生体インピーダンス法」も、細胞内外液の抵抗と細胞膜の静電容量を複素数で解析しています。なお、高校数学では虚数単位を
+<span class="math inline">\(i\)</span>
+と書きますが、*電気・臨床工学では電流の記号 <span
+class="math inline">\(i\)</span> と区別するため、必ず小文字の <span
+class="math inline">\(j\)</span> を使います*。</p>
+<h1 id="解説">解説</h1>
+<h2 id="虚数単位-j-とその計算ルール">1. 虚数単位 <span
+class="math inline">\(j\)</span> とその計算ルール</h2>
+<p>2 乗して <span class="math inline">\(-1\)</span>
+になる新しい数（想像上の数）を <strong>虚数単位 <span
+class="math inline">\(j\)</span></strong> と定義します。 <span
+class="math display">\[
+j^2 = -1
+\]</span> このルールだけから、<span class="math inline">\(j\)</span>
+の累乗と逆数がすべて決まります（4乗ごとにループします）。</p>
+<ul>
+<li><span class="math inline">\(j^1 = j\)</span></li>
+<li><span class="math inline">\(j^2 = -1\)</span></li>
+<li><span class="math inline">\(j^3 = j^2 \cdot j = -j\)</span></li>
+<li><span class="math inline">\(j^4 = (j^2)^2 = (-1)^2 = 1\)</span></li>
+<li>*超重要（逆数）*：<span class="math inline">\(\frac{1}{j} =
+\frac{j}{j^2} = \frac{j}{-1} =
+\mathbf{-j}\)</span>（コンデンサのインピーダンス <span
+class="math inline">\(\frac{1}{j\omega C} = -j\frac{1}{\omega
+C}\)</span> で毎回使います！）</li>
+</ul>
+<h2 id="複素数-z-a-jb-と四則演算">2. 複素数 <span
+class="math inline">\(z = a + jb\)</span> と四則演算</h2>
+<p>実数 <span class="math inline">\(a, b\)</span> を用いて <span
+class="math inline">\(z = a + jb\)</span> の形で表される数を
+<strong>複素数</strong> といいます。</p>
+<ul>
+<li><span class="math inline">\(a\)</span> を *実部*（じつぶ）、<span
+class="math inline">\(b\)</span> を *虚部*（きょぶ）と呼びます（虚部は
+<span class="math inline">\(j\)</span> を除いた実数 <span
+class="math inline">\(b\)</span> を指します）。</li>
+</ul>
+<h3 id="足し算引き算実部どうし虚部どうしをまとめる">(1)
+足し算・引き算：「実部どうし、虚部どうし」をまとめる</h3>
+<ul>
+<li>例：<span class="math inline">\((3 + j2) + (1 - j5) = (3 + 1) + j(2
+- 5) = 4 - j3\)</span></li>
+</ul>
+<h3 id="かけ算分配法則で展開しj2-が出たら--1-に書き換える">(2)
+かけ算：分配法則で展開し、<span class="math inline">\(j^2\)</span>
+が出たら <span class="math inline">\(-1\)</span> に書き換える</h3>
+<ul>
+<li>例：<span class="math inline">\((2 + j3)(1 + j4) = 2 + j8 + j3 + j^2
+\cdot 12 = 2 + j11 - 12 = -10 + j11\)</span></li>
+</ul>
+<h3 id="共役複素数とわり算分母の実数化">(3)
+共役複素数とわり算（分母の実数化）</h3>
+<p><span class="math inline">\(z = a + jb\)</span> に対して、<span
+class="math inline">\(j\)</span> の前の符号だけを反転させた
+<strong><span class="math inline">\(\bar{z} = a - jb\)</span></strong>
+を <strong>共役（きょうやく）複素数</strong> といいます。
+これらを掛けると、虚数単位 <span class="math inline">\(j\)</span>
+が消えてきれいな実数になります。 <span class="math display">\[
+(a + jb)(a - jb) = a^2 - (jb)^2 = a^2 - j^2 b^2 = \mathbf{a^2 + b^2}
+\]</span>
+複素数のわり算では、*分母と分子の両方に「分母の共役複素数」を掛けて分母を実数にします*。</p>
+<h3 id="例題1複素数のわり算">例題1（複素数のわり算）</h3>
+<p><span class="math inline">\(\frac{10}{3 + j4}\)</span> を <span
+class="math inline">\(a + jb\)</span> の形に直せ。</p>
+<p><strong>考え方と解答</strong>: 分母 <span class="math inline">\(3 +
+j4\)</span> の共役複素数 <span class="math inline">\(3 - j4\)</span>
+を分母・分子に掛けます。 <span class="math display">\[
+\frac{10}{3 + j4} = \frac{10(3 - j4)}{(3 + j4)(3 - j4)} = \frac{30 -
+j40}{3^2 + 4^2} = \frac{30 - j40}{25} = \frac{30}{25} - j\frac{40}{25} =
+\mathbf{1.2 - j1.6}
+\]</span></p>
+<h2 id="複素平面と絶対値極形式第8単元の極座標との合体">3.
+複素平面と絶対値・極形式（第8単元の極座標との合体）</h2>
+<p>複素数 <span class="math inline">\(z = a + jb\)</span> は、横軸を
+*実軸*、縦軸を <strong>虚軸</strong> とする <strong>複素平面</strong>
+上の点 <span class="math inline">\((a, b)\)</span>
+や矢印（ベクトル）として表せます。</p>
+<pre><code> 虚軸 (j)
+   ▲       z = a + jb
+   │      /|
+   │ |z| / |
+   │    /  | b = |z| sinθ
+   │   / θ_|
+───O──┴────┴────► 実軸
+       a = |z| cosθ
+</code></pre>
+<ul>
+<li>*複素数の絶対値（大きさ）*：<span class="math inline">\(|z| =
+\sqrt{a^2 + b^2}\)</span></li>
+<li>*極形式*：偏角を <span class="math inline">\(\theta\)</span>、大きさ
+<span class="math inline">\(r = |z|\)</span> とすると、<span
+class="math inline">\(z = r(\cos\theta +
+j\sin\theta)\)</span>（電気工学では <span
+class="math inline">\(r\angle\theta\)</span>
+と略記することもあります）。</li>
+</ul>
+<h2 id="交流回路のインピーダンス-z-r-jx">4. 交流回路のインピーダンス
+<span class="math inline">\(Z = R + jX\)</span></h2>
+<p>直流回路の「抵抗 <span
+class="math inline">\(R\)</span>」にあたる交流回路の流れにくさを
+<strong>インピーダンス <span class="math inline">\(Z\)</span></strong>
+といい、次の複素数で表します。 <span class="math display">\[
+Z = R + jX = R + j(X_L - X_C)
+\]</span></p>
+<ul>
+<li>実部 <span class="math inline">\(R\)</span>：抵抗（<span
+class="math inline">\(\Omega\)</span>）</li>
+<li>虚部 <span
+class="math inline">\(X\)</span>：リアクタンス（コイルの誘導性リアクタンス
+<span class="math inline">\(X_L = \omega L\)</span> は <span
+class="math inline">\(+\)</span>、コンデンサの容量性リアクタンス <span
+class="math inline">\(X_C = \frac{1}{\omega C}\)</span> は <span
+class="math inline">\(-\)</span>）</li>
+<li>インピーダンスの大きさ（第5単元で登場した式そのものです！）：<span
+class="math inline">\(|Z| = \sqrt{R^2 + X^2}\)</span></li>
+</ul>
+<h3
+id="例題2直列回路のインピーダンス">例題2（直列回路のインピーダンス）</h3>
+<p>抵抗 <span class="math inline">\(R = 8.0\,\Omega\)</span>
+とコイル（リアクタンス <span class="math inline">\(X_L =
+6.0\,\Omega\)</span>）が直列につながっている。インピーダンス <span
+class="math inline">\(Z\)</span> を <span class="math inline">\(R +
+jX\)</span> で表し、その大きさ <span class="math inline">\(|Z|\)</span>
+を求めよ。</p>
+<p><strong>考え方と解答</strong>: <span class="math inline">\(Z =
+\mathbf{8.0 + j6.0\,\Omega}\)</span>、大きさ <span
+class="math inline">\(|Z| = \sqrt{8.0^2 + 6.0^2} = \sqrt{64 + 36} =
+\sqrt{100} = \mathbf{10\,\Omega}\)</span>。</p>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>次の計算をせよ。 (1) <span class="math inline">\(j^2\)</span> (2)
+<span class="math inline">\(j^3\)</span> (3) <span
+class="math inline">\(j^4\)</span> (4) <span
+class="math inline">\(\frac{1}{j}\)</span></li>
+<li>次の足し算・引き算を <span class="math inline">\(a + jb\)</span>
+の形で表せ。 (1) <span class="math inline">\((3 + j4) + (2 -
+j5)\)</span> (2) <span class="math inline">\((6 + j2) - (1 +
+j7)\)</span></li>
+<li>次のかけ算を <span class="math inline">\(a + jb\)</span>
+の形（または実数）で表せ。 (1) <span class="math inline">\((2 + j3)(1 +
+j2)\)</span> (2) <span class="math inline">\((4 - j3)(4 +
+j3)\)</span></li>
+<li>次の複素数 <span class="math inline">\(z\)</span>
+について、共役複素数 <span class="math inline">\(\bar{z}\)</span>
+と絶対値 <span class="math inline">\(|z|\)</span> を求めよ。 (1) <span
+class="math inline">\(z = 3 - j4\)</span> (2) <span
+class="math inline">\(z = -1 + j\)</span></li>
+<li>次のわり算を <span class="math inline">\(a + jb\)</span>
+の形で表せ。 (1) <span class="math inline">\(\frac{10}{3 + j4}\)</span>
+(2) <span class="math inline">\(\frac{2 + j}{1 - j}\)</span></li>
+<li>複素数 <span class="math inline">\(z = 1 + j\sqrt{3}\)</span>
+を極形式 <span class="math inline">\(r(\cos\theta +
+j\sin\theta)\)</span>（<span class="math inline">\(0^\circ \le \theta
+&lt; 360^\circ\)</span>）で表せ。</li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題">〔B〕応用・物理・臨床工学接続問題</h2>
+<ol>
+<li>極形式で表された複素数 <span class="math inline">\(z = 4(\cos
+30^\circ + j\sin 30^\circ)\)</span> を <span class="math inline">\(a +
+jb\)</span> の形に直せ。</li>
+<li>交流回路で、抵抗 <span class="math inline">\(R = 30\,\Omega\)</span>
+とコイル（誘導性リアクタンス <span class="math inline">\(X_L =
+40\,\Omega\)</span>）が直列につながっている。複素インピーダンス <span
+class="math inline">\(Z\)</span> を <span class="math inline">\(R +
+jX\)</span> の形で表し、インピーダンスの大きさ <span
+class="math inline">\(|Z|\)</span> を求めよ。</li>
+<li>抵抗 <span class="math inline">\(R =
+6.0\,\Omega\)</span>、コイル（<span class="math inline">\(X_L =
+10\,\Omega\)</span>）、コンデンサ（<span class="math inline">\(X_C =
+2.0\,\Omega\)</span>）を直列につないだ RLC 直列回路のインピーダンス
+<span class="math inline">\(Z = R + j(X_L - X_C)\)</span> と、その大きさ
+<span class="math inline">\(|Z|\)</span> を求めよ。</li>
+<li>実効値 <span class="math inline">\(V =
+100\,\mathrm{V}\)</span>（<span class="math inline">\(100 +
+j0\,\mathrm{V}\)</span>）の交流電源に、インピーダンス <span
+class="math inline">\(Z = 3.0 + j4.0\,\Omega\)</span> の負荷をつないだ。
+(1) 流れる複素電流 <span class="math inline">\(I = \frac{V}{Z}\)</span>
+を <span class="math inline">\(a + jb\)</span> の形で表せ。 (2)
+電流の大きさ <span class="math inline">\(|I|\)</span> は何 <span
+class="math inline">\(\mathrm{A}\)</span> か。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(1) <span class="math inline">\(\mathbf{-1}\)</span>　(2) <span
+class="math inline">\(\mathbf{-j}\)</span>　(3) <span
+class="math inline">\(\mathbf{1}\)</span>　(4) <span
+class="math inline">\(\mathbf{-j}\)</span></li>
+<li>(1) <span class="math inline">\((3 + 2) + j(4 - 5) = \mathbf{5 -
+j}\)</span> (2) <span class="math inline">\((6 - 1) + j(2 - 7) =
+\mathbf{5 - j5}\)</span></li>
+<li>(1) <span class="math inline">\(2 + j4 + j3 + j^2 \cdot 6 = 2 + j7 -
+6 = \mathbf{-4 + j7}\)</span> (2) <span class="math inline">\(4^2 + 3^2
+= 16 + 9 =
+\mathbf{25}\)</span>（共役複素数どうしの積は必ず実数になります）</li>
+<li>(1) <span class="math inline">\(\bar{z} = \mathbf{3 +
+j4}\)</span>、<span class="math inline">\(|z| = \sqrt{3^2 + (-4)^2} =
+\sqrt{9 + 16} = \mathbf{5}\)</span> (2) <span
+class="math inline">\(\bar{z} = \mathbf{-1 - j}\)</span>、<span
+class="math inline">\(|z| = \sqrt{(-1)^2 + 1^2} =
+\mathbf{\sqrt{2}}\)</span></li>
+<li>(1) 例題1と同じ式です：<span class="math inline">\(\frac{10(3 -
+j4)}{3^2 + 4^2} = \frac{30 - j40}{25} = \mathbf{1.2 -
+j1.6}\)</span>（<span class="math inline">\(\frac{6}{5} -
+j\frac{8}{5}\)</span>） (2) 分母・分子に <span class="math inline">\(1 +
+j\)</span> を掛ける： <span class="math display">\[
+  \frac{(2 + j)(1 + j)}{(1 - j)(1 + j)} = \frac{2 + j2 + j + j^2}{1^2 +
+1^2} = \frac{1 + j3}{2} = \mathbf{\frac{1}{2} + j\frac{3}{2}}
+  \]</span></li>
+<li><span class="math inline">\(r = |z| = \sqrt{1^2 + (\sqrt{3})^2} =
+2\)</span>。複素平面上の <span class="math inline">\((1,
+\sqrt{3})\)</span> は第1象限で <span class="math inline">\(\tan\theta =
+\sqrt{3}\)</span> より <span class="math inline">\(\theta =
+60^\circ\)</span>。 よって *<span class="math inline">\(\mathbf{2(\cos
+60^\circ + j\sin 60^\circ)}\)</span>*。</li>
+</ol>
+<h2
+id="b応用物理臨床工学接続問題の解答">〔B〕応用・物理・臨床工学接続問題の解答</h2>
+<ol>
+<li><span class="math inline">\(4\left(\frac{\sqrt{3}}{2} +
+j\frac{1}{2}\right) = \mathbf{2\sqrt{3} + j2}\)</span></li>
+<li><span class="math inline">\(Z = \mathbf{30 +
+j40\,\Omega}\)</span>、<span class="math inline">\(|Z| = \sqrt{30^2 +
+40^2} = \mathbf{50\,\Omega}\)</span>。</li>
+<li><span class="math inline">\(Z = 6.0 + j(10 - 2.0) = \mathbf{6.0 +
+j8.0\,\Omega}\)</span>、<span class="math inline">\(|Z| = \sqrt{6.0^2 +
+8.0^2} = \mathbf{10\,\Omega}\)</span>。</li>
+<li>(1) <span class="math inline">\(I = \frac{100}{3.0 + j4.0} =
+\frac{100(3.0 - j4.0)}{3.0^2 + 4.0^2} = \frac{100(3.0 - j4.0)}{25} =
+4(3.0 - j4.0) = \mathbf{12 - j16\,\mathrm{A}}\)</span> (2) <span
+class="math inline">\(|I| = \sqrt{12^2 + (-16)^2} = \sqrt{144 + 256} =
+\sqrt{400} = \mathbf{20\,\mathrm{A}}\)</span>。（別解：<span
+class="math inline">\(|Z| = \sqrt{3.0^2 + 4.0^2} = 5.0\,\Omega\)</span>
+なので、<span class="math inline">\(|I| = \frac{|V|}{|Z|} =
+\frac{100}{5.0} = 20\,\mathrm{A}\)</span>
+とすぐ求めることもできます）</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<p>Power Apps
+の第9単元確認テストを受ける前に、以下をすべて確認してください。</p>
+<ul class="task-list">
+<li><label><input type="checkbox" /><span class="math inline">\(j^2 =
+-1\)</span> および <span class="math inline">\(\frac{1}{j} = -j\)</span>
+を即答できる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\((a +
+jb)(a - jb) = a^2 + b^2\)</span>
+を使って、複素数のわり算（分母の実数化）ができる。</label></li>
+<li><label><input type="checkbox" />複素数 <span class="math inline">\(z
+= a + jb\)</span> の大きさ <span class="math inline">\(|z| = \sqrt{a^2 +
+b^2}\)</span> を計算できる。</label></li>
+<li><label><input type="checkbox" />交流回路のインピーダンス <span
+class="math inline">\(Z = R + j(X_L - X_C)\)</span> の式を立てて <span
+class="math inline">\(|Z|\)</span> を求められる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="08_polar_coordinates.html">&#9664; 前へ（第8単元：極座標と弧度法）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="10_differential_basics.html">次へ（第10単元：微分基礎） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>
