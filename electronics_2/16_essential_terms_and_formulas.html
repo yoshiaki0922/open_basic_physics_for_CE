@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第16回：電気工学2 必須単語・公式まとめ</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第16回：電気工学2 必須単語・公式まとめ</h1>
+<p class="subtitle">電気工学2
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="15_electromagnetic_waves.html">&#9664; 前へ（第15回：電磁波の性質）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><span class="nav-disabled">最終単元 &#9654;</span></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#電気工学2-必須単語まとめ"
+id="toc-電気工学2-必須単語まとめ">電気工学2 必須単語まとめ</a>
+<ul>
+<li><a href="#フィルタ回路と過渡応答第12回"
+id="toc-フィルタ回路と過渡応答第12回">1.
+フィルタ回路と過渡応答（第1〜2回）</a></li>
+<li><a href="#電荷電界電位と静電界の性質第36回"
+id="toc-電荷電界電位と静電界の性質第36回">2.
+電荷・電界・電位と静電界の性質（第3〜6回）</a></li>
+<li><a href="#キャパシタと静電エネルギー第78回"
+id="toc-キャパシタと静電エネルギー第78回">3.
+キャパシタと静電エネルギー（第7〜8回）</a></li>
+<li><a href="#磁気電流による磁界電磁誘導インダクタ第912回"
+id="toc-磁気電流による磁界電磁誘導インダクタ第912回">4.
+磁気・電流による磁界・電磁誘導・インダクタ（第9〜12回）</a></li>
+<li><a href="#電磁力電力装置電磁波と-emc第1315回"
+id="toc-電磁力電力装置電磁波と-emc第1315回">5.
+電磁力・電力装置・電磁波と EMC（第13〜15回）</a></li>
+</ul></li>
+<li><a href="#電気工学2-必須公式定数まとめ"
+id="toc-電気工学2-必須公式定数まとめ">電気工学2 必須公式・定数まとめ</a>
+<ul>
+<li><a href="#フィルタ過渡応答静電気キャパシタ第18回"
+id="toc-フィルタ過渡応答静電気キャパシタ第18回">1.
+フィルタ・過渡応答・静電気・キャパシタ（第1〜8回）</a></li>
+<li><a href="#磁気電磁気電力装置電磁波第915回"
+id="toc-磁気電磁気電力装置電磁波第915回">2.
+磁気・電磁気・電力装置・電磁波（第9〜15回）</a></li>
+<li><a href="#試験でよく問われる比較ひっかけポイント"
+id="toc-試験でよく問われる比較ひっかけポイント">試験でよく問われる比較・ひっかけポイント</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック定期試験国家試験対策の前に"
+id="toc-単元セルフチェック定期試験国家試験対策の前に">単元セルフチェック（定期試験・国家試験対策の前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />第1〜15回で学んだフィルタ回路・過渡応答・静電気・キャパシタ・磁気・電磁誘導・インダクタ・電磁力・電力装置・電磁波の
+<strong>必須単語と物理量の単位</strong>
+を正確に説明できる。</label></li>
+<li><label><input type="checkbox" />回路条件や電磁気現象（CR と
+LR、充電と放電、電源切離と接続、直列と並列、静電界と磁界）に応じて
+<strong>適切な公式を選択し計算できる</strong> 。</label></li>
+<li><label><input
+type="checkbox" />電気と磁気の対応関係や、静電シールド・磁気シールド・電磁波シールドの違いを整理して区別できる。</label></li>
+<li><label><input type="checkbox" />ME
+機器（心電計フィルタ、除細動器、電気メス、MRI、電磁流量計、UPS、EMC
+対策）の動作原理と安全管理を電磁気の公式で説明できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>電気工学2で学んだ内容の多くは、ME
+機器の動作原理と安全管理の根幹そのものです。生体信号から基線動揺やハム雑音を取り除く
+<strong>フィルタ回路</strong> 、充電・放電エネルギーで心室細動を治療する
+*除細動器*（過渡応答・静電エネルギー・自己誘導）、対極板の面積で電流密度を下げて熱傷を防ぐ
+<strong>電気メス</strong> 、強磁場と電磁誘導・電磁力が関わる <strong>MRI
+と電磁流量計</strong> 、停電時に交流を供給する <strong>UPS</strong>
+、そして誤動作を防ぐ <strong>EMI/EMC 対策</strong>
+はすべて密接につながっています。本単元は定期試験・国家試験前の
+<strong>総仕上げリファレンス</strong> として活用してください。</p>
+<h1 id="電気工学2-必須単語まとめ">電気工学2 必須単語まとめ</h1>
+<h2 id="フィルタ回路と過渡応答第12回">1.
+フィルタ回路と過渡応答（第1〜2回）</h2>
+<table>
+<thead>
+<tr>
+<th>用語</th>
+<th>記号・単位</th>
+<th>意味・ポイント</th>
+<th>該当回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>フーリエ級数・周波数解析</td>
+<td>──</td>
+<td>任意の波を正弦波の重ね合わせで表し、含まれる周波数成分を調べること</td>
+<td><a href="01_filter_circuits.html">第1回</a></td>
+</tr>
+<tr>
+<td>フィルタ回路（HPF・LPF・BPF・BEF）</td>
+<td>──</td>
+<td>低域通過（LPF）・高域通過（HPF）・帯域通過（BPF）・帯域阻止／ノッチ（BEF）</td>
+<td><a href="01_filter_circuits.html">第1回</a></td>
+</tr>
+<tr>
+<td>遮断周波数・遮断角周波数</td>
+<td><span class="math inline">\(f_c\,[\mathrm{Hz}],\
+\omega_c\,[\mathrm{rad/s}]\)</span></td>
+<td>通過域と減衰域の境目（出力が最大値の <span
+class="math inline">\(\frac{1}{\sqrt{2}}\)</span> すなわち <span
+class="math inline">\(-3\,\mathrm{dB}\)</span> となる周波数）</td>
+<td><a href="01_filter_circuits.html">第1回</a></td>
+</tr>
+<tr>
+<td>時定数</td>
+<td><span class="math inline">\(\tau\,[\mathrm{s}]\)</span></td>
+<td>過渡応答やフィルタ特性を決める時間定数（CR：<span
+class="math inline">\(\tau = CR\)</span>、LR：<span
+class="math inline">\(\tau = \frac{L}{R}\)</span>）</td>
+<td><a href="01_filter_circuits.html">第1回</a>, <a
+href="02_transient_response.html">第2回</a></td>
+</tr>
+<tr>
+<td>基線動揺・ハム雑音</td>
+<td>──</td>
+<td>呼吸・体動の低周波ノイズ（HPFで除去）／商用電源 <span
+class="math inline">\(50/60\,\mathrm{Hz}\)</span>
+のノイズ（BEFで除去）</td>
+<td><a href="01_filter_circuits.html">第1回</a></td>
+</tr>
+<tr>
+<td>定常状態・過渡状態・過渡現象</td>
+<td>──</td>
+<td>十分時間後の安定状態と、スイッチ切替後に次の定常状態へ移り変わる途中の現象</td>
+<td><a href="02_transient_response.html">第2回</a></td>
+</tr>
+<tr>
+<td>充電・放電</td>
+<td>──</td>
+<td>キャパシタへ電荷を蓄える過程／抵抗等へ電荷を放出する過程（除細動器の動作原理）</td>
+<td><a href="02_transient_response.html">第2回</a></td>
+</tr>
+<tr>
+<td>方形波・パルス幅</td>
+<td><span class="math inline">\(t_w\,[\mathrm{s}]\)</span></td>
+<td>一定電圧の ON/OFF が続く矩形波と、その1パルスの継続時間</td>
+<td><a href="02_transient_response.html">第2回</a></td>
+</tr>
+<tr>
+<td>微分回路・積分回路</td>
+<td>──</td>
+<td>立ち上がり・立ち下がりを鋭く取り出す（HPF型、<span
+class="math inline">\(\tau \ll
+t_w\)</span>）／波形をなだらかにする（LPF型、<span
+class="math inline">\(\tau \gg t_w\)</span>）</td>
+<td><a href="02_transient_response.html">第2回</a></td>
+</tr>
+<tr>
+<td>サージ（突入電流・逆起電力）</td>
+<td>──</td>
+<td>スイッチ投入時の大電流やコイル電流急遮断時の高電圧（機器故障・ノイズの原因）</td>
+<td><a href="02_transient_response.html">第2回</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="電荷電界電位と静電界の性質第36回">2.
+電荷・電界・電位と静電界の性質（第3〜6回）</h2>
+<table>
+<thead>
+<tr>
+<th>用語</th>
+<th>記号・単位</th>
+<th>意味・ポイント</th>
+<th>該当回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>電荷・帯電・電気量</td>
+<td><span class="math inline">\(Q\,[\mathrm{C}]\)</span></td>
+<td>正・負の電気のもとと、その量（単位：クーロン）</td>
+<td><a href="03_charge_and_coulomb_force.html">第3回</a></td>
+</tr>
+<tr>
+<td>電気素量</td>
+<td><span class="math inline">\(e\,[\mathrm{C}]\)</span></td>
+<td>電子・陽子1個がもつ最小単位の電気量（<span class="math inline">\(e =
+1.6 \times 10^{-19}\,\mathrm{C}\)</span>）</td>
+<td><a href="03_charge_and_coulomb_force.html">第3回</a></td>
+</tr>
+<tr>
+<td>摩擦帯電・電気量保存の法則</td>
+<td>──</td>
+<td>摩擦で電子が移動して帯電する現象と、総電荷量が前後で不変である法則</td>
+<td><a href="03_charge_and_coulomb_force.html">第3回</a></td>
+</tr>
+<tr>
+<td>静電気力（クーロン力）・点電荷</td>
+<td><span class="math inline">\(F\,[\mathrm{N}]\)</span></td>
+<td>電荷間の力（同符号は斥力、異符号は引力）。大きさが無視できる電荷を点電荷という</td>
+<td><a href="03_charge_and_coulomb_force.html">第3回</a></td>
+</tr>
+<tr>
+<td>誘電率・真空の誘電率・比誘電率</td>
+<td><span class="math inline">\(\varepsilon,
+\varepsilon_0\,[\mathrm{F/m}],\ \varepsilon_r\)</span></td>
+<td>媒質の電気的性質（真空に対する比が比誘電率 <span
+class="math inline">\(\varepsilon_r\)</span> または <span
+class="math inline">\(\varepsilon_s\)</span>、常に <span
+class="math inline">\(\varepsilon_r \ge 1\)</span>）</td>
+<td><a href="03_charge_and_coulomb_force.html">第3回</a>, <a
+href="06_electrostatic_field.html">第6回</a></td>
+</tr>
+<tr>
+<td>電界（電場）・静電界</td>
+<td><span class="math inline">\(E\,[\mathrm{V/m}],\
+[\mathrm{N/C}]\)</span></td>
+<td><span class="math inline">\(+1\,\mathrm{C}\)</span>
+の電荷に作用する力の大きさと向き（時間変化しないものが静電界）</td>
+<td><a href="03_charge_and_coulomb_force.html">第3回</a></td>
+</tr>
+<tr>
+<td>静電気放電（ESD）</td>
+<td>──</td>
+<td>手術室・ICU で帯電による火花放電が起き、ME
+機器誤動作や可燃ガス引火を招く現象</td>
+<td><a href="03_charge_and_coulomb_force.html">第3回</a></td>
+</tr>
+<tr>
+<td>電気力線・法線</td>
+<td><span class="math inline">\(n\,[\text{本}]\)</span></td>
+<td>電界の向き・強さを表す仮想線（正から出て負に入り、交わらず密度が
+<span class="math inline">\(E\)</span>）。法線は面の垂線</td>
+<td><a href="04_charge_and_electric_field.html">第4回</a></td>
+</tr>
+<tr>
+<td>電束・電束密度</td>
+<td><span class="math inline">\(\Phi\,[\mathrm{C}],\
+D\,[\mathrm{C/m^2}]\)</span></td>
+<td>誘電率によらず電荷だけで数が決まる線（<span
+class="math inline">\(\Phi = Q\)</span>）と、単位面積あたりの電束（<span
+class="math inline">\(D = \varepsilon E\)</span>）</td>
+<td><a href="04_charge_and_electric_field.html">第4回</a></td>
+</tr>
+<tr>
+<td>ガウスの法則</td>
+<td>──</td>
+<td>閉曲面を内から外へ貫く正味の電気力線本数＝内部の総電荷 <span
+class="math inline">\(\div \varepsilon_0\)</span></td>
+<td><a href="04_charge_and_electric_field.html">第4回</a></td>
+</tr>
+<tr>
+<td>静電平衡（導体内部）</td>
+<td>──</td>
+<td>平衡後の導体では電荷が表面のみに分布し、*内部の電界は <span
+class="math inline">\(0\,\mathrm{V/m}\)</span>* で全体が等電位</td>
+<td><a href="04_charge_and_electric_field.html">第4回</a>, <a
+href="05_voltage_and_potential.html">第5回</a></td>
+</tr>
+<tr>
+<td>電気的位置エネルギー・電位・電圧</td>
+<td><span class="math inline">\(U\,[\mathrm{J}],\ \phi,
+V\,[\mathrm{V}]\)</span></td>
+<td>電界中の位置エネルギー、<span
+class="math inline">\(+1\,\mathrm{C}\)</span>
+あたりのエネルギー（電位：スカラー量）、2点間の電位差（電圧）</td>
+<td><a href="05_voltage_and_potential.html">第5回</a></td>
+</tr>
+<tr>
+<td>等電位面（等電位線）・端部効果</td>
+<td>──</td>
+<td>電位が等しい点の集まり（電気力線と <strong>必ず直交</strong>
+）／平行平板電極の端で電界が広がる現象</td>
+<td><a href="05_voltage_and_potential.html">第5回</a></td>
+</tr>
+<tr>
+<td>静電誘導・静電シールド・接地</td>
+<td>──</td>
+<td>外部電界で導体表面に電荷が偏る現象／接地した導体で覆って電界影響を遮断すること</td>
+<td><a href="06_electrostatic_field.html">第6回</a></td>
+</tr>
+<tr>
+<td>誘電体（極性/非極性）・誘電分極</td>
+<td>──</td>
+<td>電界中で分子内の電荷がわずかに偏る絶縁体とその現象（水の比誘電率
+<span class="math inline">\(\varepsilon_r \approx 80\)</span>）</td>
+<td><a href="06_electrostatic_field.html">第6回</a></td>
+</tr>
+<tr>
+<td>真電荷・分極電荷</td>
+<td>──</td>
+<td>導体上の動ける電荷（接地で取り出せる）／誘電体表面の束縛電荷（取り出せない）</td>
+<td><a href="06_electrostatic_field.html">第6回</a></td>
+</tr>
+<tr>
+<td>誘電破壊強さ（絶縁破壊）</td>
+<td><span class="math inline">\([\mathrm{kV/mm}]\)</span></td>
+<td>絶縁体が耐えられる限界の電界強さ。超えると放電（絶縁破壊）が起きる</td>
+<td><a href="06_electrostatic_field.html">第6回</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="キャパシタと静電エネルギー第78回">3.
+キャパシタと静電エネルギー（第7〜8回）</h2>
+<table>
+<thead>
+<tr>
+<th>用語</th>
+<th>記号・単位</th>
+<th>意味・ポイント</th>
+<th>該当回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>電流密度・ドリフト速度</td>
+<td><span class="math inline">\(j\,[\mathrm{A/m^2}],\
+v_d\,[\mathrm{m/s}]\)</span></td>
+<td>単位面積あたりの電流（ベクトル量）／導線内の自由電子の平均移動速度（電気メス対極板で重要）</td>
+<td><a href="07_capacitor_properties.html">第7回</a></td>
+</tr>
+<tr>
+<td>キャパシタ（コンデンサ）・静電容量</td>
+<td><span class="math inline">\(C\,[\mathrm{F}]\)</span></td>
+<td>2枚の導体で絶縁体を挟み電荷を蓄える素子と、その蓄える能力（単位：ファラド）</td>
+<td><a href="07_capacitor_properties.html">第7回</a></td>
+</tr>
+<tr>
+<td>変位電流・浮遊容量（寄生容量）</td>
+<td>──</td>
+<td>交流時に極板間に仮想的に流れる電流／人体や配線間に意図せず生じる静電容量（漏れ電流源）</td>
+<td><a href="07_capacitor_properties.html">第7回</a></td>
+</tr>
+<tr>
+<td>E3/E6系列・定格電圧・3桁表示</td>
+<td>──</td>
+<td>標準値系列、耐圧電圧、セラミックコンデンサ等の容量表示（単位は <span
+class="math inline">\(\mathrm{pF}\)</span>）</td>
+<td><a href="07_capacitor_properties.html">第7回</a></td>
+</tr>
+<tr>
+<td>静電エネルギー</td>
+<td><span class="math inline">\(W\,[\mathrm{J}]\)</span></td>
+<td>充電されたキャパシタに蓄えられたエネルギー（<span
+class="math inline">\(W = \frac{1}{2}CV^2\)</span>）</td>
+<td><a href="08_combined_capacitance.html">第8回</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="磁気電流による磁界電磁誘導インダクタ第912回">4.
+磁気・電流による磁界・電磁誘導・インダクタ（第9〜12回）</h2>
+<table>
+<thead>
+<tr>
+<th>用語</th>
+<th>記号・単位</th>
+<th>意味・ポイント</th>
+<th>該当回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>磁極（N・S）・磁気双極子・磁荷</td>
+<td><span class="math inline">\(m\,[\mathrm{Wb}]\)</span></td>
+<td>磁気は必ず N・S
+一対の双極子で存在（単極子は未発見）。磁気の強さが磁荷（単位：ウェーバ）</td>
+<td><a href="09_magnetic_properties.html">第9回</a></td>
+</tr>
+<tr>
+<td>透磁率・真空の透磁率・比透磁率</td>
+<td><span class="math inline">\(\mu, \mu_0\,[\mathrm{H/m}],\
+\mu_r\)</span></td>
+<td>磁化のしやすさと真空との比（<span class="math inline">\(\mu_0 = 4\pi
+\times 10^{-7}\,\mathrm{H/m}\)</span>）</td>
+<td><a href="09_magnetic_properties.html">第9回</a></td>
+</tr>
+<tr>
+<td>磁界（磁場）・磁力線</td>
+<td><span class="math inline">\(H\,[\mathrm{A/m}],\
+[\mathrm{N/Wb}]\)</span></td>
+<td>磁荷に力を及ぼす空間。磁力線は N→S→磁石内部を通って閉じる</td>
+<td><a href="09_magnetic_properties.html">第9回</a></td>
+</tr>
+<tr>
+<td>磁束・磁束密度</td>
+<td><span class="math inline">\(\Phi\,[\mathrm{Wb}],\
+B\,[\mathrm{T}]\)</span></td>
+<td>透磁率によらず決まる磁気の束（<span class="math inline">\(\Phi =
+m\)</span>）と、単位面積あたりの磁束（<span class="math inline">\(B =
+\mu H\)</span>、単位：テスラ）</td>
+<td><a href="09_magnetic_properties.html">第9回</a></td>
+</tr>
+<tr>
+<td>反磁性体・常磁性体・強磁性体</td>
+<td>──</td>
+<td>逆向き弱く磁化（水・生体、<span
+class="math inline">\(\mu_r&lt;1\)</span>）／同向き弱く磁化（Al・Gd）／同向き強く磁化（鉄・Ni・Co、吸着事故）</td>
+<td><a href="09_magnetic_properties.html">第9回</a></td>
+</tr>
+<tr>
+<td>磁気シールド・マイスナー効果</td>
+<td>──</td>
+<td>高透磁率材料による迂回（100%不可）と、超電導体の完全反磁性（マイスナー効果、100%排除）</td>
+<td><a href="09_magnetic_properties.html">第9回</a></td>
+</tr>
+<tr>
+<td>ヒステリシス曲線（飽和・残留磁束密度・保磁力）</td>
+<td>──</td>
+<td>磁化と逆磁界の履歴曲線。高い保磁力は永久磁石、低い保磁力＋高透磁率は変圧器鉄心（ヒステリシス損小）</td>
+<td><a href="09_magnetic_properties.html">第9回</a></td>
+</tr>
+<tr>
+<td>右ねじの法則・周回路の法則・ビオ・サバールの法則</td>
+<td>──</td>
+<td>電流がつくる磁界の向き（右ねじ）と強さを求める法則</td>
+<td><a href="10_magnetic_field_by_current.html">第10回</a></td>
+</tr>
+<tr>
+<td>直線・円形・環状コイル・ソレノイド</td>
+<td>──</td>
+<td>電流による磁界の代表形状。理想ソレノイド内部は一様な磁界（MRI
+超電導磁石）</td>
+<td><a href="10_magnetic_field_by_current.html">第10回</a></td>
+</tr>
+<tr>
+<td>ローレンツ力・ホール効果・ホール素子</td>
+<td>──</td>
+<td>磁界中を動く電荷が受ける力と、それによる半導体中の電圧発生（回転・電流センサ）</td>
+<td><a href="10_magnetic_field_by_current.html">第10回</a></td>
+</tr>
+<tr>
+<td>電磁誘導・鎖交・誘導起電力・誘導電流</td>
+<td><span class="math inline">\(V\,[\mathrm{V}]\)</span></td>
+<td>コイルを貫く（鎖交する）磁束が時間変化すると起電力・電流が生じる現象（静止磁石では
+<span class="math inline">\(0\)</span>）</td>
+<td><a href="11_electromagnetic_induction.html">第11回</a></td>
+</tr>
+<tr>
+<td>ファラデーの法則・レンツの法則</td>
+<td>──</td>
+<td>誘導起電力は鎖交磁束の変化率に比例（ファラデー）／変化を妨げる向きに生じる（レンツ）</td>
+<td><a href="11_electromagnetic_induction.html">第11回</a></td>
+</tr>
+<tr>
+<td>電磁流量計</td>
+<td><span class="math inline">\(V = vBd\)</span></td>
+<td>血液・透析液が磁界を横切る際の誘導起電力から非接触で流速・流量を測る機器</td>
+<td><a href="11_electromagnetic_induction.html">第11回</a></td>
+</tr>
+<tr>
+<td>自己誘導・自己インダクタンス・逆起電力</td>
+<td><span class="math inline">\(L\,[\mathrm{H}]\)</span></td>
+<td>自身の電流変化を妨げる向きに起電力が生じる現象（除細動器の波形整形・チョークコイル）</td>
+<td><a href="12_inductor.html">第12回</a></td>
+</tr>
+<tr>
+<td>相互誘導・相互インダクタンス・結合係数</td>
+<td><span class="math inline">\(M\,[\mathrm{H}],\ k\)</span></td>
+<td>2コイル間の一方の電流変化で他方に起電力が生じる現象（<span
+class="math inline">\(0 \le k \le 1\)</span>、<span
+class="math inline">\(M_{21}=M_{12}=M\)</span>）</td>
+<td><a href="12_inductor.html">第12回</a></td>
+</tr>
+<tr>
+<td>和動接続・差動接続・磁気エネルギー</td>
+<td><span class="math inline">\(W\,[\mathrm{J}]\)</span></td>
+<td>磁束を強め合う直列接続／打ち消し合う直列接続、および磁界内に蓄えられるエネルギー（<span
+class="math inline">\(\frac{1}{2}LI^2\)</span>）</td>
+<td><a href="12_inductor.html">第12回</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="電磁力電力装置電磁波と-emc第1315回">5.
+電磁力・電力装置・電磁波と EMC（第13〜15回）</h2>
+<table>
+<thead>
+<tr>
+<th>用語</th>
+<th>記号・単位</th>
+<th>意味・ポイント</th>
+<th>該当回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>電磁力・フレミングの左手の法則</td>
+<td><span class="math inline">\(F\,[\mathrm{N}]\)</span></td>
+<td>磁界中の電流が受ける力（中指＝電流、人差し指＝磁界、親指＝力。MRI
+傾斜磁場の振動原因）</td>
+<td><a href="13_electromagnetic_force.html">第13回</a></td>
+</tr>
+<tr>
+<td>電流力</td>
+<td>──</td>
+<td>2本の平行導線間にはたらく力（同じ向きの電流で <strong>引力</strong>
+、逆向きで <strong>斥力</strong> ）</td>
+<td><a href="13_electromagnetic_force.html">第13回</a></td>
+</tr>
+<tr>
+<td>渦電流・制動作用・追随現象</td>
+<td>──</td>
+<td>導体板を貫く磁束変化で生じる渦状電流と、磁気ブレーキ・アラゴーの円板（誘導モータ原理）</td>
+<td><a href="13_electromagnetic_force.html">第13回</a></td>
+</tr>
+<tr>
+<td>トルク・整流子・ブラシレス DC モータ</td>
+<td><span class="math inline">\(T\,[\mathrm{N\cdot m}]\)</span></td>
+<td>回転させる力のはたらき。ブラシレスはロータに永久磁石・ステータにコイル＋ホール素子で高耐久</td>
+<td><a href="14_power_devices.html">第14回</a></td>
+</tr>
+<tr>
+<td>コンバータ・インバータ・UPS</td>
+<td>──</td>
+<td>コンバータ（AC→DC）、インバータ（DC→AC）、無停電電源装置（蓄電池＋インバータで停電時
+AC 供給）</td>
+<td><a href="14_power_devices.html">第14回</a></td>
+</tr>
+<tr>
+<td>変圧器（トランス）</td>
+<td>──</td>
+<td>相互誘導で交流電圧を変換（直流は変換不可、周波数は不変）</td>
+<td><a href="14_power_devices.html">第14回</a></td>
+</tr>
+<tr>
+<td>電磁波（横波）・音波（縦波）</td>
+<td>──</td>
+<td>電界・磁界・進行方向が互いに <span
+class="math inline">\(90^\circ\)</span>
+直交し真空中も伝わる横波（音波は媒質必須の縦波）</td>
+<td><a href="15_electromagnetic_waves.html">第15回</a></td>
+</tr>
+<tr>
+<td>反射・屈折・全反射（臨界角）・回折</td>
+<td><span class="math inline">\(\theta_c\)</span></td>
+<td>光ファイバはコアからクラッドへの全反射を利用。長波長ほど回折しやすく、短波長ほど直進性が高い</td>
+<td><a href="15_electromagnetic_waves.html">第15回</a></td>
+</tr>
+<tr>
+<td>非電離放射線・電離放射線</td>
+<td>──</td>
+<td>刺激作用（約 <span class="math inline">\(100\,\mathrm{kHz}\)</span>
+未満）・熱作用（<span
+class="math inline">\(100\,\mathrm{kHz}\)</span>〜電波） vs
+電離作用（X線・<span class="math inline">\(\gamma\)</span>線）</td>
+<td><a href="15_electromagnetic_waves.html">第15回</a></td>
+</tr>
+<tr>
+<td>EMI・EMC・イミュニティ</td>
+<td>──</td>
+<td>電磁妨害（EMI）／電磁環境適合性（EMC：出さず・受けず）／外部ノイズへの耐性（イミュニティ）</td>
+<td><a href="15_electromagnetic_waves.html">第15回</a></td>
+</tr>
+<tr>
+<td>表皮効果・表皮の厚さ</td>
+<td><span class="math inline">\(\delta\,[\mathrm{m}]\)</span></td>
+<td>交流・電磁波が導体表面付近に集中し内部で減衰する現象と、振幅が <span
+class="math inline">\(1/e\)</span> になる深さ</td>
+<td><a href="07_capacitor_properties.html">第7回</a>, <a
+href="15_electromagnetic_waves.html">第15回</a></td>
+</tr>
+</tbody>
+</table>
+<h1 id="電気工学2-必須公式定数まとめ">電気工学2
+必須公式・定数まとめ</h1>
+<h2 id="フィルタ過渡応答静電気キャパシタ第18回">1.
+フィルタ・過渡応答・静電気・キャパシタ（第1〜8回）</h2>
+<table>
+<thead>
+<tr>
+<th>項目・法則</th>
+<th>公式・値</th>
+<th>記号・単位・適用条件</th>
+<th>該当回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>フィルタの時定数と遮断周波数</td>
+<td>CR：<span class="math inline">\(\tau = CR,\ f_c = \frac{1}{2\pi
+CR}\)</span> ／ LR：<span class="math inline">\(\tau = \frac{L}{R},\ f_c
+= \frac{R}{2\pi L}\)</span></td>
+<td>統一式 <span class="math inline">\(f_c =
+\frac{1}{2\pi\tau}\)</span>。<span class="math inline">\(f =
+f_c\)</span> で出力 <span class="math inline">\(\frac{1}{\sqrt{2}}E
+\approx 0.707E\)</span>（<span
+class="math inline">\(-3\,\mathrm{dB}\)</span>、電力 <span
+class="math inline">\(\frac{1}{2}\)</span>）</td>
+<td><a href="01_filter_circuits.html">第1回</a></td>
+</tr>
+<tr>
+<td>CR フィルタの出力電圧</td>
+<td>HPF（<span class="math inline">\(V_R\)</span>）：<span
+class="math inline">\(\frac{\omega CR}{\sqrt{1+(\omega CR)^2}}E\)</span>
+／ LPF（<span class="math inline">\(V_C\)</span>）：<span
+class="math inline">\(\frac{1}{\sqrt{1+(\omega CR)^2}}E\)</span></td>
+<td><span class="math inline">\(f=f_c\)</span> の位相差：HPF <span
+class="math inline">\(+45^\circ\)</span>、LPF <span
+class="math inline">\(-45^\circ\)</span></td>
+<td><a href="01_filter_circuits.html">第1回</a></td>
+</tr>
+<tr>
+<td>CR 過渡応答（充電・放電）</td>
+<td>充電：<span class="math inline">\(V_C = E(1 - e^{-t/\tau}),\ V_R = E
+e^{-t/\tau},\ i = \frac{E}{R}e^{-t/\tau}\)</span></td>
+<td>放電（大きさ）：<span class="math inline">\(V_C, V_R\)</span> とも
+<span class="math inline">\(E e^{-t/\tau}\)</span>。<span
+class="math inline">\(t=\tau\)</span> で <span
+class="math inline">\(0.368 / 0.632\)</span>、<span
+class="math inline">\(t=5\tau\)</span> で <span
+class="math inline">\(99.3\%\)</span>（定常）</td>
+<td><a href="02_transient_response.html">第2回</a></td>
+</tr>
+<tr>
+<td>LR 過渡応答（通電・遮断）</td>
+<td>通電：<span class="math inline">\(i = \frac{E}{R}(1 -
+e^{-\frac{R}{L}t}),\ V_L = E e^{-\frac{R}{L}t}\)</span> ／ 遮断：<span
+class="math inline">\(V_L = -E e^{-\frac{R}{L}t}\)</span></td>
+<td><span class="math inline">\(\tau = \frac{L}{R}\)</span>。遮断瞬間
+<span class="math inline">\(t=0\)</span> は <span
+class="math inline">\(V_L = -E\)</span> の逆起電力が発生</td>
+<td><a href="02_transient_response.html">第2回</a></td>
+</tr>
+<tr>
+<td>静電気の基本定数</td>
+<td><span class="math inline">\(e = 1.6 \times
+10^{-19}\,\mathrm{C},\quad \varepsilon_0 = 8.85 \times
+10^{-12}\,\mathrm{F/m},\quad k = \frac{1}{4\pi\varepsilon_0} \approx 9.0
+\times 10^9\,\mathrm{N\cdot m^2/C^2}\)</span></td>
+<td><span class="math inline">\(\varepsilon = \varepsilon_r
+\varepsilon_0\)</span></td>
+<td><a href="03_charge_and_coulomb_force.html">第3回</a>, <a
+href="04_charge_and_electric_field.html">第4回</a></td>
+</tr>
+<tr>
+<td>クーロンの法則・点電荷電界・電位</td>
+<td><span class="math inline">\(F = \frac{q_1 q_2}{4\pi\varepsilon
+r^2},\quad E = \frac{Q}{4\pi\varepsilon r^2},\quad \phi =
+\frac{Q}{4\pi\varepsilon r}\)</span></td>
+<td>誘電率 <span class="math inline">\(\varepsilon =
+\varepsilon_r\varepsilon_0\)</span> の媒質中は真空中の <span
+class="math inline">\(\frac{1}{\varepsilon_r}\)</span>
+倍。電界はベクトル、電位はスカラー</td>
+<td><a href="03_charge_and_coulomb_force.html">第3回</a>, <a
+href="05_voltage_and_potential.html">第5回</a>, <a
+href="06_electrostatic_field.html">第6回</a></td>
+</tr>
+<tr>
+<td>電気力線・電束・ガウスの法則</td>
+<td><span class="math inline">\(n = \frac{Q}{\varepsilon},\quad \Phi =
+Q,\quad D = \frac{\Phi}{S} = \varepsilon E,\quad \sum n_i =
+\frac{Q_{\text{in}}}{\varepsilon_0}\)</span></td>
+<td>斜め面は <span class="math inline">\(n =
+ES\cos\theta\)</span>（<span class="math inline">\(\theta\)</span>
+は法線との角）</td>
+<td><a href="04_charge_and_electric_field.html">第4回</a></td>
+</tr>
+<tr>
+<td>一様電界の電位差・仕事</td>
+<td><span class="math inline">\(V = Ed \iff E = \frac{V}{d},\quad W = QV
+= QEx\)</span></td>
+<td>位置エネルギー <span class="math inline">\(U =
+Q\phi\)</span>、力学仕事 <span class="math inline">\(W =
+Fx\cos\theta\)</span></td>
+<td><a href="04_charge_and_electric_field.html">第4回</a>, <a
+href="05_voltage_and_potential.html">第5回</a></td>
+</tr>
+<tr>
+<td>電流密度・ドリフト速度</td>
+<td><span class="math inline">\(j = \frac{I}{S} = \sigma E,\quad \lvert
+v_d \rvert = \frac{j}{ne}\)</span></td>
+<td><span class="math inline">\(n\)</span>：自由電子密度 <span
+class="math inline">\([\text{個}/\mathrm{m^3}]\)</span>、<span
+class="math inline">\(\sigma = \frac{1}{\rho}\)</span></td>
+<td><a href="07_capacitor_properties.html">第7回</a></td>
+</tr>
+<tr>
+<td>平行平板キャパシタ・3桁表示</td>
+<td><span class="math inline">\(Q = CV,\quad C =
+\varepsilon_r\varepsilon_0\frac{S}{d}\,[\mathrm{F}]\)</span></td>
+<td>3桁表示 `ABX`＝<span class="math inline">\(AB \times
+10^X\,[\mathrm{pF}]\)</span>（例：`104`＝<span
+class="math inline">\(0.1\,\mu\mathrm{F}\)</span>）</td>
+<td><a href="07_capacitor_properties.html">第7回</a></td>
+</tr>
+<tr>
+<td>合成静電容量・静電エネルギー</td>
+<td>並列：<span class="math inline">\(C = C_1 + C_2 + \cdots\)</span> ／
+直列：<span class="math inline">\(\frac{1}{C} = \frac{1}{C_1} +
+\frac{1}{C_2} + \cdots\)</span>、<span class="math inline">\(W =
+\frac{1}{2}CV^2 = \frac{1}{2}QV = \frac{Q^2}{2C}\)</span></td>
+<td>2個直列：<span class="math inline">\(C = \frac{C_1 C_2}{C_1 +
+C_2}\)</span>（和分の積）。分圧比 <span class="math inline">\(V_1 : V_2
+= C_2 : C_1\)</span></td>
+<td><a href="08_combined_capacitance.html">第8回</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="磁気電磁気電力装置電磁波第915回">2.
+磁気・電磁気・電力装置・電磁波（第9〜15回）</h2>
+<table>
+<thead>
+<tr>
+<th>項目・法則</th>
+<th>公式・値</th>
+<th>記号・単位・適用条件</th>
+<th>該当回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>磁気の基本定数</td>
+<td><span class="math inline">\(\mu_0 = 4\pi \times
+10^{-7}\,\mathrm{H/m},\quad k_m = \frac{1}{4\pi\mu_0} \approx 6.33
+\times 10^4\,\mathrm{N\cdot m^2/Wb^2}\)</span></td>
+<td><span class="math inline">\(\mu = \mu_r\mu_0\)</span></td>
+<td><a href="09_magnetic_properties.html">第9回</a></td>
+</tr>
+<tr>
+<td>磁気クーロンの法則・磁束・磁束密度</td>
+<td><span class="math inline">\(F = \frac{m_1 m_2}{4\pi\mu r^2} = m_1
+H,\quad \Phi = m = BS,\quad B = \mu H = \mu_r\mu_0
+H\,[\mathrm{T}]\)</span></td>
+<td><span class="math inline">\(1\,\mathrm{T} =
+1\,\mathrm{Wb/m^2}\)</span></td>
+<td><a href="09_magnetic_properties.html">第9回</a></td>
+</tr>
+<tr>
+<td>電流による磁界 <span
+class="math inline">\(H\,[\mathrm{A/m}]\)</span></td>
+<td>直線：<span class="math inline">\(\frac{I}{2\pi r}\)</span> ／
+円形中心：<span class="math inline">\(N\frac{I}{2r}\)</span> ／
+環状：<span class="math inline">\(\frac{NI}{2\pi R}\)</span> ／
+ソレノイド：<span class="math inline">\(\frac{N}{l}I\)</span></td>
+<td>円形コイル中心のみ分母に <span class="math inline">\(\pi\)</span>
+が付かない点に注意</td>
+<td><a href="10_magnetic_field_by_current.html">第10回</a></td>
+</tr>
+<tr>
+<td>ビオ・サバールの法則・ローレンツ力</td>
+<td><span class="math inline">\(\Delta H = \frac{I\,\Delta
+l\,\sin\theta}{4\pi R^2},\quad F =
+qvB\sin\theta\,[\mathrm{N}]\)</span></td>
+<td>負電荷は正電荷（フレミング左手）と逆向きの力を受ける</td>
+<td><a href="10_magnetic_field_by_current.html">第10回</a></td>
+</tr>
+<tr>
+<td>電磁誘導・導体棒・電磁流量計</td>
+<td><span class="math inline">\(V = -n\frac{\Delta\Phi}{\Delta t},\quad
+\lvert V \rvert = vBl,\quad V = vBd\)</span></td>
+<td>導体棒は <span class="math inline">\(B, v, l\)</span>
+が互いに垂直のとき。静止磁石では <span class="math inline">\(V =
+0\)</span></td>
+<td><a href="11_electromagnetic_induction.html">第11回</a></td>
+</tr>
+<tr>
+<td>自己誘導・理想ソレノイドの <span
+class="math inline">\(L\)</span></td>
+<td><span class="math inline">\(N\Phi = LI,\quad V = -L\frac{\Delta
+I}{\Delta t},\quad L = \frac{\mu N^2 S}{l}\,[\mathrm{H}],\quad X_L =
+\omega L\)</span></td>
+<td>理想ソレノイドの <span class="math inline">\(L\)</span> は巻数 <span
+class="math inline">\(N\)</span> の <strong>2乗</strong> に比例</td>
+<td><a href="12_inductor.html">第12回</a></td>
+</tr>
+<tr>
+<td>相互誘導・直列結合・磁気エネルギー</td>
+<td><span class="math inline">\(M = k\sqrt{L_1 L_2},\quad
+L_{\text{和/差}} = L_1 + L_2 \pm 2M,\quad W =
+\frac{1}{2}LI^2\,[\mathrm{J}]\)</span></td>
+<td><span class="math inline">\(0 \le k \le 1\)</span>。和動と差動の差は
+<span class="math inline">\(4M\)</span></td>
+<td><a href="12_inductor.html">第12回</a></td>
+</tr>
+<tr>
+<td>電磁力・平行導線の電流力</td>
+<td><span class="math inline">\(F = BIl\sin\theta\,[\mathrm{N}],\quad F
+= \frac{\mu I_1 I_2}{2\pi r}l\,[\mathrm{N}]\)</span></td>
+<td>平行電流：同向きで引力、逆向きで斥力</td>
+<td><a href="13_electromagnetic_force.html">第13回</a></td>
+</tr>
+<tr>
+<td>直流モータのトルク・理想変圧器</td>
+<td><span class="math inline">\(T = xyBI_a\,[\mathrm{N\cdot m}],\quad
+\frac{V_1}{V_2} = \frac{I_2}{I_1} = \frac{N_1}{N_2},\quad
+\frac{Z_1}{Z_2} = \left(\frac{N_1}{N_2}\right)^2\)</span></td>
+<td>変圧器は交流のみ変換可（周波数不変）、インピーダンスは巻数比の2乗</td>
+<td><a href="14_power_devices.html">第14回</a></td>
+</tr>
+<tr>
+<td>電磁波の基本式・光速・屈折・表皮厚さ</td>
+<td><span class="math inline">\(c = \lambda\nu,\quad c_0 =
+\frac{1}{\sqrt{\varepsilon_0\mu_0}} \approx 3.0 \times
+10^8\,\mathrm{m/s},\quad v = \frac{c_0}{\sqrt{\varepsilon_s\mu_s}},\quad
+\delta = \sqrt{\frac{2}{\mu\sigma\omega}}\)</span></td>
+<td>屈折：<span class="math inline">\(\frac{v_1}{v_2} = \frac{n_2}{n_1}
+= \frac{\sin\theta}{\sin\gamma}\)</span>、反射率 <span
+class="math inline">\(\frac{(n_1 - n_2)^2}{(n_1 + n_2)^2}\)</span></td>
+<td><a href="15_electromagnetic_waves.html">第15回</a></td>
+</tr>
+</tbody>
+</table>
+<h2
+id="試験でよく問われる比較ひっかけポイント">試験でよく問われる比較・ひっかけポイント</h2>
+<h3 id="cr-と-lr-のフィルタ過渡応答の対比">1. CR と LR
+のフィルタ・過渡応答の対比</h3>
+<table>
+<thead>
+<tr>
+<th>比較項目</th>
+<th>CR 直列回路</th>
+<th>LR 直列回路</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>時定数 <span class="math inline">\(\tau\)</span></td>
+<td><span class="math inline">\(CR\)</span></td>
+<td><span class="math inline">\(\frac{L}{R}\)</span></td>
+</tr>
+<tr>
+<td>遮断周波数 <span class="math inline">\(f_c\)</span></td>
+<td><span class="math inline">\(\frac{1}{2\pi CR}\)</span></td>
+<td><span class="math inline">\(\frac{R}{2\pi L}\)</span></td>
+</tr>
+<tr>
+<td>HPF（微分回路、<span class="math inline">\(\tau \ll
+t_w\)</span>）の出力</td>
+<td>抵抗両端 <span class="math inline">\(V_R\)</span></td>
+<td>インダクタ両端 <span class="math inline">\(V_L\)</span></td>
+</tr>
+<tr>
+<td>LPF（積分回路、<span class="math inline">\(\tau \gg
+t_w\)</span>）の出力</td>
+<td>キャパシタ両端 <span class="math inline">\(V_C\)</span></td>
+<td>抵抗両端 <span class="math inline">\(V_R\)</span></td>
+</tr>
+<tr>
+<td>急変できない物理量（連続）</td>
+<td>キャパシタの <strong>電圧</strong> <span
+class="math inline">\(V_C\)</span></td>
+<td>インダクタの <strong>電流</strong> <span
+class="math inline">\(i\)</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="電気と磁気の物理量公式の対応">2.
+電気と磁気の物理量・公式の対応</h3>
+<table>
+<thead>
+<tr>
+<th>電気</th>
+<th>記号・単位</th>
+<th>磁気</th>
+<th>記号・単位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>電荷・電束</td>
+<td><span class="math inline">\(Q,\ \Phi\,[\mathrm{C}]\)</span></td>
+<td>磁荷・磁束</td>
+<td><span class="math inline">\(m,\ \Phi\,[\mathrm{Wb}]\)</span></td>
+</tr>
+<tr>
+<td>電界</td>
+<td><span class="math inline">\(E\,[\mathrm{V/m},\
+\mathrm{N/C}]\)</span></td>
+<td>磁界</td>
+<td><span class="math inline">\(H\,[\mathrm{A/m},\
+\mathrm{N/Wb}]\)</span></td>
+</tr>
+<tr>
+<td>電束密度</td>
+<td><span class="math inline">\(D = \varepsilon
+E\,[\mathrm{C/m^2}]\)</span></td>
+<td>磁束密度</td>
+<td><span class="math inline">\(B = \mu H\,[\mathrm{T}]\)</span></td>
+</tr>
+<tr>
+<td>誘電率（<span class="math inline">\(\varepsilon_r \ge
+1\)</span>）</td>
+<td><span
+class="math inline">\(\varepsilon\,[\mathrm{F/m}]\)</span></td>
+<td>透磁率（反磁性体で <span class="math inline">\(\mu_r &lt; 1\)</span>
+あり）</td>
+<td><span class="math inline">\(\mu\,[\mathrm{H/m}]\)</span></td>
+</tr>
+<tr>
+<td>静電容量・エネルギー</td>
+<td><span class="math inline">\(C = \frac{Q}{V},\ W =
+\frac{1}{2}CV^2\)</span></td>
+<td>インダクタンス・エネルギー</td>
+<td><span class="math inline">\(L = \frac{N\Phi}{I},\ W =
+\frac{1}{2}LI^2\)</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="キャパシタの直並列と誘電体挿入の条件比較">3.
+キャパシタの直並列と誘電体挿入の条件比較</h3>
+<table>
+<thead>
+<tr>
+<th>比較項目</th>
+<th>並列接続 ／ 電源接続（<span class="math inline">\(V\)</span>
+一定）</th>
+<th>直列接続 ／ 電源切離（<span class="math inline">\(Q\)</span>
+一定）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直並列の合成（抵抗と逆）</td>
+<td>並列：<span class="math inline">\(C = C_1 +
+C_2\)</span>（面積増・電圧共通）</td>
+<td>直列：<span class="math inline">\(\frac{1}{C} = \frac{1}{C_1} +
+\frac{1}{C_2}\)</span>（間隔増・電荷共通）</td>
+</tr>
+<tr>
+<td>誘電体（<span
+class="math inline">\(\varepsilon_r\)</span>）で満たす</td>
+<td><span class="math inline">\(C\)</span> は <span
+class="math inline">\(\varepsilon_r\)</span> 倍、<span
+class="math inline">\(Q\)</span> は <span
+class="math inline">\(\varepsilon_r\)</span> 倍、*<span
+class="math inline">\(E, V\)</span> は不変*</td>
+<td><span class="math inline">\(C\)</span> は <span
+class="math inline">\(\varepsilon_r\)</span> 倍、<span
+class="math inline">\(Q\)</span> は不変、*<span class="math inline">\(E,
+V\)</span> は <span
+class="math inline">\(\frac{1}{\varepsilon_r}\)</span> 倍*</td>
+</tr>
+</tbody>
+</table>
+<h3 id="フレミングの左手-vs-右手3種類のシールド比較">4. フレミングの左手
+vs 右手、3種類のシールド比較</h3>
+<table>
+<thead>
+<tr>
+<th>比較項目</th>
+<th>静電シールド（静電界）</th>
+<th>磁気シールド（磁界）</th>
+<th>電磁波シールド（電磁波）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>使う材料・方法</td>
+<td>導体で覆い <strong>接地</strong> する</td>
+<td>鉄・パーマロイ等の高透磁率材、または超伝導体</td>
+<td>高透磁率 <span class="math inline">\(\mu\)</span>・高導電率 <span
+class="math inline">\(\sigma\)</span> の <strong>金属</strong></td>
+</tr>
+<tr>
+<td>仕組み・注意点</td>
+<td>接地により電位 <span class="math inline">\(0\,\mathrm{V}\)</span>
+固定で内外を遮断</td>
+<td>通常磁性体は *100%不可*（超伝導体のマイスナー効果で100%）</td>
+<td>反射と吸収（表皮効果 <span class="math inline">\(\delta =
+\sqrt{\frac{2}{\mu\sigma\omega}}\)</span>）で減衰</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>フレミングの <strong>左手</strong> ＝電流に働く
+<strong>電磁力</strong> （モータ）、フレミングの <strong>右手</strong>
+＝運動による <strong>誘導起電力</strong> （発電機）。</li>
+</ul>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li><span class="math inline">\(R = 10\,\mathrm{k\Omega}\)</span>、<span
+class="math inline">\(C = 0.20\,\mu\mathrm{F}\)</span> を直列に接続した
+CR 回路について答えよ（<span class="math inline">\(\pi = 3.14\)</span>
+とする）。 (1) 時定数 <span
+class="math inline">\(\tau\,[\mathrm{ms}]\)</span> と遮断周波数 <span
+class="math inline">\(f_c\,[\mathrm{Hz}]\)</span>（有効数字 3
+桁）を求めよ。 (2) キャパシタの初期電圧 <span class="math inline">\(V_C
+= 0\,\mathrm{V}\)</span> の状態から <span class="math inline">\(E =
+10\,\mathrm{V}\)</span> の直流電源で充電するとき、<span
+class="math inline">\(t = \tau\)</span> 経過後の <span
+class="math inline">\(V_C\,[\mathrm{V}]\)</span> と <span
+class="math inline">\(V_R\,[\mathrm{V}]\)</span>（<span
+class="math inline">\(e^{-1} \approx
+0.368\)</span>）、および充電がほぼ完了したとみなせる目安時間 <span
+class="math inline">\(5\tau\,[\mathrm{ms}]\)</span> を求めよ。 (3)
+抵抗の両端 <span class="math inline">\(V_R\)</span>
+を出力とするとき、この回路は HPF と LPF のどちらか。また、周波数 <span
+class="math inline">\(f = f_c\)</span>
+における出力電圧の大きさは入力電圧の何倍か。</li>
+<li>静電気とキャパシタについて、次の問いに答えよ（<span
+class="math inline">\(k = 9.0 \times 10^9\,\mathrm{N\cdot
+m^2/C^2}\)</span>）。 (1) 真空中に <span class="math inline">\(q_1 =
++2.0\,\mu\mathrm{C}\)</span>、<span class="math inline">\(q_2 =
++4.0\,\mu\mathrm{C}\)</span> の点電荷が距離 <span
+class="math inline">\(r = 0.30\,\mathrm{m}\)</span>
+離れて置かれている。両電荷間にはたらくクーロン力の大きさ <span
+class="math inline">\(F\,[\mathrm{N}]\)</span>
+と、引力・斥力のどちらかを答えよ。 (2) <span class="math inline">\(C_1 =
+6.0\,\mu\mathrm{F}\)</span> と <span class="math inline">\(C_2 =
+3.0\,\mu\mathrm{F}\)</span> のキャパシタを直列に接続し、<span
+class="math inline">\(12\,\mathrm{V}\)</span>
+の直流電源につないだ。合成静電容量 <span
+class="math inline">\(C\,[\mu\mathrm{F}]\)</span>
+と、各キャパシタにかかる電圧 <span class="math inline">\(V_1,
+V_2\,[\mathrm{V}]\)</span> を求めよ。 (3)
+十分に充電した平行平板キャパシタを電源から <strong>切り離した後</strong>
+、極板間全体を比誘電率 <span class="math inline">\(\varepsilon_r =
+4.0\)</span> の誘電体で満たした。静電容量 <span
+class="math inline">\(C\)</span> と極板間の電圧 <span
+class="math inline">\(V\)</span> はそれぞれ元の何倍になるか。</li>
+<li>電流による磁界、磁性体、およびシールドについて答えよ。 (1) 長さ
+<span class="math inline">\(l = 0.50\,\mathrm{m}\)</span>、巻数 <span
+class="math inline">\(N = 1000\)</span> 回の理想的なソレノイドに <span
+class="math inline">\(I = 2.0\,\mathrm{A}\)</span>
+の電流を流したとき、内部に生じる一様な磁界の強さ <span
+class="math inline">\(H\,[\mathrm{A/m}]\)</span> を求めよ。 (2)
+反磁性体・常磁性体・強磁性体のうち、MRI
+室に持ち込むと強力な磁界に引き寄せられ吸着事故（ミサイル効果）を起こす危険があるのはどれか。また、通常の強磁性体による磁気シールドが
+100% の遮蔽を実現できない理由と、100%
+遮蔽に用いられる現象を答えよ。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>除細動器の蓄電・高耐圧設計に関して、次の問いに答えよ。 (1) 静電容量
+<span class="math inline">\(C_0 = 80\,\mu\mathrm{F}\)</span>、耐圧 <span
+class="math inline">\(1500\,\mathrm{V}\)</span> のキャパシタ 2
+個を直列に接続して全体の両端に <span class="math inline">\(V =
+2500\,\mathrm{V}\)</span> を充電した。合成静電容量 <span
+class="math inline">\(C\,[\mu\mathrm{F}]\)</span>
+と、蓄えられた静電エネルギー <span
+class="math inline">\(W\,[\mathrm{J}]\)</span> を求めよ（1個あたり <span
+class="math inline">\(1250\,\mathrm{V}\)</span>
+の分担となり耐圧内で使用できる）。 (2) セラミックコンデンサの表面に 3
+桁表示で「`104`」と記されているとき、静電容量は何 <span
+class="math inline">\(\mu\mathrm{F}\)</span> か。</li>
+<li>電磁誘導・インダクタ・変圧器の計算について答えよ。 (1) 磁束密度
+<span class="math inline">\(B = 0.20\,\mathrm{T}\)</span>
+の一様な磁界に垂直な内径 <span class="math inline">\(d =
+20\,\mathrm{mm}\)</span> のチューブ内を、生理食塩水が流速 <span
+class="math inline">\(v = 1.5\,\mathrm{m/s}\)</span>
+で流れている。電磁流量計の電極間に生じる誘導起電力 <span
+class="math inline">\(V\,[\mathrm{mV}]\)</span> を求めよ。 (2)
+自己インダクタンス <span class="math inline">\(L_1 =
+40\,\mathrm{mH}\)</span>、<span class="math inline">\(L_2 =
+90\,\mathrm{mH}\)</span> の 2 つのコイルが磁気結合係数 <span
+class="math inline">\(k = 0.50\)</span>
+で結合している。相互インダクタンス <span
+class="math inline">\(M\,[\mathrm{mH}]\)</span>、および和動接続と差動接続の合成インダクタンス
+<span class="math inline">\(L_{\text{和}},
+L_{\text{差}}\,[\mathrm{mH}]\)</span> を求めよ。 (3) 1次巻数 <span
+class="math inline">\(N_1 = 500\)</span> 回、2次巻数 <span
+class="math inline">\(N_2 = 100\)</span> 回の理想変圧器の 1 次側に <span
+class="math inline">\(100\,\mathrm{V}\)</span>、<span
+class="math inline">\(50\,\mathrm{Hz}\)</span> の交流電源をつなぎ、2
+次側に <span class="math inline">\(20\,\Omega\)</span>
+の抵抗負荷を接続した。2 次側電圧 <span
+class="math inline">\(V_2\,[\mathrm{V}]\)</span>、周波数 <span
+class="math inline">\(f_2\,[\mathrm{Hz}]\)</span>、1 次電流 <span
+class="math inline">\(I_1\,[\mathrm{A}]\)</span>、および 1
+次側から見た等価インピーダンス <span
+class="math inline">\(Z_1\,[\Omega]\)</span> を求めよ。</li>
+<li>電磁波の伝搬と EMC（電磁環境適合性）について答えよ（真空中の光速
+<span class="math inline">\(c_0 = 3.0 \times 10^8\,\mathrm{m/s}\)</span>
+とする）。 (1) 周波数 <span class="math inline">\(\nu =
+1.5\,\mathrm{GHz}\)</span>（<span class="math inline">\(1.5 \times
+10^9\,\mathrm{Hz}\)</span>）の電磁波の、真空中での波長 <span
+class="math inline">\(\lambda_0\,[\mathrm{m}]\)</span> を求めよ。 (2)
+この電磁波が比誘電率 <span class="math inline">\(\varepsilon_s =
+4.0\)</span>、比透磁率 <span class="math inline">\(\mu_s = 1.0\)</span>
+の絶縁体中に入ったとき、伝搬速度 <span
+class="math inline">\(v\,[\mathrm{m/s}]\)</span> と媒質中での波長 <span
+class="math inline">\(\lambda\,[\mathrm{m}]\)</span>
+を求めよ（周波数は変わらないものとする）。 (3)
+金属板の表皮効果による電磁波遮蔽において、表皮の厚さ <span
+class="math inline">\(\delta = \sqrt{\frac{2}{\mu\sigma\omega}}\)</span>
+は導電率 <span class="math inline">\(\sigma\)</span> や周波数 <span
+class="math inline">\(\nu\)</span>
+が大きいほど小さくなるか大きくなるか。また、EMC
+とイミュニティの違いを簡潔に説明せよ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(1) <span class="math inline">\(\tau = CR = (0.20 \times 10^{-6})
+\times (10 \times 10^3) = 2.0 \times 10^{-3}\,\mathrm{s} =
+\mathbf{2.0\,\mathrm{ms}}\)</span>。 <span class="math inline">\(f_c =
+\frac{1}{2\pi\tau} = \frac{1}{2 \times 3.14 \times 2.0 \times 10^{-3}} =
+\frac{1000}{12.56} \approx \mathbf{79.6\,\mathrm{Hz}}\)</span>。 (2)
+<span class="math inline">\(t = \tau\)</span> では <span
+class="math inline">\(e^{-1} \approx 0.368\)</span> より、 <span
+class="math inline">\(V_C = E(1 - e^{-1}) = 10 \times (1 - 0.368) =
+\mathbf{6.32\,\mathrm{V}}\)</span>、<span class="math inline">\(V_R = E
+e^{-1} = 10 \times 0.368 = \mathbf{3.68\,\mathrm{V}}\)</span>。
+充電完了の目安は <span class="math inline">\(5\tau = 5 \times 2.0 =
+\mathbf{10\,\mathrm{ms}}\)</span>。 (3) 抵抗の両端 <span
+class="math inline">\(V_R\)</span> を出力とする CR
+回路は高い周波数ほど大きく出力されるため
+<strong>HPF（ハイパスフィルタ）</strong> である。<span
+class="math inline">\(f = f_c\)</span> における出力電圧は入力の
+<strong><span class="math inline">\(\frac{1}{\sqrt{2}}\)</span> 倍（約
+<span class="math inline">\(0.707\)</span> 倍）</strong> となる。</li>
+<li>(1) <span class="math inline">\(F = k\frac{q_1 q_2}{r^2} = 9.0
+\times 10^9 \times \frac{(2.0 \times 10^{-6}) \times (4.0 \times
+10^{-6})}{0.30^2} = \frac{9.0 \times 8.0 \times 10^{-3}}{0.09} =
+\mathbf{0.80\,\mathrm{N}}\)</span>。 同符号の正電荷どうしなので
+*斥力*（反発する力）がはたらく。 (2) 直列接続の合成容量は和分の積より
+<span class="math inline">\(C = \frac{C_1 C_2}{C_1 + C_2} = \frac{6.0
+\times 3.0}{6.0 + 3.0} = \mathbf{2.0\,\mu\mathrm{F}}\)</span>。 総電荷は
+<span class="math inline">\(Q = CV = 2.0\,\mu\mathrm{F} \times
+12\,\mathrm{V} = 24\,\mu\mathrm{C}\)</span>。直列では電荷 <span
+class="math inline">\(Q\)</span> が共通なので、 <span
+class="math inline">\(V_1 = \frac{Q}{C_1} = \frac{24}{6.0} =
+\mathbf{4.0\,\mathrm{V}}\)</span>、<span class="math inline">\(V_2 =
+\frac{Q}{C_2} = \frac{24}{3.0} = \mathbf{8.0\,\mathrm{V}}\)</span>。 (3)
+<span class="math inline">\(C =
+\varepsilon_r\varepsilon_0\frac{S}{d}\)</span> より静電容量 <span
+class="math inline">\(C\)</span> は <strong><span
+class="math inline">\(4.0\)</span> 倍</strong>
+になる。電源を切り離しているため電荷 <span
+class="math inline">\(Q\)</span> が一定であり、<span
+class="math inline">\(V = \frac{Q}{C}\)</span> より極板間の電圧 <span
+class="math inline">\(V\)</span> は <strong><span
+class="math inline">\(\frac{1}{4.0}\)</span> 倍（<span
+class="math inline">\(0.25\)</span> 倍）</strong> になる。</li>
+<li>(1) 理想的なソレノイド内部の磁界の強さは <span
+class="math inline">\(H = \frac{N}{l}I = \frac{1000}{0.50} \times 2.0 =
+\mathbf{4000\,\mathrm{A/m}}\)</span>（<span class="math inline">\(4.0
+\times 10^3\,\mathrm{A/m}\)</span>）。 (2) 吸着事故の危険があるのは
+*強磁性体*（鉄など）である。通常の強磁性体による磁気シールドは、抵抗の並列接続と同様に透磁率の低い内部空間にも一部の磁束が通り抜けるため
+100% 遮蔽できない。100% の遮蔽には
+<strong>超電導体のマイスナー効果（完全反磁性）</strong> を用いる。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>(1) 同じ容量 <span class="math inline">\(80\,\mu\mathrm{F}\)</span>
+を 2 個直列に接続するため、合成静電容量は <span class="math inline">\(C
+= \frac{80}{2} = \mathbf{40\,\mu\mathrm{F}}\)</span>。
+蓄えられる静電エネルギーは <span class="math inline">\(W =
+\frac{1}{2}CV^2 = \frac{1}{2} \times 40 \times 10^{-6} \times 2500^2 =
+20 \times 10^{-6} \times 6.25 \times 10^6 =
+\mathbf{125\,\mathrm{J}}\)</span>。 (2) 3 桁表示は単位が <span
+class="math inline">\(\mathrm{pF}\)</span> であり、「はじめの 2 桁 <span
+class="math inline">\(\times 10^{\text{3桁目}}\)</span>」なので、 <span
+class="math inline">\(10 \times 10^4\,\mathrm{pF} = 100000\,\mathrm{pF}
+= \mathbf{0.1\,\mu\mathrm{F}}\)</span>。</li>
+<li>(1) <span class="math inline">\(d = 20\,\mathrm{mm} =
+0.020\,\mathrm{m}\)</span> より、 <span class="math inline">\(V = vBd =
+1.5 \times 0.20 \times 0.020 = 6.0 \times 10^{-3}\,\mathrm{V} =
+\mathbf{6.0\,\mathrm{mV}}\)</span>。 (2) <span class="math inline">\(M =
+k\sqrt{L_1 L_2} = 0.50\sqrt{40 \times 90} = 0.50 \times 60 =
+\mathbf{30\,\mathrm{mH}}\)</span>。
+<ul>
+<li>和動接続：<span class="math inline">\(L_{\text{和}} = L_1 + L_2 + 2M
+= 40 + 90 + 2 \times 30 = \mathbf{190\,\mathrm{mH}}\)</span></li>
+<li>差動接続：<span class="math inline">\(L_{\text{差}} = L_1 + L_2 - 2M
+= 40 + 90 - 2 \times 30 = \mathbf{70\,\mathrm{mH}}\)</span></li>
+</ul>
+(3) <span class="math inline">\(\frac{V_1}{V_2} =
+\frac{N_1}{N_2}\)</span> より <span class="math inline">\(V_2 = 100
+\times \frac{100}{500} = \mathbf{20\,\mathrm{V}}\)</span>。
+変圧器を通しても周波数は変わらないため <span class="math inline">\(f_2 =
+\mathbf{50\,\mathrm{Hz}}\)</span>。 2 次電流は <span
+class="math inline">\(I_2 = \frac{V_2}{Z_2} = \frac{20}{20} =
+1.0\,\mathrm{A}\)</span> より、1 次電流は <span
+class="math inline">\(I_1 = I_2\frac{N_2}{N_1} = 1.0 \times
+\frac{100}{500} = \mathbf{0.20\,\mathrm{A}}\)</span>。 1
+次側から見た等価インピーダンスは <span class="math inline">\(Z_1 =
+Z_2\left(\frac{N_1}{N_2}\right)^2 = 20 \times
+\left(\frac{500}{100}\right)^2 = 20 \times 25 =
+\mathbf{500\,\Omega}\)</span>（<span
+class="math inline">\(\frac{V_1}{I_1} = \frac{100}{0.20} =
+500\,\Omega\)</span> でも一致）。</li>
+<li>(1) <span class="math inline">\(c_0 = \lambda_0 \nu\)</span>
+より、<span class="math inline">\(\lambda_0 = \frac{c_0}{\nu} =
+\frac{3.0 \times 10^8}{1.5 \times 10^9} =
+\mathbf{0.20\,\mathrm{m}}\)</span>。 (2) <span class="math inline">\(v =
+\frac{c_0}{\sqrt{\varepsilon_s \mu_s}} = \frac{3.0 \times
+10^8}{\sqrt{4.0 \times 1.0}} = \frac{3.0 \times 10^8}{2.0} = \mathbf{1.5
+\times 10^8\,\mathrm{m/s}}\)</span>。 周波数は変わらないため <span
+class="math inline">\(\lambda = \frac{v}{\nu} = \frac{1.5 \times
+10^8}{1.5 \times 10^9} = \mathbf{0.10\,\mathrm{m}}\)</span>。 (3) <span
+class="math inline">\(\delta =
+\sqrt{\frac{2}{\mu\sigma\omega}}\)</span>（<span
+class="math inline">\(\omega = 2\pi\nu\)</span>）の分母に <span
+class="math inline">\(\sigma\)</span> と <span
+class="math inline">\(\nu\)</span> があるため、導電率や周波数が高いほど
+<span class="math inline">\(\delta\)</span> は <strong>小さく</strong>
+なり薄い金属板でも吸収・遮蔽できる。 また、
+<strong>EMC（電磁環境適合性）</strong> は「他へ EMI を出さず、外部からも
+EMI を受けにくい両立特性」であり、 <strong>イミュニティ</strong>
+は「外部から電磁波を受けても性能劣化せず動作を維持できる能力（妨害排除能力）」を指す。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック定期試験国家試験対策の前に">単元セルフチェック（定期試験・国家試験対策の前に）</h1>
+<ul class="task-list">
+<li><label><input type="checkbox" />CR・LR フィルタの遮断周波数 <span
+class="math inline">\(f_c\)</span>、時定数 <span
+class="math inline">\(\tau\)</span>、充放電の式（<span
+class="math inline">\(0.368, 0.632,
+5\tau\)</span>）を区別できる。</label></li>
+<li><label><input
+type="checkbox" />電界・電位・静電容量・静電エネルギーと、磁界・磁束密度・インダクタンス・磁気エネルギーの対応を説明できる。</label></li>
+<li><label><input
+type="checkbox" />電流による磁界（直線・円形・環状・ソレノイド）と、フレミングの左手・右手の使い分けができる。</label></li>
+<li><label><input
+type="checkbox" />自己誘導・相互誘導・理想変圧器（電圧比・電流比・インピーダンス比の2乗）の計算ができる。</label></li>
+<li><label><input type="checkbox" />電磁波の基本式 <span
+class="math inline">\(c =
+\lambda\nu\)</span>、媒質中の速度変化、3種類のシールド（静電・磁気・電磁波）と
+EMC/イミュニティを説明できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="15_electromagnetic_waves.html">&#9664; 前へ（第15回：電磁波の性質）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><span class="nav-disabled">最終単元 &#9654;</span></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

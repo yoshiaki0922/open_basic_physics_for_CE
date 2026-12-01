@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第16回：電気工学1 必須単語・公式まとめ</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第16回：電気工学1 必須単語・公式まとめ</h1>
+<p class="subtitle">電気工学1
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="15_resonance_circuits.html">&#9664; 前へ（第15回：共振回路）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><span class="nav-disabled">最終単元 &#9654;</span></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#電気工学1-必須単語まとめ"
+id="toc-電気工学1-必須単語まとめ">電気工学1 必須単語まとめ</a>
+<ul>
+<li><a href="#電気の基礎と直流回路第13回"
+id="toc-電気の基礎と直流回路第13回">1.
+電気の基礎と直流回路（第1〜3回）</a></li>
+<li><a href="#電気計測ブリッジ内部抵抗第45回"
+id="toc-電気計測ブリッジ内部抵抗第45回">2.
+電気計測・ブリッジ・内部抵抗（第4〜5回）</a></li>
+<li><a href="#直流電力と複雑な回路の解法第67回"
+id="toc-直流電力と複雑な回路の解法第67回">3.
+直流電力と複雑な回路の解法（第6〜7回）</a></li>
+<li><a href="#交流の基礎と受動素子直並列回路第811回"
+id="toc-交流の基礎と受動素子直並列回路第811回">4.
+交流の基礎と受動素子・直並列回路（第8〜11回）</a></li>
+<li><a href="#複素数表記交流電力共振回路第1215回"
+id="toc-複素数表記交流電力共振回路第1215回">5.
+複素数表記・交流電力・共振回路（第12〜15回）</a></li>
+</ul></li>
+<li><a href="#電気工学1-必須公式定数まとめ"
+id="toc-電気工学1-必須公式定数まとめ">電気工学1 必須公式・定数まとめ</a>
+<ul>
+<li><a href="#電気の基礎直流回路電気計測直流電力第17回"
+id="toc-電気の基礎直流回路電気計測直流電力第17回">1.
+電気の基礎・直流回路・電気計測・直流電力（第1〜7回）</a></li>
+<li><a href="#交流受動素子複素数交流電力共振回路第815回"
+id="toc-交流受動素子複素数交流電力共振回路第815回">2.
+交流・受動素子・複素数・交流電力・共振回路（第8〜15回）</a></li>
+<li><a href="#試験でよく問われる比較ひっかけポイント"
+id="toc-試験でよく問われる比較ひっかけポイント">試験でよく問われる比較・ひっかけポイント</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック定期試験国家試験対策の前に"
+id="toc-単元セルフチェック定期試験国家試験対策の前に">単元セルフチェック（定期試験・国家試験対策の前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />第1〜15回で学んだ電気の基礎・直流回路・電気計測・交流回路・複素数表示・交流電力・共振回路の
+<strong>必須単語と物理量の単位</strong>
+を正確に説明できる。</label></li>
+<li><label><input
+type="checkbox" />回路の条件（直列／並列、直流／交流、電圧源／電流源、実効値／最大値）に応じて
+<strong>適切な公式を迷わず選択し計算できる</strong> 。</label></li>
+<li><label><input
+type="checkbox" />試験や国家試験で混同しやすい対比（電流計と電圧計、直列と並列の位相・リアクタンス、直列共振と並列共振など）を区別できる。</label></li>
+<li><label><input type="checkbox" />各単元の公式を ME
+機器の安全管理・電源容量判定・生体計測・ノイズ対策と結びつけて説明できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>ここまで第1〜15回で学んできた知識は、個別の単元だけで完結するものではありません。臨床現場の
+ME 機器では、心電計の
+*高入力抵抗と接触抵抗*（直流・計測）、輸液ポンプや除細動器の
+*内蔵電池の内部抵抗と電力*（電池・電力）、商用交流電源や電気メスの
+*実効値・高周波漏れ電流*（交流・受動素子）、無停電電源装置（UPS）の
+*皮相電力（VA）と力率*（交流電力）、医療用テレメータや MRI コイルの
+*同調と Q
+値*（共振回路）のように、複数の単元の知識が同時に組み合わさって使われます。本単元は、定期試験や臨床工学技士国家試験に向けた
+<strong>総復習リファレンス</strong> として活用してください。</p>
+<h1 id="電気工学1-必須単語まとめ">電気工学1 必須単語まとめ</h1>
+<h2 id="電気の基礎と直流回路第13回">1.
+電気の基礎と直流回路（第1〜3回）</h2>
+<table>
+<thead>
+<tr>
+<th>用語</th>
+<th>記号・単位</th>
+<th>意味・ポイント</th>
+<th>該当回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静電気・帯電</td>
+<td>──</td>
+<td>電気が物質の表面にとどまる現象と、その状態</td>
+<td><a href="01_electrical_basics.html">第1回</a></td>
+</tr>
+<tr>
+<td>原子（陽子・中性子・電子）</td>
+<td>──</td>
+<td>陽子（＋）と中性子からなる原子核の周囲を電子（－）が回る</td>
+<td><a href="01_electrical_basics.html">第1回</a></td>
+</tr>
+<tr>
+<td>陽イオン・陰イオン</td>
+<td>──</td>
+<td>電子を失って正に帯電（陽イオン）／受け取り負に帯電（陰イオン）</td>
+<td><a href="01_electrical_basics.html">第1回</a></td>
+</tr>
+<tr>
+<td>自由電子</td>
+<td>──</td>
+<td>原子から離れて物質内を自由に動き回れる電子（金属導線の電気の担い手）</td>
+<td><a href="01_electrical_basics.html">第1回</a></td>
+</tr>
+<tr>
+<td>電気量（電荷量）</td>
+<td><span class="math inline">\(Q\,[\mathrm{C}]\)</span></td>
+<td>物質や粒子がもつ電気の量（単位：クーロン）</td>
+<td><a href="01_electrical_basics.html">第1回</a></td>
+</tr>
+<tr>
+<td>導体・半導体・絶縁体（不導体）</td>
+<td>──</td>
+<td>電気の通しやすさによる分類（導体：銅・生理食塩水、半導体：Si、絶縁体：ゴム・空気）</td>
+<td><a href="01_electrical_basics.html">第1回</a></td>
+</tr>
+<tr>
+<td>開回路・閉回路・短絡（ショート）</td>
+<td>──</td>
+<td>途切れた回路（電流 <span
+class="math inline">\(0\)</span>）／つながった回路／抵抗ほぼ <span
+class="math inline">\(0\)</span> で電源を直結する危険な状態</td>
+<td><a href="01_electrical_basics.html">第1回</a></td>
+</tr>
+<tr>
+<td>電流</td>
+<td><span class="math inline">\(I\,[\mathrm{A}]\)</span></td>
+<td>電荷の移動（単位：アンペア）。向きは＋→－で、自由電子の向きとは逆</td>
+<td><a href="01_electrical_basics.html">第1回</a></td>
+</tr>
+<tr>
+<td>電位・電位差（電圧）・起電力</td>
+<td><span class="math inline">\(V, E\,[\mathrm{V}]\)</span></td>
+<td>回路内の電気的な高さ（電位）、2点間の高さの差（電圧）、電源が電位差を作る能力（起電力）</td>
+<td><a href="01_electrical_basics.html">第1回</a></td>
+</tr>
+<tr>
+<td>アース（接地）・グランド（GND）</td>
+<td>──</td>
+<td>地面を <span class="math inline">\(0\,\mathrm{V}\)</span>
+基準にすること／回路内の <span
+class="math inline">\(0\,\mathrm{V}\)</span>
+基準点（保護接地で感電防止）</td>
+<td><a href="01_electrical_basics.html">第1回</a></td>
+</tr>
+<tr>
+<td>直流（DC）・交流（AC）・脈流</td>
+<td>──</td>
+<td>向き・大きさ一定（DC）／周期的に向きが反転（AC）／向き一定で大きさ変化（脈流）</td>
+<td><a href="01_electrical_basics.html">第1回</a></td>
+</tr>
+<tr>
+<td>オームの法則・電圧降下</td>
+<td><span class="math inline">\(V = IR\)</span></td>
+<td>抵抗を通過すると電流に比例して電位が下がる現象とその法則</td>
+<td><a href="02_ohms_law_and_resistance.html">第2回</a></td>
+</tr>
+<tr>
+<td>電気抵抗（レジスタンス）</td>
+<td><span class="math inline">\(R\,[\Omega]\)</span></td>
+<td>電流の流れにくさ（単位：オーム）</td>
+<td><a href="02_ohms_law_and_resistance.html">第2回</a></td>
+</tr>
+<tr>
+<td>コンダクタンス</td>
+<td><span class="math inline">\(G\,[\mathrm{S}]\)</span></td>
+<td>電気抵抗の逆数で、電流の流れやすさ（単位：ジーメンス）</td>
+<td><a href="02_ohms_law_and_resistance.html">第2回</a></td>
+</tr>
+<tr>
+<td>抵抗率・導電率</td>
+<td><span class="math inline">\(\rho\,[\Omega\cdot\mathrm{m}],\
+\sigma\,[\mathrm{S/m}]\)</span></td>
+<td>材質固有の電気の通しにくさ（抵抗率）とその逆数（導電率）</td>
+<td><a href="02_ohms_law_and_resistance.html">第2回</a></td>
+</tr>
+<tr>
+<td>温度係数</td>
+<td><span
+class="math inline">\(\alpha_1\,[/^\circ\mathrm{C}]\)</span></td>
+<td><span class="math inline">\(1\,^\circ\mathrm{C}\)</span>
+上昇あたりの抵抗変化率（金属は正、半導体は負）</td>
+<td><a href="02_ohms_law_and_resistance.html">第2回</a></td>
+</tr>
+<tr>
+<td>合成抵抗（直列・並列）・E系列</td>
+<td><span class="math inline">\(R_s, R_p\,[\Omega]\)</span></td>
+<td>複数抵抗を1つにまとめた抵抗／市販抵抗器などの標準値系列（E3, E6,
+E12）</td>
+<td><a href="02_ohms_law_and_resistance.html">第2回</a></td>
+</tr>
+<tr>
+<td>分圧・分流（shunt）</td>
+<td>──</td>
+<td>直列接続で電圧を分けること／並列接続で電流を分けること</td>
+<td><a href="03_kirchhoff_and_superposition.html">第3回</a></td>
+</tr>
+<tr>
+<td>キルヒホッフの第1法則（KCL）</td>
+<td>──</td>
+<td>任意の節点に流入する電流の和＝流出する電流の和（代数和 <span
+class="math inline">\(0\)</span>）</td>
+<td><a href="03_kirchhoff_and_superposition.html">第3回</a></td>
+</tr>
+<tr>
+<td>キルヒホッフの第2法則（KVL）</td>
+<td>──</td>
+<td>任意の閉回路において起電力の和＝電圧降下の和（代数和 <span
+class="math inline">\(0\)</span>）</td>
+<td><a href="03_kirchhoff_and_superposition.html">第3回</a></td>
+</tr>
+<tr>
+<td>重ねの理（重ね合わせの理）</td>
+<td>──</td>
+<td>線形回路で各電源を単独にした結果の和で解く手法（電圧源は短絡、電流源は開放して除く）</td>
+<td><a href="03_kirchhoff_and_superposition.html">第3回</a></td>
+</tr>
+<tr>
+<td>線形な回路・非線形な素子</td>
+<td>──</td>
+<td>電圧と電流が比例する回路／豆電球など比例せず重ねの理が使えない素子</td>
+<td><a href="03_kirchhoff_and_superposition.html">第3回</a></td>
+</tr>
+<tr>
+<td>ミルマンの定理</td>
+<td>──</td>
+<td>電源と抵抗の直列枝が複数並列になった節点電圧を1式で求める定理</td>
+<td><a href="03_kirchhoff_and_superposition.html">第3回</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="電気計測ブリッジ内部抵抗第45回">2.
+電気計測・ブリッジ・内部抵抗（第4〜5回）</h2>
+<table>
+<thead>
+<tr>
+<th>用語</th>
+<th>記号・単位</th>
+<th>意味・ポイント</th>
+<th>該当回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可動コイル計器・DMM</td>
+<td>──</td>
+<td>電流の磁力で針を振るアナログ計器／ディジタルマルチメータ（テスター）</td>
+<td><a href="04_measurement_methods.html">第4回</a></td>
+</tr>
+<tr>
+<td>内部抵抗</td>
+<td><span class="math inline">\(r, r_a, r_v\,[\Omega]\)</span></td>
+<td>計器や電源自身が内部にもつ抵抗成分</td>
+<td><a href="04_measurement_methods.html">第4回</a></td>
+</tr>
+<tr>
+<td>フルスケール（最大目盛）</td>
+<td><span class="math inline">\(I_0, V_0\)</span></td>
+<td>計器が直接測れる最大値</td>
+<td><a href="04_measurement_methods.html">第4回</a></td>
+</tr>
+<tr>
+<td>分流器（シャント抵抗器）</td>
+<td><span class="math inline">\(R_s\,[\Omega]\)</span></td>
+<td>電流計の測定範囲を広げるため <strong>並列</strong>
+につなぐ小さな抵抗</td>
+<td><a href="04_measurement_methods.html">第4回</a></td>
+</tr>
+<tr>
+<td>倍率器</td>
+<td><span class="math inline">\(R_m\,[\Omega]\)</span></td>
+<td>電圧計の測定範囲を広げるため <strong>直列</strong>
+につなぐ大きな抵抗</td>
+<td><a href="04_measurement_methods.html">第4回</a></td>
+</tr>
+<tr>
+<td>高入力抵抗（高入力インピーダンス）</td>
+<td>──</td>
+<td>心電計・脳波計で皮膚の接触抵抗による電圧低下を防ぐための高い入力抵抗（数
+<span class="math inline">\(\mathrm{M}\Omega\)</span> 以上）</td>
+<td><a href="04_measurement_methods.html">第4回</a></td>
+</tr>
+<tr>
+<td>電圧源・電流源</td>
+<td><span class="math inline">\(E\,[\mathrm{V}],\
+I_0\,[\mathrm{A}]\)</span></td>
+<td>一定電圧を供給する電源（短絡厳禁）／一定電流を供給する電源（開放厳禁）</td>
+<td><a href="05_bridge_and_internal_resistance.html">第5回</a></td>
+</tr>
+<tr>
+<td>等電位・開放・短絡</td>
+<td>──</td>
+<td>2点の電位差 <span
+class="math inline">\(0\,\mathrm{V}\)</span>／回路を切り離した状態（<span
+class="math inline">\(I=0\)</span>）／抵抗ほぼ <span
+class="math inline">\(0\)</span> で直結した状態（<span
+class="math inline">\(V=0\)</span>）</td>
+<td><a href="05_bridge_and_internal_resistance.html">第5回</a></td>
+</tr>
+<tr>
+<td>一次電池・二次電池（蓄電池）</td>
+<td>──</td>
+<td>使い切り（乾電池・リチウム一次電池）／充電して再利用可能（鉛・ニッケル水素・リチウムイオン）</td>
+<td><a href="05_bridge_and_internal_resistance.html">第5回</a></td>
+</tr>
+<tr>
+<td>起電力（開放電圧）・端子電圧</td>
+<td><span class="math inline">\(E, V\,[\mathrm{V}]\)</span></td>
+<td>無負荷時の電圧（<span
+class="math inline">\(E\)</span>）／負荷を接続して電流が流れたときの端子間電圧（<span
+class="math inline">\(V = E - rI\)</span>）</td>
+<td><a href="05_bridge_and_internal_resistance.html">第5回</a></td>
+</tr>
+<tr>
+<td>ホイートストーンブリッジ・検流計</td>
+<td>──</td>
+<td>電源電圧に依存せず未知抵抗を精密測定する回路と、平衡（電流 <span
+class="math inline">\(0\)</span>）を調べる高感度計器</td>
+<td><a href="05_bridge_and_internal_resistance.html">第5回</a></td>
+</tr>
+<tr>
+<td>ひずみゲージ</td>
+<td>──</td>
+<td>圧力や変形による微細な抵抗変化をブリッジ回路で検出するセンサ（観血的血圧モニタなど）</td>
+<td><a href="05_bridge_and_internal_resistance.html">第5回</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="直流電力と複雑な回路の解法第67回">3.
+直流電力と複雑な回路の解法（第6〜7回）</h2>
+<table>
+<thead>
+<tr>
+<th>用語</th>
+<th>記号・単位</th>
+<th>意味・ポイント</th>
+<th>該当回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仕事・エネルギー・電力量</td>
+<td><span class="math inline">\(W\,[\mathrm{J}],\
+[\mathrm{kWh}]\)</span></td>
+<td>電気エネルギーの総量（<span class="math inline">\(1\,\mathrm{J} =
+1\,\mathrm{W\cdot s}\)</span>）</td>
+<td><a href="06_dc_power.html">第6回</a></td>
+</tr>
+<tr>
+<td>電力</td>
+<td><span class="math inline">\(P\,[\mathrm{W}]\)</span></td>
+<td>1秒あたりの仕事・エネルギー消費速度（<span
+class="math inline">\(1\,\mathrm{W} = 1\,\mathrm{J/s}\)</span>）</td>
+<td><a href="06_dc_power.html">第6回</a></td>
+</tr>
+<tr>
+<td>ジュールの法則・ジュール熱</td>
+<td><span class="math inline">\(Q\,[\mathrm{J}]\)</span></td>
+<td>抵抗に電流が流れると <span class="math inline">\(Q = I^2 R
+t\)</span> の熱が発生する法則とその熱エネルギー</td>
+<td><a href="06_dc_power.html">第6回</a></td>
+</tr>
+<tr>
+<td>最大電力の定理（整合）</td>
+<td><span class="math inline">\(R = r\)</span></td>
+<td>内部抵抗 <span class="math inline">\(r\)</span> の電源から負荷 <span
+class="math inline">\(R\)</span>
+へ最大電力を供給する条件（インピーダンスマッチング）</td>
+<td><a href="06_dc_power.html">第6回</a></td>
+</tr>
+<tr>
+<td>出力抵抗・入力抵抗</td>
+<td><span class="math inline">\(r_o, r_i\,[\Omega]\)</span></td>
+<td>前段回路の出力側内部抵抗と後段回路の入力側抵抗（電圧を正確に伝える条件は
+<span class="math inline">\(r_o \ll r_i\)</span>）</td>
+<td><a href="06_dc_power.html">第6回</a></td>
+</tr>
+<tr>
+<td>送電損失</td>
+<td><span
+class="math inline">\(P_{\text{loss}}\,[\mathrm{W}]\)</span></td>
+<td>送電線の抵抗で熱として失われる電力（<span class="math inline">\(I^2
+r\)</span>）。高電圧送電で損失を <span
+class="math inline">\(\frac{1}{n^2}\)</span> に低減</td>
+<td><a href="06_dc_power.html">第6回</a></td>
+</tr>
+<tr>
+<td>対称回路・等電位点</td>
+<td>──</td>
+<td>構造の対称性から電位が等しい点を見つけ、結合または切り離して簡単化する手法</td>
+<td><a href="07_complex_circuit_analysis.html">第7回</a></td>
+</tr>
+<tr>
+<td>テブナンの定理</td>
+<td><span class="math inline">\(V_0, R_0\)</span></td>
+<td>対象抵抗以外を「開放電圧 <span class="math inline">\(V_0\)</span>
+と等価抵抗 <span class="math inline">\(R_0\)</span>
+の直列等価電圧源」に置換して電流を求める定理</td>
+<td><a href="07_complex_circuit_analysis.html">第7回</a></td>
+</tr>
+<tr>
+<td>ノートンの定理</td>
+<td><span class="math inline">\(I_0, G_0\)</span></td>
+<td>対象抵抗以外を「短絡電流 <span class="math inline">\(I_0\)</span>
+と内部コンダクタンス <span class="math inline">\(G_0\)</span>
+の並列等価電流源」に置換して電圧を求める定理</td>
+<td><a href="07_complex_circuit_analysis.html">第7回</a></td>
+</tr>
+<tr>
+<td>4端子法（対 2端子法）</td>
+<td>──</td>
+<td>電流端子と電圧端子を分離し、リード線・接触抵抗を除いて微小抵抗を精密測定する方法</td>
+<td><a href="07_complex_circuit_analysis.html">第7回</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="交流の基礎と受動素子直並列回路第811回">4.
+交流の基礎と受動素子・直並列回路（第8〜11回）</h2>
+<table>
+<thead>
+<tr>
+<th>用語</th>
+<th>記号・単位</th>
+<th>意味・ポイント</th>
+<th>該当回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正弦波交流・非正弦波交流</td>
+<td>──</td>
+<td><span class="math inline">\(\sin\)</span>
+で変化する基本交流／方形波・三角波・のこぎり波・半波/全波整流波</td>
+<td><a href="08_ac_characteristics.html">第8回</a></td>
+</tr>
+<tr>
+<td>瞬時値・最大値・ピークツーピーク値</td>
+<td><span class="math inline">\(e,\ E_m,\
+E_{p-p}\,[\mathrm{V}]\)</span></td>
+<td>ある時刻の値（小文字）／波の山の高さ（振幅）／正の最大値から負の最大値までの全幅（<span
+class="math inline">\(2E_m\)</span>）</td>
+<td><a href="08_ac_characteristics.html">第8回</a></td>
+</tr>
+<tr>
+<td>周期・周波数・角周波数</td>
+<td><span class="math inline">\(T\,[\mathrm{s}],\ f\,[\mathrm{Hz}],\
+\omega\,[\mathrm{rad/s}]\)</span></td>
+<td>1波の時間／1秒間の波数／1秒間に進む角度（<span
+class="math inline">\(\omega = 2\pi f\)</span>）</td>
+<td><a href="08_ac_characteristics.html">第8回</a></td>
+</tr>
+<tr>
+<td>度数法・弧度法（ラジアン）</td>
+<td><span class="math inline">\([^{\circ}],\
+[\mathrm{rad}]\)</span></td>
+<td><span class="math inline">\(360^\circ =
+2\pi\,\mathrm{rad}\)</span>、<span class="math inline">\(180^\circ =
+\pi\,\mathrm{rad}\)</span></td>
+<td><a href="08_ac_characteristics.html">第8回</a></td>
+</tr>
+<tr>
+<td>位相・位相差（進み・遅れ・同相）</td>
+<td><span class="math inline">\(\varphi\,[\mathrm{rad}]\)</span></td>
+<td>波形の時間的なずれ。<span class="math inline">\(+\varphi\)</span>
+で進み（グラフ左ずれ）、<span class="math inline">\(-\varphi\)</span>
+で遅れ（右ずれ）、<span class="math inline">\(0\)</span> で同相</td>
+<td><a href="08_ac_characteristics.html">第8回</a></td>
+</tr>
+<tr>
+<td>平均値・実効値（RMS）</td>
+<td><span class="math inline">\(E_{\mathrm{ave}},\
+E\,[\mathrm{V}]\)</span></td>
+<td>半周期絶対値の平均／抵抗での平均電力が等しくなる直流換算値（正弦波は
+<span class="math inline">\(\frac{1}{\sqrt{2}}E_m\)</span>）</td>
+<td><a href="08_ac_characteristics.html">第8回</a></td>
+</tr>
+<tr>
+<td>波高率・波形率</td>
+<td>──</td>
+<td>波高率＝最大値/実効値、波形率＝実効値/平均値（波形の尖り具合の指標）</td>
+<td><a href="08_ac_characteristics.html">第8回</a></td>
+</tr>
+<tr>
+<td>ベクトル表示</td>
+<td><span class="math inline">\(\dot{E} = E\angle\varphi\)</span></td>
+<td>長さに <strong>実効値</strong> 、角度に <strong>偏角</strong> <span
+class="math inline">\(\varphi\)</span>（反時計回りが正）をとる交流の表現</td>
+<td><a href="09_passive_elements_in_ac.html">第9回</a></td>
+</tr>
+<tr>
+<td>受動素子</td>
+<td><span class="math inline">\(R, L, C\)</span></td>
+<td>電源を必要としない素子（抵抗器・インダクタ・キャパシタ）</td>
+<td><a href="09_passive_elements_in_ac.html">第9回</a></td>
+</tr>
+<tr>
+<td>自己インダクタンス・誘導リアクタンス</td>
+<td><span class="math inline">\(L\,[\mathrm{H}],\
+X_L\,[\Omega]\)</span></td>
+<td>コイルの磁気的性質（単位：ヘンリー）と交流での流れにくさ（<span
+class="math inline">\(X_L = \omega L\)</span>、周波数に比例）</td>
+<td><a href="09_passive_elements_in_ac.html">第9回</a></td>
+</tr>
+<tr>
+<td>静電容量・容量リアクタンス</td>
+<td><span class="math inline">\(C\,[\mathrm{F}],\
+X_C\,[\Omega]\)</span></td>
+<td>コンデンサの電荷蓄積能力（単位：ファラド）と交流での流れにくさ（<span
+class="math inline">\(X_C = \frac{1}{\omega
+C}\)</span>、周波数に反比例）</td>
+<td><a href="09_passive_elements_in_ac.html">第9回</a></td>
+</tr>
+<tr>
+<td>浮遊容量・高周波漏れ電流</td>
+<td>──</td>
+<td>配線と金属筐体等の間の意図しない容量。<span
+class="math inline">\(X_C\)</span>
+が小さくなる高周波では漏れ電流が増大</td>
+<td><a href="09_passive_elements_in_ac.html">第9回</a></td>
+</tr>
+<tr>
+<td>インピーダンス・アドミタンス</td>
+<td><span class="math inline">\(Z\,[\Omega],\
+Y\,[\mathrm{S}]\)</span></td>
+<td>交流全体の流れにくさ（<span class="math inline">\(Z =
+E/I\)</span>）とその逆数である流れやすさ（<span class="math inline">\(Y
+= 1/Z\)</span>）</td>
+<td><a href="09_passive_elements_in_ac.html">第9回</a></td>
+</tr>
+<tr>
+<td>誘導性・容量性</td>
+<td>──</td>
+<td>電流が電圧より遅れる性質（誘導性）／電流が電圧より進む性質（容量性）</td>
+<td><a href="10_series_ac_circuits.html">第10回</a></td>
+</tr>
+<tr>
+<td>生体インピーダンス法（BIA法）</td>
+<td>──</td>
+<td>体組織を細胞外液 <span class="math inline">\(R\)</span> と細胞膜
+<span class="math inline">\(C\)</span>
+の並列等でモデル化し、体組成・むくみ等を測る手法</td>
+<td><a href="11_parallel_ac_circuits.html">第11回</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="複素数表記交流電力共振回路第1215回">5.
+複素数表記・交流電力・共振回路（第12〜15回）</h2>
+<table>
+<thead>
+<tr>
+<th>用語</th>
+<th>記号・単位</th>
+<th>意味・ポイント</th>
+<th>該当回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>虚数単位</td>
+<td><span class="math inline">\(j\)</span></td>
+<td><span class="math inline">\(j^2 = -1\)</span>（電流 <span
+class="math inline">\(i\)</span> と区別するため <span
+class="math inline">\(j\)</span> を使用。<span
+class="math inline">\(j\)</span> 倍は反時計回り <span
+class="math inline">\(90^\circ\)</span> 回転）</td>
+<td><a href="12_series_complex_notation.html">第12回</a></td>
+</tr>
+<tr>
+<td>複素数・実部・虚部・複素平面</td>
+<td><span class="math inline">\(z = x + jy\)</span></td>
+<td>実軸（横軸）<span class="math inline">\(x\)</span>
+と虚軸（縦軸）<span class="math inline">\(y\)</span>
+の平面で表す数（<span class="math inline">\(\mathrm{Re}(z)=x,\
+\mathrm{Im}(z)=y\)</span>）</td>
+<td><a href="12_series_complex_notation.html">第12回</a></td>
+</tr>
+<tr>
+<td>直交座標形式・極形式（極座標形式）</td>
+<td><span class="math inline">\(x+jy,\ r\angle\theta,\
+re^{j\theta}\)</span></td>
+<td>加減算は直交形式、乗除算は極形式が便利</td>
+<td><a href="12_series_complex_notation.html">第12回</a></td>
+</tr>
+<tr>
+<td>共役複素数</td>
+<td><span class="math inline">\(z^* = x - jy\)</span></td>
+<td>虚部の符号を反転した複素数（<span class="math inline">\(zz^* = x^2 +
+y^2\)</span> で割り算の分母実数化に使う）</td>
+<td><a href="12_series_complex_notation.html">第12回</a></td>
+</tr>
+<tr>
+<td>オイラーの公式</td>
+<td><span class="math inline">\(e^{j\theta} = \cos\theta +
+j\sin\theta\)</span></td>
+<td>指数関数と三角関数・極形式を結びつける基本公式</td>
+<td><a href="12_series_complex_notation.html">第12回</a></td>
+</tr>
+<tr>
+<td>複素インピーダンス・複素アドミタンス</td>
+<td><span class="math inline">\(\dot{Z}\,[\Omega],\
+\dot{Y}\,[\mathrm{S}]\)</span></td>
+<td><span class="math inline">\(\dot{Z} =
+\frac{\dot{E}}{\dot{I}}\)</span>（直列で加算）、<span
+class="math inline">\(\dot{Y} =
+\frac{1}{\dot{Z}}\)</span>（並列で加算）</td>
+<td><a href="12_series_complex_notation.html">第12回</a></td>
+</tr>
+<tr>
+<td>瞬時電力・平均電力</td>
+<td><span class="math inline">\(p(t) = e(t)i(t)\)</span></td>
+<td>時刻ごとの電力とその1周期平均値（<span class="math inline">\(L,
+C\)</span> 単体の平均電力は <span
+class="math inline">\(0\,\mathrm{W}\)</span>）</td>
+<td><a href="14_ac_power.html">第14回</a></td>
+</tr>
+<tr>
+<td>皮相電力・有効電力・無効電力</td>
+<td><span class="math inline">\(S\,[\mathrm{VA}],\ P\,[\mathrm{W}],\
+Q\,[\mathrm{var}]\)</span></td>
+<td>電源容量（<span
+class="math inline">\(VI\)</span>）／実際に消費される電力（<span
+class="math inline">\(VI\cos\varphi\)</span>）／<span
+class="math inline">\(L, C\)</span> を往復する電力（<span
+class="math inline">\(VI\sin\varphi\)</span>）</td>
+<td><a href="14_ac_power.html">第14回</a></td>
+</tr>
+<tr>
+<td>力率・無効率・電力三角形</td>
+<td><span class="math inline">\(\cos\varphi,\ \sin\varphi\)</span></td>
+<td>皮相電力に対する有効電力の比（<span
+class="math inline">\(P/S\)</span>）と無効電力の比（<span
+class="math inline">\(Q/S\)</span>）、斜辺 <span
+class="math inline">\(S\)</span> の直角三角形</td>
+<td><a href="14_ac_power.html">第14回</a></td>
+</tr>
+<tr>
+<td>無停電電源装置（UPS）</td>
+<td><span class="math inline">\([\mathrm{VA}],\
+[\mathrm{kVA}]\)</span></td>
+<td>停電時に交流を供給する装置。定格容量は W ではなく
+<strong>皮相電力（VA）</strong> で判定する</td>
+<td><a href="14_ac_power.html">第14回</a></td>
+</tr>
+<tr>
+<td>共振（直列共振・並列共振）</td>
+<td>──</td>
+<td><span class="math inline">\(L\)</span> と <span
+class="math inline">\(C\)</span>
+の影響が打ち消し合い、回路が抵抗のみのように振る舞う現象（電圧共振／電流共振）</td>
+<td><a href="15_resonance_circuits.html">第15回</a></td>
+</tr>
+<tr>
+<td>共振周波数・共振角周波数</td>
+<td><span class="math inline">\(f_r\,[\mathrm{Hz}],\
+\omega_r\,[\mathrm{rad/s}]\)</span></td>
+<td>共振条件 <span class="math inline">\(\omega_r L = \frac{1}{\omega_r
+C}\)</span> を満たす周波数（直列・並列とも共通）</td>
+<td><a href="15_resonance_circuits.html">第15回</a></td>
+</tr>
+<tr>
+<td>Q値（Quality Factor）</td>
+<td><span class="math inline">\(Q\)</span>（無次元）</td>
+<td>直列共振では <strong>電圧拡大率</strong> （<span
+class="math inline">\(V_L/E\)</span>）、並列共振では
+<strong>電流拡大率</strong> （<span
+class="math inline">\(I_L/I_R\)</span>）</td>
+<td><a href="15_resonance_circuits.html">第15回</a></td>
+</tr>
+<tr>
+<td>共振曲線・周波数帯域幅・選択度</td>
+<td><span class="math inline">\(B\,[\mathrm{Hz}],\ S\)</span></td>
+<td>電流がピークの <span
+class="math inline">\(\frac{1}{\sqrt{2}}\)</span>（電力半分）となる周波数幅
+<span class="math inline">\(B=f_2-f_1\)</span> と選択の鋭さ <span
+class="math inline">\(S=\frac{f_r}{B}\)</span></td>
+<td><a href="15_resonance_circuits.html">第15回</a></td>
+</tr>
+</tbody>
+</table>
+<h1 id="電気工学1-必須公式定数まとめ">電気工学1
+必須公式・定数まとめ</h1>
+<h2 id="電気の基礎直流回路電気計測直流電力第17回">1.
+電気の基礎・直流回路・電気計測・直流電力（第1〜7回）</h2>
+<table>
+<thead>
+<tr>
+<th>項目・法則</th>
+<th>公式・値</th>
+<th>記号・単位・適用条件</th>
+<th>該当回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>電気素量・<span class="math inline">\(1\,\mathrm{C}\)</span>
+の電子数</td>
+<td><span class="math inline">\(\lvert e \rvert \approx 1.602 \times
+10^{-19}\,\mathrm{C}\)</span>、<span class="math inline">\(1\,\mathrm{C}
+\approx 6.25 \times 10^{18}\,\text{個}\)</span></td>
+<td>計算では <span class="math inline">\(1.6\times
+10^{-19}\,\mathrm{C}\)</span> も用いる。電子個数 <span
+class="math inline">\(N = \frac{Q}{\lvert e \rvert}\)</span></td>
+<td><a href="01_electrical_basics.html">第1回</a></td>
+</tr>
+<tr>
+<td>電流と電気量</td>
+<td><span class="math inline">\(I = \frac{Q}{t}\,[\mathrm{A}],\quad Q =
+It\,[\mathrm{C}]\)</span></td>
+<td><span class="math inline">\(t\)</span> は秒 <span
+class="math inline">\([\mathrm{s}]\)</span>、<span
+class="math inline">\(I\)</span> は <span
+class="math inline">\([\mathrm{A}]\)</span> に換算する</td>
+<td><a href="01_electrical_basics.html">第1回</a></td>
+</tr>
+<tr>
+<td>オームの法則・コンダクタンス</td>
+<td><span class="math inline">\(V = IR,\quad G =
+\frac{1}{R}\,[\mathrm{S}],\quad I = GV\)</span></td>
+<td>抵抗1個または閉回路全体の基本関係</td>
+<td><a href="02_ohms_law_and_resistance.html">第2回</a></td>
+</tr>
+<tr>
+<td>導体の抵抗と抵抗率・温度変化</td>
+<td><span class="math inline">\(R = \rho\frac{l}{A},\quad \sigma =
+\frac{1}{\rho},\quad R_2 = R_1\{1 + \alpha_1(T_2 - T_1)\}\)</span></td>
+<td>円柱導線の断面積 <span class="math inline">\(A = \pi r^2 = \frac{\pi
+d^2}{4}\)</span></td>
+<td><a href="02_ohms_law_and_resistance.html">第2回</a></td>
+</tr>
+<tr>
+<td>直列・並列の合成抵抗</td>
+<td>直列：<span class="math inline">\(R_s = R_1 + R_2 + \cdots\)</span>
+／ 並列：<span class="math inline">\(\frac{1}{R_p} = \frac{1}{R_1} +
+\frac{1}{R_2} + \cdots\)</span></td>
+<td>2抵抗並列（和分の積）：<span class="math inline">\(R_p = \frac{R_1
+R_2}{R_1 + R_2}\)</span>、並列コンダクタンス <span
+class="math inline">\(G_p = G_1 + G_2 + \cdots\)</span></td>
+<td><a href="02_ohms_law_and_resistance.html">第2回</a></td>
+</tr>
+<tr>
+<td>分圧・分流（2抵抗）</td>
+<td><span class="math inline">\(V_1 = \frac{R_1}{R_1 + R_2}E,\quad I_1 =
+\frac{R_2}{R_1 + R_2}I\)</span></td>
+<td>分圧は自分の抵抗が分子、2抵抗の分流は <strong>相手の抵抗</strong>
+が分子</td>
+<td><a href="03_kirchhoff_and_superposition.html">第3回</a></td>
+</tr>
+<tr>
+<td>ミルマンの定理</td>
+<td><span class="math inline">\(V_{ab} = \frac{\frac{V_1}{R_1} +
+\frac{V_2}{R_2} + \cdots + \frac{V_n}{R_n}}{\frac{1}{R_1} +
+\frac{1}{R_2} + \cdots + \frac{1}{R_n}}\)</span></td>
+<td>抵抗のみの枝は <span class="math inline">\(V_k=0\)</span>
+として分母に含め、逆向き電源は負号をつける</td>
+<td><a href="03_kirchhoff_and_superposition.html">第3回</a>, <a
+href="07_complex_circuit_analysis.html">第7回</a></td>
+</tr>
+<tr>
+<td>分流器・倍率器（測定範囲 <span class="math inline">\(n\)</span>
+倍）</td>
+<td>分流器（並列）：<span class="math inline">\(R_s = \frac{r}{n -
+1}\)</span> ／ 倍率器（直列）：<span class="math inline">\(R_m = (n -
+1)r\)</span></td>
+<td>電流計を最大 <span class="math inline">\(V_{\max}\)</span>
+の電圧計にする直列抵抗：<span class="math inline">\(R =
+\frac{V_{\max}}{I_{\max}} - r_a\)</span></td>
+<td><a href="04_measurement_methods.html">第4回</a></td>
+</tr>
+<tr>
+<td>電池の端子電圧・直並列接続</td>
+<td><span class="math inline">\(V = E - rI = IR,\quad I = \frac{E}{r +
+R}\)</span></td>
+<td>同一電池 <span class="math inline">\(n\)</span> 個直列：<span
+class="math inline">\((nE,\ nr)\)</span>、並列：<span
+class="math inline">\((E,\ r/n)\)</span></td>
+<td><a href="05_bridge_and_internal_resistance.html">第5回</a></td>
+</tr>
+<tr>
+<td>電圧源と電流源の等価変換</td>
+<td><span class="math inline">\(I_0 = \frac{E}{r} \iff E = I_0
+r\)</span></td>
+<td>内部抵抗 <span class="math inline">\(r_V = r_I = r\)</span>
+は共通（直列から並列へ配置変換）</td>
+<td><a href="05_bridge_and_internal_resistance.html">第5回</a></td>
+</tr>
+<tr>
+<td>ホイートストーンブリッジ平衡条件</td>
+<td><span class="math inline">\(R_1 R_x = R_2 R_3 \implies R_x =
+\frac{R_2 R_3}{R_1}\)</span></td>
+<td>検流計 G の電流が <span class="math inline">\(0\)</span>
+のとき、対角の積が等しい</td>
+<td><a href="05_bridge_and_internal_resistance.html">第5回</a></td>
+</tr>
+<tr>
+<td>直流電力・電力量・ジュール熱</td>
+<td><span class="math inline">\(P = VI = I^2 R =
+\frac{V^2}{R}\,[\mathrm{W}],\quad W = Pt = VIt\,[\mathrm{J}],\quad Q =
+I^2 R t\,[\mathrm{J}]\)</span></td>
+<td><span class="math inline">\(1\,\mathrm{kWh} = 3.6 \times
+10^6\,\mathrm{J}\)</span>、加熱：<span class="math inline">\(Pt =
+mc\Delta T\)</span></td>
+<td><a href="06_dc_power.html">第6回</a></td>
+</tr>
+<tr>
+<td>最大電力の定理・電圧伝達条件</td>
+<td><span class="math inline">\(R = r\)</span> のとき <span
+class="math inline">\(P_{\max} = \frac{E^2}{4r}\)</span> ／
+電圧伝達：<span class="math inline">\(r_o \ll r_i\)</span></td>
+<td>電力最大は <span class="math inline">\(R =
+r\)</span>、信号電圧伝達は <span class="math inline">\(v =
+\frac{r_i}{r_o + r_i}E \approx E\)</span></td>
+<td><a href="06_dc_power.html">第6回</a></td>
+</tr>
+<tr>
+<td>送電損失</td>
+<td><span class="math inline">\(P_{\text{loss}} = I^2 r =
+\left(\frac{P}{V}\right)^2 r\)</span></td>
+<td>送電電圧を <span class="math inline">\(n\)</span> 倍にすると損失は
+<span class="math inline">\(\frac{1}{n^2}\)</span> 倍</td>
+<td><a href="06_dc_power.html">第6回</a></td>
+</tr>
+<tr>
+<td>テブナン・ノートンの定理</td>
+<td>テブナン：<span class="math inline">\(I = \frac{V_0}{R_0 +
+R_L}\)</span> ／ ノートン：<span class="math inline">\(V =
+\frac{I_0}{G_0 + G_L}\)</span></td>
+<td><span class="math inline">\(V_0 = R_0 I_0,\ G_0 =
+\frac{1}{R_0}\)</span>。<span class="math inline">\(R_0\)</span>
+算出時は電圧源短絡・電流源開放</td>
+<td><a href="07_complex_circuit_analysis.html">第7回</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="交流受動素子複素数交流電力共振回路第815回">2.
+交流・受動素子・複素数・交流電力・共振回路（第8〜15回）</h2>
+<table>
+<thead>
+<tr>
+<th>項目・法則</th>
+<th>公式・値</th>
+<th>記号・単位・適用条件</th>
+<th>該当回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>正弦波交流の瞬時値・周期・角周波数</td>
+<td><span class="math inline">\(e = E_m\sin(\omega t + \varphi),\quad f
+= \frac{1}{T},\quad \omega = 2\pi f = \frac{2\pi}{T}\)</span></td>
+<td><span class="math inline">\(E_{p-p} = 2E_m\)</span>、<span
+class="math inline">\(E_m = \sqrt{2}E\)</span></td>
+<td><a href="08_ac_characteristics.html">第8回</a></td>
+</tr>
+<tr>
+<td>正弦波の実効値・平均値・商用電源</td>
+<td><span class="math inline">\(E = \frac{E_m}{\sqrt{2}} \approx
+0.707E_m,\quad E_{\mathrm{ave}} = \frac{2}{\pi}E_m \approx
+0.637E_m\)</span></td>
+<td>商用 <span class="math inline">\(100\,\mathrm{V}\)</span>：<span
+class="math inline">\(E_m \approx 141.4\,\mathrm{V},\ E_{p-p} \approx
+282.8\,\mathrm{V},\ E_{\mathrm{ave}} \approx
+90\,\mathrm{V}\)</span></td>
+<td><a href="08_ac_characteristics.html">第8回</a></td>
+</tr>
+<tr>
+<td>波形別の代表値（最大値 <span class="math inline">\(A\)</span>）</td>
+<td>方形波（実効 <span class="math inline">\(A\)</span>、平均 <span
+class="math inline">\(A\)</span>）／正弦波（<span
+class="math inline">\(\frac{A}{\sqrt{2}},
+\frac{2}{\pi}A\)</span>）／三角波（<span
+class="math inline">\(\frac{A}{\sqrt{3}},
+\frac{A}{2}\)</span>）／半波整流（<span
+class="math inline">\(\frac{A}{2}, \frac{A}{\pi}\)</span>）</td>
+<td>波高率＝<span
+class="math inline">\(\frac{\text{最大値}}{\text{実効値}}\)</span>、波形率＝<span
+class="math inline">\(\frac{\text{実効値}}{\text{平均値}}\)</span></td>
+<td><a href="08_ac_characteristics.html">第8回</a></td>
+</tr>
+<tr>
+<td>リアクタンス・インピーダンス・アドミタンス</td>
+<td><span class="math inline">\(X_L = \omega L = 2\pi f L,\quad X_C =
+\frac{1}{\omega C} = \frac{1}{2\pi f C},\quad Z = \frac{E}{I},\quad Y =
+\frac{1}{Z}\)</span></td>
+<td><span class="math inline">\(R, X_L, X_C, Z\)</span> の単位は <span
+class="math inline">\([\Omega]\)</span>、<span
+class="math inline">\(Y\)</span> の単位は <span
+class="math inline">\([\mathrm{S}]\)</span></td>
+<td><a href="09_passive_elements_in_ac.html">第9回</a></td>
+</tr>
+<tr>
+<td>RLC 直列回路の大きさ・位相差</td>
+<td><span class="math inline">\(\lvert Z \rvert = \sqrt{R^2 + (X_L -
+X_C)^2},\quad \varphi = \tan^{-1}\left(\frac{X_L -
+X_C}{R}\right)\)</span></td>
+<td>電流基準の電圧位相：<span class="math inline">\(\varphi &gt;
+0\)</span> で電圧進み（電流遅れ・誘導性）</td>
+<td><a href="10_series_ac_circuits.html">第10回</a></td>
+</tr>
+<tr>
+<td>RLC 並列回路の大きさ・位相差</td>
+<td><span class="math inline">\(\lvert Y \rvert =
+\sqrt{\left(\frac{1}{R}\right)^2 + \left(\omega C - \frac{1}{\omega
+L}\right)^2},\quad \varphi = \tan^{-1}\left\{R\left(\omega C -
+\frac{1}{\omega L}\right)\right\}\)</span></td>
+<td>電圧基準の電流位相：<span class="math inline">\(\varphi &gt;
+0\)</span> で電流進み（容量性）、<span class="math inline">\(Z =
+\frac{1}{\lvert Y \rvert}\)</span></td>
+<td><a href="11_parallel_ac_circuits.html">第11回</a></td>
+</tr>
+<tr>
+<td>座標変換・虚数単位 <span
+class="math inline">\(j\)</span>・共役複素数</td>
+<td><span class="math inline">\(x = r\cos\theta,\ y = r\sin\theta,\ r =
+\sqrt{x^2+y^2},\ j^2 = -1,\ \frac{1}{j} = -j,\ zz^* =
+x^2+y^2\)</span></td>
+<td><span class="math inline">\(e^{j\theta} = \cos\theta +
+j\sin\theta\)</span>、極形式の乗除：角度は足し算・引き算</td>
+<td><a href="12_series_complex_notation.html">第12回</a>, <a
+href="13_parallel_complex_notation.html">第13回</a></td>
+</tr>
+<tr>
+<td>複素インピーダンス・複素アドミタンス</td>
+<td>直列：<span class="math inline">\(\dot{Z} = R + j\left(\omega L -
+\frac{1}{\omega C}\right)\)</span> ／ 並列：<span
+class="math inline">\(\dot{Y} = \frac{1}{R} + j\left(\omega C -
+\frac{1}{\omega L}\right)\)</span></td>
+<td><span class="math inline">\(\dot{Z}_R=R,\ \dot{Z}_L=j\omega L,\
+\dot{Z}_C=\frac{1}{j\omega C}=-j\frac{1}{\omega C}\)</span></td>
+<td><a href="12_series_complex_notation.html">第12回</a>, <a
+href="13_parallel_complex_notation.html">第13回</a></td>
+</tr>
+<tr>
+<td>交流電力・電力三角形</td>
+<td><span class="math inline">\(S = VI\,[\mathrm{VA}],\quad P =
+VI\cos\varphi\,[\mathrm{W}],\quad Q =
+VI\sin\varphi\,[\mathrm{var}],\quad S = \sqrt{P^2 + Q^2}\)</span></td>
+<td><span class="math inline">\(V, I\)</span> は必ず
+<strong>実効値</strong> を使う。力率 <span
+class="math inline">\(\cos\varphi = \frac{P}{S}\)</span></td>
+<td><a href="14_ac_power.html">第14回</a></td>
+</tr>
+<tr>
+<td>共振条件・共振周波数（直並列共通）</td>
+<td><span class="math inline">\(\omega_r L = \frac{1}{\omega_r C} \iff
+\omega_r = \frac{1}{\sqrt{LC}},\quad f_r =
+\frac{1}{2\pi\sqrt{LC}}\)</span></td>
+<td>共振周波数は <span class="math inline">\(R\)</span>
+に依存せず、直列・並列で同じ式</td>
+<td><a href="15_resonance_circuits.html">第15回</a></td>
+</tr>
+<tr>
+<td>直列共振の Q 値・帯域幅・選択度</td>
+<td><span class="math inline">\(Q = \frac{\omega_r L}{R} =
+\frac{1}{\omega_r C R} = \frac{1}{R}\sqrt{\frac{L}{C}},\quad B = f_2 -
+f_1,\quad S = \frac{f_r}{B} = Q\)</span></td>
+<td>共振時 <span class="math inline">\(V_L = V_C = Q
+E\)</span>（電源電圧の <span class="math inline">\(Q\)</span> 倍）</td>
+<td><a href="15_resonance_circuits.html">第15回</a></td>
+</tr>
+<tr>
+<td>並列共振の Q 値</td>
+<td><span class="math inline">\(Q = \omega_r C R = \frac{R}{\omega_r L}
+= R\sqrt{\frac{C}{L}}\)</span></td>
+<td>共振時 <span class="math inline">\(I_L = I_C = Q
+I_R\)</span>（抵抗電流の <span class="math inline">\(Q\)</span>
+倍）</td>
+<td><a href="15_resonance_circuits.html">第15回</a></td>
+</tr>
+</tbody>
+</table>
+<h2
+id="試験でよく問われる比較ひっかけポイント">試験でよく問われる比較・ひっかけポイント</h2>
+<h3 id="電流計と電圧計電圧源と電流源の比較">1.
+電流計と電圧計、電圧源と電流源の比較</h3>
+<table>
+<thead>
+<tr>
+<th>比較項目</th>
+<th>電流計 ／ 分流器</th>
+<th>電圧計 ／ 倍率器</th>
+<th>電圧源</th>
+<th>電流源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>測定時の接続</td>
+<td>回路に <strong>直列</strong></td>
+<td>回路に <strong>並列</strong></td>
+<td>──</td>
+<td>──</td>
+</tr>
+<tr>
+<td>理想の内部抵抗</td>
+<td><span
+class="math inline">\(0\,\Omega\)</span>（小さいほどよい）</td>
+<td><span
+class="math inline">\(\infty\,\Omega\)</span>（大きいほどよい）</td>
+<td><span
+class="math inline">\(0\,\Omega\)</span>（小さいほどよい）</td>
+<td><span
+class="math inline">\(\infty\,\Omega\)</span>（大きいほどよい）</td>
+</tr>
+<tr>
+<td>範囲拡大（<span class="math inline">\(n\)</span> 倍）</td>
+<td>並列に分流器 <span class="math inline">\(R_s =
+\frac{r}{n-1}\)</span></td>
+<td>直列に倍率器 <span class="math inline">\(R_m = (n-1)r\)</span></td>
+<td>──</td>
+<td>──</td>
+</tr>
+<tr>
+<td>危険な扱い（厳禁）</td>
+<td>電圧源に直結（短絡破損）</td>
+<td>──</td>
+<td><strong>短絡（ショート）が厳禁</strong></td>
+<td><strong>開放（オープン）が厳禁</strong></td>
+</tr>
+<tr>
+<td>重ねの理での除去</td>
+<td>──</td>
+<td>──</td>
+<td><strong>短絡</strong> に置き換える</td>
+<td><strong>開放</strong> に置き換える</td>
+</tr>
+</tbody>
+</table>
+<h3 id="抵抗インダクタキャパシタの交流特性比較">2.
+抵抗・インダクタ・キャパシタの交流特性比較</h3>
+<table>
+<thead>
+<tr>
+<th>素子</th>
+<th>直流定常状態</th>
+<th>リアクタンス</th>
+<th>複素 <span class="math inline">\(\dot{Z}\)</span></th>
+<th>複素 <span class="math inline">\(\dot{Y}\)</span></th>
+<th>電圧基準の電流位相</th>
+<th>平均消費電力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>抵抗 <span class="math inline">\(R\)</span></td>
+<td>抵抗 <span class="math inline">\(R\)</span> のまま</td>
+<td><span class="math inline">\(R\)</span>（<span
+class="math inline">\(f\)</span> 無関係）</td>
+<td><span class="math inline">\(R\)</span></td>
+<td><span class="math inline">\(\frac{1}{R}\)</span></td>
+<td>同相（<span class="math inline">\(0^\circ\)</span>）</td>
+<td><span class="math inline">\(VI = I^2 R\,[\mathrm{W}]\)</span></td>
+</tr>
+<tr>
+<td>インダクタ <span class="math inline">\(L\)</span></td>
+<td>*短絡*（<span class="math inline">\(X_L = 0\)</span>）</td>
+<td><span class="math inline">\(X_L = 2\pi f L\)</span>（<span
+class="math inline">\(f\)</span> に比例）</td>
+<td><span class="math inline">\(j\omega L\)</span></td>
+<td><span class="math inline">\(-j\frac{1}{\omega L}\)</span></td>
+<td><strong><span class="math inline">\(90^\circ\)</span>
+遅れ</strong></td>
+<td><strong><span
+class="math inline">\(0\,\mathrm{W}\)</span></strong></td>
+</tr>
+<tr>
+<td>キャパシタ <span class="math inline">\(C\)</span></td>
+<td>*開放*（<span class="math inline">\(X_C = \infty\)</span>）</td>
+<td><span class="math inline">\(X_C = \frac{1}{2\pi f C}\)</span>（<span
+class="math inline">\(f\)</span> に反比例）</td>
+<td><span class="math inline">\(-j\frac{1}{\omega C}\)</span></td>
+<td><span class="math inline">\(j\omega C\)</span></td>
+<td><strong><span class="math inline">\(90^\circ\)</span>
+進み</strong></td>
+<td><strong><span
+class="math inline">\(0\,\mathrm{W}\)</span></strong></td>
+</tr>
+</tbody>
+</table>
+<h3 id="rlc-直列回路-vs-rlc-並列回路直列共振-vs-並列共振">3. RLC
+直列回路 vs RLC 並列回路、直列共振 vs 並列共振</h3>
+<table>
+<thead>
+<tr>
+<th>比較項目</th>
+<th>直列回路・直列共振（電圧共振）</th>
+<th>並列回路・並列共振（電流共振）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ベクトル図の基準</td>
+<td><strong>電流</strong> <span class="math inline">\(\dot{I}\)</span>
+が共通</td>
+<td><strong>電圧</strong> <span class="math inline">\(\dot{E}\)</span>
+が共通</td>
+</tr>
+<tr>
+<td>合計する複素量</td>
+<td>複素インピーダンス <span class="math inline">\(\dot{Z} = R +
+j(\omega L - \frac{1}{\omega C})\)</span></td>
+<td>複素アドミタンス <span class="math inline">\(\dot{Y} = \frac{1}{R} +
+j(\omega C - \frac{1}{\omega L})\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(X_L &gt; X_C\)</span> のとき</td>
+<td>*誘導性*（電流が電圧より遅れる）</td>
+<td>*容量性*（<span class="math inline">\(X_C\)</span> が小さく <span
+class="math inline">\(I_C &gt; I_L\)</span> で電流が進む）</td>
+</tr>
+<tr>
+<td><span class="math inline">\(X_L &lt; X_C\)</span> のとき</td>
+<td>*容量性*（電流が電圧より進む）</td>
+<td>*誘導性*（<span class="math inline">\(X_L\)</span> が小さく <span
+class="math inline">\(I_L &gt; I_C\)</span> で電流が遅れる）</td>
+</tr>
+<tr>
+<td>共振時の全体インピーダンス</td>
+<td>*最小*（<span class="math inline">\(\lvert Z \rvert =
+R\)</span>）</td>
+<td>*最大*（<span class="math inline">\(\lvert Z \rvert = R\)</span>、LC
+のみなら <span class="math inline">\(\infty\)</span>）</td>
+</tr>
+<tr>
+<td>共振時の電源電流</td>
+<td>*最大*（<span class="math inline">\(I_r =
+\frac{E}{R}\)</span>）</td>
+<td>*最小*（<span class="math inline">\(I = \frac{E}{R}\)</span>、LC
+のみなら <span class="math inline">\(0\)</span>）</td>
+</tr>
+<tr>
+<td>共振時の Q 値（拡大率）</td>
+<td>電圧拡大率 <span class="math inline">\(Q =
+\frac{1}{R}\sqrt{\frac{L}{C}}\)</span>（<span class="math inline">\(V_L
+= V_C = QE\)</span>）</td>
+<td>電流拡大率 <span class="math inline">\(Q =
+R\sqrt{\frac{C}{L}}\)</span>（<span class="math inline">\(I_L = I_C =
+QI_R\)</span>）</td>
+</tr>
+</tbody>
+</table>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>電気の基礎量と導体の抵抗について、次の問いに答えよ（電子1個の電気量の大きさは
+<span class="math inline">\(e = 1.6 \times 10^{-19}\,\mathrm{C}\)</span>
+とする）。 (1) ある導線に <span
+class="math inline">\(2.0\,\mathrm{A}\)</span> の定常電流が <span
+class="math inline">\(5.0\,\mathrm{s}\)</span>
+間流れた。この間に断面を通過した電気量 <span
+class="math inline">\(Q\,[\mathrm{C}]\)</span> と自由電子の個数 <span
+class="math inline">\(N\)</span> を求めよ。 (2) 長さ <span
+class="math inline">\(l = 40\,\mathrm{m}\)</span>、断面積 <span
+class="math inline">\(A = 2.0 \times
+10^{-6}\,\mathrm{m^2}\)</span>、温度 <span
+class="math inline">\(20\,^\circ\mathrm{C}\)</span> における抵抗率 <span
+class="math inline">\(\rho = 2.0 \times
+10^{-8}\,\Omega\cdot\mathrm{m}\)</span> の金属導線の抵抗 <span
+class="math inline">\(R_1\,[\Omega]\)</span> とコンダクタンス <span
+class="math inline">\(G_1\,[\mathrm{S}]\)</span> を求めよ。 (3) (2)
+の導線の抵抗温度係数が <span class="math inline">\(\alpha_1 = 4.0 \times
+10^{-3}\,/^\circ\mathrm{C}\)</span> であるとき、温度が <span
+class="math inline">\(70\,^\circ\mathrm{C}\)</span>
+に上昇したときの抵抗値 <span
+class="math inline">\(R_2\,[\Omega]\)</span> を求めよ。</li>
+<li>起電力 <span class="math inline">\(E =
+12\,\mathrm{V}\)</span>、内部抵抗 <span class="math inline">\(r =
+2.0\,\Omega\)</span> の直流電圧源に負荷抵抗 <span
+class="math inline">\(R\)</span> を接続する。 (1) 端子電圧が <span
+class="math inline">\(V = 9.0\,\mathrm{V}\)</span>
+であったとき、回路を流れる電流 <span
+class="math inline">\(I\,[\mathrm{A}]\)</span> と負荷抵抗 <span
+class="math inline">\(R\,[\Omega]\)</span> を求めよ。 (2)
+この電圧源から最大の電力を取り出すときの負荷抵抗 <span
+class="math inline">\(R_{\mathrm{opt}}\,[\Omega]\)</span> と最大電力
+<span class="math inline">\(P_{\max}\,[\mathrm{W}]\)</span> を求めよ。
+(3) この電圧源と等価な電流源に変換したとき、電流源の電流 <span
+class="math inline">\(I_0\,[\mathrm{A}]\)</span> と内部抵抗 <span
+class="math inline">\(r_I\,[\Omega]\)</span> を求めよ。</li>
+<li>正弦波交流と受動素子について、次の問いに答えよ。 (1) 瞬時値が <span
+class="math inline">\(e(t) = 100\sqrt{2}\sin(100\pi
+t)\,[\mathrm{V}]\)</span> で表される商用交流について、実効値 <span
+class="math inline">\(E\,[\mathrm{V}]\)</span>、最大値 <span
+class="math inline">\(E_m\,[\mathrm{V}]\)</span>（<span
+class="math inline">\(\sqrt{2} \approx 1.414\)</span>）、周波数 <span
+class="math inline">\(f\,[\mathrm{Hz}]\)</span>、周期 <span
+class="math inline">\(T\,[\mathrm{ms}]\)</span> を求めよ。 (2) 角周波数
+<span class="math inline">\(\omega = 1000\,\mathrm{rad/s}\)</span>
+において、<span class="math inline">\(L = 40\,\mathrm{mH}\)</span>
+のインダクタと <span class="math inline">\(C =
+50\,\mu\mathrm{F}\)</span> のキャパシタのリアクタンス <span
+class="math inline">\(X_L,
+X_C\,[\Omega]\)</span>、および複素インピーダンス <span
+class="math inline">\(\dot{Z}_L, \dot{Z}_C\,[\Omega]\)</span>
+をそれぞれ求めよ。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>電気計測と生体アンプの入力設計について、次の問いに答えよ。 (1)
+内部抵抗 <span class="math inline">\(r = 90\,\Omega\)</span>、最大目盛
+<span class="math inline">\(I_0 = 1.0\,\mathrm{mA}\)</span>
+の電流計で最大 <span class="math inline">\(10\,\mathrm{mA}\)</span>
+まで測定するには、何 <span class="math inline">\(\Omega\)</span>
+の分流器 <span class="math inline">\(R_s\)</span>
+をどのように接続すればよいか。 (2) 内部抵抗 <span
+class="math inline">\(r_v = 20\,\mathrm{k\Omega}\)</span>、最大目盛
+<span class="math inline">\(V_0 = 5.0\,\mathrm{V}\)</span>
+の電圧計で最大 <span class="math inline">\(50\,\mathrm{V}\)</span>
+まで測定するには、何 <span
+class="math inline">\(\mathrm{k\Omega}\)</span> の倍率器 <span
+class="math inline">\(R_m\)</span> をどのように接続すればよいか。 (3)
+心電計の生体アンプにおいて、皮膚電極の接触抵抗 <span
+class="math inline">\(r_o\)</span> に対してアンプ側の入力抵抗 <span
+class="math inline">\(r_i\)</span> を極めて大きく（<span
+class="math inline">\(r_o \ll r_i\)</span>
+に）設計する理由を、分圧の式を用いて簡潔に説明せよ。</li>
+<li><span class="math inline">\(R = 30\,\Omega\)</span>、<span
+class="math inline">\(L = 80\,\mathrm{mH}\)</span>、<span
+class="math inline">\(C = 25\,\mu\mathrm{F}\)</span>
+を直列に接続し、実効値 <span class="math inline">\(E =
+100\,\mathrm{V}\)</span>、角周波数 <span class="math inline">\(\omega =
+1000\,\mathrm{rad/s}\)</span> の正弦波交流電源につないだ。 (1)
+この回路の複素インピーダンス <span
+class="math inline">\(\dot{Z}\,[\Omega]\)</span>、大きさ <span
+class="math inline">\(\lvert Z
+\rvert\,[\Omega]\)</span>、および電流の実効値 <span
+class="math inline">\(I\,[\mathrm{A}]\)</span>
+を求めよ。また、この回路は誘導性・容量性のどちらか。 (2) この回路の力率
+<span class="math inline">\(\cos\varphi\)</span>、皮相電力 <span
+class="math inline">\(S\,[\mathrm{VA}]\)</span>、有効電力 <span
+class="math inline">\(P\,[\mathrm{W}]\)</span>、無効電力 <span
+class="math inline">\(Q\,[\mathrm{var}]\)</span> をそれぞれ求めよ。 (3)
+(2) と同じく有効電力 <span
+class="math inline">\(120\,\mathrm{W}\)</span>、力率 <span
+class="math inline">\(0.60\)</span> の ME 機器を 5
+台同時に無停電電源装置（UPS）へ接続するとき、最低限必要な UPS
+の定格容量は何 <span class="math inline">\(\mathrm{VA}\)</span>
+か。「合計 <span
+class="math inline">\(600\,\mathrm{W}\)</span>」だけで判断してはいけない理由とともに答えよ。</li>
+<li>医療用テレメータの受信同調回路をモデル化した <span
+class="math inline">\(R = 25\,\Omega\)</span>、<span
+class="math inline">\(L = 10\,\mu\mathrm{H}\)</span>、<span
+class="math inline">\(C = 10\,\mathrm{pF}\)</span> の RLC
+直列共振回路について答えよ（<span class="math inline">\(\pi =
+3.14\)</span> とする）。 (1) 共振角周波数 <span
+class="math inline">\(\omega_r\,[\mathrm{rad/s}]\)</span> と共振周波数
+<span class="math inline">\(f_r\,[\mathrm{MHz}]\)</span>（有効数字 3
+桁）を求めよ。 (2) この回路の Q 値と、周波数帯域幅 <span
+class="math inline">\(B\,[\mathrm{MHz}]\)</span>（小数第 2
+位まで）を求めよ。 (3) 同じ <span class="math inline">\(R, L, C\)</span>
+を並列に接続して並列共振（電流共振）回路にした場合、共振周波数 <span
+class="math inline">\(f_r\)</span>、回路全体のインピーダンスの大きさと電源電流は、直列共振のときと比べてそれぞれどうなるか答えよ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(1) <span class="math inline">\(Q = It = 2.0 \times 5.0 =
+\mathbf{10\,\mathrm{C}}\)</span>。 電子の個数は <span
+class="math inline">\(N = \frac{Q}{e} = \frac{10}{1.6 \times 10^{-19}} =
+\mathbf{6.25 \times 10^{19}\,\text{個}}\)</span>。 (2) <span
+class="math inline">\(R_1 = \rho\frac{l}{A} = 2.0 \times 10^{-8} \times
+\frac{40}{2.0 \times 10^{-6}} = \mathbf{0.40\,\Omega}\)</span>。
+コンダクタンスは <span class="math inline">\(G_1 = \frac{1}{R_1} =
+\frac{1}{0.40} = \mathbf{2.5\,\mathrm{S}}\)</span>。 (3) <span
+class="math inline">\(R_2 = R_1\{1 + \alpha_1(T_2 - T_1)\} = 0.40\{1 +
+4.0 \times 10^{-3} \times (70 - 20)\} = 0.40(1 + 0.20) =
+\mathbf{0.48\,\Omega}\)</span>。</li>
+<li>(1) <span class="math inline">\(V = E - rI\)</span> より <span
+class="math inline">\(9.0 = 12 - 2.0 I \implies I = \frac{12 - 9.0}{2.0}
+= \mathbf{1.5\,\mathrm{A}}\)</span>。 負荷抵抗は <span
+class="math inline">\(R = \frac{V}{I} = \frac{9.0}{1.5} =
+\mathbf{6.0\,\Omega}\)</span>。 (2) 最大電力の定理より <span
+class="math inline">\(R_{\mathrm{opt}} = r =
+\mathbf{2.0\,\Omega}\)</span>。 最大電力は <span
+class="math inline">\(P_{\max} = \frac{E^2}{4r} = \frac{12^2}{4 \times
+2.0} = \frac{144}{8.0} = \mathbf{18\,\mathrm{W}}\)</span>。 (3) <span
+class="math inline">\(I_0 = \frac{E}{r} = \frac{12}{2.0} =
+\mathbf{6.0\,\mathrm{A}}\)</span>、内部抵抗は共通のため <span
+class="math inline">\(r_I = r =
+\mathbf{2.0\,\Omega}\)</span>（電流源に並列）。</li>
+<li>(1) <span class="math inline">\(e(t) = \sqrt{2}E\sin(2\pi f
+t)\)</span> と比較して、実効値 <span class="math inline">\(E =
+\mathbf{100\,\mathrm{V}}\)</span>、最大値 <span
+class="math inline">\(E_m = 100\sqrt{2} \approx
+\mathbf{141.4\,\mathrm{V}}\)</span>。 また <span
+class="math inline">\(2\pi f = 100\pi\)</span> より <span
+class="math inline">\(f = \mathbf{50\,\mathrm{Hz}}\)</span>、周期 <span
+class="math inline">\(T = \frac{1}{f} = \frac{1}{50} = 0.020\,\mathrm{s}
+= \mathbf{20\,\mathrm{ms}}\)</span>。 (2) <span
+class="math inline">\(X_L = \omega L = 1000 \times 40 \times 10^{-3} =
+\mathbf{40\,\Omega}\)</span>、複素インピーダンス <span
+class="math inline">\(\dot{Z}_L = j\omega L =
+\mathbf{j40\,\Omega}\)</span>。 <span class="math inline">\(X_C =
+\frac{1}{\omega C} = \frac{1}{1000 \times 50 \times 10^{-6}} =
+\frac{1}{0.05} = \mathbf{20\,\Omega}\)</span>、複素インピーダンス <span
+class="math inline">\(\dot{Z}_C = -j\frac{1}{\omega C} =
+\mathbf{-j20\,\Omega}\)</span>。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>(1) 測定範囲 <span class="math inline">\(n =
+\frac{10\,\mathrm{mA}}{1.0\,\mathrm{mA}} = 10\)</span> 倍より、<span
+class="math inline">\(R_s = \frac{r}{n - 1} = \frac{90}{10 - 1} =
+\mathbf{10\,\Omega}\)</span> を電流計に <strong>並列</strong>
+に接続する。 (2) 測定範囲 <span class="math inline">\(n =
+\frac{50\,\mathrm{V}}{5.0\,\mathrm{V}} = 10\)</span> 倍より、<span
+class="math inline">\(R_m = (n - 1)r_v = (10 - 1) \times 20 =
+\mathbf{180\,\mathrm{k\Omega}}\)</span> を電圧計に <strong>直列</strong>
+に接続する。 (3) アンプが受け取る電圧は <span class="math inline">\(v =
+\frac{r_i}{r_o + r_i}E\)</span> で表される。接触抵抗 <span
+class="math inline">\(r_o\)</span> に対して入力抵抗 <span
+class="math inline">\(r_i\)</span> が十分に大きい（<span
+class="math inline">\(r_o \ll r_i\)</span>）と <span
+class="math inline">\(\frac{r_i}{r_o + r_i} \approx 1\)</span>
+となり、接触抵抗での電圧降下（信号の減衰）を抑えて正確な生体電位 <span
+class="math inline">\(E\)</span> を計測できるため。</li>
+<li>(1) <span class="math inline">\(X_L = \omega L = 1000 \times 80
+\times 10^{-3} = 80\,\Omega\)</span>、<span class="math inline">\(X_C =
+\frac{1}{\omega C} = \frac{1}{1000 \times 25 \times 10^{-6}} =
+40\,\Omega\)</span>。 よって <span class="math inline">\(\dot{Z} = R +
+j(X_L - X_C) = 30 + j(80 - 40) = \mathbf{30 + j40\,\Omega}\)</span>。
+大きさ <span class="math inline">\(\lvert Z \rvert = \sqrt{30^2 + 40^2}
+= \mathbf{50\,\Omega}\)</span>、電流 <span class="math inline">\(I =
+\frac{E}{\lvert Z \rvert} = \frac{100}{50} =
+\mathbf{2.0\,\mathrm{A}}\)</span>。 <span class="math inline">\(X_L &gt;
+X_C\)</span>（虚部が正）なので電流が電圧より遅れる
+<strong>誘導性</strong> である。 (2) 力率 <span
+class="math inline">\(\cos\varphi = \frac{R}{\lvert Z \rvert} =
+\frac{30}{50} = \mathbf{0.60}\)</span>、無効率 <span
+class="math inline">\(\sin\varphi = \frac{X_L - X_C}{\lvert Z \rvert} =
+\frac{40}{50} = 0.80\)</span>。
+<ul>
+<li>皮相電力：<span class="math inline">\(S = EI = 100 \times 2.0 =
+\mathbf{200\,\mathrm{VA}}\)</span></li>
+<li>有効電力：<span class="math inline">\(P = S\cos\varphi = 200 \times
+0.60 = \mathbf{120\,\mathrm{W}}\)</span>（<span
+class="math inline">\(I^2 R = 2.0^2 \times 30 = 120\,\mathrm{W}\)</span>
+と一致）</li>
+<li>無効電力：<span class="math inline">\(Q = S\sin\varphi = 200 \times
+0.80 = \mathbf{160\,\mathrm{var}}\)</span>（<span
+class="math inline">\(\sqrt{120^2 + 160^2} = 200\,\mathrm{VA}\)</span>
+と一致）</li>
+</ul>
+(3) 1台あたりの皮相電力が <span
+class="math inline">\(200\,\mathrm{VA}\)</span> なので、5台では最低
+<strong><span class="math inline">\(1000\,\mathrm{VA}\)</span>（<span
+class="math inline">\(1.0\,\mathrm{kVA}\)</span>）</strong> の UPS
+容量が必要。力率が <span class="math inline">\(1\)</span>
+未満の機器では無効電力分の電流も電源線・UPS
+を流れるため、消費電力（<span
+class="math inline">\(\mathrm{W}\)</span>）の合計 <span
+class="math inline">\(600\,\mathrm{W}\)</span>
+だけで選ぶと容量オーバー・ブレーカ遮断を起こすため。</li>
+<li>(1) <span class="math inline">\(\sqrt{LC} = \sqrt{10 \times 10^{-6}
+\times 10 \times 10^{-12}} = \sqrt{1.0 \times 10^{-16}} = 1.0 \times
+10^{-8}\,\mathrm{s}\)</span>。 よって <span
+class="math inline">\(\omega_r = \frac{1}{\sqrt{LC}} = \mathbf{1.0
+\times 10^8\,\mathrm{rad/s}}\)</span>、 <span class="math inline">\(f_r
+= \frac{1.0 \times 10^8}{2 \times 3.14} \approx 1.592 \times
+10^7\,\mathrm{Hz} \approx \mathbf{15.9\,\mathrm{MHz}}\)</span>。 (2)
+<span class="math inline">\(Q = \frac{1}{R}\sqrt{\frac{L}{C}} =
+\frac{1}{25}\sqrt{\frac{10 \times 10^{-6}}{10 \times 10^{-12}}} =
+\frac{1000}{25} = \mathbf{40}\)</span>。 直列共振では <span
+class="math inline">\(S = Q = 40\)</span> より、<span
+class="math inline">\(B = \frac{f_r}{S} = \frac{15.9}{40} = 0.3975
+\approx \mathbf{0.40\,\mathrm{MHz}}\)</span>。 (3) 共振周波数 <span
+class="math inline">\(f_r\)</span> は直列共振と <strong>同じ（約 <span
+class="math inline">\(15.9\,\mathrm{MHz}\)</span>）</strong>
+である。一方、直列共振では全体のインピーダンスが最小・電源電流が最大になるのに対し、並列共振では
+LC 部分のアドミタンスが <span class="math inline">\(0\)</span>
+になるため全体のインピーダンスは <strong>最大（<span
+class="math inline">\(R = 25\,\Omega\)</span>）</strong>
+となり、電源電流は <strong>最小（<span class="math inline">\(I =
+E/R\)</span>）</strong> となる。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック定期試験国家試験対策の前に">単元セルフチェック（定期試験・国家試験対策の前に）</h1>
+<ul class="task-list">
+<li><label><input type="checkbox" />第1〜15回の基本物理量の単位（<span
+class="math inline">\(\mathrm{C}, \mathrm{A}, \mathrm{V}, \Omega,
+\mathrm{S}, \mathrm{W}, \mathrm{J}, \mathrm{Hz}, \mathrm{H}, \mathrm{F},
+\mathrm{VA}, \mathrm{var}\)</span>）を迷わず言える。</label></li>
+<li><label><input type="checkbox" />分流器 <span
+class="math inline">\(R_s = \frac{r}{n-1}\)</span>・倍率器 <span
+class="math inline">\(R_m =
+(n-1)r\)</span>・ホイートストーンブリッジ・最大電力条件 <span
+class="math inline">\(R=r\)</span> を使い分けられる。</label></li>
+<li><label><input type="checkbox" />交流の実効値・最大値、リアクタンス
+<span class="math inline">\(X_L, X_C\)</span>、複素インピーダンス <span
+class="math inline">\(\dot{Z}\)</span> と複素アドミタンス <span
+class="math inline">\(\dot{Y}\)</span> を計算できる。</label></li>
+<li><label><input type="checkbox" />皮相電力 <span
+class="math inline">\(S\)</span>・有効電力 <span
+class="math inline">\(P\)</span>・無効電力 <span
+class="math inline">\(Q\)</span> の関係から、力率や UPS 容量（<span
+class="math inline">\(\mathrm{VA}\)</span>）を判定できる。</label></li>
+<li><label><input
+type="checkbox" />直列共振と並列共振で、インピーダンス・電源電流・Q値の式がどう逆転するかを説明できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="15_resonance_circuits.html">&#9664; 前へ（第15回：共振回路）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><span class="nav-disabled">最終単元 &#9654;</span></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>
