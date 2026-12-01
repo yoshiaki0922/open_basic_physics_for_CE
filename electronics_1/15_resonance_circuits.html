@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第15回：共振回路</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第15回：共振回路</h1>
+<p class="subtitle">電気工学1
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="14_ac_power.html">&#9664; 前へ（第14回：交流電力）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><span class="nav-disabled">最終単元 &#9654;</span></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#共振とは何か" id="toc-共振とは何か">1.
+共振とは何か</a></li>
+<li><a href="#rlc-直列共振回路電圧共振"
+id="toc-rlc-直列共振回路電圧共振">2. RLC
+直列共振回路（電圧共振）</a></li>
+<li><a href="#周波数帯域幅-b-と選択度-s"
+id="toc-周波数帯域幅-b-と選択度-s">3. 周波数帯域幅 <span
+class="math inline">\(B\)</span> と選択度 <span
+class="math inline">\(S\)</span></a></li>
+<li><a href="#rlc-並列共振回路電流共振"
+id="toc-rlc-並列共振回路電流共振">4. RLC
+並列共振回路（電流共振）</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />共振が起こる条件（合成リアクタンスや虚部が <span
+class="math inline">\(0\)</span>）と、共振周波数 <span
+class="math inline">\(f_r = \frac{1}{2\pi\sqrt{LC}}\)</span>
+を導き計算できる。</label></li>
+<li><label><input type="checkbox" />RLC
+直列共振回路の特徴（インピーダンス最小・電流最大・電圧拡大率 <span
+class="math inline">\(Q\)</span>）を説明し、各素子の電圧を計算できる。</label></li>
+<li><label><input type="checkbox" />周波数帯域幅 <span
+class="math inline">\(B = f_2 - f_1\)</span> と選択度 <span
+class="math inline">\(S = \frac{f_r}{B}\)</span> の意味を理解し、<span
+class="math inline">\(Q\)</span> 値との関係を説明できる。</label></li>
+<li><label><input type="checkbox" />RLC
+並列共振回路の特徴（アドミタンス最小・インピーダンス最大・電源電流最小・<span
+class="math inline">\(Q\)</span>
+値）を直列共振と比較して説明できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>患者の心電図や呼吸波形をベッドサイドからナースステーションへ無線で送る
+<strong>医療用テレメータ</strong>
+では、周囲に飛び交うさまざまな電波の中から特定の送信周波数だけを選び出して受信する必要があります。また、高周波電流で生体組織を切開・凝固する
+<strong>電気メス</strong> の出力回路や、あるいは <strong>MRI</strong>
+の受信コイル（核磁気共鳴周波数への同調）にも <strong>共振回路</strong>
+が活用されています。共振回路の <span class="math inline">\(Q\)</span>
+値や選択度を理解すると、機器が特定の周波数に鋭く反応する仕組みが見えてきます。</p>
+<h1 id="解説">解説</h1>
+<h2 id="共振とは何か">1. 共振とは何か</h2>
+<p>交流回路では、角周波数 <span class="math inline">\(\omega = 2\pi
+f\)</span>（周波数 <span class="math inline">\(f =
+\frac{\omega}{2\pi}\)</span>、周期 <span class="math inline">\(T =
+\frac{1}{f}\)</span>）を変えることで、インダクタのリアクタンス <span
+class="math inline">\(\omega L\)</span> とキャパシタのリアクタンス <span
+class="math inline">\(\frac{1}{\omega C}\)</span>
+の大きさが変化します。</p>
+<p>ある特定の周波数において、インダクタとキャパシタの影響がちょうど打ち消し合い、回路の振る舞いが「抵抗だけ」のようになるとき、この現象を
+<strong>共振</strong> といいます。共振には大きく分けて次の 2
+種類があり、特定の周波数だけを通過させたり遮断（減衰）したりするフィルタとして利用されます。</p>
+<ul>
+<li><strong>直列共振回路</strong> では、共振時に合成リアクタンスが <span
+class="math inline">\(0\)</span>
+になり、インピーダンスが最小（電流が最大）になる。</li>
+<li><strong>並列共振回路</strong> では、共振時に LC
+並列部分のサセプタンス（虚部）が <span class="math inline">\(0\)</span>
+になり、LC 部分のインピーダンスが無限大（電源電流が最小）になる。</li>
+</ul>
+<h2 id="rlc-直列共振回路電圧共振">2. RLC 直列共振回路（電圧共振）</h2>
+<p>抵抗 <span class="math inline">\(R\)</span>、インダクタ <span
+class="math inline">\(L\)</span>、キャパシタ <span
+class="math inline">\(C\)</span> を直列につないだ回路に、実効値 <span
+class="math inline">\(E\)</span>
+の正弦波電源を加えた場合を考えます。</p>
+<pre><code>┌──[ R ]──( L )──| C |──┐
+│                        │    |Z| = √(R² + (ωL - 1/(ωC))²)
+└────────( ~ E )─────────┘      I = E / |Z|
+</code></pre>
+<p>複素インピーダンス <span class="math inline">\(\dot{Z} = R +
+j\left(\omega L - \frac{1}{\omega C}\right)\)</span> より、電流の大きさ
+<span class="math inline">\(I\)</span> と位相 <span
+class="math inline">\(\varphi\)</span> は次のようになります。 <span
+class="math display">\[
+I = \frac{E}{\sqrt{R^2 + \left(\omega L - \frac{1}{\omega C}\right)^2}},
+\qquad
+\varphi = \tan^{-1}\left(\frac{\omega L - \frac{1}{\omega C}}{R}\right)
+\]</span></p>
+<h3 id="共振条件と共振周波数-f_r">(1) 共振条件と共振周波数 <span
+class="math inline">\(f_r\)</span></h3>
+<p>インピーダンスが最小（<span class="math inline">\(R\)</span>
+のみ）になり、電流 <span class="math inline">\(I\)</span>
+が最大になるのは、虚部（合成リアクタンス）が <span
+class="math inline">\(0\)</span> になるときです。このときの角周波数を
+<span class="math inline">\(\omega_r\)</span>、周波数を <span
+class="math inline">\(f_r\)</span> と書きます。 <span
+class="math display">\[
+\omega_r L - \frac{1}{\omega_r C} = 0 \quad \Longleftrightarrow \quad
+\omega_r L = \frac{1}{\omega_r C}
+\]</span> この式を <span class="math inline">\(\omega_r\)</span>
+について解くと、<span class="math inline">\(\omega_r^2 LC = 1\)</span>
+より <span class="math display">\[
+\omega_r = \frac{1}{\sqrt{LC}} \quad [\mathrm{rad/s}], \qquad
+f_r = \frac{\omega_r}{2\pi} = \frac{1}{2\pi\sqrt{LC}} \quad
+[\mathrm{Hz}]
+\]</span> となります。この <span class="math inline">\(f_r\)</span> を
+<strong>共振周波数</strong>
+といいます。共振時にはリアクタンスが打ち消し合うため
+<strong>電流は最大値 <span class="math inline">\(I_r =
+\frac{E}{R}\)</span> になり、電圧と電流の位相差は <span
+class="math inline">\(0\)</span>（同相）</strong> になります。</p>
+<h3 id="電圧拡大率-qquality-factor">(2) 電圧拡大率 <span
+class="math inline">\(Q\)</span>（Quality Factor）</h3>
+<p>共振時、インダクタにかかる電圧 <span class="math inline">\(\dot{V}_L
+= j\omega_r L\dot{I}_r\)</span> とキャパシタにかかる電圧 <span
+class="math inline">\(\dot{V}_C = -j\frac{\dot{I}_r}{\omega_r
+C}\)</span> は、大きさが等しく向きが逆（<span
+class="math inline">\(\dot{V}_L =
+-\dot{V}_C\)</span>）になるため、足すと互いに打ち消し合って電源電圧はすべて抵抗
+<span class="math inline">\(R\)</span> にかかります（<span
+class="math inline">\(V_R = E\)</span>）。</p>
+<p>しかし <strong>それぞれの素子の両端にかかる電圧の大きさ</strong> は
+<span class="math inline">\(0\)</span> ではありません。<span
+class="math inline">\(I_r = \frac{E}{R}\)</span>
+を代入すると次のようになります。 <span class="math display">\[
+V_L = \omega_r L I_r = \frac{\omega_r L}{R} E, \qquad
+V_C = \frac{1}{\omega_r C} I_r = \frac{1}{\omega_r C R} E
+\]</span> ここで、電源電圧 <span class="math inline">\(E\)</span>
+に対する <span class="math inline">\(V_L\)</span>（または <span
+class="math inline">\(V_C\)</span>）の倍率を <strong>電圧拡大率</strong>
+または <strong>Q 値</strong> といいます（Quality Factor
+の略です）。<span class="math inline">\(\omega_r =
+\frac{1}{\sqrt{LC}}\)</span> を代入して <span
+class="math inline">\(\omega_r\)</span> を消去すると、次の 3
+通りの表現が得られます。 <span class="math display">\[
+Q = \frac{\omega_r L}{R} = \frac{1}{\omega_r C R} =
+\frac{1}{R}\sqrt{\frac{L}{C}}
+\]</span> <span class="math inline">\(R\)</span> や <span
+class="math inline">\(C\)</span> が小さく <span
+class="math inline">\(L\)</span> が大きいほど <span
+class="math inline">\(Q\)</span> は大きくなり、電源電圧 <span
+class="math inline">\(E\)</span> の何倍・何十倍もの高い電圧が <span
+class="math inline">\(L\)</span> や <span
+class="math inline">\(C\)</span> の両端に現れます。そのため、直列共振は
+<strong>電圧共振</strong> とも呼ばれます。</p>
+<h2 id="周波数帯域幅-b-と選択度-s">3. 周波数帯域幅 <span
+class="math inline">\(B\)</span> と選択度 <span
+class="math inline">\(S\)</span></h2>
+<p>共振周波数 <span class="math inline">\(f_r\)</span>
+の前後で周波数を変えたときの電流 <span class="math inline">\(I\)</span>
+のグラフを <strong>共振曲線</strong> といいます。ピークの電流 <span
+class="math inline">\(I_r\)</span> に対して、電流が <span
+class="math inline">\(\frac{1}{\sqrt{2}}I_r\)</span>（約 <span
+class="math inline">\(0.707\,I_r\)</span>、電力では半分）になる 2
+つの周波数を <span class="math inline">\(f_1, f_2\)</span>（<span
+class="math inline">\(f_1 &lt; f_r &lt; f_2\)</span>）とします。</p>
+<pre><code>電流 I
+  ▲        I_r ┌─┐
+  │            │ │
+  │   I_r/√2  ─┼─┼─  ← 幅 B = f₂ - f₁
+  │          ╱ │ │ ╲
+  │     ────╯  │ │  ╰────
+  └────────────┴─┴────────► 周波数 f
+              f₁ f_r f₂
+</code></pre>
+<ul>
+<li><strong>周波数帯域幅</strong> <span
+class="math inline">\(B\)</span>：<span class="math inline">\(B = f_2 -
+f_1\,[\mathrm{Hz}]\)</span>。<span class="math inline">\(B\)</span>
+が狭いほどピークが鋭くなります。</li>
+<li><strong>選択度</strong> <span
+class="math inline">\(S\)</span>：共振周波数と帯域幅の比を
+<strong>選択度</strong> といいます。 <span class="math display">\[
+S = \frac{f_r}{B} = \frac{f_r}{f_2 - f_1}
+\]</span></li>
+</ul>
+<p>RLC 直列共振回路では <strong><span class="math inline">\(Q =
+S\)</span></strong> が成り立ちます。 <span class="math display">\[
+Q = \frac{1}{R}\sqrt{\frac{L}{C}} = S = \frac{f_r}{f_2 - f_1}
+\]</span> したがって、<span class="math inline">\(R\)</span> と <span
+class="math inline">\(C\)</span> を小さく、<span
+class="math inline">\(L\)</span> を大きくして <span
+class="math inline">\(Q\)</span>
+を高めると、共振曲線が鋭くなり、狙った周波数だけを選び分ける
+<strong>周波数選択性</strong> が向上します。</p>
+<h3 id="例題1直列共振周波数q-値各素子電圧">例題1（直列共振周波数・Q
+値・各素子電圧）</h3>
+<p><span class="math inline">\(R = 20\,\Omega\)</span>、<span
+class="math inline">\(L = 16\,\mathrm{mH}\)</span>、<span
+class="math inline">\(C = 10\,\mu\mathrm{F}\)</span> の RLC
+直列回路に、実効値 <span class="math inline">\(E =
+50\,\mathrm{V}\)</span> の正弦波交流電源を接続した。共振角周波数 <span
+class="math inline">\(\omega_r\)</span>、共振周波数 <span
+class="math inline">\(f_r\)</span>、共振時の電流 <span
+class="math inline">\(I_r\)</span>、Q 値、および共振時のインダクタ電圧
+<span class="math inline">\(V_L\)</span> を求めよ（<span
+class="math inline">\(\pi \approx 3.14\)</span> とする）。</p>
+<p>考え方と解答： まず <span class="math inline">\(\sqrt{LC}\)</span>
+を計算します。 <span class="math display">\[
+\sqrt{LC} = \sqrt{16 \times 10^{-3} \times 10 \times 10^{-6}} =
+\sqrt{1.6 \times 10^{-7}} = \sqrt{16 \times 10^{-8}} = 4.0 \times
+10^{-4}\,\mathrm{s}
+\]</span> よって、共振角周波数と共振周波数は <span
+class="math display">\[
+\omega_r = \frac{1}{4.0 \times 10^{-4}} = \mathbf{2500\,\mathrm{rad/s}},
+\qquad
+f_r = \frac{2500}{2 \times 3.14} \approx \mathbf{398\,\mathrm{Hz}}
+\]</span> 共振時はリアクタンスが打ち消し合うので、電流は <span
+class="math display">\[
+I_r = \frac{E}{R} = \frac{50}{20} = \mathbf{2.5\,\mathrm{A}}
+\]</span> Q 値とインダクタの電圧 <span
+class="math inline">\(V_L\)</span> は <span class="math display">\[
+Q = \frac{\omega_r L}{R} = \frac{2500 \times 16 \times 10^{-3}}{20} =
+\frac{40}{20} = \mathbf{2.0}, \qquad
+V_L = Q E = 2.0 \times 50 = \mathbf{100\,\mathrm{V}}
+\]</span> （<span class="math inline">\(\frac{1}{R}\sqrt{\frac{L}{C}} =
+\frac{1}{20}\sqrt{\frac{16 \times 10^{-3}}{10 \times 10^{-6}}} =
+\frac{40}{20} = 2.0\)</span> でも一致します。）</p>
+<h2 id="rlc-並列共振回路電流共振">4. RLC 並列共振回路（電流共振）</h2>
+<p>抵抗 <span class="math inline">\(R\)</span>、インダクタ <span
+class="math inline">\(L\)</span>、キャパシタ <span
+class="math inline">\(C\)</span> を並列に接続した回路を考えます。第 13
+回で学んだとおり、並列回路の複素アドミタンス <span
+class="math inline">\(\dot{Y}\)</span> は次のとおりです。 <span
+class="math display">\[
+\dot{Y} = \frac{1}{R} + j\left(\omega C - \frac{1}{\omega L}\right)
+\]</span></p>
+<pre><code>  ┌─────┬─────┬─────┐
+  │     │     │     │    共振時: ω_r C = 1/(ω_r L)
+( E )  [R]   |C|   (L)     I_C と I_L が打ち消し合い、
+  │     │     │     │      電源電流は最小 I = E / R
+  └─────┴─────┴─────┘
+</code></pre>
+<p>虚数成分が <span class="math inline">\(0\)</span> になる条件 <span
+class="math inline">\(\omega_r C - \frac{1}{\omega_r L} = 0\)</span>
+を解くと、共振角周波数と共振周波数は <span class="math display">\[
+\omega_r = \frac{1}{\sqrt{LC}}, \qquad f_r = \frac{1}{2\pi\sqrt{LC}}
+\]</span> となり <strong>共振周波数の式は直列共振とまったく同じ</strong>
+です。</p>
+<p>ただし、回路の振る舞いは直列共振とちょうど対照的になります。</p>
+<ul>
+<li>LC 並列部分だけで見ると、共振時にはアドミタンスが <span
+class="math inline">\(0\)</span>（インピーダンスが無限大）になります。抵抗
+<span class="math inline">\(R\)</span>
+も並列にある場合、回路全体のインピーダンスは最大値 <span
+class="math inline">\(R\)</span>、電源から流れ出る電流は最小値 <span
+class="math inline">\(I = \frac{E}{R} = I_R\)</span> になります。</li>
+<li>このときキャパシタ電流 <span class="math inline">\(\dot{I}_C =
+j\omega_r C\dot{E}\)</span> とインダクタ電流 <span
+class="math inline">\(\dot{I}_L = -j\frac{\dot{E}}{\omega_r L}\)</span>
+は大きさが等しく逆向きのため、電源には流れ出ず LC
+並列部の内側を往復します。</li>
+<li>抵抗電流 <span class="math inline">\(I_R = \frac{E}{R}\)</span>
+に対する <span class="math inline">\(I_C\)</span>（または <span
+class="math inline">\(I_L\)</span>）の比が、並列共振回路の
+<strong>電流拡大率</strong> であり、これを <strong>Q 値</strong>
+と呼びます。 <span class="math display">\[
+Q = \omega_r C R = \frac{R}{\omega_r L} = R\sqrt{\frac{C}{L}}
+\]</span></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>直列共振（電圧共振）</th>
+<th>並列共振（電流共振）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>共振条件</td>
+<td><span class="math inline">\(\omega_r L = \frac{1}{\omega_r
+C}\)</span></td>
+<td><span class="math inline">\(\omega_r C = \frac{1}{\omega_r
+L}\)</span></td>
+</tr>
+<tr>
+<td>共振周波数 <span class="math inline">\(f_r\)</span></td>
+<td><span class="math inline">\(\frac{1}{2\pi\sqrt{LC}}\)</span></td>
+<td><span
+class="math inline">\(\frac{1}{2\pi\sqrt{LC}}\)</span>（同じ）</td>
+</tr>
+<tr>
+<td>全体のインピーダンス</td>
+<td>最小（<span class="math inline">\(R\)</span>）</td>
+<td>最大（<span class="math inline">\(R\)</span>、LC のみなら <span
+class="math inline">\(\infty\)</span>）</td>
+</tr>
+<tr>
+<td>電源電流</td>
+<td>最大（<span class="math inline">\(\frac{E}{R}\)</span>）</td>
+<td>最小（<span class="math inline">\(\frac{E}{R}\)</span>、LC のみなら
+<span class="math inline">\(0\)</span>）</td>
+</tr>
+<tr>
+<td>拡大される量</td>
+<td>素子電圧（<span class="math inline">\(V_L = V_C = Q
+E\)</span>）</td>
+<td>素子電流（<span class="math inline">\(I_L = I_C = Q
+I_R\)</span>）</td>
+</tr>
+<tr>
+<td>Q 値</td>
+<td><span
+class="math inline">\(\frac{1}{R}\sqrt{\frac{L}{C}}\)</span></td>
+<td><span class="math inline">\(R\sqrt{\frac{C}{L}}\)</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="例題2並列共振回路の電流と-q-値">例題2（並列共振回路の電流と Q
+値）</h3>
+<p><span class="math inline">\(R = 800\,\Omega\)</span>、<span
+class="math inline">\(L = 40\,\mathrm{mH}\)</span>、<span
+class="math inline">\(C = 1.0\,\mu\mathrm{F}\)</span>
+を並列に接続し、実効値 <span class="math inline">\(E =
+100\,\mathrm{V}\)</span>
+の正弦波電源につないで共振状態にした。共振時の電源電流 <span
+class="math inline">\(I\)</span>、Q
+値、およびインダクタ・キャパシタを流れる電流 <span
+class="math inline">\(I_L, I_C\)</span> を求めよ。</p>
+<p>考え方と解答： 共振時には <span class="math inline">\(I_L\)</span> と
+<span class="math inline">\(I_C\)</span>
+が互いに打ち消し合うため、電源電流はすべて抵抗 <span
+class="math inline">\(R\)</span> を流れる電流と等しくなります。 <span
+class="math display">\[
+I = I_R = \frac{E}{R} = \frac{100}{800} = \mathbf{0.125\,\mathrm{A}}
+\quad (125\,\mathrm{mA})
+\]</span> 並列共振の Q 値は <span class="math display">\[
+Q = R\sqrt{\frac{C}{L}} = 800\sqrt{\frac{1.0 \times 10^{-6}}{40 \times
+10^{-3}}} = 800\sqrt{\frac{1}{40000}} = \frac{800}{200} = \mathbf{4.0}
+\]</span> したがって、インダクタとキャパシタには電源電流の <span
+class="math inline">\(4.0\)</span> 倍の電流が流れています。 <span
+class="math display">\[
+I_L = I_C = Q I_R = 4.0 \times 0.125 = \mathbf{0.50\,\mathrm{A}} \quad
+(500\,\mathrm{mA})
+\]</span></p>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li><span class="math inline">\(R = 40\,\Omega\)</span>、<span
+class="math inline">\(L = 25\,\mathrm{mH}\)</span>、<span
+class="math inline">\(C = 40\,\mu\mathrm{F}\)</span>
+を直列に接続し、実効値 <span class="math inline">\(E =
+80\,\mathrm{V}\)</span> の正弦波交流電源につないだ。 (1) 共振角周波数
+<span class="math inline">\(\omega_r\,[\mathrm{rad/s}]\)</span>
+と共振周波数 <span
+class="math inline">\(f_r\,[\mathrm{Hz}]\)</span>（<span
+class="math inline">\(\pi = 3.14\)</span> として整数で）を求めよ。 (2)
+共振時の回路全体のインピーダンスの大きさ <span
+class="math inline">\(|Z|\)</span> と電流の実効値 <span
+class="math inline">\(I_r\)</span> を求めよ。</li>
+<li><span class="math inline">\(R = 10\,\Omega\)</span>、<span
+class="math inline">\(L = 9.0\,\mathrm{mH}\)</span>、<span
+class="math inline">\(C = 0.10\,\mu\mathrm{F}\)</span> の RLC
+直列共振回路について、Q
+値（電圧拡大率）を求めよ。また、共振状態で電源電圧を <span
+class="math inline">\(15\,\mathrm{V}\)</span>
+としたとき、インダクタとキャパシタの両端にかかる電圧 <span
+class="math inline">\(V_L, V_C\)</span> はそれぞれ何 <span
+class="math inline">\(\mathrm{V}\)</span> か。</li>
+<li>ある RLC 直列共振回路において、共振周波数が <span
+class="math inline">\(f_r = 1200\,\mathrm{Hz}\)</span>、周波数帯域幅が
+<span class="math inline">\(B = 150\,\mathrm{Hz}\)</span> であった。 (1)
+この回路の選択度 <span class="math inline">\(S\)</span> と Q
+値を求めよ。 (2) 他の条件を変えずに抵抗 <span
+class="math inline">\(R\)</span> だけを半分にすると、帯域幅 <span
+class="math inline">\(B\)</span> は何 <span
+class="math inline">\(\mathrm{Hz}\)</span> になるか。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li><span class="math inline">\(R = 250\,\Omega\)</span>、<span
+class="math inline">\(L = 10\,\mathrm{mH}\)</span>、<span
+class="math inline">\(C = 4.0\,\mu\mathrm{F}\)</span>
+を並列に接続し、実効値 <span class="math inline">\(E =
+50\,\mathrm{V}\)</span> の交流電源につないで共振状態にした。 (1)
+共振時に電源から流れ出る電流 <span
+class="math inline">\(I\,[\mathrm{A}]\)</span> を求めよ。 (2)
+共振角周波数 <span
+class="math inline">\(\omega_r\,[\mathrm{rad/s}]\)</span>
+と、インダクタおよびキャパシタに流れる電流の大きさ <span
+class="math inline">\(I_L, I_C\,[\mathrm{A}]\)</span> を求めよ。 (3)
+この並列共振回路の Q 値を求めよ。</li>
+<li>ある直列共振回路で、<span class="math inline">\(L\)</span>
+を一定のままで静電容量 <span class="math inline">\(C\)</span> を元の
+<span class="math inline">\(\frac{1}{9}\)</span> 倍にすると、共振周波数
+<span class="math inline">\(f_r\)</span>
+は元の何倍になるか。また、その状態から元の共振周波数に戻すには <span
+class="math inline">\(L\)</span> を何倍にすればよいか。</li>
+<li>医療用テレメータの受信同調回路として、<span class="math inline">\(R
+= 40\,\Omega\)</span>、<span class="math inline">\(L =
+10\,\mu\mathrm{H}\)</span>、<span class="math inline">\(C =
+2.5\,\mathrm{pF}\)</span> からなる RLC 直列共振回路を考える（<span
+class="math inline">\(\pi = 3.14\)</span> とする）。 (1)
+この回路が同調する共振周波数 <span
+class="math inline">\(f_r\,[\mathrm{MHz}]\)</span> を求めよ（有効数字 3
+桁）。 (2) この回路の Q 値と、周波数帯域幅 <span
+class="math inline">\(B\,[\mathrm{MHz}]\)</span>（小数第 2
+位まで）を求めよ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(1) <span class="math inline">\(\sqrt{LC} = \sqrt{25 \times 10^{-3}
+\times 40 \times 10^{-6}} = \sqrt{1.0 \times 10^{-6}} = 1.0 \times
+10^{-3}\,\mathrm{s}\)</span>。 よって <span
+class="math inline">\(\omega_r = \frac{1}{\sqrt{LC}} =
+\mathbf{1000\,\mathrm{rad/s}}\)</span>、 <span class="math inline">\(f_r
+= \frac{1000}{2 \times 3.14} \approx
+\mathbf{159\,\mathrm{Hz}}\)</span>。 (2) 共振時はリアクタンスが <span
+class="math inline">\(0\)</span> になるため、<span
+class="math inline">\(|Z| = R = \mathbf{40\,\Omega}\)</span>、<span
+class="math inline">\(I_r = \frac{E}{R} = \frac{80}{40} =
+\mathbf{2.0\,\mathrm{A}}\)</span>。</li>
+<li><span class="math inline">\(Q = \frac{1}{R}\sqrt{\frac{L}{C}} =
+\frac{1}{10}\sqrt{\frac{9.0 \times 10^{-3}}{0.10 \times 10^{-6}}} =
+\frac{1}{10}\sqrt{9.0 \times 10^4} = \frac{300}{10} =
+\mathbf{30}\)</span>。 共振時の素子電圧は <span
+class="math inline">\(V_L = V_C = Q E = 30 \times 15 =
+\mathbf{450\,\mathrm{V}}\)</span> となる。</li>
+<li>(1) <span class="math inline">\(S = \frac{f_r}{B} = \frac{1200}{150}
+= \mathbf{8.0}\)</span>。RLC 直列共振では <span class="math inline">\(Q
+= S = \mathbf{8.0}\)</span>。 (2) <span class="math inline">\(Q =
+\frac{1}{R}\sqrt{\frac{L}{C}}\)</span> より、<span
+class="math inline">\(R\)</span> を半分にすると <span
+class="math inline">\(Q\)</span>（<span
+class="math inline">\(S\)</span>）は 2 倍の <span
+class="math inline">\(16\)</span> になる。<span
+class="math inline">\(f_r\)</span> は <span
+class="math inline">\(R\)</span> に依存せず一定なので、<span
+class="math inline">\(B = \frac{f_r}{S} = \frac{1200}{16} =
+\mathbf{75\,\mathrm{Hz}}\)</span>（帯域幅が半分になり、ピークが鋭くなる）。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>(1) 共振時は <span class="math inline">\(L\)</span> と <span
+class="math inline">\(C\)</span>
+の電流が打ち消し合うため、電源電流は抵抗の電流と等しい。 <span
+class="math display">\[
+      I = I_R = \frac{E}{R} = \frac{50}{250} = \mathbf{0.20\,\mathrm{A}}
+      \]</span> (2) <span class="math inline">\(\sqrt{LC} = \sqrt{10
+\times 10^{-3} \times 4.0 \times 10^{-6}} = \sqrt{4.0 \times 10^{-8}} =
+2.0 \times 10^{-4}\,\mathrm{s}\)</span> より、<span
+class="math inline">\(\omega_r = \frac{1}{2.0 \times 10^{-4}} =
+\mathbf{5000\,\mathrm{rad/s}}\)</span>。 このとき <span
+class="math inline">\(\omega_r L = 5000 \times 10 \times 10^{-3} =
+50\,\Omega\)</span>、<span class="math inline">\(\frac{1}{\omega_r C} =
+50\,\Omega\)</span> なので、 <span class="math display">\[
+      I_L = I_C = \frac{50}{50} = \mathbf{1.0\,\mathrm{A}}
+      \]</span> (3) <span class="math inline">\(Q = \frac{I_C}{I_R} =
+\frac{1.0}{0.20} = \mathbf{5.0}\)</span>（公式 <span
+class="math inline">\(Q = R\sqrt{\frac{C}{L}} = 250\sqrt{\frac{4.0
+\times 10^{-6}}{10 \times 10^{-3}}} = 250 \times 0.02 = 5.0\)</span>
+でも同じ）。</li>
+<li><span class="math inline">\(f_r = \frac{1}{2\pi\sqrt{LC}}\)</span>
+より、<span class="math inline">\(C\)</span> を <span
+class="math inline">\(\frac{1}{9}\)</span> 倍にすると <span
+class="math inline">\(\sqrt{LC}\)</span> は <span
+class="math inline">\(\sqrt{\frac{1}{9}} = \frac{1}{3}\)</span>
+倍になるため、<span class="math inline">\(f_r\)</span> は <strong>3
+倍</strong> になる。 元の <span class="math inline">\(f_r\)</span>
+に戻すには積 <span class="math inline">\(LC\)</span>
+を元に戻せばよいので、<span class="math inline">\(L\)</span> を
+<strong>9 倍</strong> にすればよい。</li>
+<li>(1) <span class="math inline">\(\sqrt{LC} = \sqrt{10 \times 10^{-6}
+\times 2.5 \times 10^{-12}} = \sqrt{25 \times 10^{-18}} = 5.0 \times
+10^{-9}\,\mathrm{s}\)</span>。 <span class="math display">\[
+      f_r = \frac{1}{2 \times 3.14 \times 5.0 \times 10^{-9}} =
+\frac{10^8}{3.14} \approx 3.18 \times 10^7\,\mathrm{Hz} =
+\mathbf{31.8\,\mathrm{MHz}}
+      \]</span> (2) <span class="math inline">\(Q =
+\frac{1}{R}\sqrt{\frac{L}{C}} = \frac{1}{40}\sqrt{\frac{10 \times
+10^{-6}}{2.5 \times 10^{-12}}} = \frac{1}{40}\sqrt{4.0 \times 10^6} =
+\frac{2000}{40} = \mathbf{50}\)</span>。 選択度 <span
+class="math inline">\(S = Q = 50\)</span> より、帯域幅は <span
+class="math display">\[
+      B = \frac{f_r}{S} \approx \frac{31.8}{50} = 0.636 \approx
+\mathbf{0.64\,\mathrm{MHz}} \quad (\text{約 } 640\,\mathrm{kHz})
+      \]</span></li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input type="checkbox" />共振条件 <span
+class="math inline">\(\omega_r L = \frac{1}{\omega_r C}\)</span>
+から共振周波数 <span class="math inline">\(f_r =
+\frac{1}{2\pi\sqrt{LC}}\)</span> を導ける。</label></li>
+<li><label><input
+type="checkbox" />直列共振（電圧共振）と並列共振（電流共振）で、インピーダンスと電流がそれぞれ最小・最大どちらになるか区別できる。</label></li>
+<li><label><input type="checkbox" />直列共振の <span
+class="math inline">\(Q = \frac{1}{R}\sqrt{\frac{L}{C}}\)</span>
+と並列共振の <span class="math inline">\(Q =
+R\sqrt{\frac{C}{L}}\)</span> の違いを区別できる。</label></li>
+<li><label><input type="checkbox" />選択度 <span class="math inline">\(S
+= \frac{f_r}{B}\)</span> と <span class="math inline">\(Q\)</span>
+値の関係から、帯域幅が狭いほど鋭い共振になることを説明できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="14_ac_power.html">&#9664; 前へ（第14回：交流電力）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><span class="nav-disabled">最終単元 &#9654;</span></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

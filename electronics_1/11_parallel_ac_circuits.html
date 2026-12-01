@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第11回：受動素子を並列に接続した交流回路の特性</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第11回：受動素子を並列に接続した交流回路の特性</h1>
+<p class="subtitle">電気工学1
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="10_series_ac_circuits.html">&#9664; 前へ（第10回：受動素子を直列に接続した交流回路の特性）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="12_series_complex_notation.html">次へ（第12回：直列回路の複素数表記） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#並列交流回路の基本ルール-電圧を基準に電流を足す"
+id="toc-並列交流回路の基本ルール-電圧を基準に電流を足す">1.
+並列交流回路の基本ルール ── 電圧を基準に電流を足す</a></li>
+<li><a href="#rl-並列回路" id="toc-rl-並列回路">2. RL 並列回路</a></li>
+<li><a href="#rc-並列回路" id="toc-rc-並列回路">3. RC 並列回路</a></li>
+<li><a href="#rlc-並列回路の-3-パターンと直列回路との比較"
+id="toc-rlc-並列回路の-3-パターンと直列回路との比較">4. RLC 並列回路の 3
+パターンと直列回路との比較</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />並列交流回路では「各素子に加わる電圧の瞬時値が同じ」であることを理解し、ベクトル図で電圧を基準にとる理由を説明できる。</label></li>
+<li><label><input type="checkbox" />アドミタンス <span
+class="math inline">\(Y\,[\mathrm{S}]\)</span> の定義（<span
+class="math inline">\(Y = \frac{1}{Z}\)</span>）を理解し、インピーダンス
+<span class="math inline">\(Z\)</span>
+との関係を説明できる。</label></li>
+<li><label><input type="checkbox" />RL 並列回路・RC 並列回路・RLC
+並列回路の合成電流、アドミタンス <span
+class="math inline">\(Y\)</span>、インピーダンス <span
+class="math inline">\(Z\)</span>、位相角 <span
+class="math inline">\(\varphi\)</span>
+を求めることができる。</label></li>
+<li><label><input type="checkbox" />RLC 並列回路における <span
+class="math inline">\(X_C\)</span> と <span
+class="math inline">\(X_L\)</span>
+の大小関係と電流の進み・遅れの関係を、直列回路と対比して説明できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>体組成計（生体インピーダンス法：BIA
+法）で用いられる生体組織の電気的等価回路では、血液や細胞外液を「抵抗
+<span class="math inline">\(R\)</span>」、細胞膜を「キャパシタ <span
+class="math inline">\(C\)</span>」とみなし、これらを並列につないだ RC
+並列回路（または直並列回路）として解析します。周波数を変えるとコンデンサに流れる電流
+<span class="math inline">\(\omega C E\)</span>
+が変化するため、低周波と高周波で細胞膜を通る電流の割合が変わり、体液量や筋肉量を推定できるのです。また、医療機器の電源入力部に入るノイズ対策用コンデンサや保護回路も並列回路の考え方で設計されます。</p>
+<h1 id="解説">解説</h1>
+<h2 id="並列交流回路の基本ルール-電圧を基準に電流を足す">1.
+並列交流回路の基本ルール ── 電圧を基準に電流を足す</h2>
+<p>並列に接続された回路では、直流でも交流でも
+<strong>各素子に加わる電圧の瞬時値はすべて同じ</strong>
+になります。そして電源から流れ出た電流は、各枝に分かれて流れます（分流）。</p>
+<p>そのため並列交流回路のベクトル図では、全素子に共通な <strong>電源電圧
+<span class="math inline">\(\dot{E}\)</span> を基準</strong>
+（右向き・角度 <span
+class="math inline">\(0\)</span>）にとり、各素子に流れる電流 <span
+class="math inline">\(\dot{I}_R, \dot{I}_L, \dot{I}_C\)</span>
+をベクトル和（<span class="math inline">\(\dot{I} = \dot{I}_R +
+\dot{I}_L + \dot{I}_C\)</span>）で足し合わせます。</p>
+<pre><code>並列回路: 電圧 E がすべての素子で共通（基準：角度 0）
+
+     I →   ┌───────┬───────┐
+         I_R↓    I_L↓    I_C↓
+  ( 〜 E ) [ R ]  [⌒⌒]   ─┤ ├─
+           │       │       │
+           └───────┴───────┘
+</code></pre>
+<p>第9回で学んだとおり、電圧 <span
+class="math inline">\(\dot{E}\)</span>
+を基準にすると、各素子を流れる電流は次のようになります（直列のときと進み・遅れの向きが逆になる点に注意しましょう）。</p>
+<table>
+<thead>
+<tr>
+<th>素子</th>
+<th>電圧に対する電流の位相</th>
+<th>電流の大きさ</th>
+<th>ベクトル（極座標表記）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>抵抗 <span class="math inline">\(R\)</span></td>
+<td>同相（<span class="math inline">\(0\,\mathrm{rad}\)</span>）</td>
+<td><span class="math inline">\(I_R = \frac{E}{R}\)</span></td>
+<td><span class="math inline">\(\dot{I}_R = \frac{E}{R}\angle
+0\)</span></td>
+</tr>
+<tr>
+<td>インダクタ <span class="math inline">\(L\)</span></td>
+<td><span class="math inline">\(90^\circ\)</span>（<span
+class="math inline">\(\frac{\pi}{2}\,\mathrm{rad}\)</span>）遅れる</td>
+<td><span class="math inline">\(I_L = \frac{E}{X_L} = \frac{E}{\omega
+L}\)</span></td>
+<td><span class="math inline">\(\dot{I}_L = \frac{E}{\omega
+L}\angle\left(-\frac{\pi}{2}\right)\)</span></td>
+</tr>
+<tr>
+<td>キャパシタ <span class="math inline">\(C\)</span></td>
+<td><span class="math inline">\(90^\circ\)</span>（<span
+class="math inline">\(\frac{\pi}{2}\,\mathrm{rad}\)</span>）進む</td>
+<td><span class="math inline">\(I_C = \frac{E}{X_C} = \omega C
+E\)</span></td>
+<td><span class="math inline">\(\dot{I}_C = \omega C E \angle
+\frac{\pi}{2}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>また、並列回路では <span class="math inline">\(I = E \times
+(\text{流れやすさ})\)</span> という形がよく登場するため、インピーダンス
+<span class="math inline">\(Z\)</span> の逆数である
+<strong>アドミタンス</strong> <span
+class="math inline">\(Y\,[\mathrm{S}]\)</span>（単位：ジーメンス）を使うと式がすっきり整理できます。
+<span class="math display">\[
+Y = \frac{1}{Z}, \qquad Z = \frac{1}{Y}, \qquad I = Y E = \frac{E}{Z}
+\]</span></p>
+<h2 id="rl-並列回路">2. RL 並列回路</h2>
+<p>抵抗 <span class="math inline">\(R\)</span> とインダクタ <span
+class="math inline">\(L\)</span> を並列につないだ回路です。電圧 <span
+class="math inline">\(\dot{E}\)</span> を基準（右向き）にすると、<span
+class="math inline">\(\dot{I}_R\)</span> は同じ右向き、<span
+class="math inline">\(\dot{I}_L\)</span> は電圧より <span
+class="math inline">\(90^\circ\)</span> 遅れるため
+<strong>下向き</strong> になります。</p>
+<pre><code>┌─────────────┴──→ E, I_R = E/R
+│   ＼ φ      │
+│       ＼    │ I = √(I_R² + I_L²)
+│         . ＼│
+↓ I_L = E/(ωL)┘
+</code></pre>
+<p>ピタゴラスの定理より、全電流の大きさ <span class="math inline">\(I =
+|\dot{I}|\)</span> は次のようになります。 <span class="math display">\[
+I = \sqrt{I_R^2 + I_L^2} = \sqrt{\left(\frac{E}{R}\right)^2 +
+\left(\frac{E}{\omega L}\right)^2} = E\sqrt{\left(\frac{1}{R}\right)^2 +
+\left(\frac{1}{\omega L}\right)^2}
+\]</span> したがって、アドミタンス <span
+class="math inline">\(Y\)</span> とインピーダンス <span
+class="math inline">\(Z\)</span> は次のようになります。 <span
+class="math display">\[
+Y = \sqrt{\left(\frac{1}{R}\right)^2 + \left(\frac{1}{\omega
+L}\right)^2} \quad [\mathrm{S}], \qquad Z = \frac{1}{Y} =
+\frac{1}{\sqrt{\left(\frac{1}{R}\right)^2 + \left(\frac{1}{\omega
+L}\right)^2}} \quad [\Omega]
+\]</span> 全電流 <span class="math inline">\(\dot{I}\)</span>
+は基準の電圧 <span class="math inline">\(\dot{E}\)</span>
+より下向き（遅れる向き）に出ます。遅れの角度の大きさは <span
+class="math display">\[
+\tan^{-1}\left(\frac{I_L}{I_R}\right) =
+\tan^{-1}\left(\frac{E/X_L}{E/R}\right) =
+\tan^{-1}\left(\frac{R}{X_L}\right) = \tan^{-1}\left(\frac{R}{\omega
+L}\right)
+\]</span> となるため、電圧を基準とした電流の極座標表記は <span
+class="math inline">\(\dot{I} = E\sqrt{\left(\frac{1}{R}\right)^2 +
+\left(\frac{1}{\omega L}\right)^2}\angle\left(-\tan^{-1}\frac{R}{\omega
+L}\right)\)</span> となります（RL 並列回路では
+<strong>電流が電圧より遅れます</strong> ）。</p>
+<h3 id="例題1rl-並列回路の計算">例題1（RL 並列回路の計算）</h3>
+<p>抵抗 <span class="math inline">\(R = 30\,\Omega\)</span>
+と誘導性リアクタンス <span class="math inline">\(X_L =
+40\,\Omega\)</span> を並列に接続し、実効値 <span
+class="math inline">\(120\,\mathrm{V}\)</span>
+の交流電源につないだ。各素子に流れる電流 <span
+class="math inline">\(I_R, I_L\)</span>、全電流 <span
+class="math inline">\(I\)</span>、アドミタンス <span
+class="math inline">\(Y\)</span>、およびインピーダンス <span
+class="math inline">\(Z\)</span> を求めよ。</p>
+<p>考え方と解答は以下のとおりです。</p>
+<ol>
+<li>並列接続なので両素子に <span
+class="math inline">\(120\,\mathrm{V}\)</span>
+が加わります。それぞれの電流を求めます。 <span class="math display">\[
+  I_R = \frac{E}{R} = \frac{120}{30} = \mathbf{4.0\,\mathrm{A}}, \qquad
+I_L = \frac{E}{X_L} = \frac{120}{40} = \mathbf{3.0\,\mathrm{A}}
+  \]</span></li>
+<li><span class="math inline">\(\dot{I}_R\)</span> と <span
+class="math inline">\(\dot{I}_L\)</span> は直角なので、全電流 <span
+class="math inline">\(I\)</span> をピタゴラスの定理で求めます。 <span
+class="math display">\[
+  I = \sqrt{I_R^2 + I_L^2} = \sqrt{4.0^2 + 3.0^2} = \sqrt{16 + 9} =
+\sqrt{25} = \mathbf{5.0\,\mathrm{A}}
+  \]</span></li>
+<li>インピーダンス <span class="math inline">\(Z\)</span> とアドミタンス
+<span class="math inline">\(Y\)</span> を求めます。 <span
+class="math display">\[
+  Z = \frac{E}{I} = \frac{120}{5.0} = \mathbf{24\,\Omega}, \qquad Y =
+\frac{1}{Z} = \frac{1}{24} \approx \mathbf{0.0417\,\mathrm{S}}
+  \]</span> （公式から直接 <span class="math inline">\(Y =
+\sqrt{\left(\frac{1}{30}\right)^2 + \left(\frac{1}{40}\right)^2} =
+\frac{5}{120} = \frac{1}{24}\,\mathrm{S}\)</span>
+としても同じ結果になります。）</li>
+</ol>
+<h2 id="rc-並列回路">3. RC 並列回路</h2>
+<p>抵抗 <span class="math inline">\(R\)</span> とキャパシタ <span
+class="math inline">\(C\)</span> を並列につないだ回路です。電圧 <span
+class="math inline">\(\dot{E}\)</span> を基準（右向き）にすると、<span
+class="math inline">\(\dot{I}_R\)</span> は同じ右向き、<span
+class="math inline">\(\dot{I}_C\)</span> は電圧より <span
+class="math inline">\(90^\circ\)</span> 進むため <strong>上向き</strong>
+になります。</p>
+<pre><code>↑ I_C = ωCE
+│ . . . . . . ┐
+│         . ／│
+│       ／    │ I = √(I_R² + I_C²)
+│   ／ φ      │
+└─┴───────────┴──→ E, I_R = E/R
+</code></pre>
+<p>ピタゴラスの定理より、全電流 <span
+class="math inline">\(I\)</span>、アドミタンス <span
+class="math inline">\(Y\)</span>、インピーダンス <span
+class="math inline">\(Z\)</span> は次のようになります。 <span
+class="math display">\[
+I = \sqrt{I_R^2 + I_C^2} = E\sqrt{\left(\frac{1}{R}\right)^2 + (\omega
+C)^2}
+\]</span> <span class="math display">\[
+Y = \sqrt{\left(\frac{1}{R}\right)^2 + (\omega C)^2} \quad [\mathrm{S}],
+\qquad Z = \frac{1}{\sqrt{\left(\frac{1}{R}\right)^2 + (\omega C)^2}}
+\quad [\Omega]
+\]</span> また、電圧を基準とした電流の進み角（インピーダンス角）<span
+class="math inline">\(\varphi\)</span> は次のようになります。 <span
+class="math display">\[
+\varphi = \tan^{-1}\left(\frac{I_C}{I_R}\right) =
+\tan^{-1}\left(\frac{E/X_C}{E/R}\right) =
+\tan^{-1}\left(\frac{R}{X_C}\right) = \tan^{-1}(\omega C R)
+\]</span> 極座標形式では <span class="math inline">\(\dot{I} =
+E\sqrt{\left(\frac{1}{R}\right)^2 + (\omega C)^2}\angle\tan^{-1}(\omega
+C R)\)</span> となり、RC 並列回路では
+<strong>電流が電圧より進む</strong> 特性になります。</p>
+<h2 id="rlc-並列回路の-3-パターンと直列回路との比較">4. RLC 並列回路の 3
+パターンと直列回路との比較</h2>
+<p>抵抗 <span class="math inline">\(R\)</span>、インダクタ <span
+class="math inline">\(L\)</span>、キャパシタ <span
+class="math inline">\(C\)</span> を並列につないだ回路では、<span
+class="math inline">\(\dot{I} = \dot{I}_R + \dot{I}_L +
+\dot{I}_C\)</span> となります。</p>
+<p>ここで、<span class="math inline">\(\dot{I}_C\)</span>（真上）と
+<span class="math inline">\(\dot{I}_L\)</span>（真下）は <span
+class="math inline">\(180^\circ\)</span>
+逆向きであるため、縦方向の電流成分は <span class="math inline">\(I_C -
+I_L = E\left(\omega C - \frac{1}{\omega L}\right)\)</span>
+になります。ここで気をつけたいのが <strong>電流はリアクタンス <span
+class="math inline">\(X\)</span> に反比例する</strong> （<span
+class="math inline">\(I_L = E/X_L\)</span>、<span
+class="math inline">\(I_C = E/X_C\)</span>）という点です。そのため
+<strong>並列回路では直列回路と大小関係の意味が逆転</strong> します。</p>
+<ol>
+<li><strong><span class="math inline">\(X_C &gt; X_L\)</span>
+のとき（<span class="math inline">\(I_C &lt;
+I_L\)</span>：誘導性）</strong> リアクタンスが小さい <span
+class="math inline">\(L\)</span> のほうに大きな電流が流れるため（<span
+class="math inline">\(I_L &gt; I_C\)</span>）、縦方向の合成電流は
+<strong>下向き</strong> になり、RL 並列回路と同様に
+<strong>電流は電圧より遅れる</strong> 特性になります。</li>
+<li><strong><span class="math inline">\(X_C &lt; X_L\)</span>
+のとき（<span class="math inline">\(I_C &gt;
+I_L\)</span>：容量性）</strong> リアクタンスが小さい <span
+class="math inline">\(C\)</span> のほうに大きな電流が流れるため（<span
+class="math inline">\(I_C &gt; I_L\)</span>）、縦方向の合成電流は
+<strong>上向き</strong> になり、RC 並列回路と同様に
+<strong>電流は電圧より進む</strong> 特性になります。</li>
+<li><strong><span class="math inline">\(X_C = X_L\)</span> のとき（<span
+class="math inline">\(I_C = I_L\)</span>：打ち消し合い）</strong> <span
+class="math inline">\(\dot{I}_C + \dot{I}_L = 0\)</span>
+となって縦成分が消え、<span class="math inline">\(\dot{I} =
+\dot{I}_R\)</span> となります。<span class="math inline">\(R\)</span>
+だけの回路と同様に <strong>電流と電圧は同相</strong> （<span
+class="math inline">\(Z = R\)</span>、<span class="math inline">\(Y =
+\frac{1}{R}\)</span>）になります。</li>
+</ol>
+<pre><code>(1) X_C &gt; X_L (I_L &gt; I_C)   (2) X_C &lt; X_L (I_C &gt; I_L)   (3) X_C = X_L (I_C = I_L)
+       ↑ I_C                       ↑ I_C                       ↑ I_C
+       │                           ↑    ／ I                   │
+       ├───→ I_R, E                ├───→ I_R, E                ├───→ I_R = I, E
+       ↓    ＼ I                   │  (I_C と I_L を合成)     │ (I_C と I_L が相殺)
+       ↓ I_L                       ↓ I_L                       ↓ I_L
+</code></pre>
+<p>これら 3 つのパターンも 1 つの式に集約できます。</p>
+<p><span class="math display">\[
+Y = \sqrt{\left(\frac{1}{R}\right)^2 + \left(\omega C - \frac{1}{\omega
+L}\right)^2} \quad [\mathrm{S}], \qquad Z =
+\frac{1}{\sqrt{\left(\frac{1}{R}\right)^2 + \left(\omega C -
+\frac{1}{\omega L}\right)^2}} \quad [\Omega]
+\]</span> <span class="math display">\[
+\varphi = \tan^{-1}\left\{R\left(\omega C - \frac{1}{\omega
+L}\right)\right\} \quad [\mathrm{rad}] \quad
+(\text{電圧基準の電流の位相角：正で進み、負で遅れ})
+\]</span></p>
+<p>第10回の RLC 直列回路と今回の RLC
+並列回路を並べて整理しておきましょう。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>RLC 直列回路</th>
+<th>RLC 並列回路</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基準にする量</td>
+<td>電流 <span class="math inline">\(\dot{I}\)</span></td>
+<td>電圧 <span class="math inline">\(\dot{E}\)</span></td>
+</tr>
+<tr>
+<td>インピーダンス <span class="math inline">\(Z\,[\Omega]\)</span></td>
+<td><span class="math inline">\(\sqrt{R^2 + \left(\omega L -
+\frac{1}{\omega C}\right)^2}\)</span></td>
+<td><span
+class="math inline">\(\frac{1}{\sqrt{\left(\frac{1}{R}\right)^2 +
+\left(\omega C - \frac{1}{\omega L}\right)^2}}\)</span></td>
+</tr>
+<tr>
+<td>アドミタンス <span
+class="math inline">\(Y\,[\mathrm{S}]\)</span></td>
+<td><span class="math inline">\(\frac{1}{\sqrt{R^2 + \left(\omega L -
+\frac{1}{\omega C}\right)^2}}\)</span></td>
+<td><span class="math inline">\(\sqrt{\left(\frac{1}{R}\right)^2 +
+\left(\omega C - \frac{1}{\omega L}\right)^2}\)</span></td>
+</tr>
+<tr>
+<td>位相差 <span
+class="math inline">\(\varphi\,[\mathrm{rad}]\)</span></td>
+<td><span class="math inline">\(\tan^{-1}\left(\frac{\omega L -
+\frac{1}{\omega C}}{R}\right)\)</span></td>
+<td><span class="math inline">\(\tan^{-1}\left\{R\left(\omega C -
+\frac{1}{\omega L}\right)\right\}\)</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="例題2rlc-並列回路の電流合成">例題2（RLC
+並列回路の電流合成）</h3>
+<p><span class="math inline">\(R, L, C\)</span>
+を並列に接続した回路に交流電源をつないだところ、各素子に流れる電流（実効値）が
+<span class="math inline">\(I_R = 6.0\,\mathrm{A}\)</span>、<span
+class="math inline">\(I_L = 11\,\mathrm{A}\)</span>、<span
+class="math inline">\(I_C = 3.0\,\mathrm{A}\)</span>
+であった。電源から流れ出る全電流 <span
+class="math inline">\(I\)</span>（実効値）を求めよ。また、<span
+class="math inline">\(X_L\)</span> と <span
+class="math inline">\(X_C\)</span>
+のどちらが大きいか、全電流は電源電圧に対して進むか遅れるかを答えよ。</p>
+<p>考え方と解答は以下のとおりです。</p>
+<ol>
+<li>縦方向の電流成分の合成は <span class="math inline">\(I_C - I_L = 3.0
+- 11 = -8.0\,\mathrm{A}\)</span>（大きさ <span
+class="math inline">\(8.0\,\mathrm{A}\)</span> で下向き）です。</li>
+<li>ピタゴラスの定理より、全電流 <span class="math inline">\(I\)</span>
+は次のようになります。 <span class="math display">\[
+  I = \sqrt{I_R^2 + (I_C - I_L)^2} = \sqrt{6.0^2 + (-8.0)^2} = \sqrt{36
++ 64} = \sqrt{100} = \mathbf{10\,\mathrm{A}}
+  \]</span></li>
+<li>同じ電圧 <span class="math inline">\(E\)</span> に対して <span
+class="math inline">\(I_L &gt; I_C\)</span>（<span
+class="math inline">\(11\,\mathrm{A} &gt;
+3.0\,\mathrm{A}\)</span>）であるため、電流が流れにくいリアクタンスの大きさは
+<strong><span class="math inline">\(X_C &gt; X_L\)</span></strong>
+（<span class="math inline">\(X_C\)</span>
+のほうが大きい）となります。また、遅れ電流である <span
+class="math inline">\(I_L\)</span>
+のほうが大きいため、全電流は電源電圧より <strong>遅れる</strong>
+ことになります。</li>
+</ol>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>抵抗 <span class="math inline">\(R = 20\,\Omega\)</span>
+と容量性リアクタンス <span class="math inline">\(X_C =
+15\,\Omega\)</span> のキャパシタを並列に接続し、実効値 <span
+class="math inline">\(60\,\mathrm{V}\)</span> の交流電源につないだ。 (1)
+各素子に流れる電流 <span class="math inline">\(I_R, I_C\)</span>
+および全電流 <span class="math inline">\(I\)</span> を求めよ。 (2)
+この回路のアドミタンス <span class="math inline">\(Y\)</span>
+とインピーダンス <span class="math inline">\(Z\)</span> を求めよ。</li>
+<li>抵抗 <span class="math inline">\(R = 50\,\Omega\)</span>
+とキャパシタ <span class="math inline">\(C\)</span>
+を並列に接続した回路において、ある角周波数で <span
+class="math inline">\(\omega C = 0.02\,\mathrm{S}\)</span>（すなわち
+<span class="math inline">\(X_C =
+50\,\Omega\)</span>）となった。アドミタンス <span
+class="math inline">\(Y\)</span>（<span
+class="math inline">\(\sqrt{2}\)</span> を用いた値）、インピーダンス
+<span class="math inline">\(Z\)</span>（<span
+class="math inline">\(\sqrt{2}\)</span>
+を用いた値）、および電源電圧に対する全電流の位相角（進みか遅れかと角度
+<span class="math inline">\([\mathrm{rad}]\)</span>）を求めよ。</li>
+<li><span class="math inline">\(R, L, C\)</span> の並列回路に実効値
+<span class="math inline">\(E = 26\,\mathrm{V}\)</span>
+の交流電源をつないだところ、<span class="math inline">\(I_R =
+1.2\,\mathrm{A}\)</span>、<span class="math inline">\(I_L =
+1.5\,\mathrm{A}\)</span>、<span class="math inline">\(I_C =
+2.0\,\mathrm{A}\)</span> の電流が流れた。全電流 <span
+class="math inline">\(I\)</span> と回路全体のインピーダンス <span
+class="math inline">\(Z\)</span>
+を求めよ。また、全電流は電源電圧に対して進むか遅れるか答えよ。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li><span class="math inline">\(R = 100\,\Omega\)</span>、<span
+class="math inline">\(L = 50\,\mathrm{mH}\)</span>、<span
+class="math inline">\(C = 20\,\mu\mathrm{F}\)</span> を並列に接続した
+RLC 並列回路がある。 (1) <span class="math inline">\(X_C = X_L\)</span>
+となる角周波数 <span class="math inline">\(\omega\)</span>
+と、そのときのインピーダンス <span class="math inline">\(Z\)</span>
+を求めよ。 (2) (1) で求めた角周波数の半分（<span
+class="math inline">\(\omega/2\)</span>）の交流を加えたとき、<span
+class="math inline">\(I_L\)</span> と <span
+class="math inline">\(I_C\)</span>
+のどちらが大きくなり、全電流は電源電圧に対して進むか遅れるか答えよ。</li>
+<li>抵抗 <span class="math inline">\(R = 60\,\Omega\)</span>
+と誘導性リアクタンス <span class="math inline">\(X_L =
+80\,\Omega\)</span> の素子を用意し、実効値 <span class="math inline">\(E
+= 240\,\mathrm{V}\)</span> の交流電源に接続する。 (1)
+これらを直列に接続したときのインピーダンス <span
+class="math inline">\(Z_s\)</span> と全電流 <span
+class="math inline">\(I_s\)</span> を求めよ。 (2)
+これらを並列に接続したときのインピーダンス <span
+class="math inline">\(Z_p\)</span> と全電流 <span
+class="math inline">\(I_p\)</span> を求めよ。</li>
+<li>生体組織の電気的モデルとして、細胞外液の抵抗 <span
+class="math inline">\(R = 500\,\Omega\)</span> と細胞膜の静電容量 <span
+class="math inline">\(C\)</span> を並列につないだ RC
+並列回路を考える。ある高周波の測定信号を加えたところ、容量性リアクタンスが
+<span class="math inline">\(X_C = 500\,\Omega\)</span> となった。 (1)
+このときのインピーダンス <span class="math inline">\(Z\)</span>
+を求めよ（有理化した <span class="math inline">\(\sqrt{2}\)</span>
+を用いた値と、<span class="math inline">\(\sqrt{2} = 1.414\)</span>
+とした小数第 1 位までの値の両方を示せ）。 (2)
+測定信号の周波数をさらに高くすると、インピーダンス <span
+class="math inline">\(Z\)</span>
+は大きくなるか、小さくなるか、理由とともに答えよ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(1) 並列なので両素子に <span
+class="math inline">\(60\,\mathrm{V}\)</span> が加わります。 <span
+class="math display">\[
+  I_R = \frac{60}{20} = \mathbf{3.0\,\mathrm{A}}, \qquad I_C =
+\frac{60}{15} = \mathbf{4.0\,\mathrm{A}}
+  \]</span> 全電流は <span class="math inline">\(I = \sqrt{I_R^2 +
+I_C^2} = \sqrt{3.0^2 + 4.0^2} = \sqrt{25} =
+\mathbf{5.0\,\mathrm{A}}\)</span>。 (2) <span class="math inline">\(Y =
+\frac{I}{E} = \frac{5.0}{60} =
+\mathbf{\frac{1}{12}\,\mathrm{S}}\)</span>（約 <span
+class="math inline">\(0.0833\,\mathrm{S}\)</span>）、<span
+class="math inline">\(Z = \frac{E}{I} = \frac{60}{5.0} =
+\mathbf{12\,\Omega}\)</span>。</li>
+<li><span class="math inline">\(\frac{1}{R} = \frac{1}{50} =
+0.02\,\mathrm{S}\)</span> です。 <span class="math display">\[
+  Y = \sqrt{0.02^2 + 0.02^2} = \mathbf{0.02\sqrt{2}\,\mathrm{S}} \quad
+(\text{約 } 0.0283\,\mathrm{S})
+  \]</span> <span class="math display">\[
+  Z = \frac{1}{Y} = \frac{1}{0.02\sqrt{2}} = \frac{50}{\sqrt{2}} =
+\mathbf{25\sqrt{2}\,\Omega} \quad (\text{約 } 35.4\,\Omega)
+  \]</span> RC 並列回路なので電流は電圧より <strong>進み</strong>
+ます。位相角は <span class="math inline">\(\varphi = \tan^{-1}(\omega C
+R) = \tan^{-1}(0.02 \times 50) = \tan^{-1}(1) =
+\mathbf{\frac{\pi}{4}\,\mathrm{rad}}\)</span>（<span
+class="math inline">\(45^\circ\)</span> 進み）。</li>
+<li>縦方向の電流成分は <span class="math inline">\(I_C - I_L = 2.0 - 1.5
+= 0.5\,\mathrm{A}\)</span> です。 <span class="math display">\[
+  I = \sqrt{I_R^2 + (I_C - I_L)^2} = \sqrt{1.2^2 + 0.5^2} = \sqrt{1.44 +
+0.25} = \sqrt{1.69} = \mathbf{1.3\,\mathrm{A}}
+  \]</span> インピーダンスは <span class="math inline">\(Z = \frac{E}{I}
+= \frac{26}{1.3} = \mathbf{20\,\Omega}\)</span>。 <span
+class="math inline">\(I_C &gt; I_L\)</span>
+であるため、全電流は電源電圧に対して <strong>進む</strong>
+ことになります。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>(1) <span class="math inline">\(X_C = X_L\)</span> より <span
+class="math inline">\(\frac{1}{\omega C} = \omega L\)</span>、すなわち
+<span class="math inline">\(\omega = \frac{1}{\sqrt{LC}}\)</span> です。
+<span class="math display">\[
+  \omega = \frac{1}{\sqrt{50 \times 10^{-3} \times 20 \times 10^{-6}}} =
+\frac{1}{\sqrt{10^{-6}}} = \mathbf{1000\,\mathrm{rad/s}}
+  \]</span> このとき <span class="math inline">\(\dot{I}_L\)</span> と
+<span class="math inline">\(\dot{I}_C\)</span> が打ち消し合うため、<span
+class="math inline">\(Z = R = \mathbf{100\,\Omega}\)</span> です。 (2)
+角周波数が半分の <span class="math inline">\(\omega&#39; =
+500\,\mathrm{rad/s}\)</span> になると、 <span class="math display">\[
+  X_L&#39; = \omega&#39; L = 500 \times 50 \times 10^{-3} = 25\,\Omega,
+\qquad X_C&#39; = \frac{1}{\omega&#39; C} = \frac{1}{500 \times 20
+\times 10^{-6}} = 100\,\Omega
+  \]</span> <span class="math inline">\(X_C&#39; &gt; X_L&#39;\)</span>
+となるので、電流はリアクタンスの小さいコイル側に多く流れ（ <strong><span
+class="math inline">\(I_L &gt; I_C\)</span></strong>
+）、全電流は電源電圧に対して <strong>遅れる</strong>
+ことになります。</li>
+<li>(1) 直列接続のとき：<span class="math inline">\(Z_s = \sqrt{60^2 +
+80^2} = \sqrt{3600 + 6400} = \sqrt{10000} =
+\mathbf{100\,\Omega}\)</span>。 <span class="math display">\[
+  I_s = \frac{E}{Z_s} = \frac{240}{100} = \mathbf{2.4\,\mathrm{A}}
+  \]</span> (2) 並列接続のとき： <span class="math display">\[
+  Y_p = \sqrt{\left(\frac{1}{60}\right)^2 + \left(\frac{1}{80}\right)^2}
+= \sqrt{\frac{16 + 9}{240^2}} = \frac{5}{240} = \frac{1}{48}\,\mathrm{S}
+\quad \Longrightarrow \quad Z_p = \mathbf{48\,\Omega}
+  \]</span> <span class="math display">\[
+  I_p = \frac{E}{Z_p} = \frac{240}{48} = \mathbf{5.0\,\mathrm{A}}
+  \]</span>
+（並列接続のほうが枝分かれするためインピーダンスが小さくなり、大きな電流が流れます。）</li>
+<li>(1) <span class="math inline">\(Y =
+\sqrt{\left(\frac{1}{500}\right)^2 + \left(\frac{1}{500}\right)^2} =
+\frac{\sqrt{2}}{500}\,\mathrm{S}\)</span> より、 <span
+class="math display">\[
+  Z = \frac{1}{Y} = \frac{500}{\sqrt{2}} = \mathbf{250\sqrt{2}\,\Omega}
+\approx 250 \times 1.414 = \mathbf{353.5\,\Omega}
+  \]</span> (2) 周波数 <span class="math inline">\(f\)</span>
+が高くなると容量性リアクタンス <span class="math inline">\(X_C =
+\frac{1}{2\pi f C}\)</span>
+が小さくなり、コンデンサ側へ電流が流れやすくなります（<span
+class="math inline">\(\omega C\)</span>
+が大きくなります）。その結果、アドミタンス <span
+class="math inline">\(Y\)</span> が大きくなるため、インピーダンス <span
+class="math inline">\(Z = \frac{1}{Y}\)</span> は
+<strong>小さく</strong> なります。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />並列回路のベクトル図で「電圧を基準」にする理由を説明できる。</label></li>
+<li><label><input type="checkbox" />アドミタンス <span
+class="math inline">\(Y = \frac{1}{Z}\,[\mathrm{S}]\)</span>
+を使って並列回路の合成電流やインピーダンスを計算できる。</label></li>
+<li><label><input type="checkbox" />RLC 並列回路で <span
+class="math inline">\(X_C &gt; X_L\)</span>、<span
+class="math inline">\(X_C &lt; X_L\)</span>、<span
+class="math inline">\(X_C = X_L\)</span>
+のときに電流が進むか遅れるかを直列回路と混同せずに判断できる。</label></li>
+<li><label><input type="checkbox" />RL・RC・RLC 並列回路の位相角 <span
+class="math inline">\(\varphi\)</span> の式を書ける。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="10_series_ac_circuits.html">&#9664; 前へ（第10回：受動素子を直列に接続した交流回路の特性）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="12_series_complex_notation.html">次へ（第12回：直列回路の複素数表記） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

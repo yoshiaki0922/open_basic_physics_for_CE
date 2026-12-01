@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第2回：過渡応答</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第2回：過渡応答</h1>
+<p class="subtitle">電気工学2
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="01_filter_circuits.html">&#9664; 前へ（第1回：フィルタ回路）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="03_charge_and_coulomb_force.html">次へ（第3回：電荷とクーロン力） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#過渡現象とは" id="toc-過渡現象とは">1.
+過渡現象とは</a></li>
+<li><a href="#cr-直列回路の充電現象" id="toc-cr-直列回路の充電現象">2.
+CR 直列回路の充電現象</a></li>
+<li><a href="#cr-直列回路の放電現象" id="toc-cr-直列回路の放電現象">3.
+CR 直列回路の放電現象</a></li>
+<li><a href="#cr-直列回路と方形波微分回路積分回路"
+id="toc-cr-直列回路と方形波微分回路積分回路">4. CR
+直列回路と方形波（微分回路・積分回路）</a></li>
+<li><a href="#lr-直列回路の過渡現象" id="toc-lr-直列回路の過渡現象">5.
+LR 直列回路の過渡現象</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />定常状態と過渡状態（過渡期間・過渡現象）の違いを説明できる。</label></li>
+<li><label><input type="checkbox" />CR 直列回路の充電および放電における
+<span class="math inline">\(V_R\)</span> 、 <span
+class="math inline">\(V_C\)</span> 、 <span
+class="math inline">\(i\)</span> の時間変化と、時定数 <span
+class="math inline">\(\tau = CR\)</span> の意味（ <span
+class="math inline">\(t = \tau\)</span> で <span
+class="math inline">\(63.2\%\)</span> ／ <span
+class="math inline">\(36.8\%\)</span> 、 <span
+class="math inline">\(5\tau\)</span>
+でほぼ完了）を説明・計算できる。</label></li>
+<li><label><input type="checkbox" />CR
+直列回路に方形波を入力したときの、パルス幅 <span
+class="math inline">\(t_w\)</span> と時定数 <span
+class="math inline">\(\tau\)</span>
+の関係（微分回路・積分回路）およびフィルタ回路との対応を説明できる。</label></li>
+<li><label><input type="checkbox" />LR 直列回路の過渡現象における時定数
+<span class="math inline">\(\tau = \frac{L}{R}\)</span>
+と、通電時・遮断時の <span class="math inline">\(V_L\)</span> 、 <span
+class="math inline">\(V_R\)</span> 、 <span
+class="math inline">\(i\)</span> の変化を説明・計算できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>臨床現場で使う多くの ME 機器には、スイッチの ON / OFF
+や急激な電圧変化に伴う <strong>過渡現象</strong> が関わっています。</p>
+<ul>
+<li><strong>除細動器</strong>
+：高電圧の直流電源でキャパシタ（コンデンサ）に電気エネルギーを充電し、患者の胸部（抵抗成分とみなせます）を通して一気に放電させることで心室細動を治療します。これはまさに
+CR 直列回路の充電・放電現象そのものです。</li>
+<li><strong>サージ（突入電流・逆起電力）</strong>
+：電源を入れた瞬間や、インダクタ（コイル）を含む回路の電流を急に遮断した瞬間には、定常状態では見られない大きな電流や高電圧が発生し、機器の故障や誤動作の原因になることがあります。</li>
+<li><strong>信号処理回路</strong> ：心電図の急峻な R 波を検出する
+<strong>微分回路</strong> や、パルス信号をなだらかにする
+<strong>積分回路</strong> も、第 1 回で学んだ CR
+フィルタとまったく同じ回路に方形波を通したときの過渡応答を利用しています。</li>
+</ul>
+<h1 id="解説">解説</h1>
+<h2 id="過渡現象とは">1. 過渡現象とは</h2>
+<p>回路のスイッチを切り替えるなどして状態が急に変化すると、回路の電流や電圧はすぐに新しい値へ落ち着くのではなく、短い不安定な状態を経てから安定した状態へと移り変わります。</p>
+<ul>
+<li><strong>定常状態</strong>
+：時間が十分に経過して、電圧や電流が落ち着いた安定な状態。</li>
+<li><strong>過渡状態</strong>
+：定常状態から次の定常状態へ移る途中の不安定な状態。この期間を
+<strong>過渡期間</strong> 、この間に生じる現象を
+<strong>過渡現象</strong> といいます。</li>
+</ul>
+<p>抵抗だけの回路ではスイッチを入れた瞬間に電流が決まりますが、
+<strong>キャパシタ（静電エネルギーを蓄える）</strong> や
+<strong>インダクタ（磁気エネルギーを蓄える）</strong>
+を含む回路では、エネルギーの蓄積や放出に時間がかかるため過渡現象が起こります。</p>
+<p>たとえば、直流電源 <span class="math inline">\(E\)</span>
+とキャパシタ <span class="math inline">\(C\)</span> を抵抗 <span
+class="math inline">\(R\)</span>
+を介してつなぐ場合を考えてみましょう。定常状態だけ見れば「直流なのでキャパシタのリアクタンスは無限大で電流は流れない」のですが、スイッチを
+ON にした直後は次の 3 段階で変化します。</p>
+<ol>
+<li>スイッチが OFF の間：電流は流れず、 <span class="math inline">\(V_C
+= 0\)</span> （定常状態）。</li>
+<li>スイッチを ON にした直後：キャパシタが充電される短い間だけ電流 <span
+class="math inline">\(i\)</span> が流れ、キャパシタの端子間電圧 <span
+class="math inline">\(V_C\)</span> が増えていきます（過渡状態）。</li>
+<li><span class="math inline">\(V_C = E\)</span>
+まで充電されると、電源との電位差がなくなり電流が止まります（定常状態）。</li>
+</ol>
+<h2 id="cr-直列回路の充電現象">2. CR 直列回路の充電現象</h2>
+<p>電源 <span class="math inline">\(E\)</span> 、スイッチ
+SW（1：電源側、2：短絡側）、抵抗 <span class="math inline">\(R\)</span>
+、キャパシタ <span class="math inline">\(C\)</span>
+からなる回路を考えます。抵抗 <span class="math inline">\(R\)</span>
+がないと充電は一瞬で終わってしまいますが、 <span
+class="math inline">\(R\)</span>
+があることで電流の大きさが制限され、緩やかに充電が進みます。</p>
+<pre><code>     1 o──┐
+          ＼ SW
+┌──( E )──┘  o 2 ────┬───[ R ]───┐
+│                     │           │
+│                     └───────────┼──┤├──┐
+│                                  │  C    │
+└──────────────────────────────────┴────────┘
+※ SW を 1 側で充電、2 側で放電
+</code></pre>
+<p>十分時間 SW を 2 につないで空（ <span class="math inline">\(V_R = 0,\
+V_C = 0,\ i = 0\)</span> ）にした状態から、時刻 <span
+class="math inline">\(t = 0\)</span> で SW を 2 から 1
+へ切り替えます。</p>
+<ul>
+<li><strong>スイッチを入れた瞬間（ <span class="math inline">\(t =
+0\)</span> ）</strong> ：キャパシタの電圧は一瞬では変われないため <span
+class="math inline">\(V_C = 0\)</span> です。したがって電源電圧 <span
+class="math inline">\(E\)</span> はすべて抵抗 <span
+class="math inline">\(R\)</span> にかかり、 <span
+class="math inline">\(V_R = E\)</span> 、電流は最大の <span
+class="math inline">\(i = \frac{E}{R}\)</span> が流れます。</li>
+<li><strong>充電中（過渡状態）</strong> ：電荷がたまるにつれて <span
+class="math inline">\(V_C\)</span> が上昇し、そのぶん <span
+class="math inline">\(V_R\)</span> と <span
+class="math inline">\(i\)</span> は小さくなります。時間 <span
+class="math inline">\(t\,[\mathrm{s}]\)</span>
+の式は次のようになります。 <span class="math display">\[
+V_R = E e^{-\frac{t}{CR}}, \qquad
+V_C = E\left(1 - e^{-\frac{t}{CR}}\right), \qquad
+i = \frac{E}{R} e^{-\frac{t}{CR}}
+\]</span></li>
+<li><strong>十分時間が経過したとき（定常状態）</strong> ： <span
+class="math inline">\(e^{-\frac{t}{CR}} \to 0\)</span> となるため、
+<span class="math inline">\(V_R = 0\)</span> 、 <span
+class="math inline">\(V_C = E\)</span> 、 <span class="math inline">\(i
+= 0\)</span> となります。</li>
+</ul>
+<p>ここで、指数の分母にある積 <span class="math inline">\(CR\)</span>
+に注目しましょう。 <span class="math inline">\(C\)</span> や <span
+class="math inline">\(R\)</span>
+が大きいほど充電完了までの時間（過渡期間）は長くなります。</p>
+<ul>
+<li><strong><span class="math inline">\(R\)</span> が大きいほど</strong>
+：流れる電流が少なくなるため、電荷をためるのに時間がかかります。</li>
+<li><strong><span class="math inline">\(C\)</span> が大きいほど</strong>
+：キャパシタは「バケツの底面積」のようなもので、同じ電荷（水量）をためても底面積が大きいほど電位（水位）が上がりにくいため、満充電
+<span class="math inline">\(E\)</span>
+に達するまで時間がかかります。</li>
+</ul>
+<p>この積 <span class="math inline">\(CR\)</span> を CR 回路の
+<strong>時定数</strong> といい、記号 <span
+class="math inline">\(\tau\,[\mathrm{s}]\)</span> （タウ）で表します。
+<span class="math display">\[
+\tau = CR \quad [\mathrm{s}]
+\]</span> 充電開始からちょうど時定数 <span class="math inline">\(t =
+\tau\)</span> 秒が経過すると、 <span
+class="math inline">\(e^{-\frac{\tau}{\tau}} = e^{-1} \approx
+\frac{1}{2.718} \approx 0.368\)</span>
+となるため、各値は次のように決まります。 <span class="math display">\[
+V_R(\tau) \approx 0.368 E\ (36.8\%), \qquad
+V_C(\tau) \approx 0.632 E\ (63.2\%), \qquad
+i(\tau) \approx 0.368 \frac{E}{R}
+\]</span> なお、 <span class="math inline">\(t = 5\tau\)</span>
+経過すると <span class="math inline">\(V_C\)</span> は約 <span
+class="math inline">\(99.3\%\)</span> に達するため、実用上 <strong><span
+class="math inline">\(5\tau\)</span>
+経過でほぼ定常状態（充電完了）</strong> とみなします。また、第 1
+回で学んだ CR フィルタの遮断周波数 <span
+class="math inline">\(f_c\)</span> とは <span class="math inline">\(f_c
+= \frac{1}{2\pi CR} = \frac{1}{2\pi \tau}\)</span>
+で結びついています。</p>
+<h3 id="例題1cr-直列回路の充電と時定数">例題1（CR
+直列回路の充電と時定数）</h3>
+<p>電源電圧 <span class="math inline">\(E = 20\,\mathrm{V}\)</span>
+、抵抗 <span class="math inline">\(R = 500\,\Omega\)</span> 、静電容量
+<span class="math inline">\(C = 4.0\,\mu\mathrm{F}\)</span> の CR
+直列回路において、キャパシタが空の状態でスイッチを閉じて充電を開始した。
+(1) 時定数 <span class="math inline">\(\tau\)</span> は何 <span
+class="math inline">\(\mathrm{ms}\)</span> か。 (2) 充電開始の瞬間（
+<span class="math inline">\(t = 0\)</span> ）、時定数経過後（ <span
+class="math inline">\(t = \tau\)</span>
+）、十分時間が経過した後（定常状態）のそれぞれについて、 <span
+class="math inline">\(V_C\)</span> 、 <span
+class="math inline">\(V_R\)</span> 、電流 <span
+class="math inline">\(i\)</span> を求めよ（ <span
+class="math inline">\(e^{-1} \approx 0.368\)</span> とする）。</p>
+<p>考え方と解答： (1) <span class="math inline">\(\tau = CR = (4.0
+\times 10^{-6}) \times 500 = 2.0 \times 10^{-3}\,\mathrm{s} =
+\mathbf{2.0\,\mathrm{ms}}\)</span> 。 (2) ・ <span
+class="math inline">\(t = 0\)</span> （充電開始の瞬間）： <span
+class="math inline">\(V_C = \mathbf{0\,\mathrm{V}}\)</span> 、 <span
+class="math inline">\(V_R = E = \mathbf{20\,\mathrm{V}}\)</span> 、
+<span class="math inline">\(i = \frac{E}{R} = \frac{20}{500} =
+0.040\,\mathrm{A} = \mathbf{40\,\mathrm{mA}}\)</span> 。 ・ <span
+class="math inline">\(t = \tau\)</span> （ <span
+class="math inline">\(2.0\,\mathrm{ms}\)</span> 後）： <span
+class="math inline">\(V_C = 0.632 E = 0.632 \times 20 =
+\mathbf{12.64\,\mathrm{V}}\)</span> （約 <span
+class="math inline">\(12.6\,\mathrm{V}\)</span> ）、 <span
+class="math inline">\(V_R = 0.368 E = 0.368 \times 20 =
+\mathbf{7.36\,\mathrm{V}}\)</span> （約 <span
+class="math inline">\(7.4\,\mathrm{V}\)</span> ）、 <span
+class="math inline">\(i = 0.368 \times 40 =
+\mathbf{14.72\,\mathrm{mA}}\)</span> （約 <span
+class="math inline">\(14.7\,\mathrm{mA}\)</span> ）。 ・定常状態（ <span
+class="math inline">\(5\tau = 10\,\mathrm{ms}\)</span> 以降）： <span
+class="math inline">\(V_C = \mathbf{20\,\mathrm{V}}\)</span> 、 <span
+class="math inline">\(V_R = \mathbf{0\,\mathrm{V}}\)</span> 、 <span
+class="math inline">\(i = \mathbf{0\,\mathrm{mA}}\)</span> 。</p>
+<h2 id="cr-直列回路の放電現象">3. CR 直列回路の放電現象</h2>
+<p>十分に充電された状態（ <span class="math inline">\(V_R = 0,\ V_C =
+E,\ i = 0\)</span> ）から、SW を 1 から 2
+へ切り替えると電源が切り離され、キャパシタが電池の役割をして蓄えた電荷を抵抗
+<span class="math inline">\(R\)</span> へ放出します（
+<strong>放電</strong> ）。</p>
+<ul>
+<li><strong>切り替えた瞬間（ <span class="math inline">\(t = 0\)</span>
+）</strong> ： <span class="math inline">\(V_C = E\)</span>
+のままなので、 <span class="math inline">\(R\)</span> には大きさ <span
+class="math inline">\(E\)</span> の電圧がかかり、充電時とは
+<strong>逆向き</strong> に大きさ <span
+class="math inline">\(\frac{E}{R}\)</span> の電流が流れ始めます。</li>
+<li><strong>放電中（過渡状態）</strong> ：大きさだけに注目すると、 <span
+class="math inline">\(V_R\)</span> 、 <span
+class="math inline">\(V_C\)</span> 、 <span
+class="math inline">\(i\)</span> はすべて <span
+class="math inline">\(e^{-\frac{t}{CR}}\)</span>
+に比例して減少し、充電時と同じ時定数 <span class="math inline">\(\tau =
+CR\)</span> の経過後に元の <span class="math inline">\(36.8\%\)</span>
+（ <span class="math inline">\(0.368\)</span>
+倍）になります（充電時と同じ向きを正にとれば、 <span
+class="math inline">\(V_R\)</span> と <span
+class="math inline">\(i\)</span> は負の符号をとります）。</li>
+<li><strong>十分時間が経過したとき（定常状態）</strong> ：すべて <span
+class="math inline">\(0\)</span> になります。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>状態</th>
+<th>充電時： <span class="math inline">\(V_R\)</span></th>
+<th>充電時： <span class="math inline">\(V_C\)</span></th>
+<th>充電時： <span class="math inline">\(i\)</span></th>
+<th>放電時： <span class="math inline">\(V_R\)</span> （大きさ）</th>
+<th>放電時： <span class="math inline">\(V_C\)</span></th>
+<th>放電時： <span class="math inline">\(i\)</span> （大きさ）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>開始直前</td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(E\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+</tr>
+<tr>
+<td>開始直後（ <span class="math inline">\(t=0\)</span> ）</td>
+<td><span class="math inline">\(E\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(\frac{E}{R}\)</span></td>
+<td><span class="math inline">\(E\)</span></td>
+<td><span class="math inline">\(E\)</span></td>
+<td><span class="math inline">\(\frac{E}{R}\)</span></td>
+</tr>
+<tr>
+<td>過渡状態</td>
+<td><span class="math inline">\(E e^{-\frac{t}{CR}}\)</span></td>
+<td><span class="math inline">\(E(1-e^{-\frac{t}{CR}})\)</span></td>
+<td><span class="math inline">\(\frac{E}{R}
+e^{-\frac{t}{CR}}\)</span></td>
+<td><span class="math inline">\(E e^{-\frac{t}{CR}}\)</span></td>
+<td><span class="math inline">\(E e^{-\frac{t}{CR}}\)</span></td>
+<td><span class="math inline">\(\frac{E}{R}
+e^{-\frac{t}{CR}}\)</span></td>
+</tr>
+<tr>
+<td><span class="math inline">\(t = \tau\)</span> 経過後</td>
+<td><span class="math inline">\(0.368E\)</span></td>
+<td><span class="math inline">\(0.632E\)</span></td>
+<td><span class="math inline">\(0.368\frac{E}{R}\)</span></td>
+<td><span class="math inline">\(0.368E\)</span></td>
+<td><span class="math inline">\(0.368E\)</span></td>
+<td><span class="math inline">\(0.368\frac{E}{R}\)</span></td>
+</tr>
+<tr>
+<td>定常状態</td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(E\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="cr-直列回路と方形波微分回路積分回路">4. CR
+直列回路と方形波（微分回路・積分回路）</h2>
+<p>スイッチ 1（充電）と 2（放電）を一定時間ごとに繰り返すことは、CR
+直列回路に「高さが <span class="math inline">\(E\)</span>
+、パルス幅（継続時間）が <span class="math inline">\(t_w\)</span> の
+<strong>方形波</strong> 」を入力することと同じです。このとき、パルス幅
+<span class="math inline">\(t_w\)</span> と時定数 <span
+class="math inline">\(\tau = CR\)</span>
+の大小関係によって、出力波形がまったく異なる姿を見せます。</p>
+<ul>
+<li><p><strong>微分回路（ <span class="math inline">\(\tau \ll
+t_w\)</span> のとき、出力は <span class="math inline">\(V_R\)</span>
+）</strong> 時定数 <span class="math inline">\(\tau\)</span> がパルス幅
+<span class="math inline">\(t_w\)</span>
+より十分短いと、方形波が立ち上がった直後にあっという間に充電が終わって
+<span class="math inline">\(V_R = 0\)</span>
+になり、立ち下がった直後にあっという間に放電が終わります。その結果、抵抗の電圧
+<span class="math inline">\(V_R\)</span>
+は「入力電圧が急に変化した瞬間（エッジ）にだけ鋭いパルスが出る波形」すなわち
+<strong>入力信号の微分波形</strong> になります。 回路構成は第 1 回の
+<strong>ハイパスフィルタ</strong> と同じ（出力が <span
+class="math inline">\(V_R\)</span> ）で、 <span
+class="math inline">\(V_R(t) \approx RC \frac{de(t)}{dt}\)</span>
+と表せます。</p></li>
+<li><p><strong>積分回路（ <span class="math inline">\(\tau \gg
+t_w\)</span> のとき、出力は <span class="math inline">\(V_C\)</span>
+）</strong> 時定数 <span class="math inline">\(\tau\)</span> がパルス幅
+<span class="math inline">\(t_w\)</span>
+より十分長いと、充電がごくわずしか進まないうちにパルスが終わるため、キャパシタ電圧
+<span class="math inline">\(V_C\)</span>
+は一定の傾きで直線的に少しずつ上昇し、次のパルスまでその電圧を保ちます。その結果、キャパシタの電圧
+<span class="math inline">\(V_C\)</span> は
+<strong>入力信号の積分波形</strong> になります。 回路構成は第 1 回の
+<strong>ローパスフィルタ</strong> と同じ（出力が <span
+class="math inline">\(V_C\)</span> ）で、 <span
+class="math inline">\(V_C(t) = \frac{1}{C}\int_0^t i(t)\,dt \approx
+\frac{1}{RC}\int_0^t e(t)\,dt\)</span> となります。</p></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>微分回路</th>
+<th>積分回路</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>条件（パルス幅 <span class="math inline">\(t_w\)</span> と時定数
+<span class="math inline">\(\tau\)</span> ）</td>
+<td><span class="math inline">\(\tau \ll t_w\)</span></td>
+<td><span class="math inline">\(\tau \gg t_w\)</span></td>
+</tr>
+<tr>
+<td>出力を取り出す素子</td>
+<td>抵抗 <span class="math inline">\(R\)</span> （ <span
+class="math inline">\(V_R\)</span> ）</td>
+<td>キャパシタ <span class="math inline">\(C\)</span> （ <span
+class="math inline">\(V_C\)</span> ）</td>
+</tr>
+<tr>
+<td>対応するフィルタ回路</td>
+<td>ハイパスフィルタ（HPF）</td>
+<td>ローパスフィルタ（LPF）</td>
+</tr>
+</tbody>
+</table>
+<p>第 1 回の <strong>遮断周波数 <span class="math inline">\(f_c =
+\frac{1}{2\pi \tau}\)</span></strong>
+は正弦波を入力したときの「周波数特性」、今回の <strong>時定数 <span
+class="math inline">\(\tau = CR\)</span></strong>
+はスイッチ切替や方形波を入力したときの「過渡応答」を表すパラメータです。</p>
+<h2 id="lr-直列回路の過渡現象">5. LR 直列回路の過渡現象</h2>
+<p>キャパシタの代わりに <strong>インダクタ（コイル） <span
+class="math inline">\(L\)</span></strong> と抵抗 <span
+class="math inline">\(R\)</span>
+を直列につないだ回路では、インダクタが磁気エネルギーを蓄積・放出することで過渡現象が起こります。インダクタには「
+<strong>流れている電流の急な変化を妨げる</strong>
+」という性質がある点に注目してください。LR
+直列回路の時定数は次の式で表されます。 <span class="math display">\[
+\tau = \frac{L}{R} \quad [\mathrm{s}]
+\]</span></p>
+<pre><code>     1 o──┐
+          ＼ SW
+┌──( E )──┘  o 2 ────┬───[ R ]───┐
+│                     │           │
+│                     └───────────┼──( L )──┐
+│                                  │         │
+└──────────────────────────────────┴─────────┘
+</code></pre>
+<ol>
+<li><strong>通電開始（スイッチ 2 → 1）</strong> ：最初は電流 <span
+class="math inline">\(i = 0\)</span> なので、スイッチを入れた瞬間（
+<span class="math inline">\(t = 0\)</span> ）も電流は急には流れず <span
+class="math inline">\(i = 0\)</span> 、したがって <span
+class="math inline">\(V_R = 0\)</span>
+、電源電圧はすべてインダクタにかかり <span class="math inline">\(V_L =
+E\)</span> となります。時間が経つにつれて電流 <span
+class="math inline">\(i\)</span> と <span
+class="math inline">\(V_R\)</span> は <span class="math inline">\(1 -
+e^{-\frac{R}{L}t}\)</span> に従って増え、 <span
+class="math inline">\(V_L\)</span> は <span
+class="math inline">\(e^{-\frac{R}{L}t}\)</span> に従って <span
+class="math inline">\(0\)</span>
+に近づきます。十分時間が経過すると、インダクタは単なる導線と同じになり
+<span class="math inline">\(V_L = 0,\ V_R = E,\ i = \frac{E}{R}\)</span>
+となります。</li>
+<li><strong>電源切り離し（スイッチ 1 → 2）</strong> ：電流 <span
+class="math inline">\(\frac{E}{R}\)</span>
+が流れている状態から電源を切り離すと、インダクタが電流を流し続けようとするため、
+<span class="math inline">\(t = 0\)</span> では <span
+class="math inline">\(i = \frac{E}{R}\)</span> 、 <span
+class="math inline">\(V_R = E\)</span>
+となり、インダクタには電源とは逆向きの電圧 <strong><span
+class="math inline">\(V_L = -E\)</span></strong>
+が発生します（これがサージ電圧の原因にもなります）。その後は <span
+class="math inline">\(e^{-\frac{R}{L}t}\)</span> に従ってすべて <span
+class="math inline">\(0\)</span> へ減衰します。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>SW の状態</th>
+<th><span class="math inline">\(V_L\)</span></th>
+<th><span class="math inline">\(V_R\)</span></th>
+<th><span class="math inline">\(i\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2 → 1（過渡状態）</td>
+<td><span class="math inline">\(E e^{-\frac{R}{L}t}\)</span></td>
+<td><span class="math inline">\(E\left(1 -
+e^{-\frac{R}{L}t}\right)\)</span></td>
+<td><span class="math inline">\(\frac{E}{R}\left(1 -
+e^{-\frac{R}{L}t}\right)\)</span></td>
+</tr>
+<tr>
+<td>2 → 1（ <span class="math inline">\(t = \tau\)</span> 経過後）</td>
+<td><span class="math inline">\(0.368E\)</span></td>
+<td><span class="math inline">\(0.632E\)</span></td>
+<td><span class="math inline">\(0.632\frac{E}{R}\)</span></td>
+</tr>
+<tr>
+<td>2 → 1（定常状態）</td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(E\)</span></td>
+<td><span class="math inline">\(\frac{E}{R}\)</span></td>
+</tr>
+<tr>
+<td>1 → 2（過渡状態）</td>
+<td><span class="math inline">\(-E e^{-\frac{R}{L}t}\)</span></td>
+<td><span class="math inline">\(E e^{-\frac{R}{L}t}\)</span></td>
+<td><span class="math inline">\(\frac{E}{R}
+e^{-\frac{R}{L}t}\)</span></td>
+</tr>
+<tr>
+<td>1 → 2（ <span class="math inline">\(t = \tau\)</span> 経過後）</td>
+<td><span class="math inline">\(-0.368E\)</span></td>
+<td><span class="math inline">\(0.368E\)</span></td>
+<td><span class="math inline">\(0.368\frac{E}{R}\)</span></td>
+</tr>
+<tr>
+<td>1 → 2（定常状態）</td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>LR 直列回路でも、通電時に立ち上がる <span
+class="math inline">\(V_R\)</span> は <strong>ローパス的</strong>
+、最初だけ電圧が現れる <span class="math inline">\(V_L\)</span> は
+<strong>ハイパス的</strong> なふるまいに対応しています。</p>
+<h3 id="例題2lr-直列回路の過渡現象">例題2（LR 直列回路の過渡現象）</h3>
+<p>電源電圧 <span class="math inline">\(E = 12\,\mathrm{V}\)</span>
+、抵抗 <span class="math inline">\(R = 300\,\Omega\)</span>
+、インダクタンス <span class="math inline">\(L =
+60\,\mathrm{mH}\)</span> の LR 直列回路がある。電流が <span
+class="math inline">\(0\)</span>
+の状態からスイッチを閉じて電源につないだとき、次の問いに答えよ（ <span
+class="math inline">\(e^{-1} \approx 0.368\)</span> とする）。 (1)
+時定数 <span class="math inline">\(\tau\)</span> は何 <span
+class="math inline">\(\mathrm{ms}\)</span> か。 (2)
+十分時間が経過した定常状態の電流 <span class="math inline">\(I\)</span>
+は何 <span class="math inline">\(\mathrm{mA}\)</span> か。 (3)
+通電開始から <span class="math inline">\(t = \tau\)</span> 経過後の電流
+<span class="math inline">\(i\)</span> とインダクタの電圧 <span
+class="math inline">\(V_L\)</span> を求めよ。</p>
+<p>考え方と解答： (1) <span class="math inline">\(\tau = \frac{L}{R} =
+\frac{60 \times 10^{-3}}{300} = 2.0 \times 10^{-4}\,\mathrm{s} =
+\mathbf{0.20\,\mathrm{ms}}\)</span> 。 (2) 定常状態ではインダクタの電圧
+<span class="math inline">\(V_L = 0\)</span> となるため、 <span
+class="math inline">\(I = \frac{E}{R} = \frac{12}{300} =
+0.040\,\mathrm{A} = \mathbf{40\,\mathrm{mA}}\)</span> 。 (3) <span
+class="math inline">\(t = \tau\)</span> のとき、電流は定常値の <span
+class="math inline">\(0.632\)</span> 倍、 <span
+class="math inline">\(V_L\)</span> は電源電圧の <span
+class="math inline">\(0.368\)</span> 倍になります。 <span
+class="math display">\[
+i = 0.632 \times 40 = \mathbf{25.28\,\mathrm{mA}}\ (\text{約 }
+25.3\,\mathrm{mA}), \qquad
+V_L = 0.368 \times 12 = \mathbf{4.416\,\mathrm{V}}\ (\text{約 }
+4.4\,\mathrm{V})
+\]</span></p>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>CR 直列回路の充電現象について、次の (a)〜(c) に答えよ。 (a) 抵抗
+<span class="math inline">\(R = 2.0\,\mathrm{k\Omega}\)</span>
+、静電容量 <span class="math inline">\(C = 5.0\,\mu\mathrm{F}\)</span>
+のときの時定数 <span class="math inline">\(\tau\)</span> は何 <span
+class="math inline">\(\mathrm{ms}\)</span> か。 (b)
+充電がほぼ完了した（定常状態に達した）とみなせるのは、充電開始からおよそ何
+<span class="math inline">\(\mathrm{ms}\)</span> 後か（ <span
+class="math inline">\(5\tau\)</span> を目安とせよ）。 (c)
+同じ回路でキャパシタの静電容量 <span class="math inline">\(C\)</span>
+だけを 2 倍の <span class="math inline">\(10\,\mu\mathrm{F}\)</span>
+に変更すると、充電にかかる時間は元の何倍になるか。</li>
+<li>電圧 <span class="math inline">\(E = 15\,\mathrm{V}\)</span>
+に十分充電されたキャパシタ（ <span class="math inline">\(C =
+2.0\,\mu\mathrm{F}\)</span> ）を、抵抗 <span class="math inline">\(R =
+1.5\,\mathrm{k\Omega}\)</span> を通じて放電させる。 (a) 時定数 <span
+class="math inline">\(\tau\)</span> は何 <span
+class="math inline">\(\mathrm{ms}\)</span> か。 (b) 放電開始の瞬間（
+<span class="math inline">\(t = 0\)</span> ）に流れる電流の大きさは何
+<span class="math inline">\(\mathrm{mA}\)</span> か。 (c) <span
+class="math inline">\(t = \tau\)</span> 経過したときのキャパシタ電圧
+<span class="math inline">\(V_C\)</span> は何 <span
+class="math inline">\(\mathrm{V}\)</span> か（ <span
+class="math inline">\(e^{-1} \approx 0.368\)</span> とする）。</li>
+<li>パルス幅 <span class="math inline">\(t_w = 5.0\,\mathrm{ms}\)</span>
+の方形波電圧を CR 直列回路に入力するとき、次の (a)〜(c) に答えよ。 (a)
+抵抗の電圧 <span class="math inline">\(V_R\)</span> を出力として
+<strong>微分回路</strong> として働かせるには、時定数 <span
+class="math inline">\(\tau\)</span> と <span
+class="math inline">\(t_w\)</span> の関係をどのように設定すればよいか。
+(b) キャパシタの電圧 <span class="math inline">\(V_C\)</span>
+を出力として <strong>積分回路</strong> として働かせるには、 <span
+class="math inline">\(\tau\)</span> と <span
+class="math inline">\(t_w\)</span> の関係をどのように設定すればよいか。
+(c) 微分回路・積分回路は、正弦波におけるフィルタ分類（HPF /
+LPF）でそれぞれどちらに対応するか。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>除細動器のエネルギー蓄積コンデンサ（ <span class="math inline">\(C =
+40\,\mu\mathrm{F}\)</span> ）を、人体胸部（抵抗 <span
+class="math inline">\(R = 50\,\Omega\)</span>
+とみなす）に放電するモデルを考える。 (1) この放電回路の時定数 <span
+class="math inline">\(\tau\)</span> は何 <span
+class="math inline">\(\mathrm{ms}\)</span> か。 (2)
+放電開始時のコンデンサ電圧が <span
+class="math inline">\(2000\,\mathrm{V}\)</span>
+であったとき、放電開始直後（ <span class="math inline">\(t = 0\)</span>
+）の電流と、 <span class="math inline">\(2.0\,\mathrm{ms}\)</span>
+経過後（ <span class="math inline">\(t = \tau\)</span>
+）のコンデンサ電圧・電流をそれぞれ求めよ（ <span
+class="math inline">\(e^{-1} \approx 0.368\)</span> とする）。</li>
+<li>電源電圧 <span class="math inline">\(E = 24\,\mathrm{V}\)</span>
+、抵抗 <span class="math inline">\(R = 120\,\Omega\)</span>
+、インダクタンス <span class="math inline">\(L =
+30\,\mathrm{mH}\)</span> の LR 直列回路がある。 (1) この回路の時定数
+<span class="math inline">\(\tau\)</span> は何 <span
+class="math inline">\(\mathrm{ms}\)</span> か。 (2) 電流 <span
+class="math inline">\(0\)</span> の状態から電源につないだ瞬間（ <span
+class="math inline">\(t = 0\)</span> ）の <span
+class="math inline">\(i,\ V_R,\ V_L\)</span>
+と、十分時間が経過した定常状態の <span class="math inline">\(i,\ V_R,\
+V_L\)</span> をそれぞれ求めよ。 (3) 定常状態から電源を切り離し、 <span
+class="math inline">\(R\)</span> と <span
+class="math inline">\(L\)</span>
+だけの閉回路に切り替えた瞬間、インダクタ電圧 <span
+class="math inline">\(V_L\)</span> は何 <span
+class="math inline">\(\mathrm{V}\)</span>
+になるか（符号を含めて答えよ）。</li>
+<li><span class="math inline">\(C = 0.50\,\mu\mathrm{F}\)</span> 、
+<span class="math inline">\(R = 1.0\,\mathrm{k\Omega}\)</span> の CR
+直列回路に、パルス幅 <span class="math inline">\(t_w =
+20\,\mathrm{ms}\)</span> の方形波を入力する（ <span
+class="math inline">\(\pi = 3.14\)</span> とする）。 (1)
+この回路の時定数 <span class="math inline">\(\tau\)</span>
+と、正弦波フィルタとしての遮断周波数 <span
+class="math inline">\(f_c\)</span> （整数）を求めよ。 (2) <span
+class="math inline">\(\tau\)</span> と <span
+class="math inline">\(t_w\)</span> の大小関係を比較し、抵抗の電圧 <span
+class="math inline">\(V_R\)</span>
+がどのような波形になるか理由とともに答えよ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(a) <span class="math inline">\(\tau = CR = (5.0 \times 10^{-6})
+\times (2.0 \times 10^3) = 1.0 \times 10^{-2}\,\mathrm{s} =
+\mathbf{10\,\mathrm{ms}}\)</span> 。 (b) <span
+class="math inline">\(5\tau = 5 \times 10 =
+\mathbf{50\,\mathrm{ms}}\)</span> 後。 (c) 時定数 <span
+class="math inline">\(\tau = CR\)</span> は <span
+class="math inline">\(C\)</span> に比例するため、充電にかかる時間は
+<strong>2 倍</strong> になります。</li>
+<li>(a) <span class="math inline">\(\tau = CR = (2.0 \times 10^{-6})
+\times (1.5 \times 10^3) = 3.0 \times 10^{-3}\,\mathrm{s} =
+\mathbf{3.0\,\mathrm{ms}}\)</span> 。 (b) <span
+class="math inline">\(i(0) = \frac{E}{R} = \frac{15}{1.5 \times 10^3} =
+1.0 \times 10^{-2}\,\mathrm{A} = \mathbf{10\,\mathrm{mA}}\)</span> 。
+(c) <span class="math inline">\(V_C(\tau) = 0.368 E = 0.368 \times 15 =
+\mathbf{5.52\,\mathrm{V}}\)</span> （約 <span
+class="math inline">\(5.5\,\mathrm{V}\)</span> ）。</li>
+<li>(a) <strong><span class="math inline">\(\tau \ll
+t_w\)</span></strong> （時定数をパルス幅より十分短くする）。 (b)
+<strong><span class="math inline">\(\tau \gg t_w\)</span></strong>
+（時定数をパルス幅より十分長くする）。 (c) 微分回路：
+<strong>HPF</strong> （ハイパスフィルタ）、積分回路：
+<strong>LPF</strong> （ローパスフィルタ）。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>(1) <span class="math inline">\(\tau = CR = (40 \times 10^{-6})
+\times 50 = 2.0 \times 10^{-3}\,\mathrm{s} =
+\mathbf{2.0\,\mathrm{ms}}\)</span> 。 (2) <span class="math inline">\(t
+= 0\)</span> の電流は <span class="math inline">\(i(0) = \frac{2000}{50}
+= \mathbf{40\,\mathrm{A}}\)</span> 。 <span class="math inline">\(t =
+2.0\,\mathrm{ms} = \tau\)</span> 経過後は、どちらも初期値の <span
+class="math inline">\(0.368\)</span> 倍になるため、 <span
+class="math display">\[
+      V_C(\tau) = 0.368 \times 2000 = \mathbf{736\,\mathrm{V}}, \qquad
+      i(\tau) = 0.368 \times 40 = \mathbf{14.72\,\mathrm{A}}\ (\text{約
+} 14.7\,\mathrm{A})
+      \]</span></li>
+<li>(1) <span class="math inline">\(\tau = \frac{L}{R} = \frac{30 \times
+10^{-3}}{120} = 2.5 \times 10^{-4}\,\mathrm{s} =
+\mathbf{0.25\,\mathrm{ms}}\)</span> 。 (2) ・ <span
+class="math inline">\(t = 0\)</span>
+：インダクタは電流の急変を妨げるため <span class="math inline">\(i =
+\mathbf{0\,\mathrm{A}}\)</span> 、 <span class="math inline">\(V_R =
+\mathbf{0\,\mathrm{V}}\)</span> 、 <span class="math inline">\(V_L =
+\mathbf{24\,\mathrm{V}}\)</span> 。 ・定常状態： <span
+class="math inline">\(i = \frac{24}{120} =
+\mathbf{0.20\,\mathrm{A}}\)</span> （ <span
+class="math inline">\(200\,\mathrm{mA}\)</span> ）、 <span
+class="math inline">\(V_R = \mathbf{24\,\mathrm{V}}\)</span> 、 <span
+class="math inline">\(V_L = \mathbf{0\,\mathrm{V}}\)</span> 。 (3)
+電源を切り離した瞬間も電流 <span
+class="math inline">\(0.20\,\mathrm{A}\)</span>
+を流し続けようとするため、抵抗に <span class="math inline">\(V_R =
+24\,\mathrm{V}\)</span> が生じ、インダクタは電源時と逆向きの電圧
+<strong><span class="math inline">\(V_L =
+-24\,\mathrm{V}\)</span></strong> （大きさ <span
+class="math inline">\(24\,\mathrm{V}\)</span> ）を発生します。</li>
+<li>(1) <span class="math inline">\(\tau = CR = (0.50 \times 10^{-6})
+\times (1.0 \times 10^3) = 5.0 \times 10^{-4}\,\mathrm{s} =
+\mathbf{0.50\,\mathrm{ms}}\)</span> 。 <span class="math display">\[
+      f_c = \frac{1}{2\pi \tau} = \frac{1}{2 \times 3.14 \times 5.0
+\times 10^{-4}} = \frac{1000}{3.14} \approx 318.47 \to
+\mathbf{318\,\mathrm{Hz}}
+      \]</span> (2) <span class="math inline">\(\tau =
+0.50\,\mathrm{ms}\)</span> はパルス幅 <span class="math inline">\(t_w =
+20\,\mathrm{ms}\)</span> の <span
+class="math inline">\(\frac{1}{40}\)</span> と十分短い（ <span
+class="math inline">\(\tau \ll t_w\)</span> ）ため、この回路は
+<strong>微分回路</strong> として働きます。したがって <span
+class="math inline">\(V_R\)</span>
+は方形波の立ち上がり・立ち下がりの瞬間（エッジ）にだけ鋭いパルスが現れる
+<strong>微分波形</strong> になります。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input type="checkbox" />CR 回路の充電時・放電時における
+<span class="math inline">\(V_R\)</span> 、 <span
+class="math inline">\(V_C\)</span> 、 <span
+class="math inline">\(i\)</span>
+の変化を式とグラフの形で説明できる。</label></li>
+<li><label><input type="checkbox" />時定数 <span
+class="math inline">\(\tau = CR\)</span> の意味と、 <span
+class="math inline">\(t = \tau\)</span> 経過後の割合（ <span
+class="math inline">\(63.2\%\)</span> と <span
+class="math inline">\(36.8\%\)</span>
+）を使って計算できる。</label></li>
+<li><label><input type="checkbox" />微分回路（ <span
+class="math inline">\(\tau \ll t_w\)</span> 、出力 <span
+class="math inline">\(V_R\)</span> 、HPF）と積分回路（ <span
+class="math inline">\(\tau \gg t_w\)</span> 、出力 <span
+class="math inline">\(V_C\)</span>
+、LPF）の条件を区別できる。</label></li>
+<li><label><input type="checkbox" />LR 回路の時定数 <span
+class="math inline">\(\tau = \frac{L}{R}\)</span>
+と、通電開始時・遮断時の <span class="math inline">\(V_L\)</span> 、
+<span class="math inline">\(V_R\)</span> 、 <span
+class="math inline">\(i\)</span> の変化を説明できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="01_filter_circuits.html">&#9664; 前へ（第1回：フィルタ回路）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="03_charge_and_coulomb_force.html">次へ（第3回：電荷とクーロン力） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

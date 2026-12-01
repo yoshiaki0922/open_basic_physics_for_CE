@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第14回：電力装置</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第14回：電力装置</h1>
+<p class="subtitle">電気工学2
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="13_electromagnetic_force.html">&#9664; 前へ（第13回：電磁力）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="15_electromagnetic_waves.html">次へ（第15回：電磁波の性質） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#電力装置とは-電動機モータとトルク"
+id="toc-電力装置とは-電動機モータとトルク">1. 電力装置とは ──
+電動機（モータ）とトルク</a></li>
+<li><a href="#発電機コンバータインバータ"
+id="toc-発電機コンバータインバータ">2.
+発電機・コンバータ・インバータ</a></li>
+<li><a href="#変圧器トランスの原理と計算式"
+id="toc-変圧器トランスの原理と計算式">3.
+変圧器（トランス）の原理と計算式</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />電力装置の 4
+つの働き（電動機、発電機、変圧器・DC-DC
+コンバータ、コンバータ・インバータ）を区別できる。</label></li>
+<li><label><input type="checkbox" />電動機（モータ）の回転原理、トルク
+<span class="math inline">\(T = xyBI_a\)</span>
+の計算、およびブラシレスモータの特徴を説明できる。</label></li>
+<li><label><input
+type="checkbox" />コンバータ（交流→直流）とインバータ（直流→交流）の仕組み、および無停電電源装置（UPS）の動作を説明できる。</label></li>
+<li><label><input
+type="checkbox" />変圧器（トランス）の動作原理（相互誘導）と、巻数比・電圧・電流・インピーダンスの関係式を計算できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>臨床現場で使われる ME 機器の多くは、内部にさまざまな
+<strong>電力装置</strong>
+を内蔵しています。輸液ポンプやシリンジポンプ、人工心肺のローラポンプを精密に駆動するのは
+<strong>電動機</strong> （ステッピングモータやブラシレス DC
+モータなど）であり、摩耗部品をなくして耐久性と静音性を高める工夫がされています。また、機器の
+AC
+アダプタ（コンバータ）は商用交流を電子回路用の直流に変え、停電時に人工呼吸器などを止めない
+<strong>交流無停電電源装置（UPS）</strong> は内蔵蓄電池の直流電力を
+<strong>インバータ</strong>
+で交流に戻して供給しています。さらに、電源電圧の変換や電気的な絶縁には
+<strong>変圧器（トランス）</strong> が欠かせません。</p>
+<h1 id="解説">解説</h1>
+<h2 id="電力装置とは-電動機モータとトルク">1. 電力装置とは ──
+電動機（モータ）とトルク</h2>
+<p>電力の変換やエネルギー形態の変換を行う機器をまとめて
+<strong>電力装置</strong> といい、主に次の 4
+つの役割に分けられます。</p>
+<ol>
+<li><strong>電磁エネルギー → 機械エネルギー</strong> : アクチュエータや
+<strong>電動機</strong> （モータ）</li>
+<li><strong>機械エネルギー → 電磁エネルギー</strong> :
+<strong>発電機</strong></li>
+<li><strong>電圧の変換</strong> : <strong>変圧器</strong> （トランス）や
+DC-DC コンバータ</li>
+<li><strong>周波数・波形の変換（直流↔︎交流）</strong> :
+コンバータ（AC-DC）、インバータ（DC-AC）</li>
+</ol>
+<h3 id="電動機の分類">電動機の分類</h3>
+<p>電動機は、電流が磁界から受ける電磁力を利用して運動を生み出す装置です。動き方によって
+<strong>直線運動</strong>
+（ソレノイドに可動鉄心を挿入して動かすプル・ソレノイド、プッシュ・ソレノイドなど）と
+<strong>回転運動</strong>
+（モータ）に大別されます。回転運動を行うモータは、駆動する電流の種類によって次のように分類されます。</p>
+<table>
+<thead>
+<tr>
+<th>駆動電流</th>
+<th>モータの種類</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直流</td>
+<td>永久磁石型モータ、巻線形直流整流子モータ（電磁石）</td>
+</tr>
+<tr>
+<td>交流</td>
+<td>誘導モータ、同期モータ</td>
+</tr>
+<tr>
+<td>矩形波</td>
+<td>サーボモータ、ステッピングモータ、ブラシレスモータ</td>
+</tr>
+</tbody>
+</table>
+<h3 id="直流モータの回転原理とトルク">直流モータの回転原理とトルク</h3>
+<p>N 極と S 極の磁石がつくる一様な磁束密度 <span
+class="math inline">\(B\,[\mathrm{T}]\)</span>
+の中に方形コイルを置き、直流電源から電流 <span
+class="math inline">\(I_a\,[\mathrm{A}]\)</span>
+を流します。すると、コイルの左右の辺（長さ <span
+class="math inline">\(y\,[\mathrm{m}]\)</span>
+）には互いに逆向きの電流が流れるため、フレミングの左手の法則によって左右で上下逆向きの電磁力
+<span class="math inline">\(F = BI_a y\,[\mathrm{N}]\)</span>
+がはたらき、コイルが回転します。</p>
+<p>物体を回転させる力のはたらきを <strong>トルク</strong> <span
+class="math inline">\(T\,[\mathrm{N\cdot m}]\)</span>
+といい、回転軸の接線方向の力 <span
+class="math inline">\(F\,[\mathrm{N}]\)</span>
+と、回転中心から作用点までの距離 <span
+class="math inline">\(L\,[\mathrm{m}]\)</span> の積 <span
+class="math inline">\(T = F \times L\)</span>
+で表されます（力の方向が回転中心を通る場合は回転しないため、トルクは
+<span class="math inline">\(0\)</span> になります）。</p>
+<p>コイルの幅を <span class="math inline">\(x\,[\mathrm{m}]\)</span>
+とすると、左右の辺はどちらも回転中心から <span
+class="math inline">\(\frac{1}{2}x\)</span> の距離にあるため、1
+巻きの方形コイルが磁界と平行な瞬間に発生するトルク <span
+class="math inline">\(T\)</span> は次の通りです。</p>
+<p><span class="math display">\[
+T = \frac{1}{2}xF + \frac{1}{2}xF = xF = xyBI_a
+\]</span></p>
+<p>この式からわかるように、モータのトルクを大きくするには次の 5
+つの方法があります。</p>
+<ul>
+<li>コイル辺の長さ <span class="math inline">\(y\)</span>
+を長くする</li>
+<li>コイル辺の回転半径（ <span
+class="math inline">\(\frac{x}{2}\)</span> ）を大きくする</li>
+<li>コイルの巻数を増やす</li>
+<li>コイルに流す電流 <span class="math inline">\(I_a\)</span>
+を大きくする</li>
+<li>界磁の磁束密度 <span class="math inline">\(B\)</span> を高める</li>
+</ul>
+<h3
+id="整流子とブラシそしてブラシレスモータへ">整流子とブラシ、そしてブラシレスモータへ</h3>
+<p>直流モータが同じ向きに回り続けるためには、コイルが半回転するごとに電流の向きを反転させる必要があります。従来の直流モータでは
+<strong>整流子とブラシ</strong>
+という機械的な接点で切り替えていましたが、ブラシの摩擦による摩耗やジャンプ、火花放電による電気ノイズ・機械ノイズ、高速回転による整流子片の剥離といった問題がありました。</p>
+<p>そこで開発されたのが <strong>ブラシレスモータ</strong> （ブラシレス
+DC
+モータ）です。ブラシと整流子をなくし、構造と制御を次のように変えています。</p>
+<ul>
+<li><strong>回転子（ロータ）と固定子（ステータ）</strong> : 回転子に
+<strong>永久磁石</strong> を、固定子に <strong>コイル</strong>
+を配置する（ブラシ付きモータとは逆の配置）。</li>
+<li><strong>位置検出センサと駆動回路</strong> :
+回転子の向きを検出するセンサ（ <strong>ホール素子</strong>
+）と、センサの情報に応じて固定子コイルの電流の向きを切り替える
+<strong>インバータ回路</strong> を用いる。</li>
+</ul>
+<p>機械的な接触がないため、ブラシレスモータは <strong>耐久性</strong> と
+<strong>静音性</strong> に非常に優れています。</p>
+<h2 id="発電機コンバータインバータ">2.
+発電機・コンバータ・インバータ</h2>
+<h3 id="発電機">発電機</h3>
+<p><strong>発電機</strong>
+は電動機とは逆に、機械的エネルギーを電磁エネルギーに変換する装置です。磁石の中でコイルを回転させ（あるいは磁石を回転させ）、電磁誘導によって誘導起電力を取り出します。手回し発電機、風力発電、水力発電だけでなく、水を沸騰させた水蒸気でタービンを回転させる火力発電や原子力発電も基本原理は同じであり、発電機では主に
+<strong>交流</strong> が発生します。</p>
+<h3 id="コンバータとインバータups">コンバータとインバータ、UPS</h3>
+<p>電気機器では用途に応じて交流（AC）と直流（DC）を変換する必要があります。</p>
+<table>
+<thead>
+<tr>
+<th>装置名</th>
+<th>変換の向き</th>
+<th>主な仕組みと用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>コンバータ</strong> （整流器・順変換器）</td>
+<td>交流（AC） → 直流（DC）</td>
+<td>トランスで電圧を変換し、ダイオードやキャパシタで直流に変える。例：AC
+アダプタ</td>
+</tr>
+<tr>
+<td><strong>インバータ</strong></td>
+<td>直流（DC） → 交流（AC）</td>
+<td>スイッチング回路とダイオード・キャパシタ・インダクタ等を組み合わせて正弦波の交流を作る（発電機ではない）。例：UPS、モータ制御</td>
+</tr>
+</tbody>
+</table>
+<p>停電時にも医療機器などへ交流電源を途切れなく供給する装置が
+<strong>交流無停電電源装置（UPS）</strong> です。内部には直流をためる
+<strong>蓄電池</strong> （主に鉛蓄電池）、変圧用の
+<strong>トランス</strong> 、交流へ戻す <strong>インバータ</strong>
+などが組み込まれています。</p>
+<ul>
+<li><strong>通常時</strong> :
+内蔵の蓄電池を充電しながら、商用交流電源を接続機器へ供給します。</li>
+<li><strong>停電時</strong> : 蓄電池から供給される直流電力を
+<strong>インバータ回路</strong>
+で交流に変換し、接続機器へ供給を続けます。</li>
+</ul>
+<h2 id="変圧器トランスの原理と計算式">3.
+変圧器（トランス）の原理と計算式</h2>
+<p><strong>変圧器（トランス）</strong> は、同じ鉄心に 2
+つのコイルを巻いて <strong>相互誘導</strong>
+を利用し、交流電圧を変換する装置です。入力電圧 <span
+class="math inline">\(V_1\)</span> を加える側を <strong>1
+次コイル</strong> （巻数 <span class="math inline">\(N_1\)</span>
+）、出力電圧 <span class="math inline">\(V_2\)</span> を取り出す側を
+<strong>2 次コイル</strong> （巻数 <span
+class="math inline">\(N_2\)</span> ）といいます。</p>
+<pre><code>1次側 (入力)          鉄心          2次側 (出力)
+V1, I1  ──╮   ┌─────┐   ╭──  V2, I2
+          │   │  ┃  │   │
+     N1回 ╯   └─────┘   ╰ N2回
+</code></pre>
+<h3
+id="直流を加えた場合と交流を加えた場合">直流を加えた場合と交流を加えた場合</h3>
+<ul>
+<li><strong>直流を加えた場合</strong> : 1
+次コイルに電流が流れて鉄心に磁界は発生しますが、直流は大きさと向きが一定で磁束が時間変化しない（
+<span class="math inline">\(\frac{\Delta\Phi}{\Delta t} = 0\)</span>
+）ため、2 次コイルには誘導起電力が生じません。つまり
+<strong>変圧器は直流では電圧を変換できません</strong> 。</li>
+<li><strong>交流を加えた場合</strong> : 1
+次電流が周期的に変化するため鉄心内の磁束 <span
+class="math inline">\(\Phi\)</span> も変化し、2
+次コイルを貫く磁束が変化して誘導起電力が生じます。このとき、交流の
+<strong>周波数</strong> は 1 次側と 2 次側で同じまま変わりません。</li>
+</ul>
+<h3 id="巻数と電圧電流の関係">巻数と電圧・電流の関係</h3>
+<p>鉄心の外へ磁束が漏れない理想的な変圧器では、1 次コイルと 2
+次コイルで磁束の平均変化率 <span
+class="math inline">\(\frac{\Delta\Phi}{\Delta t}\)</span>
+が等しいため、<span class="math inline">\(V_1 =
+-N_1\frac{\Delta\Phi}{\Delta t}\)</span>、<span
+class="math inline">\(V_2 = -N_2\frac{\Delta\Phi}{\Delta t}\)</span>
+となります。さらに、損失がない理想変圧器ではエネルギー保存により入力側電力
+<span class="math inline">\(P_1 = V_1 I_1\)</span> と出力側電力 <span
+class="math inline">\(P_2 = V_2 I_2\)</span> が等しくなります（ <span
+class="math inline">\(V_1 I_1 = V_2 I_2\)</span>
+）。これらをまとめると次の式が成り立ちます。</p>
+<p><span class="math display">\[
+\frac{V_1}{V_2} = \frac{I_2}{I_1} = \frac{N_1}{N_2}
+\]</span></p>
+<p>電圧は巻数に比例し、電流は電圧や巻数と <strong>逆比</strong>
+になる点に注意しましょう（電圧を 2 倍に上げると電流は <span
+class="math inline">\(\frac{1}{2}\)</span> 倍になります）。</p>
+<h3 id="巻数とインピーダンスの関係">巻数とインピーダンスの関係</h3>
+<p>1 次コイル側のインピーダンスを <span class="math inline">\(Z_1 =
+\frac{V_1}{I_1}\)</span>、2 次コイル側のインピーダンスを <span
+class="math inline">\(Z_2 = \frac{V_2}{I_2}\)</span>
+とします。両者の比をとって上の関係式を代入すると、次の式が導かれます。</p>
+<p><span class="math display">\[
+\frac{Z_1}{Z_2} = \frac{V_1 / I_1}{V_2 / I_2} = \frac{V_1}{V_2} \cdot
+\frac{I_2}{I_1} = \frac{N_1}{N_2} \cdot \frac{N_1}{N_2} =
+\left(\frac{N_1}{N_2}\right)^2
+\]</span></p>
+<p>したがって、巻数比とインピーダンスの関係は次のようになります。</p>
+<p><span class="math display">\[
+\frac{N_1}{N_2} = \sqrt{\frac{Z_1}{Z_2}}, \qquad Z_1 = Z_2
+\frac{N_1^2}{N_2^2}, \qquad Z_2 = Z_1 \frac{N_2^2}{N_1^2}
+\]</span></p>
+<p>1 次側から見た等価インピーダンスは、2 次側インピーダンスに
+<strong>巻数比の 2 乗</strong> を掛けた値になります。</p>
+<h3
+id="例題1方形コイルに発生するトルク">例題1（方形コイルに発生するトルク）</h3>
+<p>幅 <span class="math inline">\(x =
+0.060\,\mathrm{m}\)</span>、磁界に垂直な辺の長さ <span
+class="math inline">\(y = 0.080\,\mathrm{m}\)</span> の 1
+巻き方形コイルが、磁束密度 <span class="math inline">\(B =
+0.50\,\mathrm{T}\)</span>
+の一様な磁界の中で回転できるようになっている。コイルに <span
+class="math inline">\(I_a = 5.0\,\mathrm{A}\)</span>
+の電流を流したとき、コイルが磁界と平行な瞬間に発生するトルク <span
+class="math inline">\(T\)</span> は何 <span
+class="math inline">\(\mathrm{N\cdot m}\)</span> か。</p>
+<p><strong>考え方と解答</strong>: <span class="math display">\[
+T = xyBI_a = 0.060 \times 0.080 \times 0.50 \times 5.0 = 0.0048 \times
+2.5 = \mathbf{0.012\,\mathrm{N\cdot m}}
+\]</span></p>
+<h3
+id="例題2理想変圧器の電圧電流インピーダンス">例題2（理想変圧器の電圧・電流・インピーダンス）</h3>
+<p>1 次コイルの巻数 <span class="math inline">\(N_1 = 600\)</span> 回、2
+次コイルの巻数 <span class="math inline">\(N_2 = 150\)</span>
+回の理想変圧器がある。1 次側に周波数 <span
+class="math inline">\(50\,\mathrm{Hz}\)</span>、電圧 <span
+class="math inline">\(V_1 = 100\,\mathrm{V}\)</span>
+の正弦波交流を加え、2 次側に抵抗 <span class="math inline">\(R_2 =
+5.0\,\Omega\)</span> を接続した。 (1) 2 次側の電圧 <span
+class="math inline">\(V_2\)</span>、周波数、および 2 次側電流 <span
+class="math inline">\(I_2\)</span> を求めよ。 (2) 1 次側に流れる電流
+<span class="math inline">\(I_1\)</span> と、1
+次側から見た等価インピーダンス <span class="math inline">\(Z_1\)</span>
+を求めよ。</p>
+<p><strong>考え方と解答</strong>:</p>
+<ul>
+<li>(1) <span class="math inline">\(\frac{V_2}{V_1} = \frac{N_2}{N_1} =
+\frac{150}{600} = \frac{1}{4}\)</span> より、<span
+class="math inline">\(V_2 = 100 \times \frac{1}{4} =
+\mathbf{25\,\mathrm{V}}\)</span> です。周波数は 1 次側と変わらないため
+<span class="math inline">\(\mathbf{50\,\mathrm{Hz}}\)</span>
+となります。2 次側電流はオームの法則より <span class="math inline">\(I_2
+= \frac{V_2}{R_2} = \frac{25}{5.0} = \mathbf{5.0\,\mathrm{A}}\)</span>
+です。</li>
+<li>(2) 電力保存 <span class="math inline">\(V_1 I_1 = V_2 I_2\)</span>
+より <span class="math inline">\(100 \times I_1 = 25 \times 5.0 =
+125\)</span> となるため、<span class="math inline">\(I_1 =
+\mathbf{1.25\,\mathrm{A}}\)</span> です。1 次側から見たインピーダンスは
+<span class="math inline">\(Z_1 = R_2 \frac{N_1^2}{N_2^2} = 5.0 \times
+\left(\frac{600}{150}\right)^2 = 5.0 \times 16 =
+\mathbf{80\,\Omega}\)</span> となります（ <span
+class="math inline">\(\frac{V_1}{I_1} = \frac{100}{1.25} =
+80\,\Omega\)</span> と一致します）。</li>
+</ul>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>ブラシ付き DC モータと比較したときのブラシレス DC
+モータの構造と特徴について、次の問いに答えよ。 (a)
+回転子（ロータ）と固定子（ステータ）のどちらに永久磁石、どちらにコイルを用いるか。
+(b)
+ブラシと整流子の代わりに必要となる「回転子の位置検出センサ」と「電流切り替え回路」の名称をそれぞれ答えよ。</li>
+<li>コンバータ（AC-DC
+コンバータ）とインバータはそれぞれ交流と直流をどちら向きに変換する装置か。また、交流無停電電源装置（UPS）について、通常時と停電時の動作の違いを簡単に説明せよ。</li>
+<li>1 次巻数 <span class="math inline">\(N_1 = 300\)</span> 回、2 次巻数
+<span class="math inline">\(N_2 = 150\)</span> 回の理想変圧器がある。
+(1) 1 次側に周波数 <span
+class="math inline">\(60\,\mathrm{Hz}\)</span>、電圧 <span
+class="math inline">\(120\,\mathrm{V}\)</span>
+の正弦波交流電圧を加えたとき、2 次側の電圧と周波数はそれぞれいくらか。
+(2) 1 次側に <span class="math inline">\(120\,\mathrm{V}\)</span>
+の直流電圧を加えると、2
+次側の電圧はどうなるか。理由とともに答えよ。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>医療用ポンプに組み込まれた直流モータのモデルとして、幅 <span
+class="math inline">\(x =
+0.080\,\mathrm{m}\)</span>、磁界に垂直な辺の長さ <span
+class="math inline">\(y = 0.10\,\mathrm{m}\)</span> の 1
+巻き方形コイルが、磁束密度 <span class="math inline">\(B =
+0.50\,\mathrm{T}\)</span> の一様な磁界中に置かれている。コイルに電流
+<span class="math inline">\(I_a = 2.5\,\mathrm{A}\)</span>
+を流したときに発生する最大のトルク <span
+class="math inline">\(T\)</span> は何 <span
+class="math inline">\(\mathrm{N\cdot m}\)</span>
+か。また、このモータのトルクを大きくする方法を 2 つ挙げよ。</li>
+<li>1 次巻数 <span class="math inline">\(N_1 = 400\)</span>
+回の理想変圧器の 1 次側に <span class="math inline">\(I_1 =
+0.50\,\mathrm{A}\)</span> の正弦波交流電流を流したところ、2
+次側に接続した抵抗 <span class="math inline">\(R_2 = 25\,\Omega\)</span>
+の両端に <span class="math inline">\(V_2 = 20\,\mathrm{V}\)</span>
+の電圧が生じた。2 次側電流 <span class="math inline">\(I_2\)</span>、1
+次側電圧 <span class="math inline">\(V_1\)</span>、および 2
+次コイルの巻数 <span class="math inline">\(N_2\)</span>
+をそれぞれ求めよ。</li>
+<li>巻数比 <span class="math inline">\(N_1 : N_2 = 5 : 1\)</span>
+の理想変圧器の 1 次側に <span class="math inline">\(V_1 =
+200\,\mathrm{V}\)</span> の交流電源を接続し、2 次側に負荷抵抗 <span
+class="math inline">\(R_2 = 8.0\,\Omega\)</span> をつないだ。1
+次側から見た等価インピーダンス <span class="math inline">\(Z_1\)</span>
+は何 <span class="math inline">\(\Omega\)</span> か。また、1
+次側を流れる電流 <span class="math inline">\(I_1\)</span> は何 <span
+class="math inline">\(\mathrm{A}\)</span> か。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(a) 回転子（ロータ）に <strong>永久磁石</strong>
+を、固定子（ステータ）に <strong>コイル</strong> を用います。 (b)
+位置検出センサは <strong>ホール素子</strong> であり、電流切り替え回路は
+<strong>インバータ回路</strong>
+です。機械的な摩耗や火花ノイズがないため、耐久性と静音性に優れています。</li>
+<li><strong>コンバータ</strong> は交流を直流に変換し、逆に
+<strong>インバータ</strong> は直流を交流に変換します。 UPS
+は通常時、内蔵蓄電池を充電しながら商用交流電源を機器へ供給します。停電時には蓄電池の直流電力を
+<strong>インバータ</strong>
+で交流に変換し、接続された機器へ途切れなく供給します。</li>
+<li>(1) <span class="math inline">\(\frac{V_2}{120} = \frac{150}{300} =
+\frac{1}{2}\)</span> より、2 次側電圧は <span
+class="math inline">\(\mathbf{60\,\mathrm{V}}\)</span>
+です。周波数は変化しないため <span
+class="math inline">\(\mathbf{60\,\mathrm{Hz}}\)</span> となります。 (2)
+2 次側電圧は <span
+class="math inline">\(\mathbf{0\,\mathrm{V}}\)</span>（何も生じない）になります。直流では磁束が時間変化しないため相互誘導が起きず、2
+次コイルに誘導起電力が発生しないからです。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>発生するトルクは <span class="math inline">\(T = xyBI_a = 0.080
+\times 0.10 \times 0.50 \times 2.5 = 0.0080 \times 1.25 =
+\mathbf{0.010\,\mathrm{N\cdot m}}\)</span> です。
+トルクを大きくする方法としては、電流 <span
+class="math inline">\(I_a\)</span> を <strong>大きくする</strong>
+ことや、界磁の磁束密度 <span class="math inline">\(B\)</span> を
+<strong>高める</strong>
+こと（ほかに「コイル辺を長くする」「回転半径を大きくする」「コイルの巻数を増やす」）が挙げられます。</li>
+<li>まず 2 次側電流はオームの法則より <span class="math inline">\(I_2 =
+\frac{V_2}{R_2} = \frac{20}{25} = \mathbf{0.80\,\mathrm{A}}\)</span>
+です。 次に電力保存 <span class="math inline">\(V_1 I_1 = V_2
+I_2\)</span> より <span class="math inline">\(V_1 \times 0.50 = 20
+\times 0.80 = 16\)</span> となるため、1 次側電圧は <span
+class="math inline">\(V_1 = \mathbf{32\,\mathrm{V}}\)</span> です。
+最後に巻数比 <span class="math inline">\(\frac{N_2}{N_1} =
+\frac{V_2}{V_1}\)</span>（または <span
+class="math inline">\(\frac{I_1}{I_2}\)</span> ）より、 <span
+class="math display">\[
+  N_2 = N_1 \times \frac{V_2}{V_1} = 400 \times \frac{20}{32} =
+\mathbf{250\,\text{回}}
+  \]</span></li>
+<li>インピーダンス変換の式より、1 次側から見た等価インピーダンス <span
+class="math inline">\(Z_1\)</span> は次のようになります。 <span
+class="math display">\[
+  Z_1 = R_2 \left(\frac{N_1}{N_2}\right)^2 = 8.0 \times
+\left(\frac{5}{1}\right)^2 = 8.0 \times 25 = \mathbf{200\,\Omega}
+  \]</span> 1 次側の電圧は <span class="math inline">\(V_1 =
+200\,\mathrm{V}\)</span> なので、1 次電流は <span
+class="math inline">\(I_1 = \frac{V_1}{Z_1} = \frac{200}{200} =
+\mathbf{1.0\,\mathrm{A}}\)</span> と求まります（別解：<span
+class="math inline">\(V_2 = 200 \times \frac{1}{5} =
+40\,\mathrm{V}\)</span>、<span class="math inline">\(I_2 =
+\frac{40}{8.0} = 5.0\,\mathrm{A}\)</span>、よって <span
+class="math inline">\(I_1 = 5.0 \times \frac{1}{5} =
+1.0\,\mathrm{A}\)</span> ）。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input type="checkbox" />モータのトルクの式 <span
+class="math inline">\(T = xyBI_a\)</span> と、トルクを大きくする 5
+つの方法を説明できる。</label></li>
+<li><label><input type="checkbox" />ブラシレス DC
+モータが永久磁石を回転子に使い、ホール素子とインバータで駆動されることを説明できる。</label></li>
+<li><label><input
+type="checkbox" />コンバータ（AC→DC）、インバータ（DC→AC）、および UPS
+の動作を説明できる。</label></li>
+<li><label><input type="checkbox" />理想変圧器の公式 <span
+class="math inline">\(\frac{V_1}{V_2} = \frac{I_2}{I_1} =
+\frac{N_1}{N_2}\)</span> とインピーダンスの変換式 <span
+class="math inline">\(Z_1 = Z_2\frac{N_1^2}{N_2^2}\)</span>
+を使って計算できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="13_electromagnetic_force.html">&#9664; 前へ（第13回：電磁力）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="15_electromagnetic_waves.html">次へ（第15回：電磁波の性質） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

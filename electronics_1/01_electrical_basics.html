@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第1回：電気工学の基礎</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第1回：電気工学の基礎</h1>
+<p class="subtitle">電気工学1
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="index.html">&#9664; 前へ（全体概要）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="02_ohms_law_and_resistance.html">次へ（第2回：オームの法則と抵抗の性質） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#静電気と物質の構造自由電子"
+id="toc-静電気と物質の構造自由電子">1.
+静電気と物質の構造・自由電子</a></li>
+<li><a href="#電気回路と開回路閉回路" id="toc-電気回路と開回路閉回路">2.
+電気回路と開回路・閉回路</a></li>
+<li><a href="#電流と自由電子の移動方向"
+id="toc-電流と自由電子の移動方向">3. 電流と自由電子の移動方向</a></li>
+<li><a href="#電位電位差電圧直流と交流基準点"
+id="toc-電位電位差電圧直流と交流基準点">4.
+電位・電位差（電圧）・直流と交流・基準点</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />原子の構造（陽子・中性子・電子）から、帯電や自由電子、導体と絶縁体の違いを説明できる。</label></li>
+<li><label><input
+type="checkbox" />電気回路における「開回路」と「閉回路」の違いを説明できる。</label></li>
+<li><label><input type="checkbox" />電流の定義 <span
+class="math inline">\(I = \frac{Q}{t}\,[\mathrm{A}]\)</span>
+を理解し、電流の向きと自由電子の移動方向の違いを説明できる。</label></li>
+<li><label><input
+type="checkbox" />電位・電位差（電圧）・起電力の意味、および電位の基準点（グランド・アース）の考え方を理解し、各点の電位を計算できる。</label></li>
+<li><label><input
+type="checkbox" />直流（DC）・交流（AC）・脈流の特徴を区別できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>臨床工学技士（CE）が扱う人工呼吸器・人工心肺装置・血液浄化装置・生体情報モニタなどの医療機器は、すべて
+<strong>電気</strong>
+を動力源や信号として動いています。たとえば、電気メスは電流による発熱（ジュール熱）を利用し、ペースメーカはリチウムイオン電池と波形整形回路で心臓を刺激し、人工心肺装置のローラポンプは電気と磁気の力でモータを回しています。また、病院内で安全に機器を使うための「漏れ電流の測定」や「保護接地（アース）」も、今回学ぶ電流・電位差・基準点の知識がそのまま土台になります。</p>
+<h1 id="解説">解説</h1>
+<h2 id="静電気と物質の構造自由電子">1. 静電気と物質の構造・自由電子</h2>
+<p>冬にドアノブに触れてバチッときたり、下敷きで髪をこすると髪が逆立ったりする現象は
+<strong>静電気</strong>
+によるものです。電気が物質の表面にとどまっている状態を
+<strong>帯電</strong>
+といいます。なぜ帯電が起こるのかを理解するため、物質の最小単位である
+<strong>原子</strong> の仕組みを見てみましょう。</p>
+<pre><code>    ○ ← 電子（負の電荷：−）
+  ／   ＼
+│  (＋●) │  中心の原子核：陽子（正の電荷：＋）と中性子（電荷なし）
+  ＼   ／
+    ○ ← 電子（負の電荷：−）
+</code></pre>
+<ul>
+<li><strong>原子核</strong> ：原子の中心にあり、正（プラス）の電荷をもつ
+<strong>陽子</strong> と、電荷をもたない <strong>中性子</strong>
+からできています。</li>
+<li><strong>電子</strong>
+：原子核のまわりを回っており、負（マイナス）の電荷をもっています。</li>
+<li>陽子 1 個と電子 1 個がもつ電気の量（ <strong>電気量</strong> または
+<strong>電荷量</strong>
+）は大きさは同じで正負が逆です。通常の原子は陽子と電子の数が同じなので、電気的に打ち消し合って中性（全体で
+<span class="math inline">\(0\)</span> ）になっています。</li>
+</ul>
+<p>電気量の単位は <strong>クーロン</strong> （記号：<span
+class="math inline">\(\mathrm{C}\)</span> ）です。電子 1
+個がもつ電気量は非常に小さく、次の値になります。 <span
+class="math display">\[
+e = -1.602 \times 10^{-19}\,\mathrm{C}
+\]</span></p>
+<p>外から摩擦などのエネルギーが加わると、原子核から離れた外側の電子が飛び出すことがあります。</p>
+<ul>
+<li>電子を失った原子は、正の電荷が余るため正に帯電します（
+<strong>陽イオン</strong> ）。</li>
+<li>余分な電子を受け取った原子は、負に帯電します（
+<strong>陰イオン</strong> ）。</li>
+<li>原子から離れて物質の中を自由に動き回れるようになった電子を
+<strong>自由電子</strong> といいます。</li>
+</ul>
+<p>物質は、この自由電子の生まれやすさ・動きやすさによって次のように分かれます。</p>
+<table>
+<thead>
+<tr>
+<th>分類</th>
+<th>電気の通りやすさ</th>
+<th>特徴と代表例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>導体</td>
+<td>通しやすい</td>
+<td>原子が電子を放出しやすく、自由電子が多い（銅、銀、アルミニウム、生理食塩水など）</td>
+</tr>
+<tr>
+<td>半導体</td>
+<td>条件によって変わる</td>
+<td>導体と絶縁体の中間の性質をもつ（シリコン、ゲルマニウムなど）</td>
+</tr>
+<tr>
+<td>絶縁体（不導体）</td>
+<td>通しにくい</td>
+<td>電子が原子に強く縛られており、自由電子がほとんどない（ゴム、ガラス、プラスチック、空気など）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="電気回路と開回路閉回路">2. 電気回路と開回路・閉回路</h2>
+<p>電源・スイッチ・負荷（電球や抵抗器など）を導線で輪（環状）のようにつないだものを
+<strong>電気回路</strong>
+といいます。回路図では各部品を決まった記号で表します。</p>
+<table>
+<thead>
+<tr>
+<th>部品（素子）</th>
+<th>役割の目安</th>
+<th>回路図でのポイント</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直流電源（乾電池）</td>
+<td>電気を押し出す源</td>
+<td>長い線が正極（＋）、短い太い線が負極（－）</td>
+</tr>
+<tr>
+<td>電気抵抗器</td>
+<td>電流の調整・発熱（負荷）</td>
+<td>長方形（新記号）またはギザギザ（旧記号）</td>
+</tr>
+<tr>
+<td>コンデンサ（キャパシタ）</td>
+<td>電荷を蓄える</td>
+<td>同じ長さの平行線 2 本（極性ありは記号が変わる）</td>
+</tr>
+<tr>
+<td>コイル（インダクタ）</td>
+<td>磁界の形でエネルギーを蓄える</td>
+<td>らせん状（半円が並んだ形）</td>
+</tr>
+<tr>
+<td>スイッチ</td>
+<td>回路をつなぐ・切る</td>
+<td>開閉できる接点の記号</td>
+</tr>
+</tbody>
+</table>
+<p>電気回路の状態には、次の 2 つがあります。</p>
+<pre><code> 【開回路（開放・オープン）】       【閉回路（クローズ）】
+  ──[ 負荷 ]──┐                    ──[ 負荷 ]──┐
+ │              │                   │              │
+(電池)          ／ ← スイッチ開     (電池)          │ ← スイッチ閉
+ │              │                   │              │
+  ──────────────┘                    ──────────────┘
+    道が切れて電流は流れない            道がつながり電流が流れる
+</code></pre>
+<ul>
+<li><strong>開回路</strong>
+（開放、オープン）：スイッチが開いていたり導線が切れていたりして、輪が途切れている状態です。電流は流れません。</li>
+<li><strong>閉回路</strong>
+（クローズ）：導線が途切れずに輪になっており、電流が流れる状態です。なお、負荷を通らずに電源の＋極と－極が抵抗ほぼゼロの導線で直接つながってしまう危険な閉回路を
+<strong>短絡</strong>
+（ショート）といい、過大な電流が流れて発熱・発火の原因になります。</li>
+</ul>
+<h2 id="電流と自由電子の移動方向">3. 電流と自由電子の移動方向</h2>
+<p>閉回路ができると、導線の中で電荷（金属導線では
+<strong>自由電子</strong> 、電解液や人の体の中では
+<strong>イオン</strong> ）が移動します。この電荷の移動を
+<strong>電流</strong> といいます。</p>
+<ul>
+<li>電流の記号は <span class="math inline">\(I\)</span> 、単位は
+<strong>アンペア</strong> （記号：<span
+class="math inline">\(\mathrm{A}\)</span> ）です。</li>
+<li>1 秒間に <span class="math inline">\(1\,\mathrm{C}\)</span>
+の電荷が導線の断面を通過するとき、電流の大きさは <span
+class="math inline">\(1\,\mathrm{A}\)</span> です。</li>
+</ul>
+<p><span class="math display">\[
+I = \frac{Q}{t} \quad [\mathrm{A}], \qquad Q = It \quad [\mathrm{C}]
+\]</span> ここで <span class="math inline">\(Q\,[\mathrm{C}]\)</span>
+は移動した電気量、<span class="math inline">\(t\,[\mathrm{s}]\)</span>
+は時間です。電子 1 個の電気量の大きさが約 <span
+class="math inline">\(1.602 \times 10^{-19}\,\mathrm{C}\)</span>
+なので、<span class="math inline">\(1\,\mathrm{C}\)</span> は電子およそ
+<span class="math inline">\(6.25 \times 10^{18}\)</span>
+個分にあたります。つまり <span
+class="math inline">\(1\,\mathrm{A}\)</span> の電流では、1 秒間に約
+<span class="math inline">\(6.25 \times 10^{18}\)</span>
+個もの電子が通過しています。</p>
+<p>ここでとても大切な注意点があります。歴史上、自由電子が発見されるよりも先に「電流の向き」が決められたため、次の
+2 つは <strong>逆向き</strong> になります。</p>
+<ul>
+<li><strong>電流の向き</strong> ：電池の
+<strong>正極（＋）から負極（－）へ</strong>
+流れると約束されています。</li>
+<li><strong>自由電子の移動方向</strong>
+：負の電荷をもつ自由電子は＋極に引かれるため、電池の
+<strong>負極（－）から正極（＋）へ</strong> 動きます。</li>
+</ul>
+<h3
+id="例題1電流電気量電子の個数">例題1（電流・電気量・電子の個数）</h3>
+<p>ある医療用モニタの導線に <span
+class="math inline">\(0.40\,\mathrm{A}\)</span> の直流電流が <span
+class="math inline">\(20\,\mathrm{s}\)</span> （20
+秒間）流れた。この間に導線の断面を通過した電気量 <span
+class="math inline">\(Q\,[\mathrm{C}]\)</span>
+と、通過した自由電子の個数を求めよ（ただし、<span
+class="math inline">\(1\,\mathrm{C}\)</span> を電子 <span
+class="math inline">\(6.25 \times 10^{18}\)</span> 個分とする）。</p>
+<p>【考え方と解答】 電気量は <span class="math inline">\(Q = It\)</span>
+で計算します。 <span class="math display">\[
+Q = 0.40 \times 20 = \mathbf{8.0\,\mathrm{C}}
+\]</span> <span class="math inline">\(1\,\mathrm{C}\)</span> あたり
+<span class="math inline">\(6.25 \times 10^{18}\)</span>
+個の電子が通過するので、電子の個数 <span
+class="math inline">\(N\)</span> は次のようになります。 <span
+class="math display">\[
+N = 8.0 \times 6.25 \times 10^{18} = \mathbf{5.0 \times
+10^{19}\,\text{個}}
+\]</span></p>
+<h2 id="電位電位差電圧直流と交流基準点">4.
+電位・電位差（電圧）・直流と交流・基準点</h2>
+<p>なぜ回路に電流が流れるのでしょうか。物体が高いところから低いところへ落下するのと同じように、電気の世界にも各点に「高さ」に相当する
+<strong>電位</strong> という値があります。</p>
+<ul>
+<li>2 点間の電位の差を <strong>電位差</strong> または
+<strong>電圧</strong> といい、記号は <span
+class="math inline">\(V\)</span> または <span
+class="math inline">\(E\)</span> 、単位は <strong>ボルト</strong>
+（記号：<span class="math inline">\(\mathrm{V}\)</span> ）です。</li>
+<li>電流は、<strong>電位が高いところから低いところへ</strong>
+流れます。</li>
+<li>電池（直流電源）のように、正極と負極の間の電位差を能動的に作り出す能力を
+<strong>起電力</strong> といい、起電力をもつ装置を <strong>電源</strong>
+といいます。</li>
+</ul>
+<p>電源から供給される電気は、時間による変化の仕方で次の 3
+つに分けられます。</p>
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>大きさと向きの変化</th>
+<th>代表例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直流（DC）</td>
+<td>向きも大きさも時間によらず一定</td>
+<td>乾電池、リチウムイオン電池</td>
+</tr>
+<tr>
+<td>交流（AC）</td>
+<td>向きと大きさが周期的に入れ替わる</td>
+<td>家庭用コンセント（商用交流電源）</td>
+</tr>
+<tr>
+<td>脈流</td>
+<td>向きは一定だが、大きさが時間とともに変化</td>
+<td>交流を整流した直後の電流・電圧</td>
+</tr>
+</tbody>
+</table>
+<h3
+id="電位の基準点グランドアース">電位の基準点（グランド・アース）</h3>
+<p>山の高さを測るとき「海面を <span
+class="math inline">\(0\,\mathrm{m}\)</span>
+にする」と決めるように、電位を数値で表すときも「どこを <span
+class="math inline">\(0\,\mathrm{V}\)</span>
+の基準にするか」を決める必要があります。地球の地面を基準点（ <span
+class="math inline">\(0\,\mathrm{V}\)</span> ）にすることを
+<strong>アース</strong> （接地）、回路内の基準点を
+<strong>グランド</strong> （GND）といいます。</p>
+<pre><code>──(＋)── 点 C :  6.0 V （点A基準）  ／  +3.0 V （点B基準）
+電池2 (3.0 V)
+──(－)── 点 B :  3.0 V （点A基準）  ／   0.0 V （基準＝GND）
+電池1 (3.0 V)
+──(－)── 点 A :  0.0 V （基準＝GND）／  −3.0 V （点B基準）
+</code></pre>
+<p>基準点をどこに置くかによって、点 A や点 C
+の「電位」は正にも負にも変わります。しかし <strong>2
+点間の電位差</strong> （たとえば点 A と点 C の間の <span
+class="math inline">\(6.0\,\mathrm{V}\)</span>
+）は基準点の選び方によらず常に一定です。</p>
+<h3 id="例題2基準点と電位電位差">例題2（基準点と電位・電位差）</h3>
+<p>起電力 <span class="math inline">\(3.0\,\mathrm{V}\)</span> の電池 2
+本を同じ向きに直列につなぎ、下の負極を点 A、電池 1 と電池 2 の間を点
+B、上の正極を点 C とする。 (1) 点 A を基準点（ <span
+class="math inline">\(0\,\mathrm{V}\)</span> ）としたときの点 B、点 C
+の電位を求めよ。 (2) 点 B を基準点（ <span
+class="math inline">\(0\,\mathrm{V}\)</span> ）としたときの点 A、点 C
+の電位と、点 A と点 C の間の電位差を求めよ。</p>
+<p>【考え方と解答】 (1) 点 A が <span
+class="math inline">\(0\,\mathrm{V}\)</span> のとき、電池 1 個ごとに
+<span class="math inline">\(3.0\,\mathrm{V}\)</span>
+ずつ電位が上がります。 点 B の電位は <span
+class="math inline">\(\mathbf{+3.0\,\mathrm{V}}\)</span> 、点 C の電位は
+<span class="math inline">\(\mathbf{+6.0\,\mathrm{V}}\)</span>
+です。</p>
+<p>(2) 点 B が <span class="math inline">\(0\,\mathrm{V}\)</span>
+のとき、点 C は点 B より <span
+class="math inline">\(3.0\,\mathrm{V}\)</span> 高いので <span
+class="math inline">\(\mathbf{+3.0\,\mathrm{V}}\)</span> 、点 A は点 B
+より <span class="math inline">\(3.0\,\mathrm{V}\)</span> 低いので <span
+class="math inline">\(\mathbf{-3.0\,\mathrm{V}}\)</span> になります。 点
+A と点 C の電位差は <span class="math inline">\(3.0 - (-3.0) =
+\mathbf{6.0\,\mathrm{V}}\)</span> となり、(1) と変わりません。</p>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>物質が電気を帯びる（帯電する）仕組みについて、「陽子」「電子」の電荷の性質を使って簡潔に説明せよ。また、金属などの導体が電気を通しやすい理由も述べよ。</li>
+<li>乾電池と豆電球をつないだ閉回路に電流が流れているとき、導線の中での「電流の向き」と「自由電子が移動する向き」は、電池の正極・負極に対してそれぞれどちらか。</li>
+<li>ある導線に <span class="math inline">\(2.5\,\mathrm{A}\)</span>
+の直流電流を 4 分間流したとき、導線の断面を通過した電荷の電気量 <span
+class="math inline">\(Q\,[\mathrm{C}]\)</span> を求めよ。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>乾電池（直流）、家庭用コンセント（交流）、および整流直後の脈流について、「大きさと向きが時間とともにどう変わるか」の違いをそれぞれ説明せよ。</li>
+<li>起電力 <span class="math inline">\(1.5\,\mathrm{V}\)</span> の乾電池
+4 本を同じ向きに直列につなぎ、負極側から順に点 P、Q、R、S、T
+とする（電池のつなぎ目が Q、R、S、最上部の正極が T）。点 R をグランド（
+<span class="math inline">\(0\,\mathrm{V}\)</span> ）としたとき、点
+P、Q、S、T の電位はそれぞれ何 <span
+class="math inline">\(\mathrm{V}\)</span> か。また、点 P と点 T
+の間の電位差は何 <span class="math inline">\(\mathrm{V}\)</span>
+か。</li>
+<li>医療用ポンプの回路を流れる電流を測定したところ <span
+class="math inline">\(80\,\mathrm{mA}\)</span> であった。<span
+class="math inline">\(10\,\mathrm{s}\)</span>
+間に通過する電荷の電気量は何 <span
+class="math inline">\(\mathrm{C}\)</span> か。また、電子 1
+個の電気量の大きさを <span class="math inline">\(1.6 \times
+10^{-19}\,\mathrm{C}\)</span> として、<span
+class="math inline">\(10\,\mathrm{s}\)</span>
+間に通過する電子の個数を求めよ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>通常の原子は正の電荷をもつ陽子と負の電荷をもつ電子が同じ数あり電気的に中性であるが、電子を失うと正に、余分な電子を受け取ると負に
+<strong>帯電</strong> する。金属などの <strong>導体</strong>
+は原子から電子が離れやすく、自由に動ける <strong>自由電子</strong>
+が非常に多いため電気を通しやすい。</li>
+<li>電流の向きは <strong>正極から負極</strong>
+へ向かう向きであり、自由電子の移動する向きはその逆の
+<strong>負極から正極</strong> へ向かう向きである。</li>
+<li>時間は秒に直す必要があるので <span class="math inline">\(t = 4
+\times 60 = 240\,\mathrm{s}\)</span> となる。 <span
+class="math display">\[
+  Q = It = 2.5 \times 240 = \mathbf{600\,\mathrm{C}}
+  \]</span></li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>大きさと向きが時間によらず一定なのが <strong>直流</strong>
+であり、大きさと向きが周期的に入れ替わるのが <strong>交流</strong>
+です。また、向きは一定のまま大きさだけが時間とともに変化するものを
+<strong>脈流</strong> といいます。</li>
+<li>点 R（ <span class="math inline">\(0\,\mathrm{V}\)</span>
+）を基準に電池 1 本につき <span
+class="math inline">\(1.5\,\mathrm{V}\)</span> ずつ上下する。
+<ul>
+<li>点 P（R より 2 本分低い）：<span
+class="math inline">\(\mathbf{-3.0\,\mathrm{V}}\)</span></li>
+<li>点 Q（R より 1 本分低い）：<span
+class="math inline">\(\mathbf{-1.5\,\mathrm{V}}\)</span></li>
+<li>点 S（R より 1 本分高い）：<span
+class="math inline">\(\mathbf{+1.5\,\mathrm{V}}\)</span></li>
+<li>点 T（R より 2 本分高い）：<span
+class="math inline">\(\mathbf{+3.0\,\mathrm{V}}\)</span></li>
+</ul>
+点 P と点 T の電位差は <span class="math inline">\(3.0 - (-3.0) =
+\mathbf{6.0\,\mathrm{V}}\)</span> 。</li>
+<li><span class="math inline">\(80\,\mathrm{mA} =
+0.080\,\mathrm{A}\)</span> より、電気量は <span class="math display">\[
+  Q = It = 0.080 \times 10 = \mathbf{0.80\,\mathrm{C}}
+  \]</span> 電子 1 個の電気量の大きさが <span class="math inline">\(1.6
+\times 10^{-19}\,\mathrm{C}\)</span> なので、個数 <span
+class="math inline">\(N\)</span> は <span class="math display">\[
+  N = \frac{0.80}{1.6 \times 10^{-19}} = 0.50 \times 10^{19} =
+\mathbf{5.0 \times 10^{18}\,\text{個}}
+  \]</span></li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />導体・半導体・絶縁体の違いを自由電子の動きやすさから説明できる。</label></li>
+<li><label><input type="checkbox" />電流の向き（正極 →
+負極）と自由電子の移動方向（負極 →
+正極）が逆であることを説明できる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(Q =
+It\)</span>
+を使って、電流と時間から電気量や電子の個数を計算できる。</label></li>
+<li><label><input
+type="checkbox" />電位の基準点（グランド・アース）を変えたときの各点の電位と、2
+点間の電位差の違いを説明できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="index.html">&#9664; 前へ（全体概要）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="02_ohms_law_and_resistance.html">次へ（第2回：オームの法則と抵抗の性質） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

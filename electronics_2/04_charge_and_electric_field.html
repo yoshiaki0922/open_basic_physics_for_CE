@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第4回：電荷と電界</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第4回：電荷と電界</h1>
+<p class="subtitle">電気工学2
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="03_charge_and_coulomb_force.html">&#9664; 前へ（第3回：電荷とクーロン力）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="05_voltage_and_potential.html">次へ（第5回：電圧と電位） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#電気力線と電界の強さ" id="toc-電気力線と電界の強さ">1.
+電気力線と電界の強さ</a></li>
+<li><a href="#電束と電束密度" id="toc-電束と電束密度">2.
+電束と電束密度</a></li>
+<li><a href="#ガウスの法則と導体内部の電界"
+id="toc-ガウスの法則と導体内部の電界">3.
+ガウスの法則と導体内部の電界</a></li>
+<li><a href="#物理学における仕事と静電気力による仕事"
+id="toc-物理学における仕事と静電気力による仕事">4.
+物理学における仕事と静電気力による仕事</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />電気力線のルール（向き・交わらない・本数・密度）を説明できる。</label></li>
+<li><label><input
+type="checkbox" />電界に垂直な面や斜めの面を貫く電気力線の本数と、電界の強さ
+<span class="math inline">\(E\)</span> の関係を計算できる。</label></li>
+<li><label><input type="checkbox" />電気力線と電束（<span
+class="math inline">\(\Phi = Q\)</span>）、電束密度 <span
+class="math inline">\(D\)</span> の違いを説明できる。</label></li>
+<li><label><input
+type="checkbox" />ガウスの法則の考え方を使って、閉曲面を貫く電気力線と内部の電荷の関係を説明できる。</label></li>
+<li><label><input type="checkbox" />帯電した導体内部の電荷分布と電界が
+<span class="math inline">\(0\,\mathrm{V/m}\)</span>
+になる理由を説明できる。</label></li>
+<li><label><input type="checkbox" />物理学における仕事 <span
+class="math inline">\(W = Fx \cos\theta\)</span>
+と、一様な電界中で静電気力がする仕事 <span class="math inline">\(W =
+QEx\)</span> を計算できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>電気メスや除細動器、電気泳動装置などの医療機器を扱うとき、「電界がどの向きにどれくらい強く広がっているか」をイメージする力は欠かせません。たとえば、除細動器のパドルを胸部に当てたとき、心臓を通り抜ける電気力線の密度（電界の強さ）はパドルの位置によって変わります。また、金属製ケースの内部で電界が
+<span class="math inline">\(0\,\mathrm{V/m}\)</span>
+になる性質は、心電計などをノイズから守る静電シールドの原理そのものです。さらに、電界中で電荷を運ぶ「仕事」の考え方は、次回の「電圧と電位」の定義にそのままつながります。</p>
+<h1 id="解説">解説</h1>
+<h2 id="電気力線と電界の強さ">1. 電気力線と電界の強さ</h2>
+<p>目に見えない電界の様子をわかりやすく表すための仮想的な線を
+<strong>電気力線</strong>
+といいます。電気力線には次のルールがあります。</p>
+<ol>
+<li><strong>向き</strong> ─
+正電荷から放射状に湧き出して負電荷に入る（単独なら無限遠まで伸びる）。</li>
+<li><strong>連続性</strong> ─
+途中で消滅したり、何もないところから湧き出たりしない。</li>
+<li><strong>交差しない</strong> ─
+他の電気力線と交わらない（同じ点で電界の向きが 2
+つ以上になることはない）。</li>
+<li><strong>接線方向</strong> ─ 電気力線の接線の向きが、その点の
+<strong>電界の向き</strong> を表す。</li>
+<li><strong>本数</strong> ─ 真空中で点電荷 <span
+class="math inline">\(Q\,[\mathrm{C}]\)</span> から出る電気力線の本数
+<span class="math inline">\(n\)</span> は <span class="math inline">\(n
+= \frac{Q}{\varepsilon_0}\)</span> 本である（誘電率 <span
+class="math inline">\(\varepsilon\)</span> の物質中では <span
+class="math inline">\(n = \frac{Q}{\varepsilon}\)</span> 本）。</li>
+<li><strong>密度と電界の強さ</strong> ─ 電気力線に
+<strong>垂直な面</strong> における電気力線の密度（<span
+class="math inline">\(1\,\mathrm{m^2}\)</span>
+あたりの本数）が、その場所の <strong>電界の強さ</strong> <span
+class="math inline">\(E\)</span> を表す。</li>
+</ol>
+<pre><code>正電荷 (+) から湧き出す        負電荷 (-) に集まる
+     \  |  /                        \  |  /
+   ──  (+)  ──                    ──  (-)  ──
+     /  |  \                        /  |  \
+   (外向き矢印)                   (内向き矢印)
+</code></pre>
+<p>面積 <span class="math inline">\(S\,[\mathrm{m^2}]\)</span>
+の面を、電気力線に垂直に <span class="math inline">\(n\)</span>
+本の電気力線が貫いているとき、電界の強さ <span
+class="math inline">\(E\,[\mathrm{V/m}]\)</span>（または <span
+class="math inline">\([\mathrm{N/C}]\)</span>）は次の式で表されます。</p>
+<p><span class="math display">\[
+E = \frac{n}{S} \qquad \Longleftrightarrow \qquad n = E S
+\]</span></p>
+<h3
+id="面が電界に対して傾いている場合">面が電界に対して傾いている場合</h3>
+<p>面が電気力線に対して垂直でないとき、面を通り抜ける電気力線の本数は少なくなります。面の法線（面に垂直な線）と電界の向きがなす角を
+<span class="math inline">\(\theta\)</span>
+とすると、電界に垂直な面への見かけの面積が <span class="math inline">\(S
+\cos\theta\)</span> に縮むため、面を貫く本数 <span
+class="math inline">\(n\)</span> は次のようになります。</p>
+<p><span class="math display">\[
+n = E S \cos\theta
+\]</span></p>
+<ul>
+<li>垂直に当てたとき（<span class="math inline">\(\theta =
+0^\circ\)</span>）：<span class="math inline">\(\cos 0^\circ =
+1\)</span> なので <span class="math inline">\(n = ES\)</span>
+本（最大）。</li>
+<li>電界と平行に置いたとき（<span class="math inline">\(\theta =
+90^\circ\)</span>）：<span class="math inline">\(\cos 90^\circ =
+0\)</span> なので <span class="math inline">\(n = 0\)</span> 本（1
+本も貫かない）。</li>
+</ul>
+<p>つまり、面を貫く本数から電界の強さを求めるときは、面の傾き <span
+class="math inline">\(\theta\)</span> を考慮して <span
+class="math inline">\(\cos\theta\)</span>
+による補正を行います（面の垂直方向の電界成分 <span
+class="math inline">\(E_\perp\)</span> で見ると <span
+class="math inline">\(E_\perp = E\cos\theta = \frac{n}{S}\)</span>
+となります）。</p>
+<h2 id="電束と電束密度">2. 電束と電束密度</h2>
+<p>電気力線の本数 <span class="math inline">\(n =
+\frac{Q}{\varepsilon}\)</span> は、まわりの物質の誘電率 <span
+class="math inline">\(\varepsilon\)</span>
+によって変わってしまいます。そこで、物質の種類に左右されない「電荷 <span
+class="math inline">\(Q\)</span> だけで決まる線」として
+<strong>電束</strong> <span
+class="math inline">\(\Phi\)</span>（ファイ）を定義します。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>電気力線</th>
+<th>電束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>電荷 <span class="math inline">\(Q\)</span> から出る数</td>
+<td><span class="math inline">\(n =
+\dfrac{Q}{\varepsilon}\)</span>（真空では <span
+class="math inline">\(\dfrac{Q}{\varepsilon_0}\)</span>）</td>
+<td><span class="math inline">\(\Phi = Q\)</span>（<span
+class="math inline">\(\varepsilon\)</span> で割らない）</td>
+</tr>
+<tr>
+<td>誘電率 <span class="math inline">\(\varepsilon\)</span> の影響</td>
+<td>受ける（物質で本数が変わる）</td>
+<td>受けない（電荷 <span class="math inline">\(Q\)</span>
+だけで決まる）</td>
+</tr>
+<tr>
+<td>単位</td>
+<td>本</td>
+<td><span class="math inline">\(\mathrm{C}\)</span>（クーロン）</td>
+</tr>
+</tbody>
+</table>
+<p>電束に垂直な面積 <span
+class="math inline">\(S\,[\mathrm{m^2}]\)</span> あたりの電束の数を
+<strong>電束密度</strong> <span
+class="math inline">\(D\,[\mathrm{C/m^2}]\)</span> といいます。電束密度
+<span class="math inline">\(D\)</span> と電界の強さ <span
+class="math inline">\(E\)</span> には次の関係があります。</p>
+<p><span class="math display">\[
+D = \frac{\Phi}{S}, \qquad D = \varepsilon_0 E \quad (\text{真空中}),
+\qquad D = \varepsilon E \quad (\text{誘電率 }\varepsilon\text{
+の物質中})
+\]</span></p>
+<h3
+id="例題1電気力線の本数電束電束密度">例題1（電気力線の本数・電束・電束密度）</h3>
+<p>真空中に <span class="math inline">\(Q = 8.85 \times
+10^{-10}\,\mathrm{C}\)</span> の正の点電荷がある（真空の誘電率 <span
+class="math inline">\(\varepsilon_0 = 8.85 \times
+10^{-12}\,\mathrm{F/m}\)</span>）。 (1) この点電荷から出る電気力線の本数
+<span class="math inline">\(n\)</span> と電束 <span
+class="math inline">\(\Phi\)</span> を求めよ。 (2)
+別の場所で、電気力線に垂直な面積 <span class="math inline">\(S =
+0.50\,\mathrm{m^2}\)</span> の面を 250
+本の電気力線が貫いている。この場所の電界の強さ <span
+class="math inline">\(E\)</span> と電束密度 <span
+class="math inline">\(D\)</span> を求めよ。</p>
+<p>考え方と解答は次のとおりです。</p>
+<ul>
+<li>(1) 電気力線の本数は <span class="math inline">\(n =
+\frac{Q}{\varepsilon_0} = \frac{8.85 \times 10^{-10}}{8.85 \times
+10^{-12}} = \mathbf{100\text{ 本}}\)</span>（<span
+class="math inline">\(1.0 \times 10^2\text{ 本}\)</span>）です。電束は
+<span class="math inline">\(\varepsilon_0\)</span> で割らないので <span
+class="math inline">\(\Phi = Q = \mathbf{8.85 \times
+10^{-10}\,\mathrm{C}}\)</span> です。</li>
+<li>(2) 電気力線密度が電界の強さなので、<span class="math inline">\(E =
+\frac{n}{S} = \frac{250}{0.50} =
+\mathbf{500\,\mathrm{V/m}}\)</span>（<span class="math inline">\(5.0
+\times 10^2\,\mathrm{V/m}\)</span>）です。電束密度は <span
+class="math inline">\(D = \varepsilon_0 E = 8.85 \times 10^{-12} \times
+500 = 4.425 \times 10^{-9} \approx \mathbf{4.4 \times
+10^{-9}\,\mathrm{C/m^2}}\)</span> です。</li>
+</ul>
+<h2 id="ガウスの法則と導体内部の電界">3.
+ガウスの法則と導体内部の電界</h2>
+<h3 id="ガウスの法則">ガウスの法則</h3>
+<p>空間をすき間なく囲む面（閉曲面、たとえば立方体や球面）を考えます。閉曲面を「内側から外へ出る電気力線」を正（<span
+class="math inline">\(+\)</span>）、「外側から中へ入る電気力線」を負（<span
+class="math inline">\(-\)</span>）として合計すると、次の
+<strong>ガウスの法則</strong> が成り立ちます。</p>
+<p><span class="math display">\[
+\text{（出た本数）} - \text{（入った本数）} = \sum_{i} n_i =
+\frac{Q_{\text{in}}}{\varepsilon_0} \qquad \Longleftrightarrow \qquad
+Q_{\text{in}} = \varepsilon_0 \sum_{i} n_i
+\]</span></p>
+<p>ここで <span class="math inline">\(Q_{\text{in}}\)</span> は閉曲面の
+<strong>内部にある電荷の合計</strong> です。この法則から、次の 4
+つのことがすぐわかります。</p>
+<ol>
+<li>内部に正電荷だけがある → 外へ出る本数の方が多く、合計は
+<strong>正</strong> になります。</li>
+<li>内部に負電荷だけがある → 中へ入る本数の方が多く、合計は
+<strong>負</strong> になります。</li>
+<li>内部に同量の正電荷と負電荷がある →
+正電荷から出た本数が負電荷に吸収されるため、外部に出入りする合計は
+<strong><span class="math inline">\(0\)</span></strong>
+になります（合計電荷 <span class="math inline">\(Q_{\text{in}} =
+0\)</span>）。</li>
+<li>外部にだけ電荷がある →
+外から入った電気力線は必ず反対側からそのまま抜けて出ていくので、合計は
+<strong><span class="math inline">\(0\)</span></strong>
+になります。</li>
+</ol>
+<pre><code>(a) 内部に正電荷          (b) 外部にのみ電荷
+    ▲   ▲   ▲                  │     ▲
+  ┌─┼───┼───┼─┐              ┌─┼─────┼─┐
+◄─┼─┼──(+)──┼─┼─►            │ │     │ │  入った本数＝出た本数
+  └─┼───┼───┼─┘              └─┼─────┼─┘  合計 = 0
+    ▼   ▼   ▼                  │     │
+                              (+)
+</code></pre>
+<p>ガウスの法則を使うと、点電荷 <span class="math inline">\(q_1\)</span>
+から距離 <span class="math inline">\(r\)</span>
+の点の電界の式も簡単に導けます。点電荷を中心とする半径 <span
+class="math inline">\(r\)</span> の球面（表面積 <span
+class="math inline">\(A = 4\pi
+r^2\)</span>）を考えると、球面を垂直に貫く電気力線は <span
+class="math inline">\(n = \frac{q_1}{\varepsilon_0}\)</span>
+本なので、電界の強さは <span class="math display">\[
+E = \frac{n}{A} = \frac{q_1 / \varepsilon_0}{4\pi r^2} = \frac{q_1}{4\pi
+\varepsilon_0 r^2}
+\]</span> となります。</p>
+<h3
+id="帯電した導体内部の電荷分布と電界">帯電した導体内部の電荷分布と電界</h3>
+<p>金属などの <strong>導体</strong>
+では、原子核にゆるく束縛された自由電子が自由に動き回れます。導体に余分な電荷を与えると、同じ符号の電荷どうしが反発し合う（斥力）ため、電荷は互いに最も遠く離れようとして
+<strong>導体の表面だけ</strong> に移動します。</p>
+<ul>
+<li>電荷が移動している <strong>一瞬だけ</strong> 電流が流れます。</li>
+<li>移動が終わって落ち着いた状態では、導体内部に電界が残っていれば電荷がさらに動いてしまうため、結果として
+<strong>導体内部の電界は必ず <span
+class="math inline">\(0\,\mathrm{V/m}\)</span></strong>
+になり、電流も流れなくなります。</li>
+</ul>
+<h2 id="物理学における仕事と静電気力による仕事">4.
+物理学における仕事と静電気力による仕事</h2>
+<p>次回学ぶ「電圧と電位」は「単位正電荷（<span
+class="math inline">\(1\,\mathrm{C}\)</span>）を運ぶときの仕事」で定義されます。ここで物理学における
+<strong>仕事</strong> をしっかり押さえましょう。</p>
+<h3 id="力学における仕事の定義">力学における仕事の定義</h3>
+<p>日常生活でいう仕事とは異なり、物理の <strong>仕事</strong> <span
+class="math inline">\(W\,[\mathrm{J}]\)</span>（ジュール）は「力が物体を動かしたときの
+<strong>エネルギーのやりとり</strong>
+」を表します。仕事をした側はエネルギーが減り、仕事をされた側はエネルギーが増えます。</p>
+<p>物体に一定の力 <span class="math inline">\(F\,[\mathrm{N}]\)</span>
+がはたらき、距離 <span class="math inline">\(x\,[\mathrm{m}]\)</span>
+だけ移動したとき、力の向きと移動方向のなす角を <span
+class="math inline">\(\theta\)</span> とすると、仕事 <span
+class="math inline">\(W\)</span> は次式で定義されます。</p>
+<p><span class="math display">\[
+W = F x \cos\theta \quad [\mathrm{J}] = [\mathrm{N\cdot m}]
+\]</span></p>
+<table>
+<thead>
+<tr>
+<th>力と移動方向の関係</th>
+<th>角度 <span class="math inline">\(\theta\)</span></th>
+<th><span class="math inline">\(\cos\theta\)</span></th>
+<th>仕事 <span class="math inline">\(W\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>同じ向き</td>
+<td><span class="math inline">\(0^\circ\)</span></td>
+<td><span class="math inline">\(+1\)</span></td>
+<td><span class="math inline">\(+Fx\)</span>（正の仕事）</td>
+</tr>
+<tr>
+<td>斜め向き</td>
+<td><span class="math inline">\(\theta\)</span></td>
+<td><span class="math inline">\(\cos\theta\)</span></td>
+<td><span class="math inline">\(Fx\cos\theta\)</span>（移動方向成分
+<span class="math inline">\(F\cos\theta\)</span> と距離の積）</td>
+</tr>
+<tr>
+<td>垂直（直角）</td>
+<td><span class="math inline">\(90^\circ\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(0\)</span>（仕事をしない）</td>
+</tr>
+<tr>
+<td>逆向き</td>
+<td><span class="math inline">\(180^\circ\)</span></td>
+<td><span class="math inline">\(-1\)</span></td>
+<td><span class="math inline">\(-Fx\)</span>（負の仕事）</td>
+</tr>
+</tbody>
+</table>
+<p>また、力が <span class="math inline">\(F = 0\)</span> のときも仕事は
+<span class="math inline">\(W = 0\)</span> です。</p>
+<h3
+id="一様な電界と静電気力がする仕事">一様な電界と静電気力がする仕事</h3>
+<p>点電荷がつくる電界 <span class="math inline">\(E =
+\frac{Q}{4\pi\varepsilon_0 r^2}\)</span>
+は、電荷から離れると急速に弱くなるため「一様な電界」ではありません。そこでまずは、向きも強さもどの場所でも等しい
+<strong>一様な電界</strong>
+（平行平板電極＝キャパシタ内部の電界のように、電気力線が平行で等間隔な電界）から考えます。</p>
+<p>一様な電界 <span class="math inline">\(E\,[\mathrm{V/m}]\)</span>
+の中で、電荷 <span class="math inline">\(Q\,[\mathrm{C}]\)</span>
+が受ける静電気力は <span class="math inline">\(F =
+QE\,[\mathrm{N}]\)</span> です。この電荷が電界と同じ向きに距離 <span
+class="math inline">\(x\,[\mathrm{m}]\)</span>
+だけ動いたとき、静電気力がする仕事 <span
+class="math inline">\(W\)</span> は</p>
+<p><span class="math display">\[
+W = F x \cos 0^\circ = Q E x \quad [\mathrm{J}]
+\]</span></p>
+<p>となります。単位を確認すると、<span
+class="math inline">\([\mathrm{C}] \cdot [\mathrm{N/C}] \cdot
+[\mathrm{m}] = [\mathrm{N\cdot m}] = [\mathrm{J}]\)</span> です。
+これは、一定の重力のもとで質量 <span class="math inline">\(m\)</span>
+の物体が距離 <span class="math inline">\(x\)</span>
+だけ落ちるときに重力がする仕事 <span class="math inline">\(W =
+mgx\)</span> と、まったく同じ形（重力場の <span
+class="math inline">\(mg\)</span> が、電界の <span
+class="math inline">\(QE\)</span> に対応）になっています。</p>
+<h3
+id="例題2一様な電界中で静電気力がする仕事">例題2（一様な電界中で静電気力がする仕事）</h3>
+<p>強さ <span class="math inline">\(E = 200\,\mathrm{V/m}\)</span>
+の一様な電界の中で、<span class="math inline">\(Q = 3.0 \times
+10^{-3}\,\mathrm{C}\)</span> の正電荷を動かす。 (1) 電界と同じ向きに
+<span class="math inline">\(x = 0.50\,\mathrm{m}\)</span>
+移動したとき、静電気力がする仕事は何 <span
+class="math inline">\(\mathrm{J}\)</span> か。 (2) 電界と垂直な向きに
+<span class="math inline">\(0.50\,\mathrm{m}\)</span>
+移動したとき、静電気力がする仕事は何 <span
+class="math inline">\(\mathrm{J}\)</span> か。</p>
+<p>考え方と解答は次のとおりです。</p>
+<ul>
+<li>(1) 電荷が受ける静電気力は <span class="math inline">\(F = QE = 3.0
+\times 10^{-3} \times 200 = 0.60\,\mathrm{N}\)</span>
+です。力と移動方向が同じ向き（<span class="math inline">\(\theta =
+0^\circ\)</span>）なので、<span class="math inline">\(W = QEx = 0.60
+\times 0.50 = \mathbf{0.30\,\mathrm{J}}\)</span> です。</li>
+<li>(2) 力と移動方向が直角（<span class="math inline">\(\theta =
+90^\circ\)</span>）なので <span class="math inline">\(\cos 90^\circ =
+0\)</span> となり、仕事は <span
+class="math inline">\(\mathbf{0\,\mathrm{J}}\)</span> です。</li>
+</ul>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>電気力線と電束について、次の (a)、(b) に答えよ。(a)
+電気力線の向きについて、正電荷と負電荷での違いを述べよ。(b)
+真空中から誘電率 <span class="math inline">\(\varepsilon =
+2\varepsilon_0\)</span> の物質中に移したとき、点電荷 <span
+class="math inline">\(Q\)</span>
+から出る「電気力線の本数」と「電束」はそれぞれ何倍になるか。</li>
+<li>ある閉曲面（立方体）の内部には、<span class="math inline">\(+3.54
+\times 10^{-11}\,\mathrm{C}\)</span> の電荷と <span
+class="math inline">\(-1.77 \times 10^{-11}\,\mathrm{C}\)</span>
+の電荷があり、外部には <span class="math inline">\(+5.0 \times
+10^{-11}\,\mathrm{C}\)</span>
+の電荷がある。この立方体の表面全体を内側から外側へ貫く正味の電気力線の本数は何本か（真空中とし、<span
+class="math inline">\(\varepsilon_0 = 8.85 \times
+10^{-12}\,\mathrm{F/m}\)</span> とする）。</li>
+<li>物体に <span class="math inline">\(10\,\mathrm{N}\)</span>
+の一定の力を加えながら <span
+class="math inline">\(4.0\,\mathrm{m}\)</span>
+動かした。力の向きと移動方向のなす角 <span
+class="math inline">\(\theta\)</span> が次の (a)〜(d)
+のとき、この力がした仕事 <span
+class="math inline">\(W\,[\mathrm{J}]\)</span> をそれぞれ求めよ。(a)
+<span class="math inline">\(\theta = 0^\circ\)</span>、(b) <span
+class="math inline">\(\theta = 60^\circ\)</span>、(c) <span
+class="math inline">\(\theta = 90^\circ\)</span>、(d) <span
+class="math inline">\(\theta = 180^\circ\)</span>。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>面積 <span class="math inline">\(S = 0.040\,\mathrm{m^2}\)</span>
+の平面を一様な電界の中に置く。電界の向きに垂直に置いたとき、この面を貫く電気力線は
+<span class="math inline">\(120\)</span> 本であった。(1)
+この場所の電界の強さ <span
+class="math inline">\(E\,[\mathrm{V/m}]\)</span> を求めよ。(2)
+面を傾けて、電界の向きと面の法線（垂直線）がなす角を <span
+class="math inline">\(\theta = 60^\circ\)</span>
+にすると、この面を貫く電気力線は何本になるか。</li>
+<li>一様な電界 <span class="math inline">\(E = 5.0 \times
+10^3\,\mathrm{V/m}\)</span> の中で、<span class="math inline">\(Q = 4.0
+\times 10^{-6}\,\mathrm{C}\)</span> の正電荷を
+<strong>電界と逆向き</strong> に <span
+class="math inline">\(0.020\,\mathrm{m}\)</span> 移動させた。(1)
+電荷が受ける静電気力の大きさは何 <span
+class="math inline">\(\mathrm{N}\)</span> か。(2)
+この移動で静電気力がした仕事は何 <span
+class="math inline">\(\mathrm{J}\)</span> か（符号に注意）。(3)
+静電気力に逆らってこの電荷を運ぶ外力がした仕事は何 <span
+class="math inline">\(\mathrm{J}\)</span> か。</li>
+<li>臨床工学の現場に関連して、次の (1)、(2) に答えよ。(1)
+医療機器の金属ケース（導体）に余分な電荷が帯電したとき、電荷が移動し終わった後の「導体内部の電界」と「導体内部の電流」はどうなっているか。(2)
+電気泳動装置の内部に <span class="math inline">\(E = 2.0 \times
+10^3\,\mathrm{V/m}\)</span> の一様な電界がかかっているとき、電荷 <span
+class="math inline">\(q = 3.2 \times 10^{-19}\,\mathrm{C}\)</span>
+の陽イオンが電界の向きに <span
+class="math inline">\(0.050\,\mathrm{m}\)</span>
+移動すると、静電気力は何 <span class="math inline">\(\mathrm{J}\)</span>
+の仕事をするか。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(a) 電気力線は <strong>正電荷から湧き出て負電荷に入る</strong>
+向きである（単独の正電荷なら無限遠まで伸び、負電荷なら無限遠から集まる）。(b)
+電気力線の本数 <span class="math inline">\(n =
+\frac{Q}{\varepsilon}\)</span> は <span
+class="math inline">\(\varepsilon\)</span> に反比例するので
+<strong><span class="math inline">\(\frac{1}{2}\)</span> 倍</strong>
+になり、電束 <span class="math inline">\(\Phi = Q\)</span>
+は誘電率によらないので <strong><span class="math inline">\(1\)</span>
+倍（変わらない）</strong> である。</li>
+<li>ガウスの法則より、外部の電荷は閉曲面を貫く正味の本数に影響しない。内部の合計電荷は
+<span class="math inline">\(Q_{\text{in}} = (+3.54 - 1.77) \times
+10^{-11} = 1.77 \times
+10^{-11}\,\mathrm{C}\)</span>。したがって正味の本数は <span
+class="math display">\[
+  n = \frac{Q_{\text{in}}}{\varepsilon_0} = \frac{1.77 \times
+10^{-11}}{8.85 \times 10^{-12}} = \mathbf{2.0\text{ 本}}
+  \]</span></li>
+<li><span class="math inline">\(W = Fx\cos\theta\)</span> に <span
+class="math inline">\(F = 10\,\mathrm{N}, x = 4.0\,\mathrm{m}\)</span>
+を代入する。(a) <span class="math inline">\(10 \times 4.0 \times \cos
+0^\circ = \mathbf{40\,\mathrm{J}}\)</span>、(b) <span
+class="math inline">\(10 \times 4.0 \times \cos 60^\circ = 40 \times 0.5
+= \mathbf{20\,\mathrm{J}}\)</span>、(c) <span class="math inline">\(10
+\times 4.0 \times \cos 90^\circ = \mathbf{0\,\mathrm{J}}\)</span>、(d)
+<span class="math inline">\(10 \times 4.0 \times \cos 180^\circ =
+\mathbf{-40\,\mathrm{J}}\)</span>。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>(1) 電気力線密度が電界の強さなので、<span class="math inline">\(E =
+\frac{n}{S} = \frac{120}{0.040} = \mathbf{3.0 \times
+10^3\,\mathrm{V/m}}\)</span>（<span
+class="math inline">\(3000\,\mathrm{V/m}\)</span>）。 (2)
+斜めの面を貫く本数は <span class="math inline">\(n&#39; = E S \cos\theta
+= 3000 \times 0.040 \times \cos 60^\circ = 120 \times 0.5 =
+\mathbf{60\text{ 本}}\)</span>。</li>
+<li>(1) <span class="math inline">\(F = QE = 4.0 \times 10^{-6} \times
+5.0 \times 10^3 = \mathbf{2.0 \times
+10^{-2}\,\mathrm{N}}\)</span>（<span
+class="math inline">\(0.020\,\mathrm{N}\)</span>）。 (2)
+静電気力の向きと移動方向が逆（<span class="math inline">\(\theta =
+180^\circ\)</span>）なので、<span class="math inline">\(W = Fx\cos
+180^\circ = -0.020 \times 0.020 = \mathbf{-4.0 \times
+10^{-4}\,\mathrm{J}}\)</span>。 (3) 外力は移動と同じ向きに <span
+class="math inline">\(0.020\,\mathrm{N}\)</span>
+の力を加え続けるので、外力の仕事は <span
+class="math inline">\(\mathbf{+4.0 \times
+10^{-4}\,\mathrm{J}}\)</span>。</li>
+<li>(1)
+余分な電荷はすべて導体の表面へ移動し、静電平衡に達すると導体内部の電界は
+<strong><span class="math inline">\(0\,\mathrm{V/m}\)</span></strong>
+となり、 <strong>電流は流れない</strong> （<span
+class="math inline">\(0\,\mathrm{A}\)</span>）状態になる。 (2) <span
+class="math inline">\(W = qEx = 3.2 \times 10^{-19} \times 2.0 \times
+10^3 \times 0.050 = \mathbf{3.2 \times
+10^{-17}\,\mathrm{J}}\)</span>。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />電気力線のルール（向き・交差しない・密度＝電界の強さ・本数
+<span
+class="math inline">\(Q/\varepsilon\)</span>）を説明できる。</label></li>
+<li><label><input type="checkbox" />電気力線 <span
+class="math inline">\(n = Q/\varepsilon\)</span> と電束 <span
+class="math inline">\(\Phi = Q\)</span>
+の違いを説明できる。</label></li>
+<li><label><input
+type="checkbox" />ガウスの法則を使って、閉曲面内部の正味の電荷と電気力線の本数の関係を説明できる。</label></li>
+<li><label><input type="checkbox" />仕事 <span class="math inline">\(W =
+Fx\cos\theta\)</span> の符号（正・負・<span
+class="math inline">\(0\)</span>）と、一様な電界中の仕事 <span
+class="math inline">\(W = QEx\)</span> を計算できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="03_charge_and_coulomb_force.html">&#9664; 前へ（第3回：電荷とクーロン力）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="05_voltage_and_potential.html">次へ（第5回：電圧と電位） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

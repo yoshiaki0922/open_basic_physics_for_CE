@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第12回：直列回路の複素数表記</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第12回：直列回路の複素数表記</h1>
+<p class="subtitle">電気工学1
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="11_parallel_ac_circuits.html">&#9664; 前へ（第11回：受動素子を並列に接続した交流回路の特性）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="13_parallel_complex_notation.html">次へ（第13回：並列回路の複素数表記） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#ベクトル表記の課題-極座標と直交座標"
+id="toc-ベクトル表記の課題-極座標と直交座標">1. ベクトル表記の課題 ──
+極座標と直交座標</a></li>
+<li><a href="#虚数と複素数オイラーの公式"
+id="toc-虚数と複素数オイラーの公式">2.
+虚数と複素数、オイラーの公式</a></li>
+<li><a href="#交流の複素数表記-j-をかける-90circ-回転"
+id="toc-交流の複素数表記-j-をかける-90circ-回転">3. 交流の複素数表記 ──
+「<span class="math inline">\(j\)</span> をかける＝ <span
+class="math inline">\(90^\circ\)</span> 回転」</a></li>
+<li><a href="#直列回路の複素インピーダンス"
+id="toc-直列回路の複素インピーダンス">4.
+直列回路の複素インピーダンス</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />極座標形式と直交座標形式のそれぞれの得意な演算（加減算
+vs 乗除算）と、相互変換の方法を説明できる。</label></li>
+<li><label><input type="checkbox" />虚数単位 <span
+class="math inline">\(j\)</span>（<span class="math inline">\(j^2 =
+-1\)</span>）の計算規則、複素数 <span class="math inline">\(z = x +
+jy\)</span>
+の四則演算（共役複素数を用いた割り算を含む）ができる。</label></li>
+<li><label><input
+type="checkbox" />複素平面、極座標、およびオイラーの公式 <span
+class="math inline">\(e^{j\theta} = \cos\theta + j\sin\theta\)</span>
+のつながりを理解し、相互に変換できる。</label></li>
+<li><label><input type="checkbox" />「<span
+class="math inline">\(j\)</span> をかける＝ <span
+class="math inline">\(90^\circ\)</span> 回転」という意味から、<span
+class="math inline">\(R, L, C\)</span> の複素インピーダンスと
+RL・RC・RLC
+直列回路の複素インピーダンスを求めることができる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>これまでのベクトル図と三平方の定理による計算は、素子が 2〜3
+個なら描けますが、もっと複雑な生体電気モデルや医療機器のフィルタ回路では図を描くのが大変になります。複素数を使うと、交流の大きさと位相を
+1
+つの「数」として式だけで計算でき、直流のオームの法則と同じ感覚で回路を解くことができます。さらにこの表記法は、臨床工学技士が学ぶ「制御工学（自動制御の安定性解析）」や「生体物性・生体インピーダンス計測」「医用電子工学」など、今後の専門科目の土台になる重要な道具です。</p>
+<h1 id="解説">解説</h1>
+<h2 id="ベクトル表記の課題-極座標と直交座標">1. ベクトル表記の課題 ──
+極座標と直交座標</h2>
+<p>第10回・第11回では、交流の電圧や電流を矢印（ベクトル）で表しました。ベクトルを数式で表す方法には、次の
+2 種類があります。</p>
+<ol>
+<li><p><strong>極座標形式</strong> （大きさ <span
+class="math inline">\(V\)</span> と基準線からの角度 <span
+class="math inline">\(\theta\)</span> で表す：<span
+class="math inline">\(V\angle\theta\)</span>） オームの法則 <span
+class="math inline">\(\dot{V} = \dot{I}\dot{Z}\)</span> や <span
+class="math inline">\(\dot{I} = \frac{\dot{V}}{\dot{Z}}\)</span>
+のような <strong>かけ算・わり算が非常に簡単</strong> です。</p>
+<ul>
+<li>かけ算：<span class="math inline">\(V\angle\theta_V =
+(I\angle\theta_I) \times (Z\angle\theta_Z) \;\Longrightarrow\; V = I
+Z,\quad \theta_V = \theta_I +
+\theta_Z\)</span>（大きさは掛け算、角度は足し算）</li>
+<li>わり算：<span class="math inline">\(I\angle\theta_I =
+(V\angle\theta_V) \div (Z\angle\theta_Z) \;\Longrightarrow\; I =
+\frac{V}{Z},\quad \theta_I = \theta_V -
+\theta_Z\)</span>（大きさは割り算、角度は引き算）</li>
+</ul>
+<p>ところが、極座標のままベクトルどうしを
+<strong>足し算・引き算するのは煩雑</strong> です。</p></li>
+<li><p><strong>直交座標形式</strong> （横成分 <span
+class="math inline">\(V_x\)</span> と縦成分 <span
+class="math inline">\(V_y\)</span> の組 <span
+class="math inline">\((V_x, V_y)\)</span> で表す） <span
+class="math inline">\(\dot{V} = \dot{V}_1 + \dot{V}_2\)</span> のような
+<strong>足し算・引き算は、<span class="math inline">\(x\)</span>
+成分どうし・<span class="math inline">\(y\)</span>
+成分どうしを足し引きするだけ</strong>
+なので非常に簡単です。しかし、かけ算・わり算を直交座標の組のまま行うのは簡単ではありません。</p></li>
+</ol>
+<p>両者は三角関数とピタゴラスの定理で互いに変換できます（<span
+class="math inline">\(x &gt; 0\)</span> の範囲など）。 <span
+class="math display">\[
+\text{極座標} \to \text{直交座標}: \quad V_x = V\cos\theta, \qquad V_y =
+V\sin\theta
+\]</span> <span class="math display">\[
+\text{直交座標} \to \text{極座標}: \quad V = \sqrt{V_x^2 + V_y^2},
+\qquad \theta = \tan^{-1}\left(\frac{V_y}{V_x}\right)
+\]</span></p>
+<table>
+<thead>
+<tr>
+<th>表記法</th>
+<th>足し算・引き算</th>
+<th>かけ算・わり算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直交座標形式</td>
+<td>得意（成分ごとに計算）</td>
+<td>苦手（煩雑）</td>
+</tr>
+<tr>
+<td>極座標形式</td>
+<td>苦手（煩雑）</td>
+<td>得意（大きさは乗除、角度は加減）</td>
+</tr>
+<tr>
+<td><strong>複素数形式</strong></td>
+<td>得意（実部・虚部ごとに計算）</td>
+<td>得意（極座標形式と直結し計算可能）</td>
+</tr>
+</tbody>
+</table>
+<p>そこで登場するのが <strong>複素数</strong>
+です。複素数を使えば、四則演算すべてを 1
+つの表記で統一して扱うことができます。</p>
+<h2 id="虚数と複素数オイラーの公式">2. 虚数と複素数、オイラーの公式</h2>
+<p>2 乗すると <span class="math inline">\(-1\)</span> になる新しい数
+<span class="math inline">\(\sqrt{-1}\)</span> を
+<strong>虚数単位</strong> と呼び、電気工学では電流の記号 <span
+class="math inline">\(i\)</span> と見分けるために小文字の <strong><span
+class="math inline">\(j\)</span></strong> を使います（<span
+class="math inline">\(j^2 = -1\)</span>）。</p>
+<p>実数 <span class="math inline">\(x, y\)</span> を用いて <span
+class="math inline">\(z = x + jy\)</span> と表される数を
+<strong>複素数</strong> といい、<span class="math inline">\(x\)</span>
+を <strong>実部</strong> <span
+class="math inline">\(\mathrm{Re}(z)\)</span>、<span
+class="math inline">\(y\)</span> を <strong>虚部</strong> <span
+class="math inline">\(\mathrm{Im}(z)\)</span> と呼びます（<span
+class="math inline">\(0 + jy\)</span>
+のように虚部だけの数を虚数といいます）。横軸を <strong>実軸</strong>
+と呼び、縦軸を <strong>虚軸</strong> とする平面を
+<strong>複素平面</strong> といいます。</p>
+<pre><code> 虚軸 (j)
+   ▲       z = x + jy (= r∠θ)
+   │      /|
+   │   r / |
+   │    /  | y = r sinθ
+   │   / θ_|
+───O──┴────┴────► 実軸
+       x = r cosθ
+</code></pre>
+<h3 id="虚数単位-j-の計算と四則演算">虚数単位 <span
+class="math inline">\(j\)</span> の計算と四則演算</h3>
+<p><span class="math inline">\(j^2 = -1\)</span>
+を使うだけで、次の基本計算がすべて導けます。</p>
+<ul>
+<li><strong>累乗と逆数</strong> ：<span class="math inline">\(j^3 = j^2
+\cdot j = -j\)</span>、<span class="math inline">\(j^4 = j^2 \cdot j^2 =
+1\)</span>、そして <strong><span class="math inline">\(\frac{1}{j} =
+\frac{1 \times j}{j \times j} = \frac{j}{-1} = -j\)</span></strong>
+（コンデンサの計算で毎回使います）。</li>
+<li><strong>加減算</strong>
+：実部どうし・虚部どうしを足し引きします。</li>
+<li><strong>かけ算</strong> ：文字式と同じように展開し、<span
+class="math inline">\(j^2\)</span> が出たら <span
+class="math inline">\(-1\)</span> に置き換えます。</li>
+<li><strong>共役複素数とわり算</strong> ：<span class="math inline">\(z
+= x + jy\)</span> に対して虚部の符号だけを逆にした <span
+class="math inline">\(z^* = x - jy\)</span> を
+<strong>共役（きょうやく）複素数</strong> といいます。両者を掛けると
+<span class="math inline">\((x + jy)(x - jy) = x^2 - (jy)^2 = x^2 +
+y^2\)</span> となり、<span class="math inline">\(j\)</span>
+が消えて必ず実数になります。わり算では分母と分子に
+<strong>分母の共役複素数</strong> を掛けて分母を実数に直します。</li>
+</ul>
+<p><span class="math display">\[
+\frac{x_1 + jy_1}{x_2 + jy_2} = \frac{(x_1 + jy_1)(x_2 - jy_2)}{(x_2 +
+jy_2)(x_2 - jy_2)} = \frac{x_1 x_2 + y_1 y_2}{x_2^2 + y_2^2} +
+j\frac{y_1 x_2 - x_1 y_2}{x_2^2 + y_2^2}
+\]</span></p>
+<h3 id="極座標表記とオイラーの公式">極座標表記とオイラーの公式</h3>
+<p>複素数 <span class="math inline">\(z = x + jy\)</span>
+の大きさ（絶対値）<span class="math inline">\(r = |z|\)</span>
+と偏角（位相）<span class="math inline">\(\theta = \arg(z) =
+\angle(z)\)</span>
+は、直交座標から極座標への変換と同じ式で求まります（<span
+class="math inline">\(x &gt; 0\)</span> の範囲）。 <span
+class="math display">\[
+r = |z| = \sqrt{x^2 + y^2} = \sqrt{zz^*}, \qquad \theta =
+\tan^{-1}\left(\frac{y}{x}\right)
+\]</span> 逆に極座標 <span class="math inline">\((r, \theta)\)</span>
+からは <span class="math inline">\(x = r\cos\theta\)</span>、<span
+class="math inline">\(y = r\sin\theta\)</span> なので、 <span
+class="math display">\[
+z = r(\cos\theta + j\sin\theta)
+\]</span> と書けます。ここで、三角関数と指数関数を結ぶ
+<strong>オイラーの公式</strong> を導入します。 <span
+class="math display">\[
+e^{j\theta} = \cos\theta + j\sin\theta
+\]</span> これを使うと、複素数 <span class="math inline">\(z\)</span>
+は次の 3 通りの形で同じものを表していることがわかります。 <span
+class="math display">\[
+z = x + jy = r(\cos\theta + j\sin\theta) = r e^{j\theta} = r\angle\theta
+\]</span> さらにオイラーの公式を使うと、<span
+class="math inline">\(\cos\theta = \frac{e^{j\theta} +
+e^{-j\theta}}{2}\)</span>、<span class="math inline">\(\sin\theta =
+\frac{e^{j\theta} - e^{-j\theta}}{j2}\)</span> といった変換や、微分
+<span class="math inline">\((e^{j\theta})&#39; = j e^{j\theta}\)</span>
+が「<span class="math inline">\(90^\circ\)</span>
+の回転」に対応することも見通しよく理解できます。</p>
+<h3
+id="例題1複素数の四則演算と絶対値">例題1（複素数の四則演算と絶対値）</h3>
+<p>2 つの複素数 <span class="math inline">\(\dot{Z}_1 = 4 +
+j3\)</span>、<span class="math inline">\(\dot{Z}_2 = 2 - j\)</span>
+について、次の値を求めよ。 (1) <span class="math inline">\(\dot{Z}_1 +
+\dot{Z}_2\)</span> と <span class="math inline">\(\dot{Z}_1 \cdot
+\dot{Z}_2\)</span> を <span class="math inline">\(x + jy\)</span>
+の形で表せ。 (2) <span
+class="math inline">\(\frac{\dot{Z}_1}{\dot{Z}_2}\)</span> を <span
+class="math inline">\(x + jy\)</span> の形で表せ。 (3) <span
+class="math inline">\(\dot{Z}_1\)</span> の絶対値 <span
+class="math inline">\(|\dot{Z}_1|\)</span> を求めよ。</p>
+<p>考え方と解答は以下のとおりです。</p>
+<p>(1) 足し算は実部どうし・虚部どうしをまとめます。かけ算は展開して
+<span class="math inline">\(j^2 = -1\)</span> を使います。 <span
+class="math display">\[
+\dot{Z}_1 + \dot{Z}_2 = (4 + 2) + j(3 - 1) = \mathbf{6 + j2}
+\]</span> <span class="math display">\[
+\dot{Z}_1 \cdot \dot{Z}_2 = (4 + j3)(2 - j) = 8 - j4 + j6 - j^2 \cdot 3
+= 8 + j2 + 3 = \mathbf{11 + j2}
+\]</span> (2) 分母 <span class="math inline">\(2 - j\)</span>
+の共役複素数 <span class="math inline">\(2 + j\)</span>
+を分母と分子に掛けます。 <span class="math display">\[
+\frac{\dot{Z}_1}{\dot{Z}_2} = \frac{4 + j3}{2 - j} = \frac{(4 + j3)(2 +
+j)}{(2 - j)(2 + j)} = \frac{8 + j4 + j6 + j^2 \cdot 3}{2^2 + 1^2} =
+\frac{5 + j10}{5} = \mathbf{1 + j2}
+\]</span> (3) <span class="math inline">\(|\dot{Z}_1| = \sqrt{4^2 + 3^2}
+= \sqrt{16 + 9} = \sqrt{25} = \mathbf{5}\)</span>。</p>
+<h2 id="交流の複素数表記-j-をかける-90circ-回転">3. 交流の複素数表記 ──
+「<span class="math inline">\(j\)</span> をかける＝ <span
+class="math inline">\(90^\circ\)</span> 回転」</h2>
+<p>なぜ複素数が交流回路にぴったりなのでしょうか。実数で <span
+class="math inline">\(-1\)</span> 倍すると数直線上で <span
+class="math inline">\(180^\circ\)</span> 反転します。<span
+class="math inline">\(-1 = j \times j\)</span> なので <strong><span
+class="math inline">\(j\)</span> を 1 回かけることは反時計回りに <span
+class="math inline">\(90^\circ\)</span>（<span
+class="math inline">\(+\frac{\pi}{2}\,\mathrm{rad}\)</span>）回転させること</strong>
+を意味します。同様に <strong><span
+class="math inline">\(-j\)</span>（つまり <span
+class="math inline">\(\frac{1}{j}\)</span>）をかけることは時計回りに
+<span class="math inline">\(90^\circ\)</span>（<span
+class="math inline">\(-\frac{\pi}{2}\,\mathrm{rad}\)</span>）回転させること</strong>
+にあたります。</p>
+<pre><code>          虚軸 (+90°: j倍)
+             ↑ ja
+             │
+-a ◄─────────┼─────────► a  実軸
+  (180°: -1倍) │
+             ↓ -ja
+            (-90°: -j倍)
+</code></pre>
+<p>これを使うと、第9回〜第11回で「<span
+class="math inline">\(90^\circ\)</span>
+進む・遅れる」と書いていた電圧と電流の位相関係が、<span
+class="math inline">\(j\)</span>
+を使ったシンプルな掛け算・割り算で書けます。これが
+<strong>複素インピーダンス</strong> <span class="math inline">\(\dot{Z}
+= \frac{\dot{E}}{\dot{I}}\)</span>（およびその逆数の
+<strong>複素アドミタンス</strong> <span class="math inline">\(\dot{Y} =
+\frac{1}{\dot{Z}}\)</span>）です。</p>
+<table>
+<thead>
+<tr>
+<th>素子</th>
+<th>複素インピーダンス <span class="math inline">\(\dot{Z}\)</span></th>
+<th>拡大（大きさ）</th>
+<th>回転（電流基準の電圧位相）</th>
+<th>オームの法則 <span class="math inline">\(\dot{E} =
+\dot{I}\dot{Z}\)</span></th>
+<th>複素アドミタンス <span class="math inline">\(\dot{Y} =
+\frac{1}{\dot{Z}}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>抵抗 <span class="math inline">\(R\)</span></td>
+<td><span class="math inline">\(R + j0 = R\)</span></td>
+<td><span class="math inline">\(R\)</span></td>
+<td><span class="math inline">\(0^\circ\)</span></td>
+<td><span class="math inline">\(\dot{E} = R\dot{I}\)</span></td>
+<td><span class="math inline">\(\frac{1}{R}\)</span></td>
+</tr>
+<tr>
+<td>インダクタ <span class="math inline">\(L\)</span></td>
+<td><span class="math inline">\(0 + j\omega L = j\omega L\)</span></td>
+<td><span class="math inline">\(\omega L\)</span></td>
+<td><span class="math inline">\(+90^\circ\)</span></td>
+<td><span class="math inline">\(\dot{E} = j\omega L\dot{I}\)</span></td>
+<td><span class="math inline">\(\frac{1}{j\omega L} = -j\frac{1}{\omega
+L}\)</span></td>
+</tr>
+<tr>
+<td>キャパシタ <span class="math inline">\(C\)</span></td>
+<td><span class="math inline">\(0 - j\frac{1}{\omega C} =
+\frac{1}{j\omega C}\)</span></td>
+<td><span class="math inline">\(\frac{1}{\omega C}\)</span></td>
+<td><span class="math inline">\(-90^\circ\)</span></td>
+<td><span class="math inline">\(\dot{E} = -j\frac{\dot{I}}{\omega
+C}\)</span></td>
+<td><span class="math inline">\(j\omega C\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>複素インピーダンス <span class="math inline">\(\dot{Z} = x +
+jy\)</span> では <strong>実部 <span class="math inline">\(x\)</span>
+が抵抗成分、虚部 <span class="math inline">\(y\)</span>
+がリアクタンス成分</strong> を表しています。</p>
+<h2 id="直列回路の複素インピーダンス">4.
+直列回路の複素インピーダンス</h2>
+<p>直流回路で直列抵抗の合成が <span class="math inline">\(R_{\text{合}}
+= R_1 + R_2\)</span> で求まったのと同じように、交流の直列回路では
+<strong>各素子の複素インピーダンスをそのまま足す（実部どうし・虚部どうしを足す）だけ</strong>
+で全体の複素インピーダンス <span class="math inline">\(\dot{Z}\)</span>
+が求まります。</p>
+<ul>
+<li><strong>RL 直列回路</strong> ： <span class="math display">\[
+\dot{E} = \dot{V}_R + \dot{V}_L = R\dot{I} + j\omega L\dot{I} =
+\dot{I}(R + j\omega L) \quad \Longrightarrow \quad \dot{Z} = R + j\omega
+L
+\]</span></li>
+<li><strong>RC 直列回路</strong> ： <span class="math display">\[
+\dot{E} = \dot{V}_R + \dot{V}_C = R\dot{I} - j\frac{\dot{I}}{\omega C} =
+\dot{I}\left(R - j\frac{1}{\omega C}\right) \quad \Longrightarrow \quad
+\dot{Z} = R - j\frac{1}{\omega C}
+\]</span></li>
+<li><strong>RLC 直列回路</strong> ： <span class="math display">\[
+\dot{E} = \dot{V}_R + \dot{V}_L + \dot{V}_C = \dot{I}\left\{R +
+j\left(\omega L - \frac{1}{\omega C}\right)\right\} \quad
+\Longrightarrow \quad \dot{Z} = R + j\left(\omega L - \frac{1}{\omega
+C}\right)
+\]</span></li>
+</ul>
+<p>そして、第10回でベクトル図から求めたインピーダンスの大きさ <span
+class="math inline">\(Z\)</span> と回転角（インピーダンス角）<span
+class="math inline">\(\varphi\)</span> は、複素数 <span
+class="math inline">\(\dot{Z}\)</span>
+を極座標形式へ直す式そのものです。</p>
+<table>
+<thead>
+<tr>
+<th>直列回路</th>
+<th>複素インピーダンス <span class="math inline">\(\dot{Z}\)</span></th>
+<th>大きさ（拡大）<span class="math inline">\(|\dot{Z}|\)</span></th>
+<th>位相角（回転）<span class="math inline">\(\varphi\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RL 直列</td>
+<td><span class="math inline">\(R + j\omega L\)</span></td>
+<td><span class="math inline">\(\sqrt{R^2 + (\omega L)^2}\)</span></td>
+<td><span class="math inline">\(\tan^{-1}\left(\frac{\omega
+L}{R}\right)\)</span></td>
+</tr>
+<tr>
+<td>RC 直列</td>
+<td><span class="math inline">\(R - j\frac{1}{\omega C}\)</span></td>
+<td><span class="math inline">\(\sqrt{R^2 + \left(\frac{1}{\omega
+C}\right)^2}\)</span></td>
+<td><span class="math inline">\(\tan^{-1}\left(\frac{-1}{\omega C
+R}\right)\)</span></td>
+</tr>
+<tr>
+<td>RLC 直列</td>
+<td><span class="math inline">\(R + j\left(\omega L - \frac{1}{\omega
+C}\right)\)</span></td>
+<td><span class="math inline">\(\sqrt{R^2 + \left(\omega L -
+\frac{1}{\omega C}\right)^2}\)</span></td>
+<td><span class="math inline">\(\tan^{-1}\left(\frac{\omega L -
+\frac{1}{\omega C}}{R}\right)\)</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="例題2rlc-直列回路の複素数計算">例題2（RLC
+直列回路の複素数計算）</h3>
+<p><span class="math inline">\(R = 8\,\Omega\)</span>、<span
+class="math inline">\(\omega L = 12\,\Omega\)</span>、<span
+class="math inline">\(\frac{1}{\omega C} = 6\,\Omega\)</span>
+を直列に接続した回路に、電源電圧 <span class="math inline">\(\dot{E} =
+20 + j0\,[\mathrm{V}]\)</span>（実効値 <span
+class="math inline">\(20\,\mathrm{V}\)</span>、位相 <span
+class="math inline">\(0\)</span>）を加えた。 (1)
+回路全体の複素インピーダンス <span
+class="math inline">\(\dot{Z}\)</span> を <span class="math inline">\(R
++ jX\)</span> の形で表し、その大きさ <span
+class="math inline">\(|\dot{Z}|\)</span> を求めよ。 (2)
+回路に流れる複素電流 <span class="math inline">\(\dot{I}\)</span> を
+<span class="math inline">\(x + jy\)</span> の形で表し、電流の大きさ
+<span class="math inline">\(I\)</span> を求めよ。</p>
+<p>考え方と解答は以下のとおりです。</p>
+<p>(1) 直列接続なので各素子の複素インピーダンスを足します。 <span
+class="math display">\[
+\dot{Z} = R + j\left(\omega L - \frac{1}{\omega C}\right) = 8 + j(12 -
+6) = \mathbf{8 + j6\,[\Omega]}
+\]</span> 大きさは <span class="math inline">\(|\dot{Z}| = \sqrt{8^2 +
+6^2} = \sqrt{64 + 36} = \sqrt{100} = \mathbf{10\,\Omega}\)</span>
+です。</p>
+<p>(2) 複素数版のオームの法則 <span class="math inline">\(\dot{I} =
+\frac{\dot{E}}{\dot{Z}}\)</span> を使い、共役複素数 <span
+class="math inline">\(8 - j6\)</span> で分母を実数化します。 <span
+class="math display">\[
+\dot{I} = \frac{20}{8 + j6} = \frac{20(8 - j6)}{(8 + j6)(8 - j6)} =
+\frac{20(8 - j6)}{8^2 + 6^2} = \frac{20(8 - j6)}{100} = \frac{8 - j6}{5}
+= \mathbf{1.6 - j1.2\,[\mathrm{A}]}
+\]</span> 電流の大きさは <span class="math inline">\(I = |\dot{I}| =
+\sqrt{1.6^2 + (-1.2)^2} = \sqrt{2.56 + 1.44} = \sqrt{4.00} =
+\mathbf{2.0\,\mathrm{A}}\)</span> となります（<span
+class="math inline">\(\frac{E}{|\dot{Z}|} = \frac{20}{10} =
+2.0\,\mathrm{A}\)</span> と一致します）。また <span
+class="math inline">\(\dot{I}\)</span> の虚部が負（<span
+class="math inline">\(-j1.2\)</span>）なので、電流が電圧より遅れていることも計算結果からすぐに読み取れます。</p>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>次の計算をして、<span class="math inline">\(x + jy\)</span>
+の形（または実数）で表せ。ただし <span class="math inline">\(j\)</span>
+は虚数単位である。 (1) <span class="math inline">\(j^5\)</span> および
+<span class="math inline">\(\frac{3}{j}\)</span> (2) <span
+class="math inline">\((2 + j)^2\)</span> (3) <span
+class="math inline">\((5 - j2) + (1 + j6)\)</span> (4) <span
+class="math inline">\(\frac{10}{1 + j2}\)</span></li>
+<li>複素数 <span class="math inline">\(z = 3 + j3\sqrt{3}\)</span>
+について、次のものを求めよ。 (1) 共役複素数 <span
+class="math inline">\(z^*\)</span> (2) 絶対値 <span
+class="math inline">\(|z|\)</span> と偏角 <span
+class="math inline">\(\theta\,[\mathrm{rad}]\)</span>（<span
+class="math inline">\(0 \le \theta &lt; 2\pi\)</span> の範囲） (3)
+オイラーの公式の形 <span class="math inline">\(r e^{j\theta}\)</span>
+による表示</li>
+<li>抵抗 <span class="math inline">\(R = 50\,\Omega\)</span>、インダクタ
+<span class="math inline">\(L = 20\,\mathrm{mH}\)</span>、キャパシタ
+<span class="math inline">\(C = 25\,\mu\mathrm{F}\)</span>
+を直列に接続し、角周波数 <span class="math inline">\(\omega =
+1000\,\mathrm{rad/s}\)</span> の交流電源につないだ。 (1)
+各素子の複素インピーダンス <span class="math inline">\(\dot{Z}_R,
+\dot{Z}_L, \dot{Z}_C\)</span> をそれぞれ求めよ。 (2)
+回路全体の複素インピーダンス <span
+class="math inline">\(\dot{Z}\)</span> を <span class="math inline">\(R
++ jX\)</span> の形で求めよ。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>極座標形式で表された交流電源電圧 <span class="math inline">\(\dot{E}
+= 20\angle\frac{\pi}{3}\,[\mathrm{V}]\)</span> を、複素インピーダンス
+<span class="math inline">\(\dot{Z} =
+4\angle\frac{\pi}{6}\,[\Omega]\)</span> の回路に加えた。 (1)
+回路を流れる電流 <span class="math inline">\(\dot{I} =
+\frac{\dot{E}}{\dot{Z}}\)</span> を極座標形式 <span
+class="math inline">\(I\angle\theta_I\)</span> で求めよ。 (2) (1)
+で求めた <span class="math inline">\(\dot{I}\)</span> を直交座標形式
+<span class="math inline">\(x + jy\)</span> に変換せよ。</li>
+<li>電源電圧 <span class="math inline">\(\dot{E} = 25 +
+j0\,[\mathrm{V}]\)</span> の回路に、複素インピーダンス <span
+class="math inline">\(\dot{Z}_1 = 2 + j5\,[\Omega]\)</span> と <span
+class="math inline">\(\dot{Z}_2 = 1 - j1\,[\Omega]\)</span>
+の素子を直列に接続した。 (1) 回路全体の合成インピーダンス <span
+class="math inline">\(\dot{Z}\)</span> と、その大きさ <span
+class="math inline">\(|\dot{Z}|\)</span> を求めよ。 (2)
+回路に流れる複素電流 <span class="math inline">\(\dot{I}\)</span>
+と、<span class="math inline">\(\dot{Z}_1\)</span> の両端電圧 <span
+class="math inline">\(\dot{V}_1 = \dot{I}\dot{Z}_1\)</span> をそれぞれ
+<span class="math inline">\(x + jy\)</span> の形で求めよ。</li>
+<li>体組成計などで用いる生体インピーダンス法では、体内の電気特性を複素インピーダンス
+<span class="math inline">\(\dot{Z} = R - jX_c\)</span>
+で表すことがある。ある周波数で測定した生体の複素インピーダンスが <span
+class="math inline">\(\dot{Z} = 400 - j300\,[\Omega]\)</span> であった。
+(1) この生体インピーダンスの大きさ <span
+class="math inline">\(|\dot{Z}|\)</span> を求めよ。 (2) 実効値 <span
+class="math inline">\(1.0\,\mathrm{mA}\)</span> の基準電流 <span
+class="math inline">\(\dot{I} = 1.0 \times 10^{-3} +
+j0\,[\mathrm{A}]\)</span> を流したとき、両端に生じる複素電圧 <span
+class="math inline">\(\dot{E} = \dot{I}\dot{Z}\,[\mathrm{V}]\)</span>
+を求めよ。また、電圧と電流のどちらの位相が進んでいるか答えよ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(1) <span class="math inline">\(j^5 = j^4 \cdot j = 1 \cdot j =
+\mathbf{j}\)</span>。 <span class="math display">\[
+  \frac{3}{j} = \frac{3 \times j}{j \times j} = \frac{j3}{-1} =
+\mathbf{-j3}
+  \]</span> (2) <span class="math inline">\((2 + j)^2 = 2^2 + 2 \cdot 2
+\cdot j + j^2 = 4 + j4 - 1 = \mathbf{3 + j4}\)</span>。 (3) <span
+class="math inline">\((5 - j2) + (1 + j6) = (5 + 1) + j(-2 + 6) =
+\mathbf{6 + j4}\)</span>。 (4) 分母・分子に <span
+class="math inline">\(1 - j2\)</span> を掛けます。 <span
+class="math display">\[
+  \frac{10}{1 + j2} = \frac{10(1 - j2)}{1^2 + 2^2} = \frac{10(1 -
+j2)}{5} = \mathbf{2 - j4}
+  \]</span></li>
+<li>(1) 虚部の符号だけを反転させ、<span class="math inline">\(z^* =
+\mathbf{3 - j3\sqrt{3}}\)</span>。 (2) 絶対値は <span
+class="math inline">\(|z| = \sqrt{3^2 + (3\sqrt{3})^2} = \sqrt{9 + 27} =
+\sqrt{36} = \mathbf{6}\)</span>。 <span class="math inline">\(\tan\theta
+= \frac{3\sqrt{3}}{3} = \sqrt{3}\)</span> であり、実部 <span
+class="math inline">\(3 &gt; 0\)</span>、虚部 <span
+class="math inline">\(3\sqrt{3} &gt; 0\)</span>（第 1 象限）なので <span
+class="math inline">\(\theta =
+\mathbf{\frac{\pi}{3}\,\mathrm{rad}}\)</span>（<span
+class="math inline">\(60^\circ\)</span>）。 (3) <span
+class="math inline">\(r = 6, \theta = \frac{\pi}{3}\)</span> より、<span
+class="math inline">\(z = \mathbf{6 e^{j\frac{\pi}{3}}}\)</span>。</li>
+<li>(1) <span class="math inline">\(\dot{Z}_R =
+\mathbf{50\,\Omega}\)</span>。 <span class="math display">\[
+  \dot{Z}_L = j\omega L = j(1000 \times 20 \times 10^{-3}) =
+\mathbf{j20\,\Omega}
+  \]</span> <span class="math display">\[
+  \dot{Z}_C = -j\frac{1}{\omega C} = -j\frac{1}{1000 \times 25 \times
+10^{-6}} = -j\frac{1}{0.025} = \mathbf{-j40\,\Omega}
+  \]</span> (2) 直列接続なのでそのまま足し合わせます。 <span
+class="math display">\[
+  \dot{Z} = \dot{Z}_R + \dot{Z}_L + \dot{Z}_C = 50 + j20 - j40 =
+\mathbf{50 - j20\,[\Omega]}
+  \]</span></li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>(1) 極座標のわり算では、大きさは割り算、角度は引き算をします。 <span
+class="math display">\[
+  I = \frac{20}{4} = 5\,\mathrm{A}, \qquad \theta_I = \frac{\pi}{3} -
+\frac{\pi}{6} = \frac{\pi}{6}\,\mathrm{rad} \quad \Longrightarrow \quad
+\dot{I} = \mathbf{5\angle\frac{\pi}{6}\,[\mathrm{A}]}
+  \]</span> (2) <span class="math inline">\(x =
+I\cos\theta_I\)</span>、<span class="math inline">\(y =
+I\sin\theta_I\)</span> より直交座標へ変換します。 <span
+class="math display">\[
+  \dot{I} = 5\left(\cos\frac{\pi}{6} + j\sin\frac{\pi}{6}\right) =
+5\left(\frac{\sqrt{3}}{2} + j\frac{1}{2}\right) =
+\mathbf{\frac{5\sqrt{3}}{2} + j\frac{5}{2}\,[\mathrm{A}]} \quad
+(\text{約 } 4.33 + j2.50\,[\mathrm{A}])
+  \]</span></li>
+<li>(1) 直列接続なので各インピーダンスを足します。 <span
+class="math display">\[
+  \dot{Z} = \dot{Z}_1 + \dot{Z}_2 = (2 + j5) + (1 - j1) = \mathbf{3 +
+j4\,[\Omega]}
+  \]</span> 大きさは <span class="math inline">\(|\dot{Z}| = \sqrt{3^2 +
+4^2} = \mathbf{5\,\Omega}\)</span>。 (2) 複素電流は共役複素数 <span
+class="math inline">\(3 - j4\)</span> を使って求めます。 <span
+class="math display">\[
+  \dot{I} = \frac{\dot{E}}{\dot{Z}} = \frac{25}{3 + j4} = \frac{25(3 -
+j4)}{3^2 + 4^2} = \frac{25(3 - j4)}{25} = \mathbf{3 - j4\,[\mathrm{A}]}
+  \]</span> <span class="math inline">\(\dot{Z}_1\)</span>
+の両端電圧は次のようになります。 <span class="math display">\[
+  \dot{V}_1 = \dot{I}\dot{Z}_1 = (3 - j4)(2 + j5) = 6 + j15 - j8 - j^2
+\cdot 20 = 6 + j7 + 20 = \mathbf{26 + j7\,[\mathrm{V}]}
+  \]</span> （検算：<span class="math inline">\(\dot{V}_2 = (3 - j4)(1 -
+j1) = -1 - j7\,[\mathrm{V}]\)</span> であり、<span
+class="math inline">\(\dot{V}_1 + \dot{V}_2 = 25 + j0 = \dot{E}\)</span>
+となります。）</li>
+<li>(1) <span class="math inline">\(|\dot{Z}| = \sqrt{400^2 + (-300)^2}
+= \sqrt{160000 + 90000} = \sqrt{250000} =
+\mathbf{500\,\Omega}\)</span>。 (2) 複素電圧は次のようになります。 <span
+class="math display">\[
+  \dot{E} = \dot{I}\dot{Z} = (1.0 \times 10^{-3})(400 - j300) =
+\mathbf{0.40 - j0.30\,[\mathrm{V}]} \quad (400 - j300\,[\mathrm{mV}])
+  \]</span> 電圧の虚部が負（<span
+class="math inline">\(-j0.30\)</span>）であるため、電圧の位相は電流より遅れています。すなわち
+<strong>電流の位相が電圧より進んでいる</strong> ことがわかります。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />極座標形式と直交座標形式のどちらが加減算・乗除算に向いているか説明できる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(j^2 =
+-1\)</span> や <span class="math inline">\(\frac{1}{j} =
+-j\)</span>、共役複素数を使った割り算を計算できる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(R, L,
+C\)</span> の複素インピーダンス（<span
+class="math inline">\(R\)</span>、<span class="math inline">\(j\omega
+L\)</span>、<span class="math inline">\(-j\frac{1}{\omega
+C}\)</span>）を即座に書ける。</label></li>
+<li><label><input type="checkbox" />直列回路の合成インピーダンス <span
+class="math inline">\(\dot{Z} = R + j\left(\omega L - \frac{1}{\omega
+C}\right)\)</span> から大きさ・位相角・電流を求められる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="11_parallel_ac_circuits.html">&#9664; 前へ（第11回：受動素子を並列に接続した交流回路の特性）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="13_parallel_complex_notation.html">次へ（第13回：並列回路の複素数表記） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

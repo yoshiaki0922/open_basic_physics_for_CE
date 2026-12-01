@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第11回：電磁誘導</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第11回：電磁誘導</h1>
+<p class="subtitle">電気工学2
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="10_magnetic_field_by_current.html">&#9664; 前へ（第10回：電流による磁界）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="12_inductor.html">次へ（第12回：インダクタ） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#鎖交とファラデーの電磁誘導の法則"
+id="toc-鎖交とファラデーの電磁誘導の法則">1.
+鎖交とファラデーの電磁誘導の法則</a></li>
+<li><a href="#レンツの法則誘導電流の向き"
+id="toc-レンツの法則誘導電流の向き">2.
+レンツの法則（誘導電流の向き）</a></li>
+<li><a href="#誘導起電力の大きさファラデーの電磁誘導の法則の式"
+id="toc-誘導起電力の大きさファラデーの電磁誘導の法則の式">3.
+誘導起電力の大きさ（ファラデーの電磁誘導の法則の式）</a></li>
+<li><a href="#フレミングの右手の法則とローレンツ力による説明"
+id="toc-フレミングの右手の法則とローレンツ力による説明">4.
+フレミングの右手の法則とローレンツ力による説明</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />「鎖交」の意味と、磁束が時間変化したときだけ電流・起電力が生じる（ファラデーの電磁誘導の法則）仕組みを説明できる。</label></li>
+<li><label><input
+type="checkbox" />レンツの法則とアンペールの右ネジの法則を使って、コイルに発生する誘導電流の向きを判断できる。</label></li>
+<li><label><input type="checkbox" />誘導起電力の式 <span
+class="math inline">\(V = -n\frac{\Delta\Phi}{\Delta t}\)</span>
+の意味（負号の理由を含む）を理解し、大きさを計算できる。</label></li>
+<li><label><input
+type="checkbox" />フレミングの右手の法則と導体棒の誘導起電力 <span
+class="math inline">\(|V| = vBl\)</span>
+を、面積変化とローレンツ力の両方から説明・計算できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>第10回では「電流が磁界をつくる」ことを学びましたが、逆に「
+<strong>磁束の変化から電圧（起電力）を生み出す</strong> 」現象が
+<strong>電磁誘導</strong>
+です。発電機や変圧器の原理であるだけでなく、臨床工学の現場でも非常に重要な計測・安全管理の基礎になっています。</p>
+<ul>
+<li>電磁流量計：血液や透析液（電気を通す導体）が磁界 <span
+class="math inline">\(B\)</span>
+を横切って流れると、血管やチューブの内径 <span
+class="math inline">\(d\)</span> と流速 <span
+class="math inline">\(v\)</span> に比例した電圧 <span
+class="math inline">\(V = vBd\)</span>
+が発生します。チューブの外から磁界をかけて電位差を測ることで、流れを妨げずに非接触で流量を測定できます。</li>
+<li>MRI 検査の安全性：MRI では撮像中に傾斜磁場を高速で変化（<span
+class="math inline">\(\frac{\Delta B}{\Delta
+t}\)</span>）させるため、患者の体内に誘導電流（渦電流）が生じて末梢神経刺激（PNS）が起きることがあります。また、心電図モニタのリード線が体の上で輪（ループ）を作っていると、電磁誘導により発熱・熱傷を起こす危険があるため注意が必要です。</li>
+</ul>
+<h1 id="解説">解説</h1>
+<h2 id="鎖交とファラデーの電磁誘導の法則">1.
+鎖交とファラデーの電磁誘導の法則</h2>
+<h3 id="鎖交とは">(1) 鎖交とは</h3>
+<p>コイルに磁界が作用し、磁束がコイルの輪の内部を貫いている状態を「コイルと磁束が
+<strong>鎖交</strong>
+している」といいます。ちょうど鎖の輪どうしが互いに絡み合ってつながっているイメージです。</p>
+<h3 id="磁石を動かしたときだけ電流が流れる">(2)
+磁石を動かしたときだけ電流が流れる</h3>
+<p>電流計を直列につないだインダクタ（コイル）に、棒磁石を近づけたり遠ざけたりしてみます。</p>
+<ul>
+<li>棒磁石を近づけているとき：電流計の針が振れる（電流が流れる）。</li>
+<li>棒磁石を遠ざけているとき：逆向きに電流計の針が振れる（逆向きに電流が流れる）。</li>
+<li><strong>棒磁石が静止しているとき</strong>
+：どれだけ強い磁石を近くに置いていても、
+<strong>電流はまったく生じません</strong> 。</li>
+</ul>
+<p>棒磁石の代わりに、電池をつないだ別のコイル（電磁石）を近づけたり遠ざけたりしても同じ現象が起きます。</p>
+<h3 id="なぜ電流が生じるのか">(3) なぜ電流が生じるのか</h3>
+<p>棒磁石のつくる磁界は、磁石から離れるほど弱く、近づくほど強くなります。棒磁石を動かすと次の流れで現象が起こります。</p>
+<ol>
+<li>インダクタの位置での磁界の強さ <span
+class="math inline">\(H\)</span> が変化し、<span class="math inline">\(B
+= \mu H\)</span> により磁束密度 <span class="math inline">\(B\)</span>
+が変化する。</li>
+<li>インダクタの断面積 <span class="math inline">\(S\)</span>
+は変わらないため、貫く磁束 <span class="math inline">\(\Phi =
+BS\)</span> が時間とともに変化する。</li>
+<li>インダクタは「この磁束の変化を打ち消す磁界」を自分でつくろうとして、自分自身に電流を流す。</li>
+<li>電流を流すための電位差がインダクタの両端に発生する。</li>
+</ol>
+<p>この現象を <strong>電磁誘導</strong>
+といい、このときインダクタの両端に発生する電圧（電位差）を
+<strong>誘導起電力</strong> 、流れる電流を <strong>誘導電流</strong>
+といいます。電磁誘導は「インダクタと鎖交する
+<strong>磁束の時間変化</strong> 」によって引き起こされます。</p>
+<h2 id="レンツの法則誘導電流の向き">2.
+レンツの法則（誘導電流の向き）</h2>
+<p>インダクタを貫く磁束が変化すると、
+<strong>その磁束の変化を妨げる（打ち消す）ような磁界を発生する向き</strong>
+に誘導電流が流れます。これを <strong>レンツの法則</strong>
+といいます。</p>
+<p>誘導電流がどちらの向きに流れるかは、第10回で学んだ
+<strong>アンペールの右ネジの法則</strong>
+と組み合わせて次のように判断します。</p>
+<ol>
+<li>まず「外からの磁束が増えるのか、減るのか」を確認する。</li>
+<li>レンツの法則により、その変化を打ち消す磁界（増えたら逆向き、減ったら同じ向き）をインダクタがつくると考える。</li>
+<li>インダクタの磁石に近い側が N 極・S
+極のどちらになるかを確認し、右手の親指を内部磁界の向き（S→N
+の向き）に合わせると、4 本指の向きが誘導電流の向きになる。</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>棒磁石の動き</th>
+<th>磁石に近いインダクタの端</th>
+<th>理由（変化を妨げる働き）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N 極を近づける</td>
+<td><strong>N 極</strong> になる</td>
+<td>近づく N 極を押し返すため</td>
+</tr>
+<tr>
+<td>N 極を遠ざける</td>
+<td><strong>S 極</strong> になる</td>
+<td>遠ざかる N 極を引き止めるため</td>
+</tr>
+<tr>
+<td>S 極を近づける</td>
+<td><strong>S 極</strong> になる</td>
+<td>近づく S 極を押し返すため</td>
+</tr>
+<tr>
+<td>S 極を遠ざける</td>
+<td><strong>N 極</strong> になる</td>
+<td>遠ざかる S 極を引き止めるため</td>
+</tr>
+</tbody>
+</table>
+<h2 id="誘導起電力の大きさファラデーの電磁誘導の法則の式">3.
+誘導起電力の大きさ（ファラデーの電磁誘導の法則の式）</h2>
+<p>インダクタに発生する誘導起電力の大きさは、鎖交する磁束の時間変化の割合（1
+秒あたりにどれだけ磁束が変化するか）に比例します。</p>
+<p>1 回巻きのインダクタの場合、時間 <span class="math inline">\(\Delta
+t\,[\mathrm{s}]\)</span> の間に磁束が <span
+class="math inline">\(\Delta\Phi\,[\mathrm{Wb}]\)</span>
+変化したときの誘導起電力 <span
+class="math inline">\(V\,[\mathrm{V}]\)</span> は次式になります。</p>
+<p><span class="math display">\[
+V = -\frac{\Delta\Phi}{\Delta t} = -\frac{d\Phi}{dt} \quad [\mathrm{V}]
+\]</span></p>
+<p><strong>n 回巻きのインダクタ</strong> の場合は、1
+回巻きごとの起電力が直列に足し合わされるため <span
+class="math inline">\(n\)</span> 倍になります。</p>
+<p><span class="math display">\[
+V = -n\frac{\Delta\Phi}{\Delta t} = -n\frac{d\Phi}{dt} \qquad
+\left(\text{大きさ：}|V| = n\left|\frac{\Delta\Phi}{\Delta
+t}\right|\right)
+\]</span></p>
+<p>式に付いている <strong>マイナス符号（<span
+class="math inline">\(-\)</span>）</strong>
+には大切な意味があります。磁束が増えたときに右ネジの法則（右回り）の向きを「誘導起電力の正の向き」と定義すると、実際にはレンツの法則により磁束の増加を妨げる逆向き（左回り＝負の向き）に起電力が発生するため、マイナス符号が付きます。大きさだけを計算するときは絶対値
+<span class="math inline">\(|V| = n\left|\frac{\Delta\Phi}{\Delta
+t}\right|\)</span> を使えば大丈夫です。</p>
+<h3
+id="例題1ファラデーの電磁誘導の法則とレンツの法則">例題1（ファラデーの電磁誘導の法則とレンツの法則）</h3>
+<p>巻き数 <span class="math inline">\(n = 150\)</span>
+回のコイルを貫く磁束が、<span
+class="math inline">\(0.030\,\mathrm{s}\)</span> の間に <span
+class="math inline">\(0.020\,\mathrm{Wb}\)</span> から <span
+class="math inline">\(0.080\,\mathrm{Wb}\)</span>
+まで一定の割合で増加した。 (1) コイルに発生する誘導起電力の大きさ <span
+class="math inline">\(|V|\)</span> は何 <span
+class="math inline">\(\mathrm{V}\)</span> か。 (2)
+この磁束の増加を「コイルの手前側から棒磁石の S
+極を近づける」ことで起こしたとき、コイルの手前側の端は N 極・S
+極のどちらになるように誘導電流が流れるか。</p>
+<p>考え方と解答：</p>
+<ul>
+<li>(1) 磁束の変化は <span class="math inline">\(\Delta\Phi = 0.080 -
+0.020 = 0.060\,\mathrm{Wb}\)</span> なので <span class="math display">\[
+|V| = n\left|\frac{\Delta\Phi}{\Delta t}\right| = 150 \times
+\frac{0.060}{0.030} = 150 \times 2.0 = \mathbf{3.0 \times
+10^2\,\mathrm{V}} \quad (300\,\mathrm{V})
+\]</span></li>
+<li>(2) レンツの法則より、S
+極が近づくのを妨げる（押し返す）磁界をつくるため、コイルの手前側の端は
+<strong>S 極</strong> になります。</li>
+</ul>
+<h2 id="フレミングの右手の法則とローレンツ力による説明">4.
+フレミングの右手の法則とローレンツ力による説明</h2>
+<h3 id="磁界中を動く導体棒に生じる誘導起電力">(1)
+磁界中を動く導体棒に生じる誘導起電力</h3>
+<p>一様な磁束密度 <span
+class="math inline">\(B\,[\mathrm{Wb/m^2}]\)</span>（<span
+class="math inline">\([\mathrm{T}]\)</span>）の磁界中に、抵抗 <span
+class="math inline">\(R\,[\Omega]\)</span>
+でつながれた平行なレール（導線）を置き、その上に長さ <span
+class="math inline">\(l\,[\mathrm{m}]\)</span> の導体棒 ab
+を乗せて、磁界にも棒にも垂直な向きに速さ <span
+class="math inline">\(v\,[\mathrm{m/s}]\)</span> で動かします。</p>
+<pre><code>【磁界中を動く導体棒（磁界 B は奥向き ⊗ または上向き）】
+     c ────────── b ──┐
+     │            │   │ 速さ v [m/s]
+    [R]           │ ──►
+     │            │   │ 長さ l [m]
+     d ────────── a ──┘
+       面積 S が Δt の間に ΔS = l v Δt だけ増加
+</code></pre>
+<p>このとき、外部の磁界 <span class="math inline">\(B\)</span>
+そのものは時間変化していませんが、導体棒が動くことで回路 abcd の面積
+<span class="math inline">\(S\)</span>
+が時間とともに増加するため、回路を貫く磁束 <span
+class="math inline">\(\Phi = BS\)</span>
+が変化し、誘導起電力が生じて誘導電流が流れます。</p>
+<p>時間 <span class="math inline">\(\Delta t\,[\mathrm{s}]\)</span>
+の間に導体棒が進む距離は <span class="math inline">\(v\Delta
+t\,[\mathrm{m}]\)</span> なので、増えた面積は <span
+class="math inline">\(\Delta S = lv\Delta t\)</span>、変化した磁束は
+<span class="math inline">\(\Delta\Phi = B\Delta S = Blv\Delta
+t\)</span> となります。これをファラデーの法則（<span
+class="math inline">\(n =
+1\)</span>）に代入すると、発生する誘導起電力の大きさ <span
+class="math inline">\(|V|\)</span> は次式になります。</p>
+<p><span class="math display">\[
+|V| = \left|-\frac{\Delta\Phi}{\Delta t}\right| = \left|-\frac{Blv\Delta
+t}{\Delta t}\right| = vBl \quad [\mathrm{V}]
+\]</span></p>
+<p>発生する誘導起電力・誘導電流の向きは、
+<strong>フレミングの右手の法則</strong>
+で決まります。右手の親指・人差し指・中指を互いに直角に開いたとき、次のように対応します。</p>
+<ul>
+<li><strong>親指</strong> ：導体の運動方向（<span
+class="math inline">\(v\)</span>）</li>
+<li><strong>人差し指</strong> ：磁界の向き（<span
+class="math inline">\(B\)</span>）</li>
+<li><strong>中指</strong> ：誘導起電力（誘導電流）の向き（<span
+class="math inline">\(V\)</span>）</li>
+</ul>
+<p>（※
+第10回で登場した「左手」は電流に力がはたらくとき、「右手」は運動から起電力が生まれるときに使います。）</p>
+<h3 id="ローレンツ力を使った誘導起電力の説明">(2)
+ローレンツ力を使った誘導起電力の説明</h3>
+<p>なぜ磁界中で導体棒を動かすだけで電位差 <span class="math inline">\(V
+= vBl\)</span> が生じるのか、第10回で学んだ
+<strong>ローレンツ力</strong>
+を使ってミクロの視点で理解しておきましょう。</p>
+<ol>
+<li>導体棒の内部には無数の自由電子（電荷 <span
+class="math inline">\(-e\)</span>）が存在します。導体棒を速さ <span
+class="math inline">\(v\)</span>
+で動かすと、自由電子も導体棒と一緒に速さ <span
+class="math inline">\(v\)</span> で磁界中を移動します。</li>
+<li>磁界 <span class="math inline">\(B\)</span>
+の中を動く荷電粒子にはローレンツ力 <span class="math inline">\(F_L =
+evB\)</span>
+がはたらきます。電子は負電荷なので、フレミングの左手の法則で電流の向きとは反対方向に力を受けて導体棒の一方の端へ移動します。</li>
+<li>その結果、電子が集まった端は <strong>負に帯電（電位が低い）</strong>
+、逆側の端は <strong>正に帯電（電位が高い）</strong> し、棒の内部に電界
+<span class="math inline">\(E\,[\mathrm{V/m}]\)</span>
+が発生します。</li>
+<li>電界 <span class="math inline">\(E\)</span>
+が生じると、自由電子にはローレンツ力とは逆向きに静電気力 <span
+class="math inline">\(F_E = eE\)</span> がはたらきます。電子が偏るほど
+<span class="math inline">\(E\)</span> は大きくなり、やがて <span
+class="math inline">\(F_L\)</span> と <span
+class="math inline">\(F_E\)</span> がつり合います（<span
+class="math inline">\(F_L = F_E\)</span>）。 <span
+class="math display">\[
+  evB = eE \quad \Longrightarrow \quad E = vB \quad [\mathrm{V/m}]
+  \]</span></li>
+<li>長さ <span class="math inline">\(l\,[\mathrm{m}]\)</span>
+の導体棒の内部に一様な電界 <span class="math inline">\(E = vB\)</span>
+が生じているため、両端（ab 間）の電位差 <span
+class="math inline">\(V\)</span> は次式になります。 <span
+class="math display">\[
+  V = El = vBl \quad [\mathrm{V}]
+  \]</span></li>
+</ol>
+<p>これは面積の変化から求めた式と完全に一致します。また、導体棒を止めたまま磁界の方を（磁界に垂直な向きに）速さ
+<span class="math inline">\(v\)</span>
+で動かした場合も、相対的な運動はまったく同じであるため電場が生じます。この「
+<strong>磁場が変化すると電場が生じる</strong>
+」という性質は、第15回で学ぶ電磁波の原理にもつながっています。</p>
+<h3
+id="例題2動く導体棒と内部電界誘導起電力">例題2（動く導体棒と内部電界・誘導起電力）</h3>
+<p>磁束密度 <span class="math inline">\(B = 0.40\,\mathrm{T}\)</span>
+の一様な磁界に垂直に長さ <span class="math inline">\(l =
+0.25\,\mathrm{m}\)</span> の導体棒を置き、磁界にも棒にも垂直な向きに速さ
+<span class="math inline">\(v = 5.0\,\mathrm{m/s}\)</span> で動かした。
+(1) ローレンツ力と静電気力がつり合ったとき、導体棒内部に生じる電界の強さ
+<span class="math inline">\(E\)</span> は何 <span
+class="math inline">\(\mathrm{V/m}\)</span> か。 (2)
+導体棒の両端に生じる誘導起電力 <span class="math inline">\(V\)</span>
+は何 <span class="math inline">\(\mathrm{V}\)</span> か。</p>
+<p>考え方と解答：</p>
+<ul>
+<li>(1) つり合いの条件 <span class="math inline">\(evB = eE\)</span>
+より <span class="math display">\[
+E = vB = 5.0 \times 0.40 = \mathbf{2.0\,\mathrm{V/m}}
+\]</span></li>
+<li>(2) 長さ <span class="math inline">\(l = 0.25\,\mathrm{m}\)</span>
+を掛けて <span class="math display">\[
+V = El = vBl = 2.0 \times 0.25 = \mathbf{0.50\,\mathrm{V}}
+\]</span></li>
+</ul>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>コイルの右側から棒磁石の S
+極をすばやく遠ざけた。レンツの法則によると、コイルの右端は N 極・S
+極のどちらになるように誘導電流が流れるか。また、動かしていた棒磁石を途中で静止させると誘導電流はどうなるか。</li>
+<li>巻き数 <span class="math inline">\(n = 80\)</span>
+回のコイルを貫く磁束が、<span
+class="math inline">\(0.040\,\mathrm{s}\)</span> の間に <span
+class="math inline">\(0.050\,\mathrm{Wb}\)</span> から <span
+class="math inline">\(0.010\,\mathrm{Wb}\)</span>
+へ一定の割合で減少した。このときコイルに生じる誘導起電力の大きさは何
+<span class="math inline">\(\mathrm{V}\)</span> か。</li>
+<li>磁束密度 <span class="math inline">\(B = 0.60\,\mathrm{T}\)</span>
+の一様な磁界に垂直な面内で、長さ <span class="math inline">\(l =
+0.50\,\mathrm{m}\)</span> の導体棒を棒に垂直な向きに速さ <span
+class="math inline">\(v = 4.0\,\mathrm{m/s}\)</span> で動かした。(1)
+導体棒の両端に生じる誘導起電力は何 <span
+class="math inline">\(\mathrm{V}\)</span> か。(2) この導体棒が抵抗 <span
+class="math inline">\(R = 6.0\,\Omega\)</span>
+をつないだ閉回路の一部であるとき、回路に流れる誘導電流は何 <span
+class="math inline">\(\mathrm{A}\)</span> か。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>電磁流量計を使って、人工心肺回路のチューブ内を流れる血液の流速を測定している。チューブの内径
+<span class="math inline">\(d =
+12\,\mathrm{mm}\)</span>、流れと電極軸の両方に垂直な磁束密度 <span
+class="math inline">\(B = 0.050\,\mathrm{T}\)</span> のもとで、電極間に
+<span class="math inline">\(V = 0.30\,\mathrm{mV}\)</span>
+の誘導起電力が検出された。血液の平均流速 <span
+class="math inline">\(v\)</span> は何 <span
+class="math inline">\(\mathrm{m/s}\)</span> か。</li>
+<li>一様な磁界 <span class="math inline">\(B\)</span> 中を速さ <span
+class="math inline">\(v\)</span> で動く導体棒について、次の文の空欄
+(a)、(b)
+に当てはまる式または語句を答えよ。「棒の内部の自由電子はローレンツ力を受けて移動し、やがて静電気力とつり合うことで棒内部に大きさ
+<span class="math inline">\(E =\)</span> (a)
+の電界が生じる。自由電子が集まった側の端は、反対側の端に比べて電位が (b)
+くなる。」</li>
+<li>MRI 検査において撮像条件を変更したところ、傾斜磁場の時間変化率 <span
+class="math inline">\(\frac{\Delta B}{\Delta t}\)</span> が従来の <span
+class="math inline">\(1.5\)</span>
+倍になった。患者の体内で同じ断面積の閉じた経路（ループ）を考えたとき、電磁誘導によって発生する誘導起電力の大きさは何倍になるか。また、体表の電極リード線がループを作っている場合に生じうる危険を
+1 つ挙げよ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>遠ざかる S 極を引き止めようとして変化を妨げるため、コイルの右端は
+<strong>N 極</strong>
+になります。棒磁石を静止させると磁束の時間変化がなくなるため、誘導電流は
+<strong><span
+class="math inline">\(0\,\mathrm{A}\)</span>（流れなくなる）</strong>
+です。</li>
+<li>磁束の変化の大きさは <span class="math inline">\(|\Delta\Phi| =
+|0.010 - 0.050| = 0.040\,\mathrm{Wb}\)</span> なので <span
+class="math display">\[
+  |V| = n\left|\frac{\Delta\Phi}{\Delta t}\right| = 80 \times
+\frac{0.040}{0.040} = \mathbf{80\,\mathrm{V}}
+  \]</span></li>
+<li>(1) <span class="math inline">\(V = vBl = 4.0 \times 0.60 \times
+0.50 = \mathbf{1.2\,\mathrm{V}}\)</span>。 (2) オームの法則より <span
+class="math inline">\(I = \frac{V}{R} = \frac{1.2}{6.0} =
+\mathbf{0.20\,\mathrm{A}}\)</span>。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li><span class="math inline">\(d = 12\,\mathrm{mm} = 12 \times
+10^{-3}\,\mathrm{m}\)</span>、<span class="math inline">\(V =
+0.30\,\mathrm{mV} = 0.30 \times 10^{-3}\,\mathrm{V}\)</span>
+と単位をそろえます。<span class="math inline">\(V = vBd\)</span> より
+<span class="math display">\[
+  v = \frac{V}{Bd} = \frac{0.30 \times 10^{-3}}{0.050 \times 12 \times
+10^{-3}} = \frac{0.30}{0.60} = \mathbf{0.50\,\mathrm{m/s}}
+  \]</span></li>
+<li>(a) <strong><span class="math inline">\(vB\)</span></strong> （<span
+class="math inline">\(evB = eE\)</span> より）、(b) <strong>低</strong>
+（負の電荷をもつ自由電子が集まるため負に帯電し、電位が低くなります）。</li>
+<li>断面積 <span class="math inline">\(S\)</span> が同じであれば <span
+class="math inline">\(\frac{\Delta\Phi}{\Delta t} = S\frac{\Delta
+B}{\Delta t}\)</span> なので、<span class="math inline">\(\frac{\Delta
+B}{\Delta t}\)</span> が <span class="math inline">\(1.5\)</span>
+倍になると誘導起電力の大きさも <strong>1.5 倍</strong>
+になります。危険の例：リード線に不要な誘導電流が流れて
+<strong>発熱し、皮膚の熱傷（やけど）を起こす</strong>
+危険があります（また、生体内の渦電流による末梢神経刺激や心電図ノイズの原因にもなります）。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />「鎖交」と電磁誘導の意味を説明でき、磁石が静止していると電流が流れない理由を答えられる。</label></li>
+<li><label><input
+type="checkbox" />レンツの法則とアンペールの右ネジの法則で、誘導電流の向きを判断できる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(V =
+-n\frac{\Delta\Phi}{\Delta t}\)</span> と <span
+class="math inline">\(|V| = vBl\)</span>
+を使って誘導起電力を計算できる。</label></li>
+<li><label><input type="checkbox" />導体棒に生じる誘導起電力 <span
+class="math inline">\(V = vBl\)</span>
+を、自由電子にはたらくローレンツ力と静電気力のつり合いから説明できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="10_magnetic_field_by_current.html">&#9664; 前へ（第10回：電流による磁界）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="12_inductor.html">次へ（第12回：インダクタ） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

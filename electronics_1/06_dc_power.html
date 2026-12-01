@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第6回：直流回路の電力</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第6回：直流回路の電力</h1>
+<p class="subtitle">電気工学1
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="05_bridge_and_internal_resistance.html">&#9664; 前へ（第5回：ブリッジ回路と電圧源の内部抵抗）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="07_complex_circuit_analysis.html">次へ（第7回：複雑な回路の解法） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#仕事と電力" id="toc-仕事と電力">1. 仕事と電力</a></li>
+<li><a href="#電力の-3-つの式" id="toc-電力の-3-つの式">2. 電力の 3
+つの式</a></li>
+<li><a href="#電力量とジュール熱" id="toc-電力量とジュール熱">3.
+電力量とジュール熱</a></li>
+<li><a href="#最大電力の定理電源の内部抵抗と負荷"
+id="toc-最大電力の定理電源の内部抵抗と負荷">4.
+最大電力の定理（電源の内部抵抗と負荷）</a></li>
+<li><a href="#送電と電力損失" id="toc-送電と電力損失">5.
+送電と電力損失</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />仕事（エネルギー）<span
+class="math inline">\(W\,[\mathrm{J}]\)</span> と電力 <span
+class="math inline">\(P\,[\mathrm{W}]\)</span> の関係 <span
+class="math inline">\(P = \frac{W}{t}\)</span>
+を説明できる。</label></li>
+<li><label><input type="checkbox" />電力の 3 つの式 <span
+class="math inline">\(P = VI = I^2R = \frac{V^2}{R}\)</span>
+を使い分けて計算できる。</label></li>
+<li><label><input type="checkbox" />電力量（<span
+class="math inline">\(\mathrm{J}\)</span>、<span
+class="math inline">\(\mathrm{kWh}\)</span>）とジュール熱を計算できる。</label></li>
+<li><label><input
+type="checkbox" />内部抵抗をもつ電源から取り出せる電力が最大になる条件（最大電力の定理）と、電圧を伝える条件（<span
+class="math inline">\(r_o \ll r_i\)</span>）を説明できる。</label></li>
+<li><label><input
+type="checkbox" />送電で高い電圧が使われる理由を電力損失の式から説明できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>ME 機器にはすべて「定格電力（消費電力）」が表示されており、1
+つのコンセントや非常電源にどれだけの機器をつなげられるかは電力の計算で判断します。また、電気メスや輸液・血液加温器はジュール熱を利用する機器であり、逆に機器内部の発熱は故障や熱傷の原因にもなります。電池で動く携帯型モニタや除細動器では、電池の内部抵抗が取り出せる電力を左右します。電力の計算は臨床工学技士の日常業務に直結する基礎です。</p>
+<h1 id="解説">解説</h1>
+<h2 id="仕事と電力">1. 仕事と電力</h2>
+<p>物体に力 <span class="math inline">\(F\,[\mathrm{N}]\)</span>
+を加えて距離 <span class="math inline">\(s\,[\mathrm{m}]\)</span>
+動かしたとき、これを <strong>仕事</strong> <span class="math inline">\(W
+=
+Fs\,[\mathrm{J}]\)</span>（ジュール）といいます。仕事はエネルギーのやりとりの量です。</p>
+<p>電気の世界では、電圧 <span
+class="math inline">\(V\,[\mathrm{V}]\)</span> は「<span
+class="math inline">\(1\,\mathrm{C}\)</span> の電荷が運ぶエネルギー
+<span
+class="math inline">\([\mathrm{J/C}]\)</span>」です。したがって電荷
+<span class="math inline">\(Q\,[\mathrm{C}]\)</span> が電圧 <span
+class="math inline">\(V\)</span> の区間を通ると、 <span
+class="math display">\[
+W = QV = VIt \quad [\mathrm{J}]
+\]</span> のエネルギーが消費されます（<span class="math inline">\(Q =
+It\)</span> を使いました）。</p>
+<p>1 秒あたりの仕事を <strong>電力</strong> <span
+class="math inline">\(P\)</span> といい、単位はワット <span
+class="math inline">\(\mathrm{W} = \mathrm{J/s}\)</span> です。 <span
+class="math display">\[
+P = \frac{W}{t} = VI \quad [\mathrm{W}]
+\]</span></p>
+<h2 id="電力の-3-つの式">2. 電力の 3 つの式</h2>
+<p>オームの法則 <span class="math inline">\(V = IR\)</span> を <span
+class="math inline">\(P = VI\)</span> に代入すると、次の 3
+つの形が得られます。 <span class="math display">\[
+P = VI = I^2R = \frac{V^2}{R}
+\]</span></p>
+<ul>
+<li>電流がわかっているとき → <span class="math inline">\(P =
+I^2R\)</span>（直列回路で便利。直列では電流が共通）</li>
+<li>電圧がわかっているとき → <span class="math inline">\(P =
+\frac{V^2}{R}\)</span>（並列回路で便利。並列では電圧が共通）</li>
+</ul>
+<pre><code>   I →
+┌──[ R ]──┐
+│  ←─V─→  │      P = V × I = I²R = V²/R
+└──( E )──┘
+</code></pre>
+<h2 id="電力量とジュール熱">3. 電力量とジュール熱</h2>
+<p>電力 <span class="math inline">\(P\)</span> を時間 <span
+class="math inline">\(t\)</span> だけ使ったときのエネルギーを
+<strong>電力量</strong> といいます。 <span class="math display">\[
+W = Pt \quad [\mathrm{J}] = [\mathrm{W \cdot s}]
+\]</span> 電気料金などでは <span
+class="math inline">\(1\,\mathrm{kWh}\)</span>（<span
+class="math inline">\(1\,\mathrm{kW}\)</span> を 1
+時間）を使います。<span class="math inline">\(1\,\mathrm{kWh} = 1000
+\times 3600 = 3.6 \times 10^6\,\mathrm{J}\)</span> です。</p>
+<p>抵抗に電流が流れると、移動する自由電子が導線中の原子に次々と衝突して運動エネルギーが伝わり、電力量はすべて熱になります。これを
+<strong>ジュール熱</strong> といい、<span class="math inline">\(Q =
+I^2Rt\,[\mathrm{J}]\)</span>
+と表されます（ジュールの法則）。たとえば電熱器で水を温めるときは、発生したジュール熱
+<span class="math inline">\(Pt\)</span> が水の温度上昇に必要な熱量 <span
+class="math inline">\(mc\Delta T\)</span>（<span
+class="math inline">\(m\)</span>: 質量、<span
+class="math inline">\(c\)</span>: 比熱、<span
+class="math inline">\(\Delta T\)</span>:
+温度上昇）に使われるため、必要な加熱時間を見積もることができます。</p>
+<h3 id="例題1電力と電力量">例題1（電力と電力量）</h3>
+<p><span class="math inline">\(8\,\Omega\)</span> の抵抗に <span
+class="math inline">\(12\,\mathrm{V}\)</span>
+の直流電圧を加えた。流れる電流、消費電力、10
+分間に発生する熱量を求めよ。</p>
+<p><strong>考え方と解答</strong>: <span class="math inline">\(I =
+\frac{V}{R} = \frac{12}{8} = 1.5\,\mathrm{A}\)</span>、<span
+class="math inline">\(P = VI = 12 \times 1.5 =
+\mathbf{18\,\mathrm{W}}\)</span>（<span
+class="math inline">\(\frac{V^2}{R} = \frac{144}{8} = 18\)</span>
+でも同じ）。 <span class="math display">\[
+W = Pt = 18 \times (10 \times 60) = \mathbf{1.08 \times
+10^4\,\mathrm{J}}
+\]</span></p>
+<h2 id="最大電力の定理電源の内部抵抗と負荷">4.
+最大電力の定理（電源の内部抵抗と負荷）</h2>
+<p>実際の電源には <strong>内部抵抗</strong> <span
+class="math inline">\(r\)</span> があります。起電力 <span
+class="math inline">\(E\)</span>、内部抵抗 <span
+class="math inline">\(r\)</span> の電源に負荷抵抗 <span
+class="math inline">\(R\)</span> をつなぐと <span
+class="math display">\[
+I = \frac{E}{R + r}, \qquad P = I^2R = \frac{E^2R}{(R+r)^2}
+\]</span> <span class="math inline">\(R\)</span>
+を小さくしすぎると電流は大きいが電圧が小さく、大きくしすぎると電流が小さくなります。<span
+class="math inline">\(P\)</span> が最大になるのは <span
+class="math display">\[
+R = r \quad \text{のとき}, \qquad P_{\max} = \frac{E^2}{4r}
+\]</span> これを
+<strong>最大電力の定理（インピーダンスマッチング）</strong>
+といい、このときの負荷抵抗 <span class="math inline">\(R = r\)</span> を
+<strong>整合抵抗</strong>
+といいます。なお、このとき電源内部でも同じ電力が熱として失われる点に注意しましょう。</p>
+<pre><code>┌──[ r ]──( E )──┐
+│   電源の内部     │
+└──────[ R ]──────┘   R = r のとき R の電力が最大
+</code></pre>
+<h3 id="例題2最大電力">例題2（最大電力）</h3>
+<p>起電力 <span class="math inline">\(20\,\mathrm{V}\)</span>、内部抵抗
+<span class="math inline">\(4\,\Omega\)</span>
+の電源がある。負荷の電力を最大にする <span
+class="math inline">\(R\)</span> と、そのときの電力を求めよ。</p>
+<p><strong>考え方と解答</strong>: <span class="math inline">\(R = r =
+4\,\Omega\)</span>。<span class="math inline">\(I = \frac{20}{4+4} =
+2.5\,\mathrm{A}\)</span>、<span class="math inline">\(P = 2.5^2 \times 4
+= \mathbf{25\,\mathrm{W}}\)</span>（<span
+class="math inline">\(\frac{E^2}{4r} = \frac{400}{16} = 25\)</span>
+と一致）。</p>
+<h3
+id="出力抵抗と入力抵抗電圧をそのまま伝える条件">出力抵抗と入力抵抗（電圧をそのまま伝える条件）</h3>
+<p>ここまでは「最大電力を取り出す条件（<span class="math inline">\(R =
+r\)</span>）」を見ましたが、生体計測回路から記録回路へ信号を送るときのように、電力ではなく
+<strong>電圧（情報）を正確に伝えたい</strong>
+場面もよくあります。前段の回路の出力抵抗を <span
+class="math inline">\(r_o\)</span>、次段の回路の入力抵抗を <span
+class="math inline">\(r_i\)</span> とすると、次段に伝わる電圧 <span
+class="math inline">\(v\)</span> は <span class="math display">\[
+v = E - r_o i = \frac{r_i}{r_o + r_i} E
+\]</span> となります。<span class="math inline">\(r_o\)</span>
+での電圧降下をなくして <span class="math inline">\(v \approx E\)</span>
+とするには、<span class="math inline">\(\mathbf{r_o \ll
+r_i}\)</span>（出力抵抗は小さく、入力抵抗は大きく）にするのが理想です。「電力の最大化は
+<span class="math inline">\(R = r\)</span>、電圧の正確な伝達は <span
+class="math inline">\(r_o \ll
+r_i\)</span>」と目的に応じて使い分けましょう。</p>
+<h2 id="送電と電力損失">5. 送電と電力損失</h2>
+<p>発電所から同じ電力 <span class="math inline">\(P\)</span>
+を送るとき、<span class="math inline">\(P = VI\)</span> なので電圧 <span
+class="math inline">\(V\)</span> を高くすれば電流 <span
+class="math inline">\(I\)</span> は小さくて済みます。送電線の抵抗 <span
+class="math inline">\(r\)</span> で失われる電力は <span
+class="math inline">\(I^2r\)</span> なので、送電する <strong>電圧を
+<span class="math inline">\(n\)</span> 倍にすると損失は <span
+class="math inline">\(\frac{1}{n^2}\)</span> 倍</strong>
+になります。これが高電圧送電の理由であり、細い送電線でも大電力を運べるようになります。</p>
+<p>一方で、高電圧のままだと機器の絶縁耐圧や感電の危険（安全性）の問題があるため、家庭や病院へ届ける配電の段階では、変圧器（交流では電圧の変換が容易）を使って
+<span class="math inline">\(100\,\mathrm{V}\)</span> や <span
+class="math inline">\(200\,\mathrm{V}\)</span>
+といった安全な電圧に下げて供給しています。</p>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li><span class="math inline">\(100\,\mathrm{V}\)</span> で使用すると
+<span class="math inline">\(2\,\mathrm{A}\)</span>
+の電流が流れる機器の消費電力と、その抵抗値を求めよ。</li>
+<li><span class="math inline">\(3\,\Omega\)</span> の抵抗に <span
+class="math inline">\(4\,\mathrm{A}\)</span> の電流を 5
+分間流した。消費電力と発生する熱量を求めよ。</li>
+<li>消費電力 <span class="math inline">\(600\,\mathrm{W}\)</span>
+の機器を 2 時間使用した。電力量は何 <span
+class="math inline">\(\mathrm{kWh}\)</span> か。また何 <span
+class="math inline">\(\mathrm{J}\)</span> か。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>起電力 <span class="math inline">\(9\,\mathrm{V}\)</span>、内部抵抗
+<span class="math inline">\(3\,\Omega\)</span> の電池に負荷 <span
+class="math inline">\(R\)</span> をつなぐ。負荷の電力が最大になる <span
+class="math inline">\(R\)</span> と最大電力を求めよ。</li>
+<li><span class="math inline">\(10\,\mathrm{kW}\)</span> の電力を抵抗
+<span class="math inline">\(2\,\Omega\)</span>
+の送電線で送る。送電電圧が <span
+class="math inline">\(1000\,\mathrm{V}\)</span> の場合と <span
+class="math inline">\(10000\,\mathrm{V}\)</span>
+の場合で、送電線の損失電力をそれぞれ求めよ。</li>
+<li>定格 <span class="math inline">\(100\,\mathrm{V}\)</span>・<span
+class="math inline">\(250\,\mathrm{W}\)</span>
+の血液加温器のヒータについて、抵抗値と定格電流を求めよ。また電源電圧が
+<span class="math inline">\(90\,\mathrm{V}\)</span>
+に低下したときの消費電力を求めよ（抵抗値は変化しないものとする）。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li><span class="math inline">\(P = VI = 100 \times 2 =
+\mathbf{200\,\mathrm{W}}\)</span>、<span class="math inline">\(R =
+\frac{V}{I} = \frac{100}{2} = \mathbf{50\,\Omega}\)</span>。</li>
+<li><span class="math inline">\(P = I^2R = 4^2 \times 3 =
+\mathbf{48\,\mathrm{W}}\)</span>、<span class="math inline">\(W = Pt =
+48 \times 300 = \mathbf{1.44 \times 10^4\,\mathrm{J}}\)</span>。</li>
+<li><span class="math inline">\(0.6\,\mathrm{kW} \times 2\,\mathrm{h} =
+\mathbf{1.2\,\mathrm{kWh}}\)</span>。<span class="math inline">\(1.2
+\times 3.6 \times 10^6 = \mathbf{4.32 \times
+10^6\,\mathrm{J}}\)</span>。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li><span class="math inline">\(R = r =
+\mathbf{3\,\Omega}\)</span>。<span class="math inline">\(I =
+\frac{9}{3+3} = 1.5\,\mathrm{A}\)</span>、<span class="math inline">\(P
+= 1.5^2 \times 3 = \mathbf{6.75\,\mathrm{W}}\)</span>（<span
+class="math inline">\(\frac{81}{12} = 6.75\)</span>）。</li>
+<li><span class="math inline">\(1000\,\mathrm{V}\)</span> のとき <span
+class="math inline">\(I = \frac{10000}{1000} =
+10\,\mathrm{A}\)</span>、損失 <span class="math inline">\(10^2 \times 2
+= \mathbf{200\,\mathrm{W}}\)</span>。 <span
+class="math inline">\(10000\,\mathrm{V}\)</span> のとき <span
+class="math inline">\(I = 1\,\mathrm{A}\)</span>、損失 <span
+class="math inline">\(1^2 \times 2 =
+\mathbf{2\,\mathrm{W}}\)</span>。電圧 10 倍で損失は <span
+class="math inline">\(\frac{1}{100}\)</span>。</li>
+<li><span class="math inline">\(R = \frac{V^2}{P} = \frac{100^2}{250} =
+\mathbf{40\,\Omega}\)</span>、<span class="math inline">\(I =
+\frac{P}{V} = \frac{250}{100} = \mathbf{2.5\,\mathrm{A}}\)</span>。
+<span class="math inline">\(90\,\mathrm{V}\)</span> のとき <span
+class="math inline">\(P = \frac{90^2}{40} = \frac{8100}{40} =
+\mathbf{202.5\,\mathrm{W}}\)</span>（電圧 0.9 倍で電力は <span
+class="math inline">\(0.9^2 = 0.81\)</span> 倍）。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input type="checkbox" /><span class="math inline">\(P = VI =
+I^2R = V^2/R\)</span>
+を、与えられた量に応じて使い分けられる。</label></li>
+<li><label><input type="checkbox" /><span
+class="math inline">\(\mathrm{kWh}\)</span> と <span
+class="math inline">\(\mathrm{J}\)</span> を換算できる（<span
+class="math inline">\(1\,\mathrm{kWh} = 3.6 \times
+10^6\,\mathrm{J}\)</span>）。</label></li>
+<li><label><input type="checkbox" />最大電力の条件 <span
+class="math inline">\(R = r\)</span>（<span
+class="math inline">\(P_{\max} = E^2/4r\)</span>）と、電圧伝達条件 <span
+class="math inline">\(r_o \ll r_i\)</span>
+の違いを説明できる。</label></li>
+<li><label><input type="checkbox" />高電圧送電で損失が減る理由を <span
+class="math inline">\(I^2r\)</span> から説明できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="05_bridge_and_internal_resistance.html">&#9664; 前へ（第5回：ブリッジ回路と電圧源の内部抵抗）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="07_complex_circuit_analysis.html">次へ（第7回：複雑な回路の解法） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

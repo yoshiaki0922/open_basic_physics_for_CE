@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第7回：複雑な回路の解法</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第7回：複雑な回路の解法</h1>
+<p class="subtitle">電気工学1
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="06_dc_power.html">&#9664; 前へ（第6回：直流回路の電力）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="08_ac_characteristics.html">次へ（第8回：交流の特性） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#対称な回路の考え方" id="toc-対称な回路の考え方">1.
+対称な回路の考え方</a></li>
+<li><a href="#テブナンの定理" id="toc-テブナンの定理">2.
+テブナンの定理</a></li>
+<li><a href="#ノートンの定理" id="toc-ノートンの定理">3.
+ノートンの定理</a></li>
+<li><a href="#ミルマンの定理" id="toc-ミルマンの定理">4.
+ミルマンの定理</a></li>
+<li><a href="#端子法" id="toc-端子法">5. 4 端子法</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />対称性をもつ回路で、等電位点を見つけて回路を単純化し合成抵抗を計算できる。</label></li>
+<li><label><input type="checkbox" />テブナンの定理の手順（開放電圧 <span
+class="math inline">\(V_0\)</span> と内部合成抵抗 <span
+class="math inline">\(R_0\)</span>）を説明し、特定の抵抗に流れる電流を求められる。</label></li>
+<li><label><input type="checkbox" />ノートンの定理（短絡電流 <span
+class="math inline">\(I_0\)</span> と内部コンダクタンス <span
+class="math inline">\(G_0\)</span>）を使って、特定の抵抗に加わる電圧を求められる。</label></li>
+<li><label><input
+type="checkbox" />ミルマンの定理を使って、複数の電源と抵抗が並列につながった節点の電圧を計算できる。</label></li>
+<li><label><input type="checkbox" />4
+端子法が低い抵抗の精密測定に使われる理由（リード線・接触抵抗の除去）を説明できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>生体信号アンプや医療機器内部の電源・センサ回路は、複数の電源や抵抗が入り組んだ回路網になっています。心電図の電極インピーダンスや生体電気インピーダンス測定、あるいは電源回路に組み込まれる微小な過電流検出用シャント抵抗の測定などでは、単純な直並列の合成だけでは解けない場面が数多く現れます。テブナン・ノートン・ミルマンの各定理を使うと、複雑な回路を「1
+つの等価な電源と抵抗」に置き換えて見通しよく解析できます。また 4
+端子法は、測定リード線の抵抗を除外して微小抵抗を正確に測るための基本技術です。</p>
+<h1 id="解説">解説</h1>
+<h2 id="対称な回路の考え方">1. 対称な回路の考え方</h2>
+<p>一見すると直列にも並列にも見えない複雑な抵抗網でも、回路のつながり方と抵抗値が
+<strong>線対称</strong>
+になっている場合は、対称軸を挟んで向き合う点の電位が等しくなります（
+<strong>等電位点</strong> ）。</p>
+<p>等電位点どうしは電位差が <span
+class="math inline">\(0\,\mathrm{V}\)</span>
+なので、その間を導線でつないでも、逆に切り離しても電流の流れ方は変わりません。また、対称軸上の接続点で上下の枝が接している場合、上下の対称性からその点を通って上下に行き来する電流は
+<span class="math inline">\(0\,\mathrm{A}\)</span> となり、接続点で
+<strong>切り離して</strong> 考えることができます。</p>
+<pre><code>上下・左右対称な回路の例（すべての抵抗を R とする）
+
+          ┌─────[ R ]─────┐
+          │               │
+    ┌─[ R ]─ U1 ─[ R ]─┐ ┌─[ R ]─ U2 ─[ R ]─┐
+    │                  P                  │
+a ──●                  │                  ●── b
+    │                  P                  │
+    └─[ R ]─ D1 ─[ R ]─┘ └─[ R ]─ D2 ─[ R ]─┘
+          │               │
+          └─────[ R ]─────┘
+</code></pre>
+<p>上の回路では、中央の接続点 P を挟んで上下が完全に対称です。点 P
+には上下方向へ通り抜ける電流が流れないため、点 P
+を上下に切り離すことができます。</p>
+<ul>
+<li>上半分だけを見ると、U1-U2 間は「直接の <span
+class="math inline">\(R\)</span>」と「U1-P-U2 の <span
+class="math inline">\(2R\)</span>」の並列になり、その合成抵抗は <span
+class="math inline">\(\frac{R \times 2R}{R + 2R} = \frac{2}{3}R\)</span>
+です。</li>
+<li>これに a-U1 間の <span class="math inline">\(R\)</span> と U2-b 間の
+<span class="math inline">\(R\)</span>
+が直列につながるため、上半分の抵抗は <span class="math inline">\(R +
+\frac{2}{3}R + R = \frac{8}{3}R\)</span> となります。</li>
+<li>下半分も同じく <span class="math inline">\(\frac{8}{3}R\)</span>
+であり、上下が a-b 間で並列になっているので、全体の合成抵抗は <span
+class="math inline">\(\frac{1}{2} \times \frac{8}{3}R =
+\frac{4}{3}R\)</span> と求められます。</li>
+</ul>
+<p>このように
+<strong>対称性を見抜いて切り離す（または等電位点を結ぶ）</strong>
+ことで、見慣れた直並列回路へ変換できます。</p>
+<h2 id="テブナンの定理">2. テブナンの定理</h2>
+<p>複数の抵抗や電源が混ざった複雑な回路の中で、 <strong>特定の 1
+つの抵抗 <span class="math inline">\(R_L\)</span> に流れる電流</strong>
+だけを知りたいときに便利なのが <strong>テブナンの定理</strong>
+です。対象とする抵抗以外の回路全体を、「1 つの電圧源 <span
+class="math inline">\(V_0\)</span> と 1 つの抵抗 <span
+class="math inline">\(R_0\)</span>
+の直列回路（等価電圧源）」に置き換えて計算します。</p>
+<pre><code>元の複雑な回路                    テブナンの等価回路
+┌────────────────┐                ┌───[ R0 ]───┐ A
+│  複数の電源と  ├─ A             │            │
+│  抵抗からなる  │   [ RL ]       ( V0 )      [ RL ]  ↓ I
+│  回路網        ├─ B             │            │
+└────────────────┘                └────────────┘ B
+</code></pre>
+<p>手順は次の 4 ステップです。</p>
+<ol>
+<li>調べたい抵抗 <span class="math inline">\(R_L\)</span>
+を回路から切り離し、その両端を端子 A, B とする。</li>
+<li>切り離した状態で端子 A-B 間に現れる <strong>開放電圧</strong> <span
+class="math inline">\(V_{AB}\)</span> を求め、これを <span
+class="math inline">\(V_0\)</span> とする。</li>
+<li>元の回路内の <strong>電圧源は短絡（導線でつなぐ）</strong> し、
+<strong>電流源は開放（切り離す）</strong> にして、端子 A-B
+から見た合成抵抗 <span class="math inline">\(R_{AB}\)</span>
+を求め、これを <span class="math inline">\(R_0\)</span> とする。</li>
+<li>作った等価回路に <span class="math inline">\(R_L\)</span>
+をつなぎ戻し、電流を求める。</li>
+</ol>
+<p><span class="math display">\[
+I = \frac{V_0}{R_0 + R_L} \quad [\mathrm{A}]
+\]</span></p>
+<h3 id="例題1テブナンの定理">例題1（テブナンの定理）</h3>
+<p>左側に起電力 <span class="math inline">\(24\,\mathrm{V}\)</span>
+と抵抗 <span class="math inline">\(6\,\Omega\)</span>
+が直列になった枝、右側に起電力 <span
+class="math inline">\(6\,\mathrm{V}\)</span> と抵抗 <span
+class="math inline">\(3\,\Omega\)</span>
+が直列になった枝（いずれも上側が正極）、中央に負荷抵抗 <span
+class="math inline">\(R_3 = 4\,\Omega\)</span>
+がすべて並列に接続された回路がある。テブナンの定理を用いて、<span
+class="math inline">\(4\,\Omega\)</span> の抵抗に流れる電流 <span
+class="math inline">\(I_3\)</span> を求めよ。</p>
+<p>考え方と解答：</p>
+<ol>
+<li>対象となる <span class="math inline">\(R_3 = 4\,\Omega\)</span>
+を外し、上側の端子を A、下側の端子を B とします。</li>
+<li>開放電圧 <span class="math inline">\(V_0 = V_{AB}\)</span>
+を求めます。外側の閉回路には <span
+class="math inline">\(24\,\mathrm{V}\)</span> と <span
+class="math inline">\(6\,\mathrm{V}\)</span>
+の電源が逆向きに向かい合っているため、正味の起電力は <span
+class="math inline">\(24 - 6 =
+18\,\mathrm{V}\)</span>、閉回路の抵抗の和は <span
+class="math inline">\(6 + 3 = 9\,\Omega\)</span>
+です。左から右へ流れる電流は <span class="math inline">\(I_{\text{loop}}
+= \frac{18}{9} = 2\,\mathrm{A}\)</span> となるので、 <span
+class="math display">\[
+  V_0 = V_{AB} = 24 - 6 \times 2 = 12\,\mathrm{V}
+  \]</span> （右側の枝から計算しても <span class="math inline">\(6 + 3
+\times 2 = 12\,\mathrm{V}\)</span> となり一致します）。</li>
+<li>2 つの電圧源を短絡して端子 A-B 間の合成抵抗 <span
+class="math inline">\(R_0\)</span> を求めます。<span
+class="math inline">\(6\,\Omega\)</span> と <span
+class="math inline">\(3\,\Omega\)</span> の並列接続となるため、 <span
+class="math display">\[
+  R_0 = \frac{6 \times 3}{6 + 3} = \frac{18}{9} = 2\,\Omega
+  \]</span></li>
+<li>等価回路に <span class="math inline">\(R_3 = 4\,\Omega\)</span>
+をつなぎ戻すと、求める電流 <span class="math inline">\(I_3\)</span> は
+<span class="math display">\[
+  I_3 = \frac{V_0}{R_0 + R_3} = \frac{12}{2 + 4} =
+\mathbf{2\,\mathrm{A}}
+  \]</span></li>
+</ol>
+<h2 id="ノートンの定理">3. ノートンの定理</h2>
+<p><strong>ノートンの定理</strong>
+は、テブナンの定理の「電圧と電流を入れ替えた双対の定理」です。特定の抵抗
+<span class="math inline">\(R_L\)</span> に加わる <strong>電圧</strong>
+を求めたいとき、それ以外の回路全体を「1 つの定電流源 <span
+class="math inline">\(I_0\)</span> と 1 つのコンダクタンス <span
+class="math inline">\(G_0\)</span>（または抵抗 <span
+class="math inline">\(R_0\)</span>）の並列回路」に置き換えます。</p>
+<p>コンダクタンス <span class="math inline">\(G =
+\frac{1}{R}\,[\mathrm{S}]\)</span>（ジーメンス）は「電流の流れやすさ」を表し、並列接続の合成が足し算（<span
+class="math inline">\(G_{\text{total}} = G_0 +
+G_L\)</span>）で済むため便利です。</p>
+<p>手順は次の 3 ステップです。</p>
+<ol>
+<li>対象抵抗 <span class="math inline">\(R_L\)</span>（コンダクタンス
+<span class="math inline">\(G_L =
+\frac{1}{R_L}\)</span>）を取り除き、端子 A-B 間を <strong>短絡</strong>
+したときに短絡線へ流れる電流 <span
+class="math inline">\(I_0\)</span>（短絡電流）を求める。</li>
+<li>短絡線を取り除いて開放し、元の回路内の
+<strong>電圧源は短絡、電流源は開放</strong> にして、端子 A-B
+間の合成コンダクタンス <span class="math inline">\(G_0 = G_{AB}\)</span>
+を求める。</li>
+<li>並列等価回路から、対象抵抗の両端電圧 <span
+class="math inline">\(V\)</span> を求める。</li>
+</ol>
+<p><span class="math display">\[
+V = \frac{I_0}{G_0 + G_L} \quad [\mathrm{V}]
+\]</span> なお、テブナンの等価回路とノートンの等価回路は <span
+class="math inline">\(V_0 = R_0 I_0\)</span> および <span
+class="math inline">\(G_0 = \frac{1}{R_0}\)</span>
+の関係で互いに書き換えることができます。</p>
+<h2 id="ミルマンの定理">4. ミルマンの定理</h2>
+<p>複数の「電圧源と抵抗の直列枝」が、すべて同じ 2 つの節点 a-b
+間に並列につながっている回路では、 <strong>ミルマンの定理</strong>
+を使うと節点間の電圧 <span class="math inline">\(V_{ab}\)</span> を 1
+本の式で直接求められます。</p>
+<pre><code>a ●────┬─────────┬─────────┐
+       │         │         │
+     [ R1 ]    [ R2 ]    [ R3 ]
+       │         │         │
+     ( E1 )    ( E2 )    ( E3 )
+       │         │         │
+b ●────┴─────────┴─────────┘
+</code></pre>
+<p>節点 a を基準に各電源の正極が a 側を向いているとき、電圧 <span
+class="math inline">\(V_{ab}\)</span> は次の式で与えられます。 <span
+class="math display">\[
+V_{ab} = \frac{\frac{V_1}{R_1} + \frac{V_2}{R_2} + \dots +
+\frac{V_n}{R_n}}{\frac{1}{R_1} + \frac{1}{R_2} + \dots + \frac{1}{R_n}}
+= \frac{V_1 G_1 + V_2 G_2 + \dots + V_n G_n}{G_1 + G_2 + \dots + G_n}
+\]</span> 計算で間違えやすいポイントは次の 2 点です。</p>
+<ul>
+<li>電源を含まない <strong>抵抗だけの枝</strong> があるときは、<span
+class="math inline">\(V_k = 0\,\mathrm{V}\)</span> とみなして
+<strong>分母の <span class="math inline">\(\frac{1}{R_k}\)</span>
+には必ず含める</strong> こと（分子への寄与は <span
+class="math inline">\(0\)</span> になります）。</li>
+<li>電源の向きが <strong>逆向きの枝</strong> があるときは、その枝の
+<span class="math inline">\(V_k\)</span> に
+<strong>マイナス符号</strong> をつけて代入すること。</li>
+</ul>
+<h3 id="例題2ミルマンの定理">例題2（ミルマンの定理）</h3>
+<p>節点 a-b 間に 3 本の枝が並列接続されている。枝 1 は電圧 <span
+class="math inline">\(12\,\mathrm{V}\)</span> と抵抗 <span
+class="math inline">\(2\,\Omega\)</span> の直列、枝 2 は電圧 <span
+class="math inline">\(6\,\mathrm{V}\)</span> と抵抗 <span
+class="math inline">\(3\,\Omega\)</span> の直列（ともに a 側が正極）、枝
+3 は電源を含まない抵抗 <span class="math inline">\(6\,\Omega\)</span>
+のみである。節点電圧 <span class="math inline">\(V_{ab}\)</span>
+を求めよ。</p>
+<p>考え方と解答： 枝 3 は電源がないため <span class="math inline">\(V_3
+= 0\,\mathrm{V}\)</span> として公式にあてはめます。 <span
+class="math display">\[
+V_{ab} = \frac{\frac{12}{2} + \frac{6}{3} + \frac{0}{6}}{\frac{1}{2} +
+\frac{1}{3} + \frac{1}{6}} = \frac{6 + 2 + 0}{\frac{3 + 2 + 1}{6}} =
+\frac{8}{1} = \mathbf{8\,\mathrm{V}}
+\]</span></p>
+<h2 id="端子法">5. 4 端子法</h2>
+<p>極めて小さい抵抗（数 <span
+class="math inline">\(\mathrm{m}\Omega\)</span> 〜数 <span
+class="math inline">\(\Omega\)</span> 程度）を通常の 2 本のリード線（2
+端子法）で測ろうとすると、測定対象 <span
+class="math inline">\(R_T\)</span>
+に加えて、測定用リード線の抵抗や接触抵抗 <span
+class="math inline">\(r\)</span>
+も直列に測られてしまい大きな誤差になります。</p>
+<p>そこで用いるのが <strong>4 端子法</strong> です。</p>
+<pre><code>         ┌──[ r2 ]──( V )──[ r3 ]──┐   ← 電圧測定端子（電流ほぼ 0）
+         │                          │
+┌─[ r1 ]─●━━━━━━[ RT ]━━━━━━●─[ r4 ]─┐
+│                 被測定抵抗                 │
+└────────( 定電流源 )───( A )────────────────┘   ← 電流供給端子
+</code></pre>
+<ul>
+<li><strong>電流端子</strong> （2
+本）で定電流源と電流計をつなぎ、被測定抵抗 <span
+class="math inline">\(R_T\)</span> に一定の電流 <span
+class="math inline">\(I\)</span> を流します。</li>
+<li><strong>電圧端子</strong> （2 本）を <span
+class="math inline">\(R_T\)</span>
+のすぐ両端につなぎ、内部抵抗の極めて大きい電圧計（例：<span
+class="math inline">\(1\,\mathrm{M}\Omega\)</span> 以上）で電圧 <span
+class="math inline">\(V\)</span> を測ります。</li>
+<li>電圧計の内部抵抗が非常に大きいため、電圧端子側のリード線（<span
+class="math inline">\(r_2,
+r_3\)</span>）にはほとんど電流が流れず、ここでの電圧降下は無視できます。また電流供給側のリード線（<span
+class="math inline">\(r_1,
+r_4\)</span>）の電圧降下は電圧計の測定範囲の外にあります。</li>
+<li>その結果、リード線や接触抵抗の影響を受けずに <span
+class="math inline">\(R_T = \frac{V}{I}\)</span>
+を正確に求められます。</li>
+</ul>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>1 個の抵抗値がすべて <span class="math inline">\(12\,\Omega\)</span>
+である 6
+個の抵抗を、正四面体（三角錐）のすべての辺に接続した回路がある。ある 2
+つの頂点 A, B 間の合成抵抗を求めよ。</li>
+<li>左側に起電力 <span class="math inline">\(18\,\mathrm{V}\)</span>
+と抵抗 <span class="math inline">\(6\,\Omega\)</span>
+が直列になった枝、右側に起電力 <span
+class="math inline">\(9\,\mathrm{V}\)</span> と抵抗 <span
+class="math inline">\(3\,\Omega\)</span>
+が直列になった枝（いずれも上側が正極）、中央に負荷抵抗 <span
+class="math inline">\(R_L = 10\,\Omega\)</span>
+が並列に接続された回路がある。テブナンの定理を用いて、中央の <span
+class="math inline">\(10\,\Omega\)</span>
+の抵抗に流れる電流を求めよ。</li>
+<li>節点 a-b 間に次の 3 つの枝が並列に接続されている。枝 1：電源 <span
+class="math inline">\(24\,\mathrm{V}\)</span> と抵抗 <span
+class="math inline">\(12\,\Omega\)</span>、枝 2：電源 <span
+class="math inline">\(12\,\mathrm{V}\)</span> と抵抗 <span
+class="math inline">\(4\,\Omega\)</span>、枝 3：電源 <span
+class="math inline">\(6\,\mathrm{V}\)</span> と抵抗 <span
+class="math inline">\(6\,\Omega\)</span>（すべての電源は端子 a
+側が正極）。ミルマンの定理を用いて、a-b 間の電圧 <span
+class="math inline">\(V_{ab}\)</span> を求めよ。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>左側に起電力 <span class="math inline">\(12\,\mathrm{V}\)</span>
+と抵抗 <span class="math inline">\(4\,\Omega\)</span>
+の直列枝、右側に起電力 <span
+class="math inline">\(16\,\mathrm{V}\)</span> と抵抗 <span
+class="math inline">\(8\,\Omega\)</span>
+の直列枝（いずれも上側が正極）、中央に負荷抵抗 <span
+class="math inline">\(R_L = 8\,\Omega\)</span>
+が接続された回路がある。ノートンの定理を用いて、中央の <span
+class="math inline">\(8\,\Omega\)</span>
+の抵抗に加わる電圧を求めよ。</li>
+<li>生体アンプの入力分圧回路として、直流電源 <span
+class="math inline">\(12\,\mathrm{V}\)</span> に直列抵抗 <span
+class="math inline">\(R_1 = 3\,\mathrm{k}\Omega\)</span>
+を接続し、その出力端子 A-B 間に並列抵抗 <span class="math inline">\(R_2
+= 6\,\mathrm{k}\Omega\)</span> を接続した回路がある。端子 A-B
+から電源側を見たテブナン等価回路（開放電圧 <span
+class="math inline">\(V_0\)</span> と等価抵抗 <span
+class="math inline">\(R_0\)</span>）を求めよ。さらに、端子 A-B
+に負荷抵抗 <span class="math inline">\(R_L =
+2\,\mathrm{k}\Omega\)</span> を接続したときに <span
+class="math inline">\(R_L\)</span>
+にかかる電圧と流れる電流を求めよ。</li>
+<li>医療機器の電源ラインに組み込まれた過電流検出用のシャント抵抗 <span
+class="math inline">\(R_T\)</span> を 4 端子法で測定したところ、電流計が
+<span class="math inline">\(0.5\,\mathrm{A}\)</span>、内部抵抗 <span
+class="math inline">\(10\,\mathrm{M}\Omega\)</span> の電圧計が <span
+class="math inline">\(0.04\,\mathrm{V}\)</span> を示した。 (1)
+シャント抵抗 <span class="math inline">\(R_T\)</span> の値を求めよ。 (2)
+同じ <span class="math inline">\(R_T\)</span> を、リード線 1
+本あたりの抵抗が <span class="math inline">\(0.15\,\Omega\)</span> ある
+2 本のリード線を用いた通常の 2 端子法で測定した場合、測定値は何 <span
+class="math inline">\(\Omega\)</span>
+になり、真の値の何倍の値として表示されるか。また 4
+端子法でリード線抵抗の影響を受けない理由を簡潔に述べよ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li><p>正四面体の 4 つの頂点を A, B, C, D とすると、辺 A-C と A-D、辺
+C-B と D-B は対称であるため、頂点 C と D は <strong>等電位点</strong>
+となります。したがって C-D
+間の抵抗には電流が流れず、切り離して考えることができます。 残る経路は
+A-B 間に「直接の <span
+class="math inline">\(12\,\Omega\)</span>」「A-C-B の直列 <span
+class="math inline">\(24\,\Omega\)</span>」「A-D-B の直列 <span
+class="math inline">\(24\,\Omega\)</span>」の 3 本が並列になった形です。
+<span class="math display">\[
+  \frac{1}{R_{AB}} = \frac{1}{12} + \frac{1}{24} + \frac{1}{24} =
+\frac{2 + 1 + 1}{24} = \frac{4}{24} = \frac{1}{6}
+  \]</span> よって合成抵抗は <span
+class="math inline">\(\mathbf{6\,\Omega}\)</span> です。</p></li>
+<li><p>対象となる <span class="math inline">\(R_L = 10\,\Omega\)</span>
+を外し、上端子を A、下端子を B とします。</p>
+<ul>
+<li>開放電圧 <span class="math inline">\(V_0\)</span>：外側のループには
+<span class="math inline">\(18 - 9 = 9\,\mathrm{V}\)</span>
+の差電圧があり、ループの合成抵抗は <span class="math inline">\(6 + 3 =
+9\,\Omega\)</span> なので、ループ電流は <span
+class="math inline">\(\frac{9}{9} =
+1\,\mathrm{A}\)</span>（左から右向き）です。よって <span
+class="math inline">\(V_0 = 18 - 6 \times 1 = 12\,\mathrm{V}\)</span>
+です。</li>
+<li>等価抵抗 <span
+class="math inline">\(R_0\)</span>：電圧源を短絡すると <span
+class="math inline">\(6\,\Omega\)</span> と <span
+class="math inline">\(3\,\Omega\)</span> の並列になるため、<span
+class="math inline">\(R_0 = \frac{6 \times 3}{6 + 3} =
+2\,\Omega\)</span> です。</li>
+<li><span class="math inline">\(R_L = 10\,\Omega\)</span>
+をつなぎ戻すと、流れる電流は <span class="math display">\[
+I = \frac{V_0}{R_0 + R_L} = \frac{12}{2 + 10} = \mathbf{1.0\,\mathrm{A}}
+\]</span></li>
+</ul></li>
+<li><p>ミルマンの定理の公式にあてはめます。 <span
+class="math display">\[
+  V_{ab} = \frac{\frac{24}{12} + \frac{12}{4} +
+\frac{6}{6}}{\frac{1}{12} + \frac{1}{4} + \frac{1}{6}} = \frac{2 + 3 +
+1}{\frac{1 + 3 + 2}{12}} = \frac{6}{\frac{6}{12}} = \frac{6}{0.5} =
+\mathbf{12\,\mathrm{V}}
+  \]</span></p></li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li><p><span class="math inline">\(R_L =
+8\,\Omega\)</span>（コンダクタンス <span class="math inline">\(G_L =
+\frac{1}{8}\,\mathrm{S}\)</span>）を取り除き、端子 A-B
+間を短絡します。</p>
+<ul>
+<li>短絡電流 <span class="math inline">\(I_0\)</span>：左側の電源から
+<span class="math inline">\(I_1 = \frac{12}{4} =
+3\,\mathrm{A}\)</span>、右側の電源から <span class="math inline">\(I_2 =
+\frac{16}{8} = 2\,\mathrm{A}\)</span> が短絡線へ流れ込むため、<span
+class="math inline">\(I_0 = 3 + 2 = 5\,\mathrm{A}\)</span> です。</li>
+<li>内部コンダクタンス <span
+class="math inline">\(G_0\)</span>：短絡線を開放し、両電源を短絡すると
+<span class="math inline">\(4\,\Omega\)</span> と <span
+class="math inline">\(8\,\Omega\)</span> の並列となるため、 <span
+class="math display">\[
+G_0 = \frac{1}{4} + \frac{1}{8} = \frac{3}{8}\,\mathrm{S}
+\]</span></li>
+<li>求める電圧 <span class="math inline">\(V_L\)</span> は <span
+class="math display">\[
+V_L = \frac{I_0}{G_0 + G_L} = \frac{5}{\frac{3}{8} + \frac{1}{8}} =
+\frac{5}{\frac{4}{8}} = \frac{5}{0.5} = \mathbf{10\,\mathrm{V}}
+\]</span></li>
+</ul></li>
+<li><p>負荷を切り離した状態で、端子 A-B 間の開放電圧 <span
+class="math inline">\(V_0\)</span> は <span
+class="math inline">\(R_1\)</span> と <span
+class="math inline">\(R_2\)</span> の分圧で決まります。 <span
+class="math display">\[
+  V_0 = 12 \times \frac{6\,\mathrm{k}\Omega}{3\,\mathrm{k}\Omega +
+6\,\mathrm{k}\Omega} = \mathbf{8\,\mathrm{V}}
+  \]</span> 電源 <span class="math inline">\(12\,\mathrm{V}\)</span>
+を短絡すると、A-B 間は <span
+class="math inline">\(3\,\mathrm{k}\Omega\)</span> と <span
+class="math inline">\(6\,\mathrm{k}\Omega\)</span> の並列となるため、
+<span class="math display">\[
+  R_0 = \frac{3 \times 6}{3 + 6} = \mathbf{2\,\mathrm{k}\Omega}
+  \]</span> この等価回路に <span class="math inline">\(R_L =
+2\,\mathrm{k}\Omega\)</span> を接続すると、流れる電流は <span
+class="math display">\[
+  I = \frac{V_0}{R_0 + R_L} = \frac{8}{2\,\mathrm{k}\Omega +
+2\,\mathrm{k}\Omega} = \frac{8}{4000} = \mathbf{2\,\mathrm{mA}}
+  \]</span> また <span class="math inline">\(R_L\)</span> にかかる電圧は
+<span class="math inline">\(V_L = I R_L = (2 \times 10^{-3}) \times 2000
+= \mathbf{4\,\mathrm{V}}\)</span> です。</p></li>
+<li><p>(1) 電圧計の内部抵抗（<span
+class="math inline">\(10\,\mathrm{M}\Omega\)</span>）は非常に大きいため分流は無視でき、<span
+class="math inline">\(R_T\)</span> に <span
+class="math inline">\(0.5\,\mathrm{A}\)</span> が流れるとみなせます。
+<span class="math display">\[
+  R_T = \frac{V}{I} = \frac{0.04}{0.5} = \mathbf{0.08\,\Omega}
+  \]</span> (2) 2 端子法では往復 2
+本のリード線抵抗が直列に加わるため、測定値は <span
+class="math inline">\(0.08 + 2 \times 0.15 =
+\mathbf{0.38\,\Omega}\)</span> となります。これは真の値の <span
+class="math inline">\(\frac{0.38}{0.08} =
+\mathbf{4.75\,\text{倍}}\)</span> にあたります。 4
+端子法では、電圧計の内部抵抗が極めて大きいため電圧測定用リード線にはほとんど電流が流れず、電圧測定用リード線での電圧降下がほぼ
+<span class="math inline">\(0\,\mathrm{V}\)</span>
+となること、また電流供給用リード線の電圧降下は電圧計で測られないことから、リード線抵抗や接触抵抗の影響を受けずに済みます。</p></li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />対称回路で等電位点を見抜き、切り離しや結合で直並列に直せる。</label></li>
+<li><label><input type="checkbox" />テブナンの定理で <span
+class="math inline">\(V_0\)</span> と <span
+class="math inline">\(R_0\)</span>
+を求める際、電圧源は短絡・電流源は開放にできる。</label></li>
+<li><label><input type="checkbox" />ノートンの定理（短絡電流 <span
+class="math inline">\(I_0\)</span> とコンダクタンス <span
+class="math inline">\(G_0\)</span>）とテブナンの定理を相互に変換できる。</label></li>
+<li><label><input
+type="checkbox" />ミルマンの定理で、電源のない枝（<span
+class="math inline">\(V_k =
+0\)</span>）の抵抗を分母に含め忘れずに計算できる。</label></li>
+<li><label><input type="checkbox" />4
+端子法で電流端子と電圧端子を分ける理由を説明できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="06_dc_power.html">&#9664; 前へ（第6回：直流回路の電力）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="08_ac_characteristics.html">次へ（第8回：交流の特性） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

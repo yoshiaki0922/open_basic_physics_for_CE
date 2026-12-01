@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第5回：電圧と電位</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第5回：電圧と電位</h1>
+<p class="subtitle">電気工学2
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="04_charge_and_electric_field.html">&#9664; 前へ（第4回：電荷と電界）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="06_electrostatic_field.html">次へ（第6回：静電界の性質） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#重力の位置エネルギーと電気的位置エネルギー"
+id="toc-重力の位置エネルギーと電気的位置エネルギー">1.
+重力の位置エネルギーと電気的位置エネルギー</a></li>
+<li><a href="#電圧と電位" id="toc-電圧と電位">2. 電圧と電位</a></li>
+<li><a href="#点電荷周辺の電位と重ね合わせ"
+id="toc-点電荷周辺の電位と重ね合わせ">3.
+点電荷周辺の電位と重ね合わせ</a></li>
+<li><a href="#等電位面一様な電界の電位導体の電位"
+id="toc-等電位面一様な電界の電位導体の電位">4.
+等電位面・一様な電界の電位・導体の電位</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />重力の位置エネルギーと電界による電気的位置エネルギーの類似性を説明できる。</label></li>
+<li><label><input
+type="checkbox" />電界が保存力であること（仕事が経路によらず始めと終わりの位置だけで決まること）を説明できる。</label></li>
+<li><label><input type="checkbox" />「電位 <span
+class="math inline">\(\phi\)</span>」と「電圧（電位差）<span
+class="math inline">\(V\)</span>」の違いを、仕事とエネルギーの言葉で説明できる。</label></li>
+<li><label><input type="checkbox" />点電荷がつくる電位 <span
+class="math inline">\(\phi = \frac{Q}{4\pi\varepsilon_0 r}\)</span>
+を計算し、複数の電荷による電位を重ね合わせ（足し算）で求められる。</label></li>
+<li><label><input
+type="checkbox" />等電位面と電気力線の関係（直交すること・電界の向きに電位が下がること）および導体内部の電位を説明できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>心電図（ECG）や脳波計で測っているものは、体表の 2 点間の
+<strong>電位差（電圧）</strong>
+です。心臓の筋肉が興奮すると、体の中に電位の「高い山」と「低い谷」ができ、胸壁の上には地図の等高線のような
+<strong>等電位線</strong>
+が広がります。たとえば第Ⅰ誘導は「左手首と右手首の電位の差」を測っています。また、除細動器では、高い電圧で蓄えた電気エネルギーを一気に放出して心筋へ届けます。第4回で学んだ「仕事」と今回の「電位・電圧」がつながると、生体計測の電位も治療機器のエネルギーも一つの考え方で見通せるようになります。</p>
+<h1 id="解説">解説</h1>
+<h2 id="重力の位置エネルギーと電気的位置エネルギー">1.
+重力の位置エネルギーと電気的位置エネルギー</h2>
+<p>重力の世界と電気の世界は、エネルギーの仕組みがよく似ています。</p>
+<h3
+id="重力の場合運動エネルギーと位置エネルギー">重力の場合（運動エネルギーと位置エネルギー）</h3>
+<p>質量 <span class="math inline">\(m\,[\mathrm{kg}]\)</span>
+の物体が速さ <span class="math inline">\(v\,[\mathrm{m/s}]\)</span>
+で動いているときの <strong>運動エネルギー</strong> は <span
+class="math inline">\(\frac{1}{2}mv^2\,[\mathrm{J}]\)</span>、一定の重力加速度
+<span class="math inline">\(g\,[\mathrm{m/s^2}]\)</span>
+のもとで基準面から高さ <span
+class="math inline">\(x\,[\mathrm{m}]\)</span> にあるときの
+<strong>位置エネルギー（ポテンシャルエネルギー）</strong> は <span
+class="math inline">\(U = mgx\,[\mathrm{J}]\)</span> です。</p>
+<ul>
+<li>物体を静かに落とすと、重力が正の仕事 <span class="math inline">\(W =
+mgx\)</span> を行い、位置エネルギー <span
+class="math inline">\(mgx\)</span> がすべて運動エネルギー <span
+class="math inline">\(\frac{1}{2}mv^2\)</span> に変わります（<span
+class="math inline">\(v^2 = 2gx\)</span> より <span
+class="math inline">\(\frac{1}{2}mv^2 = mgx\)</span>）。</li>
+<li>逆に、上向きを正として基準面から高さ <span
+class="math inline">\(x\)</span> まで重力に逆らって押し上げると、重力
+<span class="math inline">\(F = -mg\)</span> がする仕事は <span
+class="math inline">\(-mgx\)</span>、押し上げる外力の仕事は <span
+class="math inline">\(+mgx\)</span> となり、物体に位置エネルギー <span
+class="math inline">\(U = mgx\)</span> が蓄えられます。</li>
+</ul>
+<h3
+id="電気の場合電気的位置エネルギーと保存力">電気の場合（電気的位置エネルギーと保存力）</h3>
+<p>一様な電界 <span
+class="math inline">\(E\,[\mathrm{V/m}]\)</span>（ここでは下向き、すなわち正の座標軸と逆向きとします）の中に正電荷
+<span class="math inline">\(Q\,[\mathrm{C}]\)</span>
+を置くと、電荷には下向きに <span class="math inline">\(F =
+-QE\,[\mathrm{N}]\)</span> の静電気力がはたらきます。</p>
+<p>この電荷を静電気力に逆らって上向きに距離 <span
+class="math inline">\(x\,[\mathrm{m}]\)</span>
+だけゆっくり運ぶと、蓄えられる <strong>電気的位置エネルギー</strong>
+<span class="math inline">\(U\)</span> は次のようになります。</p>
+<p><span class="math display">\[
+U = -(-QE) x = QEx \quad [\mathrm{J}]
+\]</span></p>
+<p>点電荷がつくる電界のように、場所によって電界の強さ <span
+class="math inline">\(E(x)\)</span>
+が変化する場合は、グラフの下の面積を積分で足し合わせて、点 <span
+class="math inline">\(a\)</span> から点 <span
+class="math inline">\(b\)</span> へ運ぶのに必要な仕事 <span
+class="math inline">\(W\)</span> を求めます。</p>
+<p><span class="math display">\[
+W = \int_{a}^{b} F \cos\theta\,\mathrm{d}x = -Q \int_{a}^{b}
+E(x)\,\mathrm{d}x
+\]</span></p>
+<p>ここで重要なのが <strong>保存力</strong>
+という性質です。重力も静電気力も保存力であり、電荷を <span
+class="math inline">\(a\)</span> から <span
+class="math inline">\(b\)</span>
+へ運ぶときの仕事（位置エネルギーの変化）は
+<strong>途中の経路によらず、始めと終わりの位置だけで決まる</strong>
+という性質があります。遠回りしてもまっすぐ運んでも、増えるエネルギーは同じです。</p>
+<h2 id="電圧と電位">2. 電圧と電位</h2>
+<p>電気の位置エネルギーを「<span
+class="math inline">\(1\,\mathrm{C}\)</span>（単位正電荷）あたり」に直したものが
+<strong>電位</strong> と <strong>電圧</strong> です。</p>
+<ul>
+<li><strong>電位</strong> <span
+class="math inline">\(\phi\)</span>（または <span
+class="math inline">\(V\)</span>）─ 基準点（通常は無限遠、または接地
+<span
+class="math inline">\(0\,\mathrm{V}\)</span>）から静電気力に逆らって
+<span class="math inline">\(1\,\mathrm{C}\)</span>
+の正電荷をその位置まで運ぶのに必要な仕事。単位はボルト <span
+class="math inline">\([\mathrm{V}] = [\mathrm{J/C}]\)</span>。</li>
+<li><strong>電圧（電位差）</strong> <span
+class="math inline">\(V\)</span> ─ 2 点間の電位の差（<span
+class="math inline">\(V = \phi_b - \phi_a\)</span>）。<span
+class="math inline">\(1\,\mathrm{C}\)</span> の正電荷を点 <span
+class="math inline">\(a\)</span> から点 <span
+class="math inline">\(b\)</span> へ運ぶときの仕事。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>用語</th>
+<th>意味（<span class="math inline">\(1\,\mathrm{C}\)</span>
+あたり）</th>
+<th>式</th>
+<th>電荷 <span class="math inline">\(Q\,[\mathrm{C}]\)</span>
+を運ぶ仕事</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>電位 <span class="math inline">\(\phi\)</span></td>
+<td>基準点からその点までの「高さ」</td>
+<td><span class="math inline">\(\phi_b = -\displaystyle\int_{\infty}^{b}
+E(x)\,\mathrm{d}x\)</span></td>
+<td><span class="math inline">\(U = Q\phi\)</span></td>
+</tr>
+<tr>
+<td>電圧（電位差）<span class="math inline">\(V\)</span></td>
+<td>2 点間の「高さの差」</td>
+<td><span class="math inline">\(V = \phi_b - \phi_a =
+-\displaystyle\int_{a}^{b} E(x)\,\mathrm{d}x\)</span></td>
+<td><span class="math inline">\(W = QV\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>「標高（海抜何メートル）」が <strong>電位</strong> であり、「2
+地点の標高差」が <strong>電圧（電位差）</strong>
+にあたるとイメージすると迷いません。</p>
+<h2 id="点電荷周辺の電位と重ね合わせ">3.
+点電荷周辺の電位と重ね合わせ</h2>
+<p>真空中の正の点電荷 <span
+class="math inline">\(Q\,[\mathrm{C}]\)</span> から距離 <span
+class="math inline">\(r\,[\mathrm{m}]\)</span> 離れた点の電位 <span
+class="math inline">\(\phi\)</span> を求めます。点電荷がつくる電界は
+<span class="math inline">\(E(x) = \frac{Q}{4\pi\varepsilon_0
+x^2}\)</span> なので、無限遠（<span class="math inline">\(x =
+\infty\)</span>）を基準（<span
+class="math inline">\(0\,\mathrm{V}\)</span>）として <span
+class="math inline">\(x = r\)</span> まで積分すると、</p>
+<p><span class="math display">\[
+\phi = -\frac{Q}{4\pi\varepsilon_0} \int_{\infty}^{r}
+\frac{1}{x^2}\,\mathrm{d}x
+= -\frac{Q}{4\pi\varepsilon_0} \left[ -\frac{1}{x} \right]_{\infty}^{r}
+= \frac{Q}{4\pi\varepsilon_0 r} = k \frac{Q}{r} \quad [\mathrm{V}]
+\]</span></p>
+<p>となります（<span class="math inline">\(k =
+\frac{1}{4\pi\varepsilon_0} \approx 9.0 \times 10^9\,\mathrm{N\cdot
+m^2/C^2}\)</span>）。</p>
+<ul>
+<li>電界 <span class="math inline">\(E = k\frac{Q}{r^2}\)</span> は
+<strong><span class="math inline">\(r^2\)</span> に反比例</strong>
+する量です（向きをもつベクトル量）。</li>
+<li>電位 <span class="math inline">\(\phi = k\frac{Q}{r}\)</span> は
+<strong><span class="math inline">\(r\)</span> に反比例</strong>
+する量です（向きがなく大きさだけの <strong>スカラー量</strong>
+です）。</li>
+</ul>
+<p>電位は向きをもたないスカラー量なので、複数の電荷 <span
+class="math inline">\(Q_1, Q_2, \dots\)</span>
+があるときの電位は、それぞれの電荷がつくる電位を
+<strong>符号ごとそのまま足し合わせるだけ</strong> で求められます。これを
+<strong>電位の重ね合わせ</strong> といいます。</p>
+<p><span class="math display">\[
+\phi = \phi_1 + \phi_2 + \cdots = k\frac{Q_1}{r_1} + k\frac{Q_2}{r_2} +
+\cdots
+\]</span></p>
+<h3
+id="例題1点電荷による電位と重ね合わせ">例題1（点電荷による電位と重ね合わせ）</h3>
+<p>真空中の <span class="math inline">\(x\)</span> 軸上で、<span
+class="math inline">\(x = 0\,\mathrm{m}\)</span> に <span
+class="math inline">\(Q_1 = +4.0 \times
+10^{-9}\,\mathrm{C}\)</span>、<span class="math inline">\(x =
+0.60\,\mathrm{m}\)</span> に <span class="math inline">\(Q_2 = -2.0
+\times 10^{-9}\,\mathrm{C}\)</span> の点電荷が置かれている。<span
+class="math inline">\(x = 0.20\,\mathrm{m}\)</span> の点 P における電位
+<span class="math inline">\(\phi_{\mathrm{P}}\)</span> を求めよ（<span
+class="math inline">\(k = 9.0 \times 10^9\,\mathrm{N\cdot
+m^2/C^2}\)</span>）。</p>
+<p>考え方と解答は次のとおりです。 点 P までの距離は <span
+class="math inline">\(r_1 = 0.20\,\mathrm{m}\)</span>、<span
+class="math inline">\(r_2 = 0.60 - 0.20 = 0.40\,\mathrm{m}\)</span>
+です。それぞれの電荷がつくる電位は <span class="math display">\[
+\phi_1 = 9.0 \times 10^9 \times \frac{+4.0 \times 10^{-9}}{0.20} =
++180\,\mathrm{V}, \qquad
+\phi_2 = 9.0 \times 10^9 \times \frac{-2.0 \times 10^{-9}}{0.40} =
+-45\,\mathrm{V}
+\]</span> スカラー量なのでそのまま足し合わせると、<span
+class="math inline">\(\phi_{\mathrm{P}} = 180 + (-45) =
+\mathbf{+135\,\mathrm{V}}\)</span>（<span class="math inline">\(1.35
+\times 10^2\,\mathrm{V}\)</span>）となります。</p>
+<h2 id="等電位面一様な電界の電位導体の電位">4.
+等電位面・一様な電界の電位・導体の電位</h2>
+<h3 id="等電位面等電位線">等電位面（等電位線）</h3>
+<p>電位が等しい点を結んだ面を <strong>等電位面</strong>
+といい、平面の図では <strong>等電位線</strong>
+といいます。点電荷では中心からの距離 <span
+class="math inline">\(r\)</span>
+が等しければ電位が同じなので、同心球面（平面では同心円）になります。複数の電荷があると丸くなくなりますが、地図の等高線と同じ次のルールは常に成り立ちます。</p>
+<ol>
+<li>等しい電位差ごと（例：<span
+class="math inline">\(1\,\mathrm{V}\)</span> 毎、<span
+class="math inline">\(10\,\mathrm{V}\)</span> 毎）に描く。</li>
+<li>等電位線どうしは <strong>絶対に交わらない</strong>
+というルールがある。</li>
+<li>間隔が狭い箇所は <strong>電位の変化が急</strong>
+（電界が強い）で、広い箇所は <strong>変化が緩やか</strong>
+（電界が弱い）である。</li>
+<li>等電位線（面）と電気力線は <strong>必ず直角に交わる</strong>
+（直交する）性質がある。</li>
+</ol>
+<h3 id="一様な電界と電位の傾き">一様な電界と電位の傾き</h3>
+<p>平行平板電極（キャパシタ）の内部では、電極の端で電界が外にふくらむ
+<strong>端部効果</strong>
+があるものの、中央付近は一様な電界とみなせます。</p>
+<pre><code>高電位側 (+)                           低電位側 (-)
+電位 V_high                            電位 V_low
+  │   │      │      │      │      │   │
+  │───┼──────┼──────┼──────┼──────┼──►│  電気力線（右向き＝電界 E の向き）
+  │   │      │      │      │      │   │
+  │───┼──────┼──────┼──────┼──────┼──►│  等電位線（縦の線・等間隔）
+  │   │      │      │      │      │   │
+  └─────────── 距離 d ────────────────┘
+      電位は電界の向きに向かって直線的に下がる
+</code></pre>
+<p>一様な電界 <span class="math inline">\(E\)</span>
+の中では、等電位線は <strong>等間隔で平行</strong> になり、
+<strong>電位は電界の向きに向かって下がる</strong>
+（負の傾きをもつ）ことがわかります。すなわち、電界は「等電位線に垂直で、電位が下がる向き」を向いています。電界に沿って距離
+<span class="math inline">\(d\,[\mathrm{m}]\)</span> 離れた 2
+点間の電位差の大きさ <span
+class="math inline">\(V\,[\mathrm{V}]\)</span> は次式で結ばれます。</p>
+<p><span class="math display">\[
+V = E d \qquad \Longleftrightarrow \qquad E = \frac{V}{d} \quad
+[\mathrm{V/m}]
+\]</span></p>
+<h3 id="帯電した導体内部の電位">帯電した導体内部の電位</h3>
+<p>第4回で学んだとおり、静電平衡にある導体内部の電界は <span
+class="math inline">\(E = 0\,\mathrm{V/m}\)</span> です。もし導体内部に
+2 点間の電位差があれば電界が生じてしまうため、導体内部の電位差も
+<strong><span class="math inline">\(0\,\mathrm{V}\)</span></strong>
+になります。したがって、 <strong>導体全体が等電位</strong>
+（内部も表面も同じ電位）であり、内部の電位は導体表面の電位と等しくなります（「電界が
+<span class="math inline">\(0\)</span>」であることと、「電位が <span
+class="math inline">\(0\)</span>
+とは限らず表面と同じ一定の値になる」ことの違いに注意しましょう）。</p>
+<h3
+id="例題2平行平板電極間の電界と電位">例題2（平行平板電極間の電界と電位）</h3>
+<p>間隔 <span class="math inline">\(d = 2.0\,\mathrm{mm}\)</span>（<span
+class="math inline">\(2.0 \times
+10^{-3}\,\mathrm{m}\)</span>）で向かい合う平行平板電極に <span
+class="math inline">\(12\,\mathrm{V}\)</span>
+の電源をつなぎ、右側の極板を接地（<span
+class="math inline">\(0\,\mathrm{V}\)</span>）、左側の極板を <span
+class="math inline">\(+12\,\mathrm{V}\)</span> とした。 (1)
+極板間の電界の強さ <span
+class="math inline">\(E\,[\mathrm{V/m}]\)</span> と向きを求めよ。 (2)
+左側の極板から <span class="math inline">\(0.50\,\mathrm{mm}\)</span>
+離れた点 A と、<span class="math inline">\(1.5\,\mathrm{mm}\)</span>
+離れた点 B の電位はそれぞれ何 <span
+class="math inline">\(\mathrm{V}\)</span> か。 (3) <span
+class="math inline">\(q = 2.0 \times 10^{-6}\,\mathrm{C}\)</span>
+の正電荷を点 B から点 A へ静電気力に逆らって運ぶのに必要な仕事は何 <span
+class="math inline">\(\mathrm{J}\)</span> か。</p>
+<p>考え方と解答は次のとおりです。</p>
+<ul>
+<li>(1) 一様な電界なので、<span class="math inline">\(E = \frac{V}{d} =
+\frac{12}{2.0 \times 10^{-3}} = \mathbf{6.0 \times
+10^3\,\mathrm{V/m}}\)</span> です。電界の向きは電位の高い方から低い方へ
+<strong>右向き</strong> です。</li>
+<li>(2) 一様な電界では電位が距離に比例して直線的に下がります。<span
+class="math inline">\(2.0\,\mathrm{mm}\)</span> で <span
+class="math inline">\(12\,\mathrm{V}\)</span> 下がるので、<span
+class="math inline">\(0.50\,\mathrm{mm}\)</span> あたり <span
+class="math inline">\(3.0\,\mathrm{V}\)</span> 下がります。したがって点
+A の電位は <span class="math inline">\(12 - 3.0 =
+\mathbf{9.0\,\mathrm{V}}\)</span>、点 B の電位は <span
+class="math inline">\(12 - 9.0 = \mathbf{3.0\,\mathrm{V}}\)</span>
+です（<span class="math inline">\(V = E x\)</span> から <span
+class="math inline">\(12 - 6.0\times 10^3 \times 0.50\times 10^{-3} =
+9.0\,\mathrm{V}\)</span> でも同じ）。</li>
+<li>(3) 点 B から点 A への電位差は <span
+class="math inline">\(V_{\mathrm{AB}} = 9.0 - 3.0 =
+6.0\,\mathrm{V}\)</span> です。必要な仕事は <span
+class="math inline">\(W = q V_{\mathrm{AB}} = 2.0 \times 10^{-6} \times
+6.0 = \mathbf{1.2 \times 10^{-5}\,\mathrm{J}}\)</span> です。</li>
+</ul>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>次の文の (a)〜(d) に当てはまる語句を答えよ。(a)
+重力や静電気力のように、移動の経路によらず始めと終わりの位置だけで仕事が決まる力を（　）という。(b)
+電界内の各位置がもつ単位正電荷あたりの位置エネルギーを（　）という。(c)
+2 点間の電位の差を（　）という。(d)
+電位が等しい点を結んだ面を（　）といい、電気力線とは常に（　）に交わる。</li>
+<li>電位 <span class="math inline">\(30\,\mathrm{V}\)</span> の点 A
+から電位 <span class="math inline">\(80\,\mathrm{V}\)</span> の点 B
+へ、<span class="math inline">\(q = 5.0 \times
+10^{-4}\,\mathrm{C}\)</span> の正電荷をゆっくり運ぶとき、(1)
+外力がする仕事は何 <span class="math inline">\(\mathrm{J}\)</span>
+か。(2) このとき静電気力がした仕事は何 <span
+class="math inline">\(\mathrm{J}\)</span> か。</li>
+<li>真空中にある <span class="math inline">\(Q = +6.0 \times
+10^{-9}\,\mathrm{C}\)</span> の点電荷から <span class="math inline">\(r
+= 0.30\,\mathrm{m}\)</span> 離れた点における、(1) 電界の強さ <span
+class="math inline">\(E\,[\mathrm{V/m}]\)</span> と (2) 電位 <span
+class="math inline">\(\phi\,[\mathrm{V}]\)</span> を求めよ（<span
+class="math inline">\(k = 9.0 \times 10^9\,\mathrm{N\cdot
+m^2/C^2}\)</span>）。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>真空中で、1 辺が <span
+class="math inline">\(0.30\,\mathrm{m}\)</span> の正三角形の 2 つの頂点
+A、B にそれぞれ <span class="math inline">\(Q_{\mathrm{A}} = +3.0 \times
+10^{-9}\,\mathrm{C}\)</span>、<span class="math inline">\(Q_{\mathrm{B}}
+= -1.0 \times 10^{-9}\,\mathrm{C}\)</span> の点電荷を置いた。残りの頂点
+C における電位 <span class="math inline">\(\phi_{\mathrm{C}}\)</span>
+を求めよ（<span class="math inline">\(k = 9.0 \times
+10^9\,\mathrm{N\cdot m^2/C^2}\)</span>）。</li>
+<li>帯電して静電平衡にある金属球があり、表面の電位は <span
+class="math inline">\(+400\,\mathrm{V}\)</span> である。(1)
+金属球の中心の電界の強さは何 <span
+class="math inline">\(\mathrm{V/m}\)</span> か。(2)
+金属球の中心の電位は何 <span class="math inline">\(\mathrm{V}\)</span>
+か。理由もあわせて答えよ。</li>
+<li>心電図検査に関連する胸壁上の電位について考える。ある瞬間に、胸壁上の点
+R の電位が <span class="math inline">\(+1.2\,\mathrm{mV}\)</span>、点 L
+の電位が <span class="math inline">\(-0.6\,\mathrm{mV}\)</span>
+であった。(1) 点 L を基準とした点 R の電位差（電圧）は何 <span
+class="math inline">\(\mathrm{mV}\)</span> か。(2)
+胸壁上に等電位線を描いたとき、線の間隔がとくに狭い場所では、電界の強さと電位の変化はどうなっているか。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(a) は <strong>保存力</strong> 、(b) は <strong>電位</strong> 、(c)
+は <strong>電圧</strong> （または <strong>電位差</strong> ）、(d) は
+<strong>等電位面</strong> と <strong>直角</strong> （または
+<strong>垂直</strong> ）である。</li>
+<li>(1) 電位差は <span class="math inline">\(V = 80 - 30 =
+50\,\mathrm{V}\)</span> なので、外力がする仕事は <span
+class="math inline">\(W = qV = 5.0 \times 10^{-4} \times 50 =
+\mathbf{2.5 \times 10^{-2}\,\mathrm{J}}\)</span>。 (2)
+静電気力は移動と逆向きにはたらいているので、静電気力がした仕事は <span
+class="math inline">\(\mathbf{-2.5 \times
+10^{-2}\,\mathrm{J}}\)</span>。</li>
+<li>(1) <span class="math inline">\(E = k\frac{Q}{r^2} = 9.0 \times 10^9
+\times \frac{6.0 \times 10^{-9}}{0.30^2} = \frac{54}{0.090} =
+\mathbf{6.0 \times 10^2\,\mathrm{V/m}}\)</span>（<span
+class="math inline">\(600\,\mathrm{V/m}\)</span>）。 (2) <span
+class="math inline">\(\phi = k\frac{Q}{r} = 9.0 \times 10^9 \times
+\frac{6.0 \times 10^{-9}}{0.30} = \frac{54}{0.30} = \mathbf{1.8 \times
+10^2\,\mathrm{V}}\)</span>（<span
+class="math inline">\(180\,\mathrm{V}\)</span>）。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>電位はスカラー量なので、頂点 A と B それぞれの電荷が点 C（距離 <span
+class="math inline">\(0.30\,\mathrm{m}\)</span>）につくる電位をそのまま足し合わせる。
+<span class="math display">\[
+  \phi_{\mathrm{A}} = 9.0 \times 10^9 \times \frac{+3.0 \times
+10^{-9}}{0.30} = +90\,\mathrm{V}, \qquad
+  \phi_{\mathrm{B}} = 9.0 \times 10^9 \times \frac{-1.0 \times
+10^{-9}}{0.30} = -30\,\mathrm{V}
+  \]</span> よって <span class="math inline">\(\phi_{\mathrm{C}} = 90 +
+(-30) = \mathbf{+60\,\mathrm{V}}\)</span>。</li>
+<li>(1) <span class="math inline">\(\mathbf{0\,\mathrm{V/m}}\)</span>。
+(2) <span
+class="math inline">\(\mathbf{+400\,\mathrm{V}}\)</span>。導体内部の電界が
+<span class="math inline">\(0\,\mathrm{V/m}\)</span>
+であるため内部に電位差がなく、導体全体が表面と等電位になる。</li>
+<li>(1) 点 L を基準（引く側）とした点 R の電位差は <span
+class="math inline">\(V_{\mathrm{RL}} = \phi_{\mathrm{R}} -
+\phi_{\mathrm{L}} = 1.2 - (-0.6) = \mathbf{+1.8\,\mathrm{mV}}\)</span>。
+(2) 等電位線の間隔が狭い場所は <strong>電位の変化が急</strong>
+であり、その場所の <strong>電界は強い</strong> という特徴がある。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input type="checkbox" />電位 <span
+class="math inline">\(\phi\)</span>（単位電荷あたりの位置エネルギー）と電圧
+<span class="math inline">\(V\)</span>（2
+点間の電位差）の意味を区別できる。</label></li>
+<li><label><input type="checkbox" />点電荷の電位 <span
+class="math inline">\(\phi = k\frac{Q}{r}\)</span>
+を計算し、複数電荷の電位を符号付きで足し算できる。</label></li>
+<li><label><input
+type="checkbox" />電気力線が等電位面と直交し、電位の高い方から低い方へ向かうことを説明できる。</label></li>
+<li><label><input type="checkbox" />一様な電界における関係式 <span
+class="math inline">\(V = Ed\)</span> と、導体内部の電界が <span
+class="math inline">\(0\)</span>・電位が表面と等しい理由を説明できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="04_charge_and_electric_field.html">&#9664; 前へ（第4回：電荷と電界）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="06_electrostatic_field.html">次へ（第6回：静電界の性質） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

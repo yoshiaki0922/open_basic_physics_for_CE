@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第10回：受動素子を直列に接続した交流回路の特性</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第10回：受動素子を直列に接続した交流回路の特性</h1>
+<p class="subtitle">電気工学1
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="09_passive_elements_in_ac.html">&#9664; 前へ（第9回：交流回路における受動素子の特性）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="11_parallel_ac_circuits.html">次へ（第11回：受動素子を並列に接続した交流回路の特性） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#直列交流回路の基本ルール-なぜ電流を基準にするのか"
+id="toc-直列交流回路の基本ルール-なぜ電流を基準にするのか">1.
+直列交流回路の基本ルール ── なぜ電流を基準にするのか</a></li>
+<li><a href="#rl-直列回路" id="toc-rl-直列回路">2. RL 直列回路</a></li>
+<li><a href="#rc-直列回路" id="toc-rc-直列回路">3. RC 直列回路</a></li>
+<li><a href="#rlc-直列回路と-3-つのパターン"
+id="toc-rlc-直列回路と-3-つのパターン">4. RLC 直列回路と 3
+つのパターン</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />直列交流回路では「各素子に流れる電流の瞬時値が同じ」であることを理解し、ベクトル図で電流を基準にとる理由を説明できる。</label></li>
+<li><label><input type="checkbox" />RL 直列回路・RC
+直列回路の合成電圧、インピーダンス <span
+class="math inline">\(Z\)</span>、インピーダンス角（位相差）<span
+class="math inline">\(\varphi\)</span>
+を求めることができる。</label></li>
+<li><label><input type="checkbox" />RLC 直列回路における <span
+class="math inline">\(X_L\)</span> と <span
+class="math inline">\(X_C\)</span> の大小関係（<span
+class="math inline">\(X_L &gt; X_C\)</span>、<span
+class="math inline">\(X_L &lt; X_C\)</span>、<span
+class="math inline">\(X_L =
+X_C\)</span>）ごとの電圧・電流の位相関係を説明できる。</label></li>
+<li><label><input type="checkbox" />RLC
+直列回路のインピーダンスと位相差の一般式を使って具体的な数値を計算できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>心電計や生体情報モニタの誘導コード、患者の皮膚と電極の接触部などは、純粋な抵抗だけでなく静電容量（キャパシタ成分）やインダクタンス成分をあわせもっています。これらを「抵抗とコンデンサ、コイルの直列回路」として捉えることで、信号がどれくらい減衰するか、タイミング（位相）がどれくらいずれるかを解析できます。また、医療機器の電源に入っているノイズ除去フィルタや、電気メスの出力回路、第15回で学ぶ共振回路を理解するうえでも、直列交流回路の考え方が土台になります。</p>
+<h1 id="解説">解説</h1>
+<h2 id="直列交流回路の基本ルール-なぜ電流を基準にするのか">1.
+直列交流回路の基本ルール ── なぜ電流を基準にするのか</h2>
+<p>直流回路でも交流回路でも、素子を 1 本の道に直列につないだ回路では
+<strong>各素子に流れる電流の瞬時値はすべて同じ</strong> になります。</p>
+<p>抵抗だけを直列につないだ場合は、どの抵抗でも電圧と電流が同相なので、各抵抗の電圧をそのまま足し算すれば電源電圧になります。しかし、インダクタ（コイル）<span
+class="math inline">\(L\)</span> やキャパシタ（コンデンサ）<span
+class="math inline">\(C\)</span>
+を含む直列回路では、各素子の両端電圧の位相が電流に対して <span
+class="math inline">\(\pm 90^\circ\)</span>（<span
+class="math inline">\(\pm\frac{\pi}{2}\,\mathrm{rad}\)</span>）ずれるため
+<strong>単純な数値の足し算では電源電圧を求めることができません</strong>
+。</p>
+<p>そこで直列交流回路では、全素子に共通な <strong>電流 <span
+class="math inline">\(\dot{I}\)</span> を基準</strong> （右向き・角度
+<span class="math inline">\(0\)</span>）にそろえて、各素子の電圧を
+<strong>ベクトル図</strong>
+で描き、矢印の足し算（ベクトル和）として電源電圧 <span
+class="math inline">\(\dot{E}\)</span> を求めます。</p>
+<pre><code>直列回路: 電流 I がすべての素子で共通（基準：角度 0）
+
+     I →       V_R          V_L          V_C
+┌──────────[  R  ]───────[ ⌒⌒⌒ ]──────┤ ├───┐
+│                                            │
+└──────────────────( 〜 E )──────────────────┘
+</code></pre>
+<p>第9回で学んだとおり、個々の素子には次の関係が成り立ちます（角周波数
+<span class="math inline">\(\omega = 2\pi f\)</span>、誘導性リアクタンス
+<span class="math inline">\(X_L = \omega L\)</span>、容量性リアクタンス
+<span class="math inline">\(X_C = \frac{1}{\omega C}\)</span>）。</p>
+<table>
+<thead>
+<tr>
+<th>素子</th>
+<th>リアクタンス</th>
+<th>電流に対する電圧の位相</th>
+<th>ベクトル（極座標表記）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>抵抗 <span class="math inline">\(R\)</span></td>
+<td><span class="math inline">\(R\)</span></td>
+<td>同相（<span class="math inline">\(0\,\mathrm{rad}\)</span>）</td>
+<td><span class="math inline">\(\dot{V}_R = RI\angle 0\)</span></td>
+</tr>
+<tr>
+<td>インダクタ <span class="math inline">\(L\)</span></td>
+<td><span class="math inline">\(X_L = \omega L\)</span></td>
+<td><span class="math inline">\(90^\circ\)</span>（<span
+class="math inline">\(\frac{\pi}{2}\,\mathrm{rad}\)</span>）進む</td>
+<td><span class="math inline">\(\dot{V}_L = \omega L I \angle
+\frac{\pi}{2}\)</span></td>
+</tr>
+<tr>
+<td>キャパシタ <span class="math inline">\(C\)</span></td>
+<td><span class="math inline">\(X_C = \frac{1}{\omega C}\)</span></td>
+<td><span class="math inline">\(90^\circ\)</span>（<span
+class="math inline">\(\frac{\pi}{2}\,\mathrm{rad}\)</span>）遅れる</td>
+<td><span class="math inline">\(\dot{V}_C = \frac{I}{\omega C} \angle
+\left(-\frac{\pi}{2}\right)\)</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="rl-直列回路">2. RL 直列回路</h2>
+<p>抵抗 <span class="math inline">\(R\)</span> とインダクタ <span
+class="math inline">\(L\)</span> を直列につないだ回路です。電流 <span
+class="math inline">\(\dot{I}\)</span>
+を基準（水平右向き）にすると、<span
+class="math inline">\(\dot{V}_R\)</span> は同じ右向き、<span
+class="math inline">\(\dot{V}_L\)</span> は <span
+class="math inline">\(90^\circ\)</span>
+進んだ上向きになります。電源電圧のベクトルは <span
+class="math inline">\(\dot{E} = \dot{V}_R + \dot{V}_L\)</span>
+です。</p>
+<pre><code>↑ V_L = ωLI
+│ . . . . . . ┐
+│         . ／│
+│       ／    │ E = √(V_R² + V_L²)
+│   ／ φ      │
+└─┴───────────┴──→ I, V_R = RI
+</code></pre>
+<p><span class="math inline">\(\dot{V}_R\)</span> と <span
+class="math inline">\(\dot{V}_L\)</span>
+は直角に交わっているため、電源電圧の大きさ <span class="math inline">\(E
+= |\dot{E}|\)</span> は
+<strong>ピタゴラスの定理（三平方の定理）</strong> で求まります。 <span
+class="math display">\[
+E = \sqrt{V_R^2 + V_L^2} = \sqrt{(RI)^2 + (\omega L I)^2} = I\sqrt{R^2 +
+(\omega L)^2}
+\]</span> したがって、回路に流れる電流 <span
+class="math inline">\(I\)</span> は次のようになります。 <span
+class="math display">\[
+I = \frac{E}{\sqrt{R^2 + (\omega L)^2}}
+\]</span> 分母にあらわれた <span class="math inline">\(\sqrt{R^2 +
+(\omega L)^2}\)</span> が、交流回路における「流れにくさ」、すなわち
+<strong>インピーダンス</strong> <span
+class="math inline">\(Z\,[\Omega]\)</span> です。 <span
+class="math display">\[
+Z = \sqrt{R^2 + (\omega L)^2} = \sqrt{R^2 + X_L^2} \quad [\Omega]
+\]</span> また、電源電圧 <span class="math inline">\(\dot{E}\)</span>
+と電流 <span class="math inline">\(\dot{I}\)</span> の位相差 <span
+class="math inline">\(\varphi\,[\mathrm{rad}]\)</span> を
+<strong>インピーダンス角</strong>
+といい、直角三角形の辺の比から三角関数の逆関数 <span
+class="math inline">\(\tan^{-1}\)</span>（アークタンジェント）を用いて次のように表せます。
+<span class="math display">\[
+\tan\varphi = \frac{V_L}{V_R} = \frac{\omega L I}{R I} = \frac{\omega
+L}{R} \quad \Longrightarrow \quad \varphi = \tan^{-1}\left(\frac{\omega
+L}{R}\right)
+\]</span> 極座標形式では <span class="math inline">\(\dot{E} =
+I\sqrt{R^2 + (\omega L)^2}\angle\tan^{-1}\frac{\omega L}{R}\)</span>
+と書けます。つまり RL 直列回路では <strong>電源電圧が電流より <span
+class="math inline">\(\varphi\)</span> だけ進む</strong> （言い換えると
+<strong>電流が電源電圧より <span class="math inline">\(\varphi\)</span>
+だけ遅れる</strong> ）特性になります。</p>
+<h3 id="例題1rl-直列回路の計算">例題1（RL 直列回路の計算）</h3>
+<p>抵抗 <span class="math inline">\(R = 12\,\Omega\)</span>
+と誘導性リアクタンス <span class="math inline">\(X_L =
+5\,\Omega\)</span> のコイルを直列に接続し、実効値 <span
+class="math inline">\(26\,\mathrm{V}\)</span>
+の正弦波交流電源につないだ。回路のインピーダンス <span
+class="math inline">\(Z\)</span>、流れる電流 <span
+class="math inline">\(I\)</span>、および抵抗とコイルそれぞれの両端電圧
+<span class="math inline">\(V_R, V_L\)</span> を求めよ。</p>
+<p>考え方と解答は以下のとおりです。</p>
+<ol>
+<li>インピーダンス <span class="math inline">\(Z\)</span> を求めます。
+<span class="math display">\[
+  Z = \sqrt{R^2 + X_L^2} = \sqrt{12^2 + 5^2} = \sqrt{144 + 25} =
+\sqrt{169} = \mathbf{13\,\Omega}
+  \]</span></li>
+<li>回路に流れる電流 <span class="math inline">\(I\)</span> を求めます。
+<span class="math display">\[
+  I = \frac{E}{Z} = \frac{26}{13} = \mathbf{2.0\,\mathrm{A}}
+  \]</span></li>
+<li>各素子の電圧を求めます。 <span class="math display">\[
+  V_R = R I = 12 \times 2.0 = \mathbf{24\,\mathrm{V}}, \qquad V_L = X_L
+I = 5 \times 2.0 = \mathbf{10\,\mathrm{V}}
+  \]</span> 検算として <span class="math inline">\(\sqrt{24^2 + 10^2} =
+\sqrt{576 + 100} = \sqrt{676} = 26\,\mathrm{V}\)</span> となり、単純な和
+<span class="math inline">\(24 + 10 = 34\,\mathrm{V}\)</span>
+ではなくベクトル和が電源電圧と一致することが確かめられます。</li>
+</ol>
+<h2 id="rc-直列回路">3. RC 直列回路</h2>
+<p>抵抗 <span class="math inline">\(R\)</span> とキャパシタ <span
+class="math inline">\(C\)</span> を直列につないだ回路です。電流 <span
+class="math inline">\(\dot{I}\)</span> を基準（右向き）にすると、<span
+class="math inline">\(\dot{V}_R\)</span> は同じ右向き、<span
+class="math inline">\(\dot{V}_C\)</span> は電流より <span
+class="math inline">\(90^\circ\)</span> 遅れるため
+<strong>下向き</strong> になります。</p>
+<pre><code>┌─────────────┴──→ I, V_R = RI
+│   ＼ φ      │
+│       ＼    │ E = √(V_R² + V_C²)
+│         . ＼│
+↓ V_C = I/(ωC) ┘
+</code></pre>
+<p>同じくピタゴラスの定理より、電源電圧の大きさ <span
+class="math inline">\(E\)</span>、電流 <span
+class="math inline">\(I\)</span>、インピーダンス <span
+class="math inline">\(Z\)</span> は次のようになります。 <span
+class="math display">\[
+E = \sqrt{V_R^2 + V_C^2} = I\sqrt{R^2 + \left(\frac{1}{\omega
+C}\right)^2}, \qquad I = \frac{E}{\sqrt{R^2 + \left(\frac{1}{\omega
+C}\right)^2}}
+\]</span> <span class="math display">\[
+Z = \sqrt{R^2 + \left(\frac{1}{\omega C}\right)^2} = \sqrt{R^2 + X_C^2}
+\quad [\Omega]
+\]</span> 電圧ベクトル <span class="math inline">\(\dot{E}\)</span>
+は電流より下向き（遅れる向き）に出るため、インピーダンス角 <span
+class="math inline">\(\varphi\)</span>
+は負の符号をつけて次のように表します（ただし <span
+class="math inline">\(\tan^{-1}(-b) = -\tan^{-1}(b)\)</span>
+が成り立ちます）。 <span class="math display">\[
+\varphi = \tan^{-1}\left(\frac{-V_C}{V_R}\right) =
+\tan^{-1}\left(\frac{-1}{\omega C R}\right) =
+-\tan^{-1}\left(\frac{1}{\omega C R}\right)
+\]</span> 極座標形式では <span class="math inline">\(\dot{E} =
+I\sqrt{R^2 + \left(\frac{1}{\omega
+C}\right)^2}\angle\tan^{-1}\left(\frac{-1}{\omega C R}\right)\)</span>
+となり、RC 直列回路では <strong>電源電圧が電流より遅れる</strong>
+（言い換えると <strong>電流が電源電圧より進む</strong>
+）特性になります。</p>
+<h2 id="rlc-直列回路と-3-つのパターン">4. RLC 直列回路と 3
+つのパターン</h2>
+<p>抵抗 <span class="math inline">\(R\)</span>、インダクタ <span
+class="math inline">\(L\)</span>、キャパシタ <span
+class="math inline">\(C\)</span>
+をすべて直列につないだ回路を考えます。電源電圧のベクトルは <span
+class="math inline">\(\dot{E} = \dot{V}_R + \dot{V}_L +
+\dot{V}_C\)</span> です。</p>
+<p>ここで、<span class="math inline">\(\dot{V}_L\)</span>（真上）と
+<span class="math inline">\(\dot{V}_C\)</span>（真下）は
+<strong>ちょうど <span class="math inline">\(180^\circ\)</span>
+逆向き</strong>
+です。したがって、縦方向どうしは互いに打ち消し合い、合成後の縦成分は差
+<span class="math inline">\(V_L - V_C = I(X_L - X_C) = I\left(\omega L -
+\frac{1}{\omega C}\right)\)</span> になります。<span
+class="math inline">\(X_L\)</span> と <span
+class="math inline">\(X_C\)</span> の大小関係によって、回路の性質は次の
+3 パターンに分かれます。</p>
+<ol>
+<li><strong><span class="math inline">\(X_L &gt; X_C\)</span>
+のとき（誘導性）</strong> <span class="math inline">\(\omega L &gt;
+\frac{1}{\omega C}\)</span> なので <span class="math inline">\(V_L &gt;
+V_C\)</span> となり、縦方向の合成ベクトル <span
+class="math inline">\(\dot{V}_L + \dot{V}_C\)</span> は
+<strong>上向き</strong> になります。RL
+直列回路と同じように、電源電圧は電流より進みます（<span
+class="math inline">\(\varphi &gt; 0\)</span>）。</li>
+<li><strong><span class="math inline">\(X_L &lt; X_C\)</span>
+のとき（容量性）</strong> <span class="math inline">\(\omega L &lt;
+\frac{1}{\omega C}\)</span> なので <span class="math inline">\(V_L &lt;
+V_C\)</span> となり、縦方向の合成ベクトル <span
+class="math inline">\(\dot{V}_L + \dot{V}_C\)</span> は
+<strong>下向き</strong> になります。RC
+直列回路と同じように、電源電圧は電流より遅れます（<span
+class="math inline">\(\varphi &lt; 0\)</span>）。</li>
+<li><strong><span class="math inline">\(X_L = X_C\)</span>
+のとき（打ち消し合い）</strong> <span class="math inline">\(\omega L =
+\frac{1}{\omega C}\)</span> なので <span class="math inline">\(V_L =
+V_C\)</span> となり、<span class="math inline">\(\dot{V}_L + \dot{V}_C =
+0\)</span> となって縦方向の成分が消えます。その結果 <span
+class="math inline">\(\dot{E} = \dot{V}_R\)</span> となり <strong>抵抗
+<span class="math inline">\(R\)</span> だけの回路と同じ</strong> （<span
+class="math inline">\(Z = R\)</span>、位相差 <span
+class="math inline">\(\varphi = 0\)</span>）になります。</li>
+</ol>
+<pre><code>(1) X_L &gt; X_C          (2) X_L &lt; X_C          (3) X_L = X_C
+   ↑ V_L                 ↑ V_L                 ↑ V_L
+   ↑ V_L+V_C (上)         │                     │
+   │    ／ E              ├───→ I, V_R          ├───→ I, V_R = E
+   ├───→ I, V_R           ↓ V_L+V_C (下)        │  (V_L と V_C が相殺)
+   ↓ V_C                  ↓    ＼ E             ↓ V_C
+                          ↓ V_C
+</code></pre>
+<p>これら 3 つのパターンは、実は次の <strong>1 つの一般式</strong>
+にまとめることができます（<span class="math inline">\(\omega = 2\pi
+f\)</span>）。</p>
+<p><span class="math display">\[
+Z = \sqrt{R^2 + (X_L - X_C)^2} = \sqrt{R^2 + \left(2\pi f L -
+\frac{1}{2\pi f C}\right)^2} \quad [\Omega]
+\]</span> <span class="math display">\[
+\varphi = \tan^{-1}\left(\frac{X_L - X_C}{R}\right) =
+\tan^{-1}\left(\frac{2\pi f L - \frac{1}{2\pi f C}}{R}\right) \quad
+[\mathrm{rad}]
+\]</span></p>
+<table>
+<thead>
+<tr>
+<th>回路の種類</th>
+<th>インピーダンス <span class="math inline">\(Z\,[\Omega]\)</span></th>
+<th>電圧と電流の位相差（インピーダンス角）<span
+class="math inline">\(\varphi\,[\mathrm{rad}]\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RL 直列回路</td>
+<td><span class="math inline">\(\sqrt{R^2 + (2\pi f L)^2}\)</span></td>
+<td><span class="math inline">\(\tan^{-1}\left(\frac{2\pi f
+L}{R}\right)\)</span>（電圧が進む）</td>
+</tr>
+<tr>
+<td>RC 直列回路</td>
+<td><span class="math inline">\(\sqrt{R^2 + \left(\frac{-1}{2\pi f
+C}\right)^2}\)</span></td>
+<td><span class="math inline">\(\tan^{-1}\left(\frac{-1}{2\pi f C
+R}\right)\)</span>（電圧が遅れる）</td>
+</tr>
+<tr>
+<td>RLC 直列回路</td>
+<td><span class="math inline">\(\sqrt{R^2 + \left(2\pi f L -
+\frac{1}{2\pi f C}\right)^2}\)</span></td>
+<td><span class="math inline">\(\tan^{-1}\left(\frac{2\pi f L -
+\frac{1}{2\pi f C}}{R}\right)\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>RL 直列の式は RLC の式で <span class="math inline">\(\frac{1}{2\pi f
+C} = 0\)</span>（コンデンサなし）としたもの、RC 直列の式は <span
+class="math inline">\(2\pi f L =
+0\)</span>（コイルなし）としたものになっており、すべて同じ仕組みで理解できます。</p>
+<h3 id="例題2rlc-直列回路の電圧と位相">例題2（RLC
+直列回路の電圧と位相）</h3>
+<p><span class="math inline">\(R = 8\,\Omega\)</span>、<span
+class="math inline">\(X_L = 20\,\Omega\)</span>、<span
+class="math inline">\(X_C = 14\,\Omega\)</span>
+を直列に接続した回路に、実効値 <span class="math inline">\(I =
+3.0\,\mathrm{A}\)</span> の交流電流が流れている。各素子の電圧 <span
+class="math inline">\(V_R, V_L, V_C\)</span> と電源電圧 <span
+class="math inline">\(E\)</span>
+を求めよ。また、電源電圧と電流の位相関係を答えよ。</p>
+<p>考え方と解答は以下のとおりです。</p>
+<ol>
+<li>各素子の電圧を求めます。 <span class="math display">\[
+  V_R = R I = 8 \times 3.0 = \mathbf{24\,\mathrm{V}}, \quad V_L = X_L I
+= 20 \times 3.0 = \mathbf{60\,\mathrm{V}}, \quad V_C = X_C I = 14 \times
+3.0 = \mathbf{42\,\mathrm{V}}
+  \]</span></li>
+<li>縦方向の差 <span class="math inline">\(V_L - V_C = 60 - 42 =
+18\,\mathrm{V}\)</span> を用いて、電源電圧 <span
+class="math inline">\(E\)</span> を求めます。 <span
+class="math display">\[
+  E = \sqrt{V_R^2 + (V_L - V_C)^2} = \sqrt{24^2 + 18^2} = \sqrt{576 +
+324} = \sqrt{900} = \mathbf{30\,\mathrm{V}}
+  \]</span> （インピーダンス <span class="math inline">\(Z = \sqrt{8^2 +
+(20 - 14)^2} = \sqrt{64 + 36} = 10\,\Omega\)</span> を先に求め、<span
+class="math inline">\(E = Z I = 10 \times 3.0 = 30\,\mathrm{V}\)</span>
+としても同じです。）</li>
+<li><span class="math inline">\(X_L &gt; X_C\)</span>（<span
+class="math inline">\(V_L &gt;
+V_C\)</span>）であるため回路は誘導性であり
+<strong>電源電圧の位相は電流より進む</strong>
+ことになります（電流は電源電圧より遅れます）。</li>
+</ol>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>抵抗 <span class="math inline">\(R = 8\,\Omega\)</span>
+と誘導性リアクタンス <span class="math inline">\(X_L =
+15\,\Omega\)</span> のコイルを直列につなぎ、実効値 <span
+class="math inline">\(34\,\mathrm{V}\)</span>
+の交流電源に接続した。この回路のインピーダンス <span
+class="math inline">\(Z\)</span> と、回路に流れる電流 <span
+class="math inline">\(I\)</span> を求めよ。</li>
+<li>抵抗 <span class="math inline">\(R = 20\,\Omega\)</span>
+とキャパシタ <span class="math inline">\(C\)</span>
+を直列に接続した回路において、ある周波数で容量性リアクタンスが <span
+class="math inline">\(X_C = 20\,\Omega\)</span> であった。インピーダンス
+<span class="math inline">\(Z\)</span>（<span
+class="math inline">\(\sqrt{2}\)</span>
+を用いた値）と、電源電圧に対する電流の位相差（進みか遅れかと角度 <span
+class="math inline">\([\mathrm{rad}]\)</span> および <span
+class="math inline">\([^\circ]\)</span>）を求めよ。</li>
+<li><span class="math inline">\(R, L, C\)</span>
+を直列に接続した交流回路で、各素子の両端電圧（実効値）を測定したところ、<span
+class="math inline">\(V_R = 16\,\mathrm{V}\)</span>、<span
+class="math inline">\(V_L = 22\,\mathrm{V}\)</span>、<span
+class="math inline">\(V_C = 10\,\mathrm{V}\)</span> であった。電源電圧
+<span
+class="math inline">\(E\)</span>（実効値）を求めよ。また、この回路は誘導性・容量性のどちらか答えよ。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li><span class="math inline">\(R =
+10\,\Omega\)</span>、自己インダクタンス <span class="math inline">\(L =
+25\,\mathrm{mH}\)</span>、静電容量 <span class="math inline">\(C =
+10\,\mu\mathrm{F}\)</span> を直列に接続した RLC 回路に、角周波数 <span
+class="math inline">\(\omega\)</span> の交流電源をつないだ。 (1) <span
+class="math inline">\(\omega = 1000\,\mathrm{rad/s}\)</span>
+のとき、<span class="math inline">\(X_L\)</span> と <span
+class="math inline">\(X_C\)</span>
+をそれぞれ求め、この回路が誘導性か容量性かを判断せよ。 (2) <span
+class="math inline">\(X_L = X_C\)</span> となる角周波数 <span
+class="math inline">\(\omega\)</span> と、そのときのインピーダンス <span
+class="math inline">\(Z\)</span> を求めよ。</li>
+<li>実効値 <span class="math inline">\(E =
+25\,\mathrm{V}\)</span>、角周波数 <span class="math inline">\(\omega =
+500\,\mathrm{rad/s}\)</span> の交流電源に、抵抗 <span
+class="math inline">\(R = 15\,\Omega\)</span> とコイル <span
+class="math inline">\(L\)</span> を直列に接続したところ、回路に <span
+class="math inline">\(I = 1.0\,\mathrm{A}\)</span> の電流が流れた。 (1)
+回路のインピーダンス <span class="math inline">\(Z\)</span>
+と、抵抗の両端電圧 <span
+class="math inline">\(V_R\)</span>、コイルの両端電圧 <span
+class="math inline">\(V_L\)</span> を求めよ。 (2)
+このコイルの自己インダクタンス <span
+class="math inline">\(L\,[\mathrm{mH}]\)</span> を求めよ。</li>
+<li>心電図計測における皮膚と電極の接触部を、簡単のため抵抗 <span
+class="math inline">\(R = 3.0\,\mathrm{k}\Omega\)</span>
+とキャパシタの直列回路とみなす。ある交流信号に対して容量性リアクタンスが
+<span class="math inline">\(X_C = 4.0\,\mathrm{k}\Omega\)</span>
+になるとき、この直列回路のインピーダンス <span
+class="math inline">\(Z\,[\mathrm{k}\Omega]\)</span>
+を求めよ。また、この接触部に実効値 <span
+class="math inline">\(10\,\mathrm{mV}\)</span>
+の交流電圧が加わるとき、流れる電流 <span
+class="math inline">\(I\,[\mu\mathrm{A}]\)</span> はいくらか。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>インピーダンスは <span class="math inline">\(Z = \sqrt{R^2 + X_L^2}
+= \sqrt{8^2 + 15^2} = \sqrt{64 + 225} = \sqrt{289} =
+\mathbf{17\,\Omega}\)</span>。 電流は <span class="math inline">\(I =
+\frac{E}{Z} = \frac{34}{17} = \mathbf{2.0\,\mathrm{A}}\)</span>。</li>
+<li>インピーダンスは <span class="math inline">\(Z = \sqrt{R^2 + X_C^2}
+= \sqrt{20^2 + 20^2} = \sqrt{800} =
+\mathbf{20\sqrt{2}\,\Omega}\)</span>（約 <span
+class="math inline">\(28.3\,\Omega\)</span>）。 RC
+直列回路なので電流の位相は電源電圧より <strong>進み</strong>
+ます。その大きさは <span
+class="math inline">\(\tan^{-1}\left(\frac{X_C}{R}\right) =
+\tan^{-1}\left(\frac{20}{20}\right) = \tan^{-1}(1) =
+\mathbf{\frac{\pi}{4}\,\mathrm{rad}}\)</span>（<span
+class="math inline">\(\mathbf{45^\circ}\)</span>）。 （インピーダンス角
+<span class="math inline">\(\varphi\)</span> としては <span
+class="math inline">\(\varphi = -\frac{\pi}{4}\,\mathrm{rad}\)</span>
+となります。）</li>
+<li>縦方向の電圧の差は <span class="math inline">\(V_L - V_C = 22 - 10 =
+12\,\mathrm{V}\)</span>。 電源電圧は <span class="math inline">\(E =
+\sqrt{V_R^2 + (V_L - V_C)^2} = \sqrt{16^2 + 12^2} = \sqrt{256 + 144} =
+\sqrt{400} = \mathbf{20\,\mathrm{V}}\)</span>。 <span
+class="math inline">\(V_L &gt; V_C\)</span>（すなわち <span
+class="math inline">\(X_L &gt; X_C\)</span>）であるため、この回路は
+<strong>誘導性</strong> です。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>(1) <span class="math inline">\(\omega =
+1000\,\mathrm{rad/s}\)</span> のとき、 <span class="math display">\[
+  X_L = \omega L = 1000 \times 25 \times 10^{-3} = \mathbf{25\,\Omega},
+\qquad X_C = \frac{1}{\omega C} = \frac{1}{1000 \times 10 \times
+10^{-6}} = \frac{1}{10^{-2}} = \mathbf{100\,\Omega}
+  \]</span> <span class="math inline">\(X_L &lt; X_C\)</span>
+であるため、この回路は <strong>容量性</strong> です。 (2) <span
+class="math inline">\(X_L = X_C\)</span> より <span
+class="math inline">\(\omega L = \frac{1}{\omega C}\)</span>、すなわち
+<span class="math inline">\(\omega^2 = \frac{1}{LC}\)</span> です。
+<span class="math display">\[
+  \omega = \frac{1}{\sqrt{LC}} = \frac{1}{\sqrt{25 \times 10^{-3} \times
+10 \times 10^{-6}}} = \frac{1}{\sqrt{25 \times 10^{-8}}} = \frac{1}{5
+\times 10^{-4}} = \mathbf{2000\,\mathrm{rad/s}}
+  \]</span> このとき <span class="math inline">\(X_L - X_C = 0\)</span>
+となるため、インピーダンスは <span class="math inline">\(Z = R =
+\mathbf{10\,\Omega}\)</span> です。</li>
+<li>(1) オームの法則より <span class="math inline">\(Z = \frac{E}{I} =
+\frac{25}{1.0} = \mathbf{25\,\Omega}\)</span>。 抵抗の電圧は <span
+class="math inline">\(V_R = R I = 15 \times 1.0 =
+\mathbf{15\,\mathrm{V}}\)</span>。 <span class="math inline">\(E^2 =
+V_R^2 + V_L^2\)</span> より、<span class="math inline">\(V_L = \sqrt{E^2
+- V_R^2} = \sqrt{25^2 - 15^2} = \sqrt{625 - 225} = \sqrt{400} =
+\mathbf{20\,\mathrm{V}}\)</span>。 (2) <span class="math inline">\(X_L =
+\frac{V_L}{I} = \frac{20}{1.0} = 20\,\Omega\)</span>（または <span
+class="math inline">\(\sqrt{Z^2 - R^2} = 20\,\Omega\)</span>）。 <span
+class="math inline">\(X_L = \omega L\)</span> より、<span
+class="math inline">\(L = \frac{X_L}{\omega} = \frac{20}{500} =
+0.040\,\mathrm{H} = \mathbf{40\,\mathrm{mH}}\)</span>。</li>
+<li>インピーダンスは <span class="math inline">\(Z = \sqrt{R^2 + X_C^2}
+= \sqrt{3.0^2 + 4.0^2} = \mathbf{5.0\,\mathrm{k}\Omega}\)</span>（<span
+class="math inline">\(5.0 \times 10^3\,\Omega\)</span>）。 流れる電流は
+<span class="math display">\[
+  I = \frac{E}{Z} = \frac{10 \times 10^{-3}\,\mathrm{V}}{5.0 \times
+10^3\,\Omega} = 2.0 \times 10^{-6}\,\mathrm{A} =
+\mathbf{2.0\,\mu\mathrm{A}}
+  \]</span></li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />直列回路のベクトル図で「電流を基準」にする理由を説明できる。</label></li>
+<li><label><input type="checkbox" />RL・RC・RLC 直列回路のインピーダンス
+<span class="math inline">\(Z = \sqrt{R^2 + (X_L - X_C)^2}\)</span>
+を正しく使える。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(X_L &gt;
+X_C\)</span>、<span class="math inline">\(X_L &lt; X_C\)</span>、<span
+class="math inline">\(X_L = X_C\)</span> の 3
+つの場合で、電圧と電流の位相がどうなるか言える。</label></li>
+<li><label><input type="checkbox" />インピーダンス角 <span
+class="math inline">\(\varphi = \tan^{-1}\left(\frac{X_L -
+X_C}{R}\right)\)</span> を求められる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="09_passive_elements_in_ac.html">&#9664; 前へ（第9回：交流回路における受動素子の特性）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="11_parallel_ac_circuits.html">次へ（第11回：受動素子を並列に接続した交流回路の特性） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第13回：電磁力</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第13回：電磁力</h1>
+<p class="subtitle">電気工学2
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="12_inductor.html">&#9664; 前へ（第12回：インダクタ）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="14_power_devices.html">次へ（第14回：電力装置） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#電磁力とフレミングの左手の法則"
+id="toc-電磁力とフレミングの左手の法則">1.
+電磁力とフレミングの左手の法則</a></li>
+<li><a href="#ローレンツ力と電磁力のつながり"
+id="toc-ローレンツ力と電磁力のつながり">2.
+ローレンツ力と電磁力のつながり</a></li>
+<li><a href="#平行導線間にはたらく電流力"
+id="toc-平行導線間にはたらく電流力">3.
+平行導線間にはたらく電流力</a></li>
+<li><a href="#渦電流とレンツの法則" id="toc-渦電流とレンツの法則">4.
+渦電流とレンツの法則</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />フレミングの左手の法則を使って、磁界中の電流が受ける電磁力の向きと大きさ
+<span class="math inline">\(F = BIl\sin\theta\)</span>
+を説明・計算できる。</label></li>
+<li><label><input type="checkbox" />導体中を流れる電流の式 <span
+class="math inline">\(I = vSne\)</span> から、電磁力とローレンツ力 <span
+class="math inline">\(F = evB\)</span>（<span class="math inline">\(F =
+qvB\sin\theta\)</span>）のつながりを説明できる。</label></li>
+<li><label><input type="checkbox" />2
+本の平行導線にはたらく電流力の向き（同方向＝引力、逆方向＝斥力）と大きさ
+<span class="math inline">\(F = \frac{\mu I_1 I_2}{2\pi r}l\)</span>
+を計算できる。</label></li>
+<li><label><input
+type="checkbox" />導体板と磁石の相対運動で生じる渦電流（レンツの法則）と、それに伴う制動作用・追随現象を説明できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>電気のエネルギーを「物を動かす力（回転や直線運動）」に変える現象が
+<strong>電磁力</strong>
+であり（電磁気力とも呼ばれます）、輸液ポンプや人工心肺のローラポンプを回すモータの基本原理です。また、強い静磁場をもつ
+MRI
+装置の内部では、傾斜磁場コイルに大きなパルス電流が流れるたびに強大な電磁力
+<span class="math inline">\(F = BIl\)</span>
+が発生し、撮像中の大きな騒音や振動の原因になります。さらに、金属製の医療器具や導体ループが変化する磁界にさらされると内部に
+<strong>渦電流</strong>
+が発生し、発熱やブレーキ力（磁気ブレーキ）を生じます。</p>
+<h1 id="解説">解説</h1>
+<h2 id="電磁力とフレミングの左手の法則">1.
+電磁力とフレミングの左手の法則</h2>
+<p>電界や磁界のある空間のなかで、電荷・磁荷・電流にはたらく力を総称して
+<strong>電磁力</strong> （電磁気力）といいます。</p>
+<p>一様な磁束密度 <span class="math inline">\(B\,[\mathrm{T}]\)</span>
+の磁界の中に、長さ <span class="math inline">\(l\,[\mathrm{m}]\)</span>
+のまっすぐな導体棒を置き、電流 <span
+class="math inline">\(I\,[\mathrm{A}]\)</span>
+を流すと、導体棒には次の大きさの電磁力 <span
+class="math inline">\(F\,[\mathrm{N}]\)</span>
+がはたらきます。導体棒の長軸方向（電流が流れる向き）と磁界の向きがなす角度を
+<span class="math inline">\(\theta\)</span>
+とすると、次式が成り立ちます。</p>
+<p><span class="math display">\[
+F = BIl\sin\theta
+\]</span></p>
+<ul>
+<li><strong>直交（ <span class="math inline">\(\theta =
+90^\circ\)</span> ）</strong> : <span class="math inline">\(\sin
+90^\circ = 1\)</span> なので、電磁力は <strong>最大</strong> となり
+<span class="math inline">\(F = BIl\)</span> で表されます。</li>
+<li><strong>平行（ <span class="math inline">\(\theta = 0^\circ\)</span>
+）</strong> : <span class="math inline">\(\sin 0^\circ = 0\)</span>
+なので、電磁力は <span
+class="math inline">\(\mathbf{0\,\mathrm{N}}\)</span>
+になり、力は受けません。</li>
+</ul>
+<p>力の向きは <strong>フレミングの左手の法則</strong>
+で決まります。左手の親指・人差し指・中指を互いに直角に開いたとき、次の向きに対応します（第11回で学んだ「右手＝発電・電磁誘導」と混同しないようにしましょう）。</p>
+<ul>
+<li><strong>親指</strong> : 力の向き（電磁力 <span
+class="math inline">\(F\)</span> ）</li>
+<li><strong>人差し指</strong> : 磁界の向き（磁束密度 <span
+class="math inline">\(B\)</span> ）</li>
+<li><strong>中指</strong> : 電流の向き（電流 <span
+class="math inline">\(I\)</span> ）</li>
+</ul>
+<pre><code>【フレミングの左手の法則（3つの指が互いに直角）】
+    親指：力の向き F（力）
+     ▲
+     │   ● 人差し指：磁界の向き B（磁：奥向き）
+     │ ／
+     └──────► 中指：電流の向き I（電：右向き）
+  覚え方：中指・人差し指・親指の順に「電・磁・力」
+</code></pre>
+<h2 id="ローレンツ力と電磁力のつながり">2.
+ローレンツ力と電磁力のつながり</h2>
+<p>磁界の中を運動する荷電粒子（電荷 <span
+class="math inline">\(q\,[\mathrm{C}]\)</span>、速さ <span
+class="math inline">\(v\,[\mathrm{m/s}]\)</span>）が受ける力を
+<strong>ローレンツ力</strong>
+といいます。なぜ導線に電流を流すと導線全体が力を受けるのか、その正体は導線の中を動く自由電子
+1 個 1 個が受けるローレンツ力にあります。</p>
+<p>導体棒の断面積を <span
+class="math inline">\(S\,[\mathrm{m^2}]\)</span>、単位体積（ <span
+class="math inline">\(1\,\mathrm{m^3}\)</span>
+）あたりの自由電子の数（数密度）を <span
+class="math inline">\(n\,[\text{個}/\mathrm{m^3}]\)</span>、電子 1
+個の電荷の大きさを <span
+class="math inline">\(e\,[\mathrm{C}]\)</span>、電子の平均移動速度を
+<span class="math inline">\(v\,[\mathrm{m/s}]\)</span> とします。</p>
+<p>1 秒間に断面 <span class="math inline">\(S\)</span>
+を通過する電子が占める体積は <span
+class="math inline">\(vS\,[\mathrm{m^3/s}]\)</span> であり、<span
+class="math inline">\(1\,\mathrm{m^3}\)</span> あたりの電荷量は <span
+class="math inline">\(ne\,[\mathrm{C/m^3}]\)</span> です。したがって、1
+秒間に断面を通過する電気量、すなわち <strong>電流 <span
+class="math inline">\(I\)</span></strong> は次式で表されます。</p>
+<p><span class="math display">\[
+I = vSne
+\]</span></p>
+<pre><code>┌───────┬───────┐
+│  断面積 S   │◄── v ──►│    1秒間に動く体積 = vS
+└───────┴───────┘    1m³あたりの電荷量 = ne
+   単位長さあたりの電荷量 = Sne     電流 I = vSne
+</code></pre>
+<p>ここで、長さ <span class="math inline">\(l\,[\mathrm{m}]\)</span>
+の導体棒全体に含まれる電子の総数を <span
+class="math inline">\(N\)</span> 個とすると、棒全体の電荷量は <span
+class="math inline">\(Ne\,[\mathrm{C}]\)</span>
+です。単位長さあたりの電荷量 <span class="math inline">\(Sne\)</span> は
+<span class="math inline">\(\frac{Ne}{l}\)</span>
+と等しいため、次のように式を変形できます。</p>
+<p><span class="math display">\[
+Sne = \frac{Ne}{l} \implies I = \frac{vNe}{l} \implies Il = Nev
+\]</span></p>
+<p>これを電磁力の式 <span class="math inline">\(F = BIl\)</span>
+に代入すると、次のようになります。</p>
+<p><span class="math display">\[
+F = B(Il) = NevB
+\]</span></p>
+<p>これは「導体棒中の <span class="math inline">\(N\)</span>
+個の電子すべてが受ける力の合計」を表しています。したがって、電子 1
+個あたりが受ける <strong>ローレンツ力</strong>
+の大きさ（磁界に垂直なとき）は次の通りです。</p>
+<p><span class="math display">\[
+F_{\text{1個}} = evB \qquad \text{（一般の電荷 } q \text{、角度 } \theta
+\text{ なら } F_{\text{1個}} = qvB\sin\theta\text{）}
+\]</span></p>
+<p>なお、電子は <strong>負の電荷（ <span class="math inline">\(q &lt;
+0\)</span> ）</strong> なので、電流の向きは電子の移動方向と
+<strong>逆向き</strong>
+になります。フレミングの左手の法則を使うときは、中指を「正電荷が動く向き（＝電子の移動とは逆向き）」に合わせて力の向きを判断します。</p>
+<h3 id="例題1電磁力とローレンツ力">例題1（電磁力とローレンツ力）</h3>
+<p>磁束密度 <span class="math inline">\(B = 0.60\,\mathrm{T}\)</span>
+の一様な磁界中に、長さ <span class="math inline">\(l =
+0.50\,\mathrm{m}\)</span> のまっすぐな導体棒を置き、<span
+class="math inline">\(I = 4.0\,\mathrm{A}\)</span> の電流を流した。 (1)
+導体棒が磁界と垂直（ <span class="math inline">\(\theta =
+90^\circ\)</span> ）のとき、導体棒が受ける電磁力の大きさは何 <span
+class="math inline">\(\mathrm{N}\)</span> か。 (2) 導体棒が磁界と <span
+class="math inline">\(\theta = 30^\circ\)</span>
+の角度をなすとき、導体棒が受ける電磁力の大きさは何 <span
+class="math inline">\(\mathrm{N}\)</span> か。 (3)
+同じ磁界に垂直な向きへ、速さ <span class="math inline">\(v = 5.0 \times
+10^6\,\mathrm{m/s}\)</span> で飛び込んだ電子（電気量の大きさ <span
+class="math inline">\(e = 1.6 \times 10^{-19}\,\mathrm{C}\)</span> ） 1
+個が受けるローレンツ力は何 <span
+class="math inline">\(\mathrm{N}\)</span> か。</p>
+<p><strong>考え方と解答</strong>:</p>
+<ul>
+<li>(1) <span class="math inline">\(F = BIl\sin 90^\circ = 0.60 \times
+4.0 \times 0.50 \times 1 = \mathbf{1.2\,\mathrm{N}}\)</span></li>
+<li>(2) <span class="math inline">\(F = BIl\sin 30^\circ = 0.60 \times
+4.0 \times 0.50 \times \frac{1}{2} =
+\mathbf{0.60\,\mathrm{N}}\)</span></li>
+<li>(3) <span class="math inline">\(F_{\text{1個}} = evB = (1.6 \times
+10^{-19}) \times (5.0 \times 10^6) \times 0.60 = \mathbf{4.8 \times
+10^{-13}\,\mathrm{N}}\)</span></li>
+</ul>
+<h2 id="平行導線間にはたらく電流力">3. 平行導線間にはたらく電流力</h2>
+<p>2
+本の平行に置かれた導線に電流を流すと、導線どうしの間に引力または斥力が作用します。この力を
+<strong>電流力</strong>
+といい、これもローレンツ力に起因する現象です。</p>
+<ul>
+<li><strong>同じ向きの電流</strong> : 2 本の導線は互いに引き合う（
+<strong>引力</strong> ）。</li>
+<li><strong>逆向きの電流</strong> : 2 本の導線は互いに反発し合う（
+<strong>斥力</strong> ）。</li>
+</ul>
+<pre><code>【同じ向き → 引力】         【逆向き → 斥力】
+   │ ▲       │ ▲              │ ▲       │ ▼
+   ├─►       ◄─┤              ◄─┤       ├─►
+   │         │                │         │
+  I1        I2               I1        I2
+</code></pre>
+<p>なぜこうなるのか、2 段階で仕組みを確認しましょう。左の導線に電流
+<span class="math inline">\(I_1\)</span>、右の導線に電流 <span
+class="math inline">\(I_2\)</span> が流れており、2 本の間隔が <span
+class="math inline">\(r\,[\mathrm{m}]\)</span>、その場の透磁率が <span
+class="math inline">\(\mu\,[\mathrm{H/m}]\)</span> であるとします。</p>
+<ol>
+<li>左の導線（ <span class="math inline">\(I_1\)</span>
+）は、アンペールの右ねじの法則により周囲に磁界をつくります。距離 <span
+class="math inline">\(r\)</span> にある右の導線の位置を貫く磁界の大きさ
+<span class="math inline">\(H_1\)</span> と磁束密度 <span
+class="math inline">\(B_1\)</span> は次の通りです。 <span
+class="math display">\[
+  H_1 = \frac{I_1}{2\pi r}, \qquad B_1 = \mu H_1 = \frac{\mu I_1}{2\pi
+r}
+  \]</span></li>
+<li>右の導線の電流 <span class="math inline">\(I_2\)</span>
+はこの磁束密度 <span class="math inline">\(B_1\)</span>
+と垂直に交わるため、長さ <span
+class="math inline">\(l\,[\mathrm{m}]\)</span> の部分にはたらく電磁力
+<span class="math inline">\(F_2\)</span> は次のようになります（ <span
+class="math inline">\(\sin 90^\circ = 1\)</span> ）。 <span
+class="math display">\[
+  F_2 = B_1 I_2 l = \frac{\mu I_1 I_2}{2\pi r} l
+  \]</span></li>
+</ol>
+<p>右の導線が左の導線の位置につくる磁界から左の導線が受ける力 <span
+class="math inline">\(F_1\)</span> も、まったく同じ式 <span
+class="math inline">\(F_1 = B_2 I_1 l = \frac{\mu I_1 I_2}{2\pi r}
+l\)</span> となり、2 本の導線には常に
+<strong>大きさの等しい逆向きの力</strong> （ <span
+class="math inline">\(F_1 = F_2\)</span> ）がはたらきます。導線の長さ
+<span class="math inline">\(1\,\mathrm{m}\)</span> あたりにはたらく力は
+<span class="math inline">\(\frac{\mu I_1 I_2}{2\pi
+r}\,[\mathrm{N/m}]\)</span> で、距離 <span
+class="math inline">\(r\)</span> に <strong>反比例</strong> し、電流
+<span class="math inline">\(I_1, I_2\)</span> の
+<strong>積に比例</strong> します。</p>
+<h3 id="例題2電流力の向きと大きさ">例題2（電流力の向きと大きさ）</h3>
+<p>真空中（透磁率 <span class="math inline">\(\mu_0 = 4\pi \times
+10^{-7}\,\mathrm{H/m}\)</span> ）で、間隔 <span class="math inline">\(r
+= 0.10\,\mathrm{m}\)</span> だけ離して平行に置かれた 2
+本の長い導線に、同じ向きにそれぞれ <span class="math inline">\(I_1 =
+3.0\,\mathrm{A}\)</span>、<span class="math inline">\(I_2 =
+5.0\,\mathrm{A}\)</span> の電流を流した。長さ <span
+class="math inline">\(l = 2.0\,\mathrm{m}\)</span>
+の部分にはたらく電流力の向きと大きさを求めよ。</p>
+<p><strong>考え方と解答</strong>: 電流の向きが同じなので、2
+本の導線間には <strong>引力</strong>
+がはたらきます。大きさは次の通りです。 <span class="math display">\[
+F = \frac{\mu_0 I_1 I_2}{2\pi r} l = \frac{(4\pi \times 10^{-7}) \times
+3.0 \times 5.0}{2\pi \times 0.10} \times 2.0 = \frac{2 \times 10^{-7}
+\times 15}{0.10} \times 2.0 = \mathbf{6.0 \times 10^{-5}\,\mathrm{N}}
+\]</span></p>
+<h2 id="渦電流とレンツの法則">4. 渦電流とレンツの法則</h2>
+<p>第11回で学んだように、コイルに磁石を近づけたり遠ざけたりすると、そこには
+<strong>レンツの法則</strong>
+によって「磁束の変化を妨げる向き」に誘導起電力が生じ、誘導電流が流れます。</p>
+<p>同じ現象はコイルだけでなく、金属の板（ <strong>導体板</strong>
+）でも起こります。導体板に磁石を近づけたり遠ざけたりすると、導体板を貫く磁界が変化し、その変化を打ち消そうとして導体板の内部に渦を巻くような誘導電流が流れます。これを
+<strong>渦電流</strong> といいます。</p>
+<ul>
+<li><strong>電気抵抗と制動作用</strong> :
+導体板の電気抵抗が小さいほど大きな渦電流が流れ、磁界の変化を妨げる反発力・引き止め力が強くなるため、磁石を
+<strong>動かしにくく</strong> なります。</li>
+<li><strong>相対運動</strong> :
+磁石ではなく導体板の側を近づけたり遠ざけたりしても、導体板を貫く磁場が変化するため同じように渦電流が発生します。</li>
+<li><strong>平行移動と追随現象</strong> :
+磁石を導体板の表面に沿って平行に動かすと、進行方向の前方では磁束の増加を妨げる向きの力、後方では磁束の減少を妨げる向きの力がはたらきます。その結果、回転できる金属円板の近くで磁石を円周に沿って動かすと、その
+<strong>導体板も磁石の向きに追随して回転</strong>
+します（アラゴーの円板）。この仕組みは交流の <strong>誘導モータ</strong>
+の原理にもつながっています。</li>
+</ul>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>フレミングの左手の法則において、親指・人差し指・中指はそれぞれ何の向きを表すか答えよ。また、フレミングの「左手の法則」と「右手の法則」はそれぞれどのような現象に使われるか説明せよ。</li>
+<li>磁束密度 <span class="math inline">\(B = 0.80\,\mathrm{T}\)</span>
+の一様な磁界に対して <span class="math inline">\(\theta =
+30^\circ\)</span> の角度をなすように長さ <span class="math inline">\(l =
+0.25\,\mathrm{m}\)</span> の直線導体棒を置き、<span
+class="math inline">\(I = 6.0\,\mathrm{A}\)</span> の電流を流した。(1)
+導体棒が受ける電磁力は何 <span class="math inline">\(\mathrm{N}\)</span>
+か。(2) この導体棒を磁界と平行（ <span class="math inline">\(\theta =
+0^\circ\)</span> ）になる向きに置き直すと、電磁力は何 <span
+class="math inline">\(\mathrm{N}\)</span> になるか。</li>
+<li>真空中（ <span class="math inline">\(\mu_0 = 4\pi \times
+10^{-7}\,\mathrm{H/m}\)</span> ）で間隔 <span class="math inline">\(r =
+0.20\,\mathrm{m}\)</span> を隔てて平行に置かれた 2 本の導線に、互いに
+<strong>逆向き</strong> に <span class="math inline">\(I_1 =
+5.0\,\mathrm{A}\)</span>、<span class="math inline">\(I_2 =
+8.0\,\mathrm{A}\)</span> の電流を流した。導線の長さ <span
+class="math inline">\(l = 1.0\,\mathrm{m}\)</span>
+あたりにはたらく電流力は「引力」「斥力」のどちらか。また、その大きさは何
+<span class="math inline">\(\mathrm{N}\)</span> か。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>真空中（ <span class="math inline">\(\mu_0 = 4\pi \times
+10^{-7}\,\mathrm{H/m}\)</span> ）の <span
+class="math inline">\(xy\)</span> 平面上に、<span
+class="math inline">\(y\)</span> 軸と平行な 3 本の十分長い直線導線
+P、Q、R が <span class="math inline">\(x\)</span> 軸方向に間隔 <span
+class="math inline">\(d = 0.10\,\mathrm{m}\)</span>
+ずつ離れて左から順に並んでいる。P には <span
+class="math inline">\(+y\)</span> 向きに <span
+class="math inline">\(4.0\,\mathrm{A}\)</span>、Q には <span
+class="math inline">\(-y\)</span> 向きに <span
+class="math inline">\(2.0\,\mathrm{A}\)</span>、R には <span
+class="math inline">\(+y\)</span> 向きに <span
+class="math inline">\(6.0\,\mathrm{A}\)</span>
+の電流を流したとき、中央の導線 Q の長さ <span
+class="math inline">\(1.0\,\mathrm{m}\)</span>
+の部分にはたらく合力の向き（ <span class="math inline">\(+x\)</span>
+向きか <span class="math inline">\(-x\)</span> 向きか）と大きさは何
+<span class="math inline">\(\mathrm{N}\)</span> か。</li>
+<li>MRI 装置の内部にある静磁場 <span class="math inline">\(B =
+3.0\,\mathrm{T}\)</span> に垂直に、傾斜磁場コイルの直線導体部（長さ
+<span class="math inline">\(l = 0.15\,\mathrm{m}\)</span>、断面積 <span
+class="math inline">\(S = 2.5 \times 10^{-6}\,\mathrm{m^2}\)</span>
+）が置かれており、<span class="math inline">\(I =
+40\,\mathrm{A}\)</span> の電流が流れた。 (1)
+この導体部分が受ける電磁力は何 <span
+class="math inline">\(\mathrm{N}\)</span> か。 (2)
+導体中の自由電子の数密度を <span class="math inline">\(n = 8.0 \times
+10^{28}\,\text{個}/\mathrm{m^3}\)</span>、電子 1 個の電気量の大きさを
+<span class="math inline">\(e = 1.6 \times 10^{-19}\,\mathrm{C}\)</span>
+として、導線内を移動する自由電子の平均速度 <span
+class="math inline">\(v\,[\mathrm{m/s}]\)</span> を求めよ。</li>
+<li>回転軸に取り付けられたアルミニウム製の円板の上面近くに、U
+字形磁石を接触させずに置き、円周方向に沿って動かしたところ、アルミニウム円板も磁石と同じ向きに回転を始めた。
+(1)
+円板内部に発生する電流の名称を答えよ。また、円板が磁石を追随して回転する理由をレンツの法則に触れて簡単に説明せよ。
+(2)
+円板を電気抵抗が非常に大きいプラスチック板に変えると、追随現象はどうなるか。また、導体板の電気抵抗が小さいほど磁石を動かすのに必要な力はどう変化するか答えよ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>親指は <strong>力の向き（電磁力 <span
+class="math inline">\(F\)</span> ）</strong> 、人差し指は
+<strong>磁界の向き（ <span class="math inline">\(B\)</span> ）</strong>
+、中指は <strong>電流の向き（ <span class="math inline">\(I\)</span>
+）</strong> を表します。
+<ul>
+<li><strong>フレミングの左手の法則</strong> : 磁界中で電流を流したときに
+<strong>力</strong> を受ける現象（モータ・電磁力）に使います。</li>
+<li><strong>フレミングの右手の法則</strong> :
+磁界中で導体を動かしたときに <strong>誘導起電力</strong>
+が生じる現象（発電機・電磁誘導）に使います。</li>
+</ul></li>
+<li>(1) <span class="math inline">\(F = BIl\sin 30^\circ = 0.80 \times
+6.0 \times 0.25 \times \frac{1}{2} = \mathbf{0.60\,\mathrm{N}}\)</span>
+(2) 磁界と平行（ <span class="math inline">\(\theta = 0^\circ\)</span>
+）では <span class="math inline">\(\sin 0^\circ = 0\)</span>
+なので、電磁力は <span
+class="math inline">\(\mathbf{0\,\mathrm{N}}\)</span> になります。</li>
+<li>電流の向きが互いに逆なので、互いに反発し合う <strong>斥力</strong>
+がはたらきます。大きさは次の通りです。 <span class="math display">\[
+  F = \frac{\mu_0 I_1 I_2}{2\pi r} l = \frac{(4\pi \times 10^{-7})
+\times 5.0 \times 8.0}{2\pi \times 0.20} \times 1.0 = \frac{2 \times
+10^{-7} \times 40}{0.20} = \mathbf{4.0 \times 10^{-5}\,\mathrm{N}}
+  \]</span></li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>導線 Q にはたらく力を、P からの力と R からの力に分けて考えます。
+<ul>
+<li>P（ <span class="math inline">\(+y\)</span> 向き）と Q（ <span
+class="math inline">\(-y\)</span> 向き）は逆向きの電流なので
+<strong>斥力</strong> がはたらき、Q は P から離れる向き（ <strong>+x
+向き</strong> ）に力 <span class="math inline">\(F_{PQ}\)</span>
+を受けます。 <span class="math display">\[
+F_{PQ} = \frac{(4\pi \times 10^{-7}) \times 4.0 \times 2.0}{2\pi \times
+0.10} \times 1.0 = \frac{2 \times 10^{-7} \times 8.0}{0.10} = 1.6 \times
+10^{-5}\,\mathrm{N}
+\]</span></li>
+<li>R（ <span class="math inline">\(+y\)</span> 向き）と Q（ <span
+class="math inline">\(-y\)</span> 向き）も逆向きの電流なので
+<strong>斥力</strong> がはたらき、Q は R から離れる向き（ <strong>-x
+向き</strong> ）に力 <span class="math inline">\(F_{RQ}\)</span>
+を受けます。 <span class="math display">\[
+F_{RQ} = \frac{(4\pi \times 10^{-7}) \times 6.0 \times 2.0}{2\pi \times
+0.10} \times 1.0 = \frac{2 \times 10^{-7} \times 12}{0.10} = 2.4 \times
+10^{-5}\,\mathrm{N}
+\]</span></li>
+<li>2 つの力は互いに逆向きなので、差し引きすると <strong>-x
+向き</strong> に <span class="math inline">\(\mathbf{8.0 \times
+10^{-6}\,\mathrm{N}}\)</span>（ <span class="math inline">\(2.4 \times
+10^{-5} - 1.6 \times 10^{-5}\)</span> ）の合力がはたらきます。</li>
+</ul></li>
+<li>(1) <span class="math inline">\(F = BIl\sin 90^\circ = 3.0 \times 40
+\times 0.15 = \mathbf{18\,\mathrm{N}}\)</span> (2) <span
+class="math inline">\(I = vSne\)</span> より <span
+class="math inline">\(v = \frac{I}{Sne}\)</span> となります。まず <span
+class="math inline">\(Sne\)</span> を計算します。 <span
+class="math display">\[
+  Sne = (2.5 \times 10^{-6}) \times (8.0 \times 10^{28}) \times (1.6
+\times 10^{-19}) = 20 \times 1.6 \times 10^{3} = 3.2 \times
+10^{4}\,\mathrm{C/m}
+  \]</span> よって、自由電子の平均移動速度は次のように求まります。 <span
+class="math display">\[
+  v = \frac{40}{3.2 \times 10^{4}} = \mathbf{1.25 \times
+10^{-3}\,\mathrm{m/s}} \quad (\text{約 } 1.25\,\mathrm{mm/s})
+  \]</span></li>
+<li>(1) 発生する電流は <strong>渦電流</strong>
+です。磁石を動かすと円板を貫く磁束が変化し、このとき
+<strong>レンツの法則</strong>
+によってその変化を妨げる向きに渦電流が流れます。この渦電流が磁石の磁界から電磁力を受けるため、円板は磁石の移動を妨げる方向（すなわち磁石と同じ向き）に引きずられて回転します。
+(2)
+プラスチックのような絶縁体では自由電子が動けず渦電流が流れないため、円板は
+<strong>追随して回転しない</strong>
+結果になります。また、導体板の電気抵抗が小さいほど大きな渦電流が流れて変化を妨げる力が強くなるため、磁石を
+<strong>動かしにくく</strong> （必要な力が大きく）なります。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />フレミングの左手の法則（電磁力）と右手の法則（電磁誘導）を混同せずに使える。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(F =
+BIl\sin\theta\)</span>、<span class="math inline">\(I =
+vSne\)</span>、ローレンツ力 <span class="math inline">\(F = evB\)</span>
+の関係を説明・計算できる。</label></li>
+<li><label><input
+type="checkbox" />平行導線間の電流力の向き（同方向＝引力、逆方向＝斥力）と大きさ
+<span class="math inline">\(F = \frac{\mu I_1 I_2}{2\pi r}l\)</span>
+を計算できる。</label></li>
+<li><label><input
+type="checkbox" />導体板と磁石の運動で渦電流が生じ、電気抵抗が小さいほど強い制動力や追随現象が起きることを説明できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="12_inductor.html">&#9664; 前へ（第12回：インダクタ）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="14_power_devices.html">次へ（第14回：電力装置） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

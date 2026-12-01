@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第8回：キャパシタの合成静電容量</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第8回：キャパシタの合成静電容量</h1>
+<p class="subtitle">電気工学2
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="07_capacitor_properties.html">&#9664; 前へ（第7回：キャパシタの性質）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="09_magnetic_properties.html">次へ（第9回：磁気の性質） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#並列接続-電極面積が増えるから足し算"
+id="toc-並列接続-電極面積が増えるから足し算">1. 並列接続 ──
+電極面積が増えるから足し算</a></li>
+<li><a href="#直列接続-電極間隔が広がるから逆数の和"
+id="toc-直列接続-電極間隔が広がるから逆数の和">2. 直列接続 ──
+電極間隔が広がるから逆数の和</a></li>
+<li><a href="#直並列が混ざった回路の解き方"
+id="toc-直並列が混ざった回路の解き方">3.
+直並列が混ざった回路の解き方</a></li>
+<li><a href="#導体板や誘電体を挟んだキャパシタ"
+id="toc-導体板や誘電体を挟んだキャパシタ">4.
+導体板や誘電体を挟んだキャパシタ</a></li>
+<li><a href="#キャパシタが蓄える静電エネルギー"
+id="toc-キャパシタが蓄える静電エネルギー">5.
+キャパシタが蓄える静電エネルギー</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />キャパシタの「並列接続」と「直列接続」の合成静電容量を、<span
+class="math inline">\(Q = CV\)</span>
+および極板形状（面積・電極間隔）の両面から説明・計算できる。</label></li>
+<li><label><input
+type="checkbox" />直並列が混ざったキャパシタ回路で、各キャパシタにかかる電圧や蓄えられる電荷量を計算できる。</label></li>
+<li><label><input
+type="checkbox" />極板間に導体板や誘電体を挟んだキャパシタの合成容量と、誘電体挿入時の電界変化を説明できる。</label></li>
+<li><label><input type="checkbox" />キャパシタに蓄えられる静電エネルギー
+<span class="math inline">\(W = \frac{1}{2}CV^2 = \frac{1}{2}QV =
+\frac{Q^2}{2C}\)</span> を計算できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>第 7 回で学んだように、市販されているキャパシタは E3 系列や E6
+系列など決まった値しかありません。そのため、フィルタ回路や電源回路で狙い通りの静電容量や耐圧電圧（定格電圧）を得たいときは、複数のキャパシタを直列や並列に組み合わせて設計します。</p>
+<p>また、除細動器（AED）で患者の心臓へ送るエネルギーは、キャパシタが蓄える静電エネルギー
+<span class="math inline">\(W = \frac{1}{2}CV^2\,[\mathrm{J}]\)</span>
+そのものです。生体計測でも、電極・ゲル・皮膚の境界をキャパシタと抵抗の直並列モデルとして扱うため、合成静電容量の計算は医療機器の設計・解析に直結します。</p>
+<h1 id="解説">解説</h1>
+<h2 id="並列接続-電極面積が増えるから足し算">1. 並列接続 ──
+電極面積が増えるから足し算</h2>
+<p>2 つのキャパシタ <span class="math inline">\(C_1, C_2\)</span> を電源
+<span class="math inline">\(V\)</span>
+に並列に接続すると、どちらのキャパシタにも <strong>同じ電圧 <span
+class="math inline">\(V\)</span></strong>
+がかかります。それぞれに蓄えられる電荷は <span class="math inline">\(Q_1
+= C_1 V\)</span> 、<span class="math inline">\(Q_2 = C_2 V\)</span>
+なので、全体に蓄えられる総電荷 <span class="math inline">\(Q\)</span>
+は足し算になります。</p>
+<p><span class="math display">\[
+Q = Q_1 + Q_2 = C_1 V + C_2 V = (C_1 + C_2) V = C V \quad
+\Longrightarrow \quad C = C_1 + C_2
+\]</span></p>
+<p>一般に <span class="math inline">\(n\)</span>
+個を並列につないだときの合成静電容量は <span class="math inline">\(C =
+C_1 + C_2 + \cdots + C_n\)</span> となります。これは抵抗の直列接続（
+<span class="math inline">\(R = R_1 + R_2\)</span>
+）や、コンダクタンスの並列接続と同じ形の公式です。</p>
+<p>電極の形状から考えると、電極間隔 <span
+class="math inline">\(d\)</span> と誘電率 <span
+class="math inline">\(\varepsilon\)</span> が共通の平行平板では、<span
+class="math inline">\(C_1 = \varepsilon \frac{S_1}{d}\)</span> 、<span
+class="math inline">\(C_2 = \varepsilon \frac{S_2}{d}\)</span>
+なので、</p>
+<p><span class="math display">\[
+C = C_1 + C_2 = \frac{\varepsilon (S_1 + S_2)}{d}
+\]</span></p>
+<p>となり、合成容量の <strong>電極面積が <span class="math inline">\(S =
+S_1 + S_2\)</span> に広がること</strong> と同じ意味になります。逆に、1
+つのキャパシタの極板を縦（並列方向）に面積 <span
+class="math inline">\(S_1\)</span> と <span
+class="math inline">\(S_2\)</span> に分割したものは、<span
+class="math inline">\(C_1\)</span> と <span
+class="math inline">\(C_2\)</span> の並列接続として計算できます。</p>
+<h2 id="直列接続-電極間隔が広がるから逆数の和">2. 直列接続 ──
+電極間隔が広がるから逆数の和</h2>
+<p>2 つのキャパシタ <span class="math inline">\(C_1, C_2\)</span>
+を直列に接続して電圧 <span class="math inline">\(V\)</span>
+を加えると、真ん中の導線部分は外部から孤立しているため、静電誘導によって各キャパシタに蓄えられる
+<strong>電荷量 <span class="math inline">\(Q\)</span> が等しく</strong>
+なります（ <span class="math inline">\(Q_1 = Q_2 = Q\)</span> ）。</p>
+<p>一方、全体の電圧 <span class="math inline">\(V\)</span>
+は各キャパシタにかかる電圧の和 <span class="math inline">\(V = V_1 +
+V_2\)</span> になります。<span class="math inline">\(V_1 =
+\frac{Q}{C_1}\)</span> 、<span class="math inline">\(V_2 =
+\frac{Q}{C_2}\)</span> を代入すると、</p>
+<p><span class="math display">\[
+V = \frac{Q}{C_1} + \frac{Q}{C_2} = Q \left(\frac{1}{C_1} +
+\frac{1}{C_2}\right) = Q \frac{1}{C} \quad \Longrightarrow \quad
+\frac{1}{C} = \frac{1}{C_1} + \frac{1}{C_2}
+\]</span></p>
+<p>2
+個の直列接続では通分して次の「和分の積」が使えます。合成静電容量は元のどちらよりも
+<strong>小さく</strong> なります。</p>
+<p><span class="math display">\[
+C = \frac{C_1 C_2}{C_1 + C_2} \quad \text{（和分の積）}
+\]</span></p>
+<p>これは抵抗の並列接続や、コンダクタンスの直列接続と同じ形の公式です。抵抗の公式とちょうど逆になる点に注意しましょう。</p>
+<p>また、直列接続では <span class="math inline">\(Q\)</span> が共通で
+<span class="math inline">\(V = \frac{Q}{C}\)</span>
+となるため、静電容量 <span class="math inline">\(C\)</span>
+が小さいキャパシタほど <strong>大きな電圧 <span
+class="math inline">\(V\)</span> がかかります</strong>
+（電圧は容量の逆比 <span class="math inline">\(V_1 : V_2 = C_2 :
+C_1\)</span> に分圧されます）。</p>
+<p>電極の形状から考えると、面積 <span class="math inline">\(S\)</span>
+と誘電率 <span class="math inline">\(\varepsilon\)</span>
+が共通の平行平板では、<span class="math inline">\(C_1 = \varepsilon
+\frac{S}{d_1}\)</span> 、<span class="math inline">\(C_2 = \varepsilon
+\frac{S}{d_2}\)</span> なので、</p>
+<p><span class="math display">\[
+\frac{1}{C} = \frac{1}{C_1} + \frac{1}{C_2} = \frac{d_1}{\varepsilon S}
++ \frac{d_2}{\varepsilon S} = \frac{d_1 + d_2}{\varepsilon S} \quad
+\Longrightarrow \quad C = \varepsilon \frac{S}{d_1 + d_2}
+\]</span></p>
+<p>となり、合成容量の <strong>電極間隔が <span class="math inline">\(d =
+d_1 + d_2\)</span> に広がること</strong> と同じ意味になります。つまり、1
+つのキャパシタの極板間を厚さ <span class="math inline">\(d_1,
+d_2\)</span> に水平（直列方向）に分割しても同じ容量になり、直列接続では
+<strong>並べる順番を入れ替えても合成容量や分圧は変わりません</strong>
+。</p>
+<pre><code>【並列接続：面積が増える → 足し算】      【直列接続：間隔が広がる → 和分の積】
+         ┌───||───┐ C1
+    ─────┤        ├─────                    ────||────────||────
+         └───||───┘ C2                          C1          C2
+      C = C1 + C2 (電圧 V 共通)             1/C = 1/C1 + 1/C2 (電荷 Q 共通)
+</code></pre>
+<h2 id="直並列が混ざった回路の解き方">3.
+直並列が混ざった回路の解き方</h2>
+<p>直列と並列が組み合わさった回路では、次の 3
+ステップで順番に解きます。</p>
+<ol>
+<li>まとまりやすい並列部分（または直列部分）を 1
+つの合成容量にまとめ、回路全体の合成容量 <span
+class="math inline">\(C\)</span> を求める。</li>
+<li>全体の総電荷 <span class="math inline">\(Q = CV\)</span>
+を求める。</li>
+<li>「並列部分は電圧共通」「直列部分は電荷共通」のルールをたどって、各キャパシタの電圧と電荷を求める。</li>
+</ol>
+<h3
+id="例題1直並列混合回路の合成容量と電圧電荷">例題1（直並列混合回路の合成容量と電圧・電荷）</h3>
+<p><span class="math inline">\(C_1 = 3.0\,\mu\mathrm{F}\)</span> と
+<span class="math inline">\(C_2 = 9.0\,\mu\mathrm{F}\)</span>
+を並列に接続し、その組に <span class="math inline">\(C_3 =
+6.0\,\mu\mathrm{F}\)</span> を直列に接続した回路に、全体で <span
+class="math inline">\(V = 18\,\mathrm{V}\)</span>
+の直流電圧を加えた。(1) 回路全体の合成静電容量 <span
+class="math inline">\(C\)</span> 、(2) <span
+class="math inline">\(C_3\)</span> にかかる電圧 <span
+class="math inline">\(V_3\)</span> と蓄えられる電荷 <span
+class="math inline">\(Q_3\)</span> 、(3) <span
+class="math inline">\(C_1\)</span> と <span
+class="math inline">\(C_2\)</span> にそれぞれ蓄えられる電荷 <span
+class="math inline">\(Q_1, Q_2\)</span> を求めよ。</p>
+<p>考え方と解答：</p>
+<ul>
+<li>(1) まず <span class="math inline">\(C_1\)</span> と <span
+class="math inline">\(C_2\)</span> の並列部分を合成すると、 <span
+class="math display">\[
+C_{12} = C_1 + C_2 = 3.0 + 9.0 = 12\,\mu\mathrm{F}
+\]</span> 次に <span class="math inline">\(C_{12}\)</span> と <span
+class="math inline">\(C_3\)</span> の直列部分を和分の積で計算すると、
+<span class="math display">\[
+C = \frac{C_{12} C_3}{C_{12} + C_3} = \frac{12 \times 6.0}{12 + 6.0} =
+\frac{72}{18} = \mathbf{4.0\,\mu\mathrm{F}}
+\]</span></li>
+<li>(2) 回路全体の電荷量は <span class="math inline">\(Q = CV =
+4.0\,\mu\mathrm{F} \times 18\,\mathrm{V} = 72\,\mu\mathrm{C}\)</span>
+です。<span class="math inline">\(C_{12}\)</span> と <span
+class="math inline">\(C_3\)</span> は直列なのでどちらも同じ電荷 <span
+class="math inline">\(72\,\mu\mathrm{C}\)</span> を蓄えます。よって
+<span class="math inline">\(Q_3 = \mathbf{72\,\mu\mathrm{C}}\)</span>
+、電圧は <span class="math display">\[
+V_3 = \frac{Q_3}{C_3} = \frac{72}{6.0} = \mathbf{12\,\mathrm{V}}
+\]</span></li>
+<li>(3) 並列部分 <span class="math inline">\(C_{12}\)</span>
+にかかる電圧は <span class="math inline">\(V_{12} = V - V_3 = 18 - 12 =
+6.0\,\mathrm{V}\)</span> です（ <span
+class="math inline">\(\frac{72}{12} = 6.0\,\mathrm{V}\)</span>
+でも一致）。<span class="math inline">\(C_1\)</span> と <span
+class="math inline">\(C_2\)</span> は並列なので同じ電圧 <span
+class="math inline">\(6.0\,\mathrm{V}\)</span> がかかります。 <span
+class="math display">\[
+Q_1 = C_1 V_{12} = 3.0 \times 6.0 = \mathbf{18\,\mu\mathrm{C}}, \qquad
+Q_2 = C_2 V_{12} = 9.0 \times 6.0 = \mathbf{54\,\mu\mathrm{C}}
+\]</span> （ <span class="math inline">\(Q_1 + Q_2 = 18 + 54 =
+72\,\mu\mathrm{C}\)</span> となり、総電荷と一致します。）</li>
+</ul>
+<h2 id="導体板や誘電体を挟んだキャパシタ">4.
+導体板や誘電体を挟んだキャパシタ</h2>
+<p>平行平板キャパシタの極板間に、導体や別の誘電体を挿入した状態も「直列接続」の考え方で整理できます。</p>
+<ul>
+<li><strong>導体板を挟んだキャパシタ</strong>
+：極板間に金属板（導体）を平行に挟むと、導体内部の電界は <span
+class="math inline">\(0\)</span>（導線と同じ等電位）になるため、上側のすき間（間隔
+<span class="math inline">\(d_1\)</span> ）と下側のすき間（間隔 <span
+class="math inline">\(d_2\)</span> ）の 2
+つのキャパシタが直列につながった状態になります。したがって導体の厚さを取り除いた実効間隔
+<span class="math inline">\(d = d_1 + d_2\)</span>
+のキャパシタと等価になり、間隔が狭くなった分だけ静電容量は
+<strong>大きく</strong> なります。</li>
+<li><strong>誘電体を層状に挟んだキャパシタ</strong>
+：極板間に異なる誘電率の誘電体を重ねて挟んだり、空気のすき間と誘電体板を挟んだりした場合は、それぞれの層を
+1 個ずつのキャパシタとみなした <strong>直列接続</strong>
+になります。空気層が誘電体の上下に <span
+class="math inline">\(d_1\)</span> と <span
+class="math inline">\(d_3\)</span>
+に分かれていても、直列接続は順番を入れ替えられるため、厚さ <span
+class="math inline">\(d_1 + d_3\)</span> の空気キャパシタと厚さ <span
+class="math inline">\(d_2\)</span>
+の誘電体キャパシタの直列接続として計算できます。</li>
+<li><strong>誘電体挿入による電界の変化</strong> ：電荷 <span
+class="math inline">\(Q\)</span>
+を蓄えたまま電源から切り離した空気キャパシタの極板間に、比誘電率 <span
+class="math inline">\(\varepsilon_r\)</span>
+の誘電体を満たすと、極板間の電界の強さは <span class="math inline">\(E =
+\frac{Q}{\varepsilon_r \varepsilon_0 S}\)</span> より元の <strong><span
+class="math inline">\(\frac{1}{\varepsilon_r}\)</span> 倍</strong>
+に下がります（電圧 <span class="math inline">\(V = Ed\)</span> も <span
+class="math inline">\(\frac{1}{\varepsilon_r}\)</span> 倍、容量 <span
+class="math inline">\(C\)</span> は <span
+class="math inline">\(\varepsilon_r\)</span>
+倍）。一方、電源をつないだまま（電圧 <span
+class="math inline">\(V\)</span> 一定）で挿入したときは電界 <span
+class="math inline">\(E = \frac{V}{d}\)</span>
+は変わらず、蓄えられる電荷 <span class="math inline">\(Q = CV\)</span>
+が <span class="math inline">\(\varepsilon_r\)</span>
+倍になります。</li>
+</ul>
+<pre><code>【導体板を挟む】                   【誘電体を層状に挟む】
+───────────                        ───────────
+    d1       (すき間1)                 d1       (空気層1)
+▓▓▓▓▓▓▓▓▓▓▓  (導体：等電位)        ▒▒▒▒▒▒▒▒▒▒▒  (誘電体 d2)
+    d2       (すき間2)                 d3       (空気層2)
+───────────                        ───────────
+→ 間隔 d = d1 + d2 と等価          → 空気 (d1+d3) と誘電体 (d2) の直列
+</code></pre>
+<h2 id="キャパシタが蓄える静電エネルギー">5.
+キャパシタが蓄える静電エネルギー</h2>
+<p>静電容量 <span class="math inline">\(C\)</span> のキャパシタに電圧
+<span class="math inline">\(V\)</span> を加えて電荷 <span
+class="math inline">\(Q\)</span> が蓄えられたとき、電荷 <span
+class="math inline">\(Q\)</span>
+は電位の高い位置に留まっている状態にあるため、位置エネルギー（
+<strong>静電エネルギー</strong> ）を持っています。</p>
+<p>帯電していない状態から電圧 <span class="math inline">\(V\)</span>
+まで充電するとき、電圧は電荷に比例して <span
+class="math inline">\(0\)</span> から <span
+class="math inline">\(V\)</span> まで直線的に増えるため、平均の電圧は
+<span class="math inline">\(\frac{1}{2}V\)</span>
+となります。したがって、蓄えられる静電エネルギー <span
+class="math inline">\(W\,[\mathrm{J}]\)</span> は <span
+class="math inline">\(Q = CV\)</span> を用いて次の 3
+通りの式で表せます。</p>
+<p><span class="math display">\[
+W = \frac{1}{2} C V^2 = \frac{1}{2} Q V = \frac{Q^2}{2C} \quad
+[\mathrm{J}]
+\]</span></p>
+<h3
+id="例題2誘電体の層状充填と静電エネルギー">例題2（誘電体の層状充填と静電エネルギー）</h3>
+<p>極板間隔 <span class="math inline">\(d\)</span>
+の平行平板空気キャパシタ（静電容量 <span class="math inline">\(C_0 =
+2.0\,\mu\mathrm{F}\)</span> ）がある。(1) 極板間の半分（厚さ <span
+class="math inline">\(\frac{d}{2}\)</span> ）に比誘電率 <span
+class="math inline">\(\varepsilon_{r1} = 2.0\)</span>
+の誘電体を、残り半分（厚さ <span
+class="math inline">\(\frac{d}{2}\)</span> ）に比誘電率 <span
+class="math inline">\(\varepsilon_{r2} = 6.0\)</span>
+の誘電体を隙間なく満たしたとき、合成静電容量 <span
+class="math inline">\(C\)</span> は何 <span
+class="math inline">\(\mu\mathrm{F}\)</span> か。(2)
+この状態のキャパシタを <span class="math inline">\(V =
+100\,\mathrm{V}\)</span> で充電したとき、蓄えられる静電エネルギー <span
+class="math inline">\(W\)</span> は何 <span
+class="math inline">\(\mathrm{mJ}\)</span> か。</p>
+<p>考え方と解答：</p>
+<ul>
+<li>(1) 厚さ <span class="math inline">\(\frac{d}{2}\)</span> の空気層 1
+つあたりの静電容量は、間隔が半分になるため <span class="math inline">\(2
+C_0 = 4.0\,\mu\mathrm{F}\)</span> です。ここにそれぞれ比誘電率 <span
+class="math inline">\(\varepsilon_{r1} = 2.0\)</span> 、<span
+class="math inline">\(\varepsilon_{r2} = 6.0\)</span>
+の誘電体を入れると、各層の容量は <span class="math display">\[
+C_1 = 2.0 \times 4.0 = 8.0\,\mu\mathrm{F}, \qquad C_2 = 6.0 \times 4.0 =
+24\,\mu\mathrm{F}
+\]</span> この 2 層が直列接続になるため、合成静電容量は <span
+class="math display">\[
+C = \frac{C_1 C_2}{C_1 + C_2} = \frac{8.0 \times 24}{8.0 + 24} =
+\frac{192}{32} = \mathbf{6.0\,\mu\mathrm{F}}
+\]</span></li>
+<li>(2) <span class="math inline">\(W = \frac{1}{2} C V^2\)</span>
+より、 <span class="math display">\[
+W = \frac{1}{2} \times (6.0 \times 10^{-6}) \times 100^2 = 3.0 \times
+10^{-6} \times 10^4 = 3.0 \times 10^{-2}\,\mathrm{J} =
+\mathbf{30\,\mathrm{mJ}}
+\]</span></li>
+</ul>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li><span class="math inline">\(C_1 = 3.3\,\mu\mathrm{F}\)</span> と
+<span class="math inline">\(C_2 = 4.7\,\mu\mathrm{F}\)</span>
+のキャパシタを <strong>並列</strong> に接続したときの合成静電容量は何
+<span class="math inline">\(\mu\mathrm{F}\)</span> か。また、<span
+class="math inline">\(C_3 = 12\,\mu\mathrm{F}\)</span> と <span
+class="math inline">\(C_4 = 6.0\,\mu\mathrm{F}\)</span> を
+<strong>直列</strong> に接続したときの合成静電容量は何 <span
+class="math inline">\(\mu\mathrm{F}\)</span> か。</li>
+<li>静電容量 <span class="math inline">\(C_1 =
+3.0\,\mu\mathrm{F}\)</span> と <span class="math inline">\(C_2 =
+6.0\,\mu\mathrm{F}\)</span> のキャパシタを直列につなぎ、全体に <span
+class="math inline">\(V = 24\,\mathrm{V}\)</span>
+の直流電圧を加えた。各キャパシタに蓄えられる電荷量 <span
+class="math inline">\(Q_1, Q_2\)</span> と、それぞれにかかる電圧 <span
+class="math inline">\(V_1, V_2\)</span> を求めよ。</li>
+<li>静電容量 <span class="math inline">\(C = 20\,\mu\mathrm{F}\)</span>
+のキャパシタに <span class="math inline">\(V = 50\,\mathrm{V}\)</span>
+の電圧を加えたとき、蓄えられる静電エネルギー <span
+class="math inline">\(W\)</span> は何 <span
+class="math inline">\(\mathrm{mJ}\)</span> か。また、<span
+class="math inline">\(C = 5.0\,\mu\mathrm{F}\)</span> のキャパシタに
+<span class="math inline">\(Q = 2.0 \times 10^{-3}\,\mathrm{C}\)</span>
+の電荷を蓄えたときの静電エネルギー <span
+class="math inline">\(W\)</span> は何 <span
+class="math inline">\(\mathrm{J}\)</span> か。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>電圧 <span class="math inline">\(V = 24\,\mathrm{V}\)</span>
+の直流電源に対し、A 枝（ <span class="math inline">\(C_1 =
+4.0\,\mu\mathrm{F}\)</span> と <span class="math inline">\(C_2 =
+12\,\mu\mathrm{F}\)</span> の直列）と B 枝（ <span
+class="math inline">\(C_3 = 5.0\,\mu\mathrm{F}\)</span>
+）が並列に接続されている。(1) 回路全体の合成静電容量 <span
+class="math inline">\(C\)</span> は何 <span
+class="math inline">\(\mu\mathrm{F}\)</span> か。(2) <span
+class="math inline">\(C_1\)</span> と <span
+class="math inline">\(C_2\)</span> にそれぞれかかる電圧 <span
+class="math inline">\(V_1, V_2\)</span> は何 <span
+class="math inline">\(\mathrm{V}\)</span> か。(3) <span
+class="math inline">\(C_3\)</span> に蓄えられる電荷 <span
+class="math inline">\(Q_3\)</span> は何 <span
+class="math inline">\(\mu\mathrm{C}\)</span> か。</li>
+<li>極板間隔 <span class="math inline">\(d = 6.0\,\mathrm{mm}\)</span>
+の平行平板空気キャパシタ（静電容量 <span class="math inline">\(C_0 =
+12\,\mathrm{pF}\)</span> ）がある。(1) 極板間のちょうど中央に、厚さ
+<span class="math inline">\(2.0\,\mathrm{mm}\)</span>
+の金属板（導体）を極板と平行に挟むと、静電容量は何 <span
+class="math inline">\(\mathrm{pF}\)</span> になるか。(2)
+一方、同じ空気キャパシタに <span class="math inline">\(Q = 6.0 \times
+10^{-11}\,\mathrm{C}\)</span>
+の電荷を蓄えたまま電源から切り離し、極板間全体を比誘電率 <span
+class="math inline">\(\varepsilon_r = 3.0\)</span>
+の油で満たした。このとき極板間の電界の強さは元の何倍になるか。</li>
+<li>除細動器の電源部で、定格電圧（耐圧） <span
+class="math inline">\(2.0\,\mathrm{kV}\)</span> 、静電容量 <span
+class="math inline">\(60\,\mu\mathrm{F}\)</span> のキャパシタが 2
+個ある。(1) <span class="math inline">\(4.0\,\mathrm{kV}\)</span>
+の電源で安全に充電するには直列・並列のどちらで接続すべきか。また、そのときの合成容量は何
+<span class="math inline">\(\mu\mathrm{F}\)</span> か。(2)
+その接続状態で <span class="math inline">\(4.0\,\mathrm{kV}\)</span>
+まで充電したときに蓄えられる静電エネルギーは何 <span
+class="math inline">\(\mathrm{J}\)</span> か。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>並列接続は足し算：<span class="math inline">\(C = 3.3 + 4.7 =
+\mathbf{8.0\,\mu\mathrm{F}}\)</span> 。 直列接続は和分の積：<span
+class="math inline">\(C = \frac{12 \times 6.0}{12 + 6.0} = \frac{72}{18}
+= \mathbf{4.0\,\mu\mathrm{F}}\)</span> 。</li>
+<li>直列の合成容量は <span class="math inline">\(C = \frac{3.0 \times
+6.0}{3.0 + 6.0} = 2.0\,\mu\mathrm{F}\)</span> 。
+直列なので電荷量は共通で、<span class="math inline">\(Q_1 = Q_2 = CV =
+2.0\,\mu\mathrm{F} \times 24\,\mathrm{V} =
+\mathbf{48\,\mu\mathrm{C}}\)</span> 。 <span class="math inline">\(V_1 =
+\frac{48}{3.0} = \mathbf{16\,\mathrm{V}}\)</span> 、<span
+class="math inline">\(V_2 = \frac{48}{6.0} =
+\mathbf{8.0\,\mathrm{V}}\)</span>（ <span class="math inline">\(16 + 8.0
+= 24\,\mathrm{V}\)</span> で検算一致）。</li>
+<li>前半：<span class="math inline">\(W = \frac{1}{2}CV^2 = \frac{1}{2}
+\times (20 \times 10^{-6}) \times 50^2 = 10 \times 10^{-6} \times 2500 =
+2.5 \times 10^{-2}\,\mathrm{J} = \mathbf{25\,\mathrm{mJ}}\)</span> 。
+後半：<span class="math inline">\(W = \frac{Q^2}{2C} = \frac{(2.0 \times
+10^{-3})^2}{2 \times (5.0 \times 10^{-6})} = \frac{4.0 \times
+10^{-6}}{1.0 \times 10^{-5}} = \mathbf{0.40\,\mathrm{J}}\)</span>
+。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>(1) A 枝の合成容量は <span class="math inline">\(C_A = \frac{4.0
+\times 12}{4.0 + 12} = \frac{48}{16} = 3.0\,\mu\mathrm{F}\)</span> 。A
+枝と B 枝が並列なので、全体の合成容量は <span class="math inline">\(C =
+C_A + C_3 = 3.0 + 5.0 = \mathbf{8.0\,\mu\mathrm{F}}\)</span> 。 (2) A
+枝全体に <span class="math inline">\(24\,\mathrm{V}\)</span>
+がかかるため、A 枝の直列電荷は <span class="math inline">\(Q_A = C_A V =
+3.0 \times 24 = 72\,\mu\mathrm{C}\)</span> 。よって <span
+class="math inline">\(V_1 = \frac{72}{4.0} =
+\mathbf{18\,\mathrm{V}}\)</span> 、<span class="math inline">\(V_2 =
+\frac{72}{12} = \mathbf{6.0\,\mathrm{V}}\)</span>（ <span
+class="math inline">\(18 + 6.0 = 24\,\mathrm{V}\)</span> ）。 (3) B
+枝にも <span class="math inline">\(24\,\mathrm{V}\)</span>
+がかかるので、<span class="math inline">\(Q_3 = C_3 V = 5.0 \times 24 =
+\mathbf{120\,\mu\mathrm{C}}\)</span> 。</li>
+<li>(1) 厚さ <span class="math inline">\(2.0\,\mathrm{mm}\)</span>
+の導体を挟むと、上下のすき間の合計 <span class="math inline">\(d&#39; =
+6.0 - 2.0 = 4.0\,\mathrm{mm}\)</span>
+のキャパシタと等価になります。間隔が <span
+class="math inline">\(\frac{4.0}{6.0} = \frac{2}{3}\)</span>
+倍になるため、容量は <span class="math inline">\(\frac{3}{2}\)</span>
+倍の <span class="math inline">\(C = 12 \times \frac{3}{2} =
+\mathbf{18\,\mathrm{pF}}\)</span> になります。 (2) 電荷 <span
+class="math inline">\(Q\)</span> を一定に保ったまま比誘電率 <span
+class="math inline">\(\varepsilon_r = 3.0\)</span> の油で満たすと、<span
+class="math inline">\(E = \frac{Q}{\varepsilon_r \varepsilon_0
+S}\)</span> より極板間の電界の強さは元の <strong><span
+class="math inline">\(\frac{1}{3}\)</span> 倍</strong> （約 <span
+class="math inline">\(0.33\)</span> 倍）になります。</li>
+<li>(1) 耐圧 <span class="math inline">\(2.0\,\mathrm{kV}\)</span>
+のキャパシタで <span class="math inline">\(4.0\,\mathrm{kV}\)</span>
+に耐えるには、各素子に半分（ <span
+class="math inline">\(2.0\,\mathrm{kV}\)</span>
+）ずつ電圧を分担させるため <strong>直列接続</strong>
+にします。合成容量は <span class="math inline">\(C = \frac{60 \times
+60}{60 + 60} = \mathbf{30\,\mu\mathrm{F}}\)</span> 。 (2) <span
+class="math inline">\(W = \frac{1}{2} C V^2 = \frac{1}{2} \times (30
+\times 10^{-6}) \times (4.0 \times 10^3)^2 = 15 \times 10^{-6} \times 16
+\times 10^6 = \mathbf{240\,\mathrm{J}}\)</span> 。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />並列接続は足し算（面積増）、直列接続は逆数の和・和分の積（間隔増）であることを説明できる。</label></li>
+<li><label><input
+type="checkbox" />直並列混合回路で「並列＝電圧共通」「直列＝電荷共通」を使って電圧と電荷を計算できる。</label></li>
+<li><label><input
+type="checkbox" />極板間に導体板や誘電体を挟んだときの合成容量の求め方と電界の変化を説明できる。</label></li>
+<li><label><input type="checkbox" />静電エネルギーの 3 つの式 <span
+class="math inline">\(W = \frac{1}{2}CV^2 = \frac{1}{2}QV =
+\frac{Q^2}{2C}\)</span> を使い分けられる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="07_capacitor_properties.html">&#9664; 前へ（第7回：キャパシタの性質）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="09_magnetic_properties.html">次へ（第9回：磁気の性質） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第14回：交流電力</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第14回：交流電力</h1>
+<p class="subtitle">電気工学1
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="13_parallel_complex_notation.html">&#9664; 前へ（第13回：並列回路の複素数表記）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="15_resonance_circuits.html">次へ（第15回：共振回路） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#瞬時電力と平均電力交流電力"
+id="toc-瞬時電力と平均電力交流電力">1.
+瞬時電力と平均電力（交流電力）</a></li>
+<li><a href="#位相差による-3-つのケース抵抗コイルコンデンサ"
+id="toc-位相差による-3-つのケース抵抗コイルコンデンサ">2. 位相差による 3
+つのケース（抵抗・コイル・コンデンサ）</a></li>
+<li><a href="#交流電力の-3-つの表現と電力三角形"
+id="toc-交流電力の-3-つの表現と電力三角形">3. 交流電力の 3
+つの表現と電力三角形</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />瞬時電力 <span
+class="math inline">\(p(t) = e(t)i(t)\)</span> と、1
+周期で平均した交流電力（有効電力）の意味を説明できる。</label></li>
+<li><label><input
+type="checkbox" />抵抗・インダクタ・キャパシタ単体で消費される平均電力（抵抗は
+<span class="math inline">\(VI\)</span>、インダクタとキャパシタは <span
+class="math inline">\(0\,\mathrm{W}\)</span>）を位相差から説明できる。</label></li>
+<li><label><input type="checkbox" />皮相電力 <span
+class="math inline">\(S = VI\,[\mathrm{VA}]\)</span>、有効電力 <span
+class="math inline">\(P = VI\cos\varphi\,[\mathrm{W}]\)</span>、無効電力
+<span class="math inline">\(Q = VI\sin\varphi\,[\mathrm{var}]\)</span>
+の意味と関係（<span class="math inline">\(S^2 = P^2 +
+Q^2\)</span>）を計算に使える。</label></li>
+<li><label><input type="checkbox" />力率 <span
+class="math inline">\(\cos\varphi\)</span> と無効率 <span
+class="math inline">\(\sin\varphi\)</span>
+を求め、実効値と振幅（最大値）の違いに注意して電力を計算できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>病院で使う医療機器（人工呼吸器、血液透析装置、画像診断装置など）の背面プレートや仕様書には、消費電力（<span
+class="math inline">\(\mathrm{W}\)</span>）だけでなく電源容量を示す
+<strong>皮相電力</strong> の値（単位：<span
+class="math inline">\(\mathrm{VA}\)</span>）が記載されています。また、停電時に備える無停電電源装置（UPS）や非常電源の許容容量は
+<span class="math inline">\(\mathrm{VA}\)</span> や <span
+class="math inline">\(\mathrm{kVA}\)</span>
+で表されます。力率が低い機器では、実際の消費電力（<span
+class="math inline">\(\mathrm{W}\)</span>）が小さくても電源線には大きな電流が流れるため、ブレーカが落ちたり配線が発熱したりするリスクがあります。交流の
+3 つの電力（<span class="math inline">\(S, P,
+Q\)</span>）を正しく区別して計算できることは、病院設備の安全管理に直結します。</p>
+<h1 id="解説">解説</h1>
+<h2 id="瞬時電力と平均電力交流電力">1.
+瞬時電力と平均電力（交流電力）</h2>
+<p>直流回路では電圧 <span class="math inline">\(V\)</span> と電流 <span
+class="math inline">\(I\)</span>
+の向きも大きさも時間によって変わらないため、電力 <span
+class="math inline">\(P = VI\)</span>
+はいつ測っても同じ値になります。</p>
+<p>一方、交流回路では電圧 <span class="math inline">\(e(t)\)</span>
+と電流 <span class="math inline">\(i(t)\)</span>
+が周期的に変化します。ある時刻 <span class="math inline">\(t\)</span>
+における電圧と電流の積 <span class="math display">\[
+p(t) = e(t) i(t)
+\]</span> を <strong>瞬時電力</strong>
+といいます。しかし、瞬時電力も時間とともに激しく振動するため、私たちが普段「交流回路の電力」と呼ぶときには
+<strong>瞬時電力の 1 周期における平均値</strong> を使います（1
+周期に行う仕事量 <span class="math inline">\(\div\)</span> 1
+周期）。</p>
+<h2 id="位相差による-3-つのケース抵抗コイルコンデンサ">2. 位相差による 3
+つのケース（抵抗・コイル・コンデンサ）</h2>
+<p>交流電力の大きさは、電圧と電流の <strong>位相差</strong> <span
+class="math inline">\(\varphi\)</span> によって大きく変わります。</p>
+<h3 id="位相差がない回路抵抗のみ同相">(1)
+位相差がない回路（抵抗のみ・同相）</h3>
+<p>抵抗だけの回路では電圧と電流が同相です。実効値をそれぞれ <span
+class="math inline">\(V, I\)</span> とすると、<span
+class="math inline">\(e(t) = \sqrt{2}V\sin(\omega t)\)</span>、<span
+class="math inline">\(i(t) = \sqrt{2}I\sin(\omega t)\)</span>
+となるので、瞬時電力は次のようになります。 <span class="math display">\[
+p(t) = \sqrt{2}V\sin(\omega t) \times \sqrt{2}I\sin(\omega t) =
+2VI\sin^2(\omega t) = VI(1 - \cos 2\omega t)
+\]</span> （オイラーの公式 <span class="math inline">\(e^{j\theta} =
+\cos\theta + j\sin\theta\)</span> を用いて <span
+class="math inline">\(\sin\omega t = -j\frac{e^{j\omega t} - e^{-j\omega
+t}}{2}\)</span> と書いて 2 乗を展開しても、同じ式 <span
+class="math inline">\(VI(1 - \cos 2\omega t)\)</span>
+が得られます。）</p>
+<p>ここで <span class="math inline">\(\cos(2\omega t)\)</span>
+はプラスとマイナスに同じだけ振れるため、1 周期で平均すると <span
+class="math inline">\(0\)</span> になります。したがって、1
+周期の平均電力 <span class="math inline">\(P\)</span> は <span
+class="math display">\[
+P = VI \quad [\mathrm{W}]
+\]</span> となります。ここで <strong>実効値同士の掛け算</strong>
+になる点に注意してください（最大値 <span class="math inline">\(V_m,
+I_m\)</span> を使うと <span class="math inline">\(V =
+\frac{V_m}{\sqrt{2}}\)</span>, <span class="math inline">\(I =
+\frac{I_m}{\sqrt{2}}\)</span> なので <span class="math inline">\(P =
+\frac{1}{2}V_m I_m\)</span> になります）。</p>
+<h3
+id="位相差が-90circfracpi2mathrmradの回路インダクタキャパシタのみ">(2)
+位相差が <span class="math inline">\(90^\circ\)</span>（<span
+class="math inline">\(\frac{\pi}{2}\,\mathrm{rad}\)</span>）の回路（インダクタ・キャパシタのみ）</h3>
+<p>インダクタだけ、またはキャパシタだけの回路では、電圧と電流に <span
+class="math inline">\(90^\circ\)</span> の位相差があります。たとえば
+<span class="math inline">\(e(t) = \sqrt{2}V\sin(\omega
+t)\)</span>、<span class="math inline">\(i(t) = \sqrt{2}I\cos(\omega
+t)\)</span> のとき、 <span class="math display">\[
+p(t) = 2VI\sin(\omega t)\cos(\omega t) = VI\sin(2\omega t)
+\]</span> となります（<span class="math inline">\(e^{j2\omega t} =
+(e^{j\omega t})^2\)</span> を展開すると虚部から <span
+class="math inline">\(2\sin\omega t \cos\omega t = \sin 2\omega
+t\)</span> が確かめられます）。</p>
+<p><span class="math inline">\(\sin(2\omega t)\)</span> の 1
+周期の平均値は <span class="math inline">\(0\)</span> です。したがって
+<strong>インダクタだけ・キャパシタだけの回路の消費電力は <span
+class="math inline">\(0\,\mathrm{W}\)</span></strong>
+になります。これは、電源から受け取ったエネルギーを磁気エネルギーや静電エネルギーとして蓄え、次の瞬間には電源へそのまま返しているためです。</p>
+<table>
+<thead>
+<tr>
+<th>素子</th>
+<th>電圧と電流の位相差</th>
+<th>1 周期の平均電力（消費電力）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>抵抗 <span class="math inline">\(R\)</span></td>
+<td><span class="math inline">\(0^\circ\)</span>（同相）</td>
+<td><span class="math inline">\(VI\,[\mathrm{W}]\)</span></td>
+</tr>
+<tr>
+<td>インダクタ <span class="math inline">\(L\)</span></td>
+<td><span class="math inline">\(90^\circ\)</span>（電流が遅れる）</td>
+<td><span class="math inline">\(0\,\mathrm{W}\)</span></td>
+</tr>
+<tr>
+<td>キャパシタ <span class="math inline">\(C\)</span></td>
+<td><span class="math inline">\(90^\circ\)</span>（電流が進む）</td>
+<td><span class="math inline">\(0\,\mathrm{W}\)</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="一般の回路位相差-varphi-がある場合">(3) 一般の回路（位相差 <span
+class="math inline">\(\varphi\)</span> がある場合）</h3>
+<p>抵抗とコイル・コンデンサが混ざった回路では、位相差 <span
+class="math inline">\(\varphi\)</span> は <span
+class="math inline">\(0^\circ\)</span> と <span
+class="math inline">\(90^\circ\)</span>
+の間の値をとります。このとき実際に消費される平均電力は、位相差 <span
+class="math inline">\(\varphi\)</span> に応じて次のように表されます。
+<span class="math display">\[
+P = VI\cos\varphi \quad [\mathrm{W}]
+\]</span> 同じ電圧・同じ電流（実効値 <span class="math inline">\(V,
+I\)</span>）でも、位相差 <span class="math inline">\(\varphi\)</span>
+が大きいほど消費される電力は小さくなり、<span
+class="math inline">\(0\)</span> から <span
+class="math inline">\(VI\)</span> までの値をとります。</p>
+<h2 id="交流電力の-3-つの表現と電力三角形">3. 交流電力の 3
+つの表現と電力三角形</h2>
+<p>交流電力は次の 3 つの量で統一的に表現します（実効値の記号は <span
+class="math inline">\(V\)</span> の代わりに電源起電力 <span
+class="math inline">\(E\)</span> を使うこともあります）。</p>
+<ul>
+<li><strong>皮相電力</strong> <span
+class="math inline">\(S\)</span>（単位：<span
+class="math inline">\(\mathrm{VA}\)</span> ボルトアンペア）： <span
+class="math display">\[
+S = VI = EI \quad [\mathrm{VA}]
+\]</span>
+電圧の実効値と電流の実効値をそのまま掛けたものです。機器や電源が扱える
+<strong>電源容量</strong> や、消費しうる電力の最大値（<span
+class="math inline">\(\cos\varphi = 1\)</span> のとき）を表します。</li>
+<li>実際に消費される <strong>有効電力</strong> <span
+class="math inline">\(P\)</span>（消費電力、単位：<span
+class="math inline">\(\mathrm{W}\)</span> ワット）： <span
+class="math display">\[
+P = VI\cos\varphi = S\cos\varphi \quad [\mathrm{W}]
+\]</span>
+皮相電力のうち、抵抗成分で実際に熱や仕事として消費される電力です。<span
+class="math inline">\(\cos\varphi\)</span> を <strong>力率</strong>
+といい、皮相電力のうち有効に使われる割合を表します。</li>
+<li><strong>無効電力</strong> <span
+class="math inline">\(Q\)</span>（単位：<span
+class="math inline">\(\mathrm{var}\)</span> バール）： <span
+class="math display">\[
+Q = VI\sin\varphi = S\sin\varphi \quad [\mathrm{var}]
+\]</span>
+コイルやコンデンサでエネルギーの充放電に使われる電力です。「無効」という名前ですが、磁界や電界をつくるなど回路を動作させるために欠かせない電力です。<span
+class="math inline">\(\sin\varphi\)</span> を <strong>無効率</strong>
+といいます。</li>
+</ul>
+<p>この 3 つの電力は、直角三角形の 3
+辺（電力三角形）として次のように関係づけられます。</p>
+<pre><code>        /|
+       / |
+ S    /  | Q = VI sinφ
+[VA] /   | [var]
+    / φ  |
+   /─────┘
+     P = VI cosφ [W]
+</code></pre>
+<p><span class="math display">\[
+S^2 = P^2 + Q^2, \qquad S = \sqrt{P^2 + Q^2}, \qquad \cos\varphi =
+\frac{P}{S}, \qquad \sin\varphi = \frac{Q}{S}
+\]</span></p>
+<h3 id="例題1瞬時値表現から-3-つの電力を求める">例題1（瞬時値表現から 3
+つの電力を求める）</h3>
+<p>ある交流回路に電圧 <span class="math inline">\(e(t) =
+100\sqrt{2}\sin(100\pi t)\,[\mathrm{V}]\)</span> を加えたところ、電流
+<span class="math inline">\(i(t) = 4\sqrt{2}\sin\left(100\pi t -
+\frac{\pi}{3}\right)\,[\mathrm{A}]\)</span> が流れた。皮相電力 <span
+class="math inline">\(S\)</span>、力率 <span
+class="math inline">\(\cos\varphi\)</span>、有効電力 <span
+class="math inline">\(P\)</span>、無効電力 <span
+class="math inline">\(Q\)</span> を求めよ。</p>
+<p>考え方と解答： まず、最大値（振幅）を <span
+class="math inline">\(\sqrt{2}\)</span> で割って実効値を読み取ります。
+<span class="math display">\[
+V = \frac{100\sqrt{2}}{\sqrt{2}} = 100\,\mathrm{V}, \qquad I =
+\frac{4\sqrt{2}}{\sqrt{2}} = 4.0\,\mathrm{A}
+\]</span> 位相差の大きさは <span class="math inline">\(\varphi =
+\frac{\pi}{3}\,\mathrm{rad}\)</span>（<span
+class="math inline">\(60^\circ\)</span>）なので、力率は <span
+class="math inline">\(\cos\frac{\pi}{3} =
+\mathbf{0.50}\)</span>、無効率は <span
+class="math inline">\(\sin\frac{\pi}{3} = \frac{\sqrt{3}}{2}\)</span>
+です。</p>
+<ul>
+<li>皮相電力：<span class="math inline">\(S = VI = 100 \times 4.0 =
+\mathbf{400\,\mathrm{VA}}\)</span></li>
+<li>有効電力：<span class="math inline">\(P = S\cos\varphi = 400 \times
+0.50 = \mathbf{200\,\mathrm{W}}\)</span></li>
+<li>無効電力：<span class="math inline">\(Q = S\sin\varphi = 400 \times
+\frac{\sqrt{3}}{2} = \mathbf{200\sqrt{3}\,\mathrm{var}}\)</span>（約
+<span class="math inline">\(346\,\mathrm{var}\)</span>）</li>
+</ul>
+<h3 id="例題2電力三角形と力率電流">例題2（電力三角形と力率・電流）</h3>
+<p>有効電力 <span class="math inline">\(P =
+240\,\mathrm{W}\)</span>、無効電力 <span class="math inline">\(Q =
+180\,\mathrm{var}\)</span> の交流負荷を、実効値 <span
+class="math inline">\(V = 100\,\mathrm{V}\)</span>
+の電源に接続した。皮相電力 <span class="math inline">\(S\)</span>、力率
+<span
+class="math inline">\(\cos\varphi\)</span>、および流れる電流の実効値
+<span class="math inline">\(I\)</span> を求めよ。</p>
+<p>考え方と解答： 電力三角形の関係 <span class="math inline">\(S =
+\sqrt{P^2 + Q^2}\)</span> より、 <span class="math display">\[
+S = \sqrt{240^2 + 180^2} = 60\sqrt{4^2 + 3^2} = 60 \times 5 =
+\mathbf{300\,\mathrm{VA}}
+\]</span> 力率は <span class="math display">\[
+\cos\varphi = \frac{P}{S} = \frac{240}{300} = \mathbf{0.80}
+\]</span> 皮相電力 <span class="math inline">\(S = VI\)</span>
+より、電流の実効値は <span class="math display">\[
+I = \frac{S}{V} = \frac{300}{100} = \mathbf{3.0\,\mathrm{A}}
+\]</span></p>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li><span class="math inline">\(R = 25\,\Omega\)</span> の抵抗、<span
+class="math inline">\(L = 50\,\mathrm{mH}\)</span> のインダクタ、<span
+class="math inline">\(C = 10\,\mu\mathrm{F}\)</span>
+のキャパシタそれぞれに、実効値 <span class="math inline">\(V =
+50\,\mathrm{V}\)</span>、周波数 <span
+class="math inline">\(50\,\mathrm{Hz}\)</span>
+の正弦波交流電圧を単独で加えた。各素子で消費される有効電力 <span
+class="math inline">\(P\,[\mathrm{W}]\)</span> を求めよ。</li>
+<li>実効値 <span class="math inline">\(V = 100\,\mathrm{V}\)</span>
+の正弦波交流電源に負荷を接続したところ、実効値 <span
+class="math inline">\(I = 5.0\,\mathrm{A}\)</span>
+の電流が流れ、消費電力（有効電力）は <span class="math inline">\(P =
+300\,\mathrm{W}\)</span> であった。 (1) 皮相電力 <span
+class="math inline">\(S\,[\mathrm{VA}]\)</span> を求めよ。 (2) 力率
+<span class="math inline">\(\cos\varphi\)</span> を求めよ。 (3) 無効電力
+<span class="math inline">\(Q\,[\mathrm{var}]\)</span> を求めよ。</li>
+<li>振幅（最大値）が電圧 <span class="math inline">\(V_m =
+40\,\mathrm{V}\)</span>、電流 <span class="math inline">\(I_m =
+6.0\,\mathrm{A}\)</span> の正弦波交流があり、電圧と電流の位相差は <span
+class="math inline">\(\varphi =
+\frac{\pi}{6}\,\mathrm{rad}\)</span>（<span
+class="math inline">\(30^\circ\)</span>）である。 (1) 電圧・電流の実効値
+<span class="math inline">\(V, I\)</span> を求めよ（根号を残してよい）。
+(2) この回路の有効電力 <span
+class="math inline">\(P\,[\mathrm{W}]\)</span> を求めよ（<span
+class="math inline">\(\sqrt{3} \approx 1.73\)</span> として小数第 1
+位まで求めよ）。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>抵抗 <span class="math inline">\(R = 8.0\,\Omega\)</span>
+と誘導性リアクタンス <span class="math inline">\(X_L =
+6.0\,\Omega\)</span> を直列につないだ回路に、実効値 <span
+class="math inline">\(E = 100\,\mathrm{V}\)</span>
+の正弦波交流電圧を加えた。 (1) 回路のインピーダンスの大きさ <span
+class="math inline">\(|Z|\)</span> と、流れる電流の実効値 <span
+class="math inline">\(I\)</span> を求めよ。 (2) この回路の力率 <span
+class="math inline">\(\cos\varphi = \frac{R}{|Z|}\)</span> を求めよ。
+(3) 回路全体の皮相電力 <span
+class="math inline">\(S\,[\mathrm{VA}]\)</span>、有効電力 <span
+class="math inline">\(P\,[\mathrm{W}]\)</span>、無効電力 <span
+class="math inline">\(Q\,[\mathrm{var}]\)</span> を求めよ。</li>
+<li>正弦波交流電圧 <span class="math inline">\(e(t) =
+20\sqrt{2}\sin(\omega t)\,[\mathrm{V}]\)</span> に対して、電流が <span
+class="math inline">\(i(t) = 5\sqrt{2}\sin\left(\omega t +
+\frac{\pi}{4}\right)\,[\mathrm{A}]\)</span> となった。 (1)
+電圧と電流はどちらがどれだけ位相が進んでいるか答えよ。 (2) 1
+周期で平均した有効電力 <span
+class="math inline">\(P\,[\mathrm{W}]\)</span> と無効電力 <span
+class="math inline">\(Q\,[\mathrm{var}]\)</span> を求めよ（<span
+class="math inline">\(\sqrt{2} \approx 1.414\)</span> として有効数字 3
+桁まで）。</li>
+<li>病院の検査室で、定格電圧 <span
+class="math inline">\(100\,\mathrm{V}\)</span>、定格容量 <span
+class="math inline">\(1500\,\mathrm{VA}\)</span>
+の無停電電源装置（UPS）に、消費電力 <span class="math inline">\(P_A =
+600\,\mathrm{W}\)</span>・力率 <span class="math inline">\(\cos\varphi_A
+= 0.60\)</span> の医用電気機器 A と、消費電力 <span
+class="math inline">\(P_B = 400\,\mathrm{W}\)</span>・力率 <span
+class="math inline">\(\cos\varphi_B = 1.0\)</span> の加温ヒータ B
+を同時に接続したい。 (1) 機器 A の皮相電力 <span
+class="math inline">\(S_A\,[\mathrm{VA}]\)</span> と、機器 A
+に流れる電流の実効値 <span
+class="math inline">\(I_A\,[\mathrm{A}]\)</span> を求めよ。 (2) 機器 A
+と B の皮相電力を単純に合計したとき、UPS の定格容量 <span
+class="math inline">\(1500\,\mathrm{VA}\)</span>
+以内に収まるか判定せよ。また、消費電力の合計（<span
+class="math inline">\(1000\,\mathrm{W}\)</span>）だけを見て電源容量を判断してはいけない理由を説明せよ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>- 抵抗 <span
+class="math inline">\(R\)</span>：電圧と電流が同相（<span
+class="math inline">\(\cos 0^\circ = 1\)</span>）なので、<span
+class="math inline">\(I = \frac{V}{R} = \frac{50}{25} =
+2.0\,\mathrm{A}\)</span> より <span class="math inline">\(P_R = VI = 50
+\times 2.0 = \mathbf{100\,\mathrm{W}}\)</span>（<span
+class="math inline">\(\frac{V^2}{R} = \frac{50^2}{25} =
+100\,\mathrm{W}\)</span>）。
+<ul>
+<li>インダクタ <span class="math inline">\(L\)</span>：位相差が <span
+class="math inline">\(90^\circ\)</span>（<span
+class="math inline">\(\cos 90^\circ = 0\)</span>）なので、<span
+class="math inline">\(P_L = \mathbf{0\,\mathrm{W}}\)</span>。</li>
+<li>キャパシタ <span class="math inline">\(C\)</span>：位相差が <span
+class="math inline">\(90^\circ\)</span>（<span
+class="math inline">\(\cos 90^\circ = 0\)</span>）なので、<span
+class="math inline">\(P_C = \mathbf{0\,\mathrm{W}}\)</span>。</li>
+</ul></li>
+<li>(1) <span class="math inline">\(S = VI = 100 \times 5.0 =
+\mathbf{500\,\mathrm{VA}}\)</span>。 (2) <span
+class="math inline">\(\cos\varphi = \frac{P}{S} = \frac{300}{500} =
+\mathbf{0.60}\)</span>。 (3) <span class="math inline">\(S^2 = P^2 +
+Q^2\)</span> より、<span class="math inline">\(Q = \sqrt{500^2 - 300^2}
+= \sqrt{160000} = \mathbf{400\,\mathrm{var}}\)</span>（<span
+class="math inline">\(\sin\varphi = \sqrt{1 - 0.60^2} = 0.80\)</span>
+より <span class="math inline">\(Q = 500 \times 0.80 =
+400\,\mathrm{var}\)</span> でも同じ）。</li>
+<li>(1) 実効値は最大値の <span
+class="math inline">\(\frac{1}{\sqrt{2}}\)</span> 倍なので、 <span
+class="math inline">\(V = \frac{40}{\sqrt{2}} =
+\mathbf{20\sqrt{2}\,\mathrm{V}}\)</span>（約 <span
+class="math inline">\(28.3\,\mathrm{V}\)</span>）、 <span
+class="math inline">\(I = \frac{6.0}{\sqrt{2}} =
+\mathbf{3\sqrt{2}\,\mathrm{A}}\)</span>（約 <span
+class="math inline">\(4.24\,\mathrm{A}\)</span>）。 (2) <span
+class="math inline">\(S = VI = 20\sqrt{2} \times 3\sqrt{2} =
+120\,\mathrm{VA}\)</span>（<span class="math inline">\(\frac{1}{2}V_m
+I_m = 120\,\mathrm{VA}\)</span>）。 <span class="math inline">\(P =
+S\cos\frac{\pi}{6} = 120 \times \frac{\sqrt{3}}{2} = 60\sqrt{3} \approx
+60 \times 1.73 = \mathbf{103.8\,\mathrm{W}}\)</span>。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>(1) <span class="math inline">\(|Z| = \sqrt{8.0^2 + 6.0^2} =
+\mathbf{10\,\Omega}\)</span>、<span class="math inline">\(I =
+\frac{E}{|Z|} = \frac{100}{10} = \mathbf{10\,\mathrm{A}}\)</span>。 (2)
+<span class="math inline">\(\cos\varphi = \frac{R}{|Z|} = \frac{8.0}{10}
+= \mathbf{0.80}\)</span>。 (3) <span class="math inline">\(S = EI = 100
+\times 10 = \mathbf{1000\,\mathrm{VA}}\)</span>、 <span
+class="math inline">\(P = S\cos\varphi = 1000 \times 0.80 =
+\mathbf{800\,\mathrm{W}}\)</span>（<span class="math inline">\(I^2 R =
+10^2 \times 8.0 = 800\,\mathrm{W}\)</span> と一致）、 <span
+class="math inline">\(Q = \sqrt{S^2 - P^2} = \sqrt{1000^2 - 800^2} =
+\mathbf{600\,\mathrm{var}}\)</span>（<span class="math inline">\(I^2 X_L
+= 10^2 \times 6.0 = 600\,\mathrm{var}\)</span> と一致）。</li>
+<li>(1) 電流の位相項が <span
+class="math inline">\(+\frac{\pi}{4}\)</span> なので
+<strong>電流が電圧より <span
+class="math inline">\(\frac{\pi}{4}\,\mathrm{rad}\)</span>（<span
+class="math inline">\(45^\circ\)</span>）進んでいる</strong>
+とわかります。 (2) 実効値は <span class="math inline">\(V =
+20\,\mathrm{V}\)</span>、<span class="math inline">\(I =
+5.0\,\mathrm{A}\)</span> なので、<span class="math inline">\(S = 20
+\times 5.0 = 100\,\mathrm{VA}\)</span>。 <span class="math display">\[
+      P = S\cos\frac{\pi}{4} = 100 \times \frac{1}{\sqrt{2}} =
+50\sqrt{2} \approx 50 \times 1.414 = \mathbf{70.7\,\mathrm{W}}
+      \]</span> <span class="math display">\[
+      Q = S\sin\frac{\pi}{4} = 100 \times \frac{1}{\sqrt{2}} =
+50\sqrt{2} \approx \mathbf{70.7\,\mathrm{var}}
+      \]</span></li>
+<li>(1) <span class="math inline">\(P_A = S_A \cos\varphi_A\)</span>
+より、<span class="math inline">\(S_A = \frac{P_A}{\cos\varphi_A} =
+\frac{600}{0.60} = \mathbf{1000\,\mathrm{VA}}\)</span>。 電流は <span
+class="math inline">\(I_A = \frac{S_A}{V} = \frac{1000}{100} =
+\mathbf{10\,\mathrm{A}}\)</span>。 (2) ヒータ B の皮相電力は <span
+class="math inline">\(S_B = \frac{400}{1.0} = 400\,\mathrm{VA}\)</span>
+である。皮相電力を単純加算すると <span class="math inline">\(S_A + S_B =
+1000 + 400 = 1400\,\mathrm{VA} \le 1500\,\mathrm{VA}\)</span> なので
+<strong>定格容量以内に収まる</strong>
+と判断できます（有効・無効電力でベクトル合成した場合は <span
+class="math inline">\(P = 1000\,\mathrm{W}, Q =
+800\,\mathrm{var}\)</span> よりさらに小さい約 <span
+class="math inline">\(1281\,\mathrm{VA}\)</span> になる）。 消費電力
+<span class="math inline">\(P\)</span>
+だけで判断してはいけない理由は、力率が <span
+class="math inline">\(1\)</span>
+より小さい機器では有効電力以外にも無効電力分の電流が電源や配線に流れるためである。たとえば
+<span class="math inline">\(P_A = 600\,\mathrm{W}\)</span> でも力率が
+<span class="math inline">\(0.60\)</span> なら <span
+class="math inline">\(10\,\mathrm{A}\)</span>（<span
+class="math inline">\(1000\,\mathrm{VA}\)</span>
+分）の電流が流れるため、<span
+class="math inline">\(\mathrm{VA}\)</span>（皮相電力）を基準にしないと容量オーバーやブレーカ遮断を見落とすおそれがある。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />抵抗・インダクタ・キャパシタ単体の消費電力（<span
+class="math inline">\(VI\)</span>, <span
+class="math inline">\(0\)</span>, <span
+class="math inline">\(0\)</span>）と、その理由を言える。</label></li>
+<li><label><input type="checkbox" />皮相電力 <span
+class="math inline">\(S\,[\mathrm{VA}]\)</span>、有効電力 <span
+class="math inline">\(P\,[\mathrm{W}]\)</span>、無効電力 <span
+class="math inline">\(Q\,[\mathrm{var}]\)</span>
+の式と単位を区別できる。</label></li>
+<li><label><input
+type="checkbox" />最大値（振幅）が与えられたとき、<span
+class="math inline">\(\sqrt{2}\)</span>
+で割って実効値に直してから電力を計算できる。</label></li>
+<li><label><input type="checkbox" />力率 <span
+class="math inline">\(\cos\varphi = \frac{P}{S}\)</span> と電力三角形
+<span class="math inline">\(S^2 = P^2 + Q^2\)</span>
+を使って計算できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="13_parallel_complex_notation.html">&#9664; 前へ（第13回：並列回路の複素数表記）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="15_resonance_circuits.html">次へ（第15回：共振回路） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

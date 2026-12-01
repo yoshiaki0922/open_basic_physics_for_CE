@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第15回：電磁波の性質</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第15回：電磁波の性質</h1>
+<p class="subtitle">電気工学2
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="14_power_devices.html">&#9664; 前へ（第14回：電力装置）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><span class="nav-disabled">最終単元 &#9654;</span></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#電磁波の正体-横波変位電流伝搬速度"
+id="toc-電磁波の正体-横波変位電流伝搬速度">1. 電磁波の正体 ──
+横波・変位電流・伝搬速度</a></li>
+<li><a href="#波としての性質と電磁波の種類"
+id="toc-波としての性質と電磁波の種類">2.
+波としての性質と電磁波の種類</a></li>
+<li><a href="#電磁波障害emiemcとノイズ対策"
+id="toc-電磁波障害emiemcとノイズ対策">3.
+電磁波障害（EMI/EMC）とノイズ対策</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />電磁波が「電界と磁界が互いに直交しながら進む横波」であり、真空中を光速
+<span class="math inline">\(c_0 = \frac{1}{\sqrt{\varepsilon_0 \mu_0}}
+\approx 3.0 \times 10^8\,\mathrm{m/s}\)</span>
+で伝わることと、媒質中での速さの変化を説明できる。</label></li>
+<li><label><input type="checkbox" />波の基本式 <span
+class="math inline">\(c = \lambda\nu\)</span>
+を使って、電磁波の波長・周波数・速さを計算できる。</label></li>
+<li><label><input
+type="checkbox" />反射・屈折の法則・全反射（光ファイバ）・回折などの波動としての性質と、電磁波の種類・生体作用を説明できる。</label></li>
+<li><label><input
+type="checkbox" />電磁波障害（EMI）・電磁環境適合性（EMC）・イミュニティ（immunity）の意味と、静電場・磁場・電磁波に対するノイズ対策を説明できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>これまで学んできた「電界」と「磁界」が互いに誘導しあって空間を伝わっていく波が
+<strong>電磁波</strong> です。電波・赤外線・可視光・X
+線などはすべて同じ電磁波の仲間であり、パルスオキシメータ（赤色光・近赤外光）、MRI（RF
+パルス）、X
+線撮影・CT、内視鏡（光ファイバ）など数多くの医療機器に応用されています。一方で、電気メスや携帯電話などから発生する不要な電磁波が、植込み型心臓ペースメーカや医療用テレメータを誤動作させる
+<strong>電磁波障害（EMI）</strong> も起こり得ます。機器の
+<strong>EMC（電磁環境適合性）</strong>
+を保ち、静電場・磁場・電磁波を適切に遮蔽する知識は、臨床工学技士の安全管理に直結します。</p>
+<h1 id="解説">解説</h1>
+<h2 id="電磁波の正体-横波変位電流伝搬速度">1. 電磁波の正体 ──
+横波・変位電流・伝搬速度</h2>
+<h3
+id="横波と縦波変位電流による放射">横波と縦波、変位電流による放射</h3>
+<p>声などの <strong>音波</strong> は、空気などの <strong>媒質</strong>
+が振動して疎と密を繰り返しながら伝わる <strong>縦波</strong>
+（疎密波）です。そのため、空気のない真空中では音波は伝わりません。</p>
+<p>これに対して <strong>電磁波</strong>
+は、空間の電界（電場）と磁界（磁場）が互いに誘導しあって伝わっていく
+<strong>横波</strong> です。媒質がなくても
+<strong>真空中を伝わる</strong>
+ことができ、電界の向き・磁界の向き・進行方向の 3 つが
+<strong>互いに垂直（ <span class="math inline">\(90^\circ\)</span>
+）</strong> になっています。</p>
+<p>電磁波がどのように空間へ放射されるのかを考える鍵が
+<strong>変位電流</strong>
+です。直流電源にキャパシタをつなぐと充電が終わったあとは電流が流れませんが、交流電源をつなぐと極板間の電界が絶えず変化し、極板間に仮想的な電流（
+<strong>変位電流</strong>
+）が流れているのと同じように周囲に変化する磁界が生じます。すると「変化する電界
+→ 変化する磁界 →
+変化する電界……」という連鎖が空間へ次々と広がり、電磁波として伝搬していきます。なお、電磁波の存在は
+1861 年頃に <strong>マクスウェル</strong> が理論的に予測し、1888 年頃に
+<strong>ヘルツ</strong> （周波数の単位の由来）が実験で確認し、1896
+年頃に <strong>マルコーニ</strong> が無線通信へ実用化しました。</p>
+<h3 id="電磁波の基本式と媒質中の速さ">電磁波の基本式と媒質中の速さ</h3>
+<p>電磁波の速さ <span
+class="math inline">\(c\,[\mathrm{m/s}]\)</span>、波長 <span
+class="math inline">\(\lambda\,[\mathrm{m}]\)</span>、周波数（振動数）
+<span class="math inline">\(\nu\,[\mathrm{Hz}]\)</span>（ <span
+class="math inline">\(f\)</span>
+と書くこともあります）の間には、次の基本式が成り立ちます。</p>
+<p><span class="math display">\[
+c = \lambda\nu \qquad \text{（速度 ＝ 波長 × 周波数）}
+\]</span></p>
+<p>真空中における電磁波の速さ <span class="math inline">\(c_0\)</span>
+は真空中の光の速さと同じであり、真空の誘電率 <span
+class="math inline">\(\varepsilon_0\)</span> と真空の透磁率 <span
+class="math inline">\(\mu_0\)</span> によって決まります。</p>
+<p><span class="math display">\[
+c_0 = \frac{1}{\sqrt{\varepsilon_0 \mu_0}} \approx 3.0 \times
+10^8\,\mathrm{m/s} \quad \left(2.99792458 \times
+10^8\,\mathrm{m/s}\right)
+\]</span></p>
+<p>一方、比誘電率 <span
+class="math inline">\(\varepsilon_s\)</span>、比透磁率 <span
+class="math inline">\(\mu_s\)</span> の媒質中（誘電率 <span
+class="math inline">\(\varepsilon = \varepsilon_0
+\varepsilon_s\)</span>、透磁率 <span class="math inline">\(\mu = \mu_0
+\mu_s\)</span> ）では、電磁波の伝搬速度 <span
+class="math inline">\(v\)</span>
+は真空中よりも遅くなります（たとえば水中の速さは約 <span
+class="math inline">\(2.3 \times 10^8\,\mathrm{m/s}\)</span>
+です）。</p>
+<p><span class="math display">\[
+v = \frac{1}{\sqrt{\varepsilon\mu}} = \frac{1}{\sqrt{\varepsilon_0
+\mu_0}} \times \frac{1}{\sqrt{\varepsilon_s \mu_s}} =
+\frac{c_0}{\sqrt{\varepsilon_s \mu_s}}
+\]</span></p>
+<h2 id="波としての性質と電磁波の種類">2.
+波としての性質と電磁波の種類</h2>
+<p>電磁波は波であるため、光と同じように
+<strong>反射・屈折・回折</strong> といった波特有の性質を示します。</p>
+<ul>
+<li><strong>反射の法則</strong> :
+波が境界面に当たって反射するとき、ホイヘンスの原理により
+<strong>入射角と反射角は必ず等しく</strong>
+なります（壁にボールを当てて跳ね返す場合とは異なり、波では常に成り立ちます）。</li>
+<li><strong>屈折の法則</strong> :
+電磁波は媒質によって速さが異なるため、異なる媒質の境界面を斜めに通過するとき、速さの変化に伴って進行方向が曲がります。媒質
+1（速さ <span class="math inline">\(v_1\)</span>、屈折率 <span
+class="math inline">\(n_1\)</span>、入射角 <span
+class="math inline">\(\theta\)</span> ）から媒質 2（速さ <span
+class="math inline">\(v_2\)</span>、屈折率 <span
+class="math inline">\(n_2\)</span>、屈折角 <span
+class="math inline">\(\gamma\)</span> ）へ進むとき、媒質 1 に対する媒質
+2 の屈折率 <span class="math inline">\(n_{12}\)</span>
+は次式で表されます。 <span class="math display">\[
+n_{12} = \frac{v_1}{v_2} = \frac{n_2}{n_1} =
+\frac{\sin\theta}{\sin\gamma}
+\]</span></li>
+<li><strong>全反射と光ファイバ</strong> :
+屈折率が大きい（速さが遅い）媒質から、屈折率が小さい（速さが速い）媒質へ進むとき、入射角を大きくしていくとある角度（
+<strong>臨界角</strong> ）で屈折角が <span
+class="math inline">\(90^\circ\)</span>
+となり、それ以上の角度では透過する波がなくなり
+<strong>すべて反射</strong> されます。これが <strong>全反射</strong>
+です。屈折率の大きい中心部（ <strong>コア</strong>
+）を屈折率の小さい外周部（ <strong>クラッド</strong> ）で覆った
+<strong>光ファイバ</strong>
+は、全反射を繰り返して光を閉じ込めながら遠くまで伝えることができ、内視鏡や通信に広く使われています。</li>
+<li><strong>回折</strong> : 波が障害物の背後に回り込む現象を
+<strong>回折</strong> といいます。波長が長い（周波数が低い）波ほど
+<strong>回折しやすく</strong> 、逆に波長が短い（周波数が高い）波ほど
+<strong>回折しにくく直進性が強い</strong> という特徴があります。</li>
+</ul>
+<h3 id="電磁波の分類と生体作用">電磁波の分類と生体作用</h3>
+<p>電磁波は周波数（波長）によって次のように分類され、生体への作用も異なります。</p>
+<pre><code>波長長い・周波数低い ◄─────────────────────────────────────► 波長短い・周波数高い
+  [ 電波 ]     [ 赤外線 ]   [ 可視光 ]   [ 紫外線 ]   [ X線 ]     [ γ線 ]
+  └─────────── 非電離放射線 ────────────────┘  └──── 電離放射線 ────┘
+生体作用： 約 100 kHz 未満「刺激作用」 ／ 100 kHz〜電波「熱作用」 ／ X線・γ線「電離作用」
+</code></pre>
+<ul>
+<li><strong>可視光の波長</strong> : 長い方から <strong>赤 → 橙 → 黄 → 緑
+→ 青 → 藍 → 紫</strong>
+の順です（たとえば緑色光は青色光より波長が長くなります）。</li>
+<li><strong>X 線の特徴</strong> :
+波長が非常に短いため、蛍光灯などの可視光と比べて
+<strong>体内まで侵入（透過）しやすい</strong>
+一方で、さまざまな物質に吸収・散乱されやすいためラジオやテレビの無線送信には向いていません。また
+X 線や <span class="math inline">\(\gamma\)</span>
+線は原子から電子を弾き飛ばす <strong>電離作用</strong> を持ちます。</li>
+</ul>
+<h2 id="電磁波障害emiemcとノイズ対策">3.
+電磁波障害（EMI/EMC）とノイズ対策</h2>
+<h3 id="emiemcイミュニティ">EMI・EMC・イミュニティ</h3>
+<ul>
+<li><strong>EMI（電磁妨害）</strong> :
+電磁波・電界・磁界によって好ましくない影響を受けること（または機器へ悪影響を与える不要な電磁波ノイズそのもの）を指します。発生源になりやすい機器には
+<strong>電気メス</strong>
+・マイクロ波メス・除細動器・MRI・商用交流電源・携帯電話などがあり、影響を受けやすい機器には
+<strong>植込み型除細動器</strong>
+・心臓ペースメーカ・医療用テレメータなどがあります。</li>
+<li><strong>EMC（電磁環境適合性）</strong> : 他の機器へ EMI
+を生じさせにくく、かつ外部からの EMI
+を受けにくい特性（両立性）のことです。</li>
+<li><strong>イミュニティ（immunity）</strong> :
+外部から電磁波を受けても、本来の性能を劣化させずに動作を維持できる能力（妨害排除能力）をいいます。</li>
+</ul>
+<h3 id="遮蔽すべき-3-つの対象とノイズ対策">遮蔽すべき 3
+つの対象とノイズ対策</h3>
+<p>ノイズから機器を守るには、対象が <strong>静電場</strong> ・
+<strong>磁場</strong> ・ <strong>電磁波</strong>
+のどれなのかに応じて適切なシールド法を選びます。</p>
+<ol>
+<li><strong>静電場（静電界）の遮蔽 ── 静電シールド（静電遮蔽）</strong>
+対象物を導体で覆い、その導体を地面と <strong>接地</strong>
+します。覆われた導体（対象物）は外部の電界に影響を与えず、また外部の電界からの影響も受けなくなります。</li>
+<li><strong>磁場（磁界）の遮蔽 ── 磁気シールド</strong> 対象物を
+<strong>透磁率が大きい物質</strong>
+（鉄やパーマロイなど）で覆います。磁力線（磁束）は透磁率が大きい経路を優先して通りますが、抵抗の並列接続と同じように透磁率が低い内部空間にも一部の磁力線は通るため、通常の磁性体では
+<strong>100% シールドすることはできません</strong> 。100%
+の磁気シールドを実現するには <strong>超伝導体のマイスナー効果</strong>
+を利用します。</li>
+<li><strong>電磁波の遮蔽 ── 反射・吸収・多重反射</strong>
+<ul>
+<li><strong>反射</strong> : 屈折率 <span
+class="math inline">\(n_1\)</span> の媒質から屈折率 <span
+class="math inline">\(n_2\)</span>
+のシールド材へ垂直に入射するときの反射率は <span
+class="math inline">\(\frac{(n_1 - n_2)^2}{(n_1 + n_2)^2}\)</span>
+で表されます。媒質の屈折率は <span class="math inline">\(n =
+\sqrt{\frac{\varepsilon\mu}{\varepsilon_0\mu_0}} =
+\sqrt{\varepsilon_s\mu_s}\)</span> であり、交流では導電率 <span
+class="math inline">\(\sigma\)</span>
+が大きいほど見かけの誘電率が大きくなるため、反射によるシールドには
+<strong>金属</strong> が適しています。</li>
+<li><strong>吸収（表皮効果）</strong> :
+電磁波が導体の内部へ入ると、誘導起電力（渦電流）によって振幅が急激に減衰します。これを
+<strong>表皮効果</strong> といい、振幅が <span
+class="math inline">\(\frac{1}{e}\)</span> に減衰する深さを
+<strong>表皮の厚さ</strong> <span class="math inline">\(\delta\)</span>
+といいます（ <span class="math inline">\(\omega = 2\pi\nu\)</span>
+は角周波数、<span class="math inline">\(\mu\)</span> は透磁率、<span
+class="math inline">\(\sigma\)</span> は導電率）。 <span
+class="math display">\[
+\delta = \sqrt{\frac{2}{\mu\sigma\omega}}
+\]</span> <span class="math inline">\(\delta\)</span>
+が小さいほど表面の浅い部分で電磁波を吸収して遮蔽できます。つまり分母の
+<strong>透磁率 <span class="math inline">\(\mu\)</span> や導電率 <span
+class="math inline">\(\sigma\)</span> が大きい金属</strong>
+ほど電磁波シールドに適しています。</li>
+</ul></li>
+</ol>
+<h3
+id="例題1基本式と媒質中の伝搬速度">例題1（基本式と媒質中の伝搬速度）</h3>
+<p>真空中の光速を <span class="math inline">\(c_0 = 3.0 \times
+10^8\,\mathrm{m/s}\)</span> とする。 (1) 周波数 <span
+class="math inline">\(\nu = 2.5\,\mathrm{GHz}\)</span>（ <span
+class="math inline">\(2.5 \times 10^9\,\mathrm{Hz}\)</span>
+）の電磁波の、真空中での波長 <span
+class="math inline">\(\lambda_0\)</span> は何 <span
+class="math inline">\(\mathrm{m}\)</span> か。 (2) 比誘電率 <span
+class="math inline">\(\varepsilon_s = 4.0\)</span>、比透磁率 <span
+class="math inline">\(\mu_s = 1.0\)</span> の媒質中を伝わる電磁波の速さ
+<span class="math inline">\(v\)</span> は何 <span
+class="math inline">\(\mathrm{m/s}\)</span> か。</p>
+<p><strong>考え方と解答</strong>:</p>
+<ul>
+<li>(1) <span class="math inline">\(c_0 = \lambda_0 \nu\)</span>
+より、<span class="math inline">\(\lambda_0 = \frac{c_0}{\nu} =
+\frac{3.0 \times 10^8}{2.5 \times 10^9} = 1.2 \times 10^{-1} =
+\mathbf{0.12\,\mathrm{m}}\)</span>（ <span
+class="math inline">\(12\,\mathrm{cm}\)</span> ）</li>
+<li>(2) <span class="math inline">\(v = \frac{c_0}{\sqrt{\varepsilon_s
+\mu_s}} = \frac{3.0 \times 10^8}{\sqrt{4.0 \times 1.0}} = \frac{3.0
+\times 10^8}{2.0} = \mathbf{1.5 \times 10^8\,\mathrm{m/s}}\)</span></li>
+</ul>
+<h3
+id="例題2表皮効果と周波数による遮蔽の違い">例題2（表皮効果と周波数による遮蔽の違い）</h3>
+<p>同じ金属板を用いて電磁波を遮蔽するとき、周波数が高い電磁波と低い電磁波では、どちらの方がより薄い板で吸収・遮蔽できるか。表皮の厚さ
+<span class="math inline">\(\delta\)</span> の式をもとに説明せよ。</p>
+<p><strong>考え方と解答</strong>: 表皮の厚さは <span
+class="math inline">\(\delta =
+\sqrt{\frac{2}{\mu\sigma\omega}}\)</span>（ <span
+class="math inline">\(\omega = 2\pi\nu\)</span> ）で表されます。周波数
+<span class="math inline">\(\nu\)</span> が高いほど角周波数 <span
+class="math inline">\(\omega\)</span> が大きくなり、<span
+class="math inline">\(\delta\)</span> は小さくなります。<span
+class="math inline">\(\delta\)</span>
+が小さいほど電磁波は表面付近の浅い距離で吸収されて減衰するため、より薄い金属板で遮蔽できるのは
+<strong>周波数が高い電磁波</strong> の方です。</p>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>音波と電磁波の性質について、次の問いに答えよ。 (1)
+それぞれ「縦波」「横波」のどちらか。また、真空中を伝わることができるのはどちらか。
+(2)
+電磁波において、電界の向き・磁界の向き・進行方向は互いにどのような角度をなしているか。また、交流回路のキャパシタの極板間を流れるとみなせる仮想的な電流を何というか。</li>
+<li>周波数 <span class="math inline">\(\nu =
+200\,\mathrm{MHz}\)</span>（ <span class="math inline">\(2.0 \times
+10^8\,\mathrm{Hz}\)</span> ）の電磁波がある（真空中の速さ <span
+class="math inline">\(c_0 = 3.0 \times 10^8\,\mathrm{m/s}\)</span> ）。
+(1) この電磁波の真空中での波長 <span
+class="math inline">\(\lambda_0\)</span> は何 <span
+class="math inline">\(\mathrm{m}\)</span> か。 (2) 比誘電率 <span
+class="math inline">\(\varepsilon_s = 2.25\)</span>、比透磁率 <span
+class="math inline">\(\mu_s = 1.0\)</span>
+の絶縁体中に入ったとき、電磁波の速さ <span
+class="math inline">\(v\)</span> は何 <span
+class="math inline">\(\mathrm{m/s}\)</span>
+になるか。また、この媒質中での波長 <span
+class="math inline">\(\lambda\)</span> は何 <span
+class="math inline">\(\mathrm{m}\)</span>
+か（周波数は変わらないものとする）。</li>
+<li>次の各文の（ ア ）〜（ エ ）に当てはまる適切な語句を答えよ。
+<ul>
+<li>可視光のうち、緑色光は青色光よりも波長が（ ア：長い ／ 短い
+）。</li>
+<li>波長が（ イ：長い ／ 短い
+）電磁波ほど障害物の後ろへ回り込む「回折」が起きやすく、逆に周波数が（
+ウ：高い ／ 低い ）電磁波ほど直進性が強い。</li>
+<li>X 線や <span class="math inline">\(\gamma\)</span>
+線は原子から電子を弾き飛ばす（ エ
+）作用を持つため、電離放射線に分類される。</li>
+</ul></li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>屈折率 <span class="math inline">\(n_1 = 1.5\)</span> のコアを屈折率
+<span class="math inline">\(n_2 = 1.2\)</span>
+のクラッドで覆った光ファイバがある。 (1)
+境界面で全反射が起きるのは、光がコアからクラッドへ向かうときか、クラッドからコアへ向かうときか。
+(2) この境界面における臨界角 <span
+class="math inline">\(\theta_c\)</span> について、<span
+class="math inline">\(\sin\theta_c\)</span> の値を求めよ。 (3)
+内視鏡や医療機器の信号伝送に光ファイバを用いると、電磁波ノイズ（EMI）の面でどのような利点があるか一言で述べよ。</li>
+<li>病院内で使用される ME 機器の電磁環境管理について、次の問いに答えよ。
+(1)
+外部から電磁波を受けても機能が劣化せず動作を維持できる能力（妨害排除能力）を何というか。
+(2) EMI
+の「発生源」になりやすい機器と、「影響を受けやすい」機器をそれぞれ 2
+つずつ挙げよ。</li>
+<li>静電場・磁場・電磁波に対する 3
+種類のノイズ対策について、次の問いに答えよ。 (1)
+静電シールドで対象物を導体で覆うとき、その導体を地面と接地する理由は何か。
+(2) 磁気シールドでは透磁率の大きい材料で対象物を覆うが、100%
+磁力線を遮蔽することはできない。その理由を説明し、100%
+の磁気シールドを実現できる物理現象の名称を答えよ。 (3)
+高周波の電磁波を遮蔽する材料として、透磁率 <span
+class="math inline">\(\mu\)</span> や導電率 <span
+class="math inline">\(\sigma\)</span>
+の大きい金属が適している理由を「反射」と「表皮効果」の観点から説明せよ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(1) 音波は <strong>縦波</strong> （疎密波）、電磁波は
+<strong>横波</strong> です。真空中を伝わることができるのは
+<strong>電磁波</strong>
+だけです（音波は空気などの媒質がないと伝わりません）。 (2)
+電界の向き・磁界の向き・進行方向は <strong>互いに垂直</strong> （ <span
+class="math inline">\(90^\circ\)</span>
+）です。キャパシタの極板間に流れる仮想的な電流は
+<strong>変位電流</strong> といいます。</li>
+<li>(1) <span class="math inline">\(\lambda_0 = \frac{c_0}{\nu} =
+\frac{3.0 \times 10^8}{2.0 \times 10^8} =
+\mathbf{1.5\,\mathrm{m}}\)</span> (2) 媒質中の速さは次の通りです。 <span
+class="math display">\[
+  v = \frac{c_0}{\sqrt{\varepsilon_s \mu_s}} = \frac{3.0 \times
+10^8}{\sqrt{2.25 \times 1.0}} = \frac{3.0 \times 10^8}{1.5} =
+\mathbf{2.0 \times 10^8\,\mathrm{m/s}}
+  \]</span> 周波数は <span class="math inline">\(\nu = 2.0 \times
+10^8\,\mathrm{Hz}\)</span>
+のまま変わらないので、媒質中の波長は次のようになります。 <span
+class="math display">\[
+  \lambda = \frac{v}{\nu} = \frac{2.0 \times 10^8}{2.0 \times 10^8} =
+\mathbf{1.0\,\mathrm{m}}
+  \]</span></li>
+<li>（ア） <strong>長い</strong>
+（赤→橙→黄→緑→青→藍→紫の順に波長が短くなります） （イ）
+<strong>長い</strong> ／（ウ） <strong>高い</strong>
+（周波数が高い＝波長が短いほど回折しにくく直進性が強くなります） （エ）
+<strong>電離</strong></li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>(1)
+全反射は屈折率の大きい（遅い）媒質から小さい（速い）媒質へ進むときに生じるため、光が
+<strong>コアからクラッド</strong> へ向かうときに起きます。 (2)
+屈折の法則 <span class="math inline">\(\frac{n_2}{n_1} =
+\frac{\sin\theta}{\sin\gamma}\)</span> において、屈折角 <span
+class="math inline">\(\gamma = 90^\circ\)</span>（ <span
+class="math inline">\(\sin 90^\circ = 1\)</span>
+）となるときの入射角が臨界角 <span
+class="math inline">\(\theta_c\)</span> です。 <span
+class="math display">\[
+  \sin\theta_c = \frac{n_2}{n_1} = \frac{1.2}{1.5} = \mathbf{0.80}
+  \]</span> (3)
+光は金属線を流れる電気信号と違って外部の電界・磁界・電磁波から誘導ノイズを受けないため、外部からの
+<strong>EMI の影響を受けずに信号を伝送できる</strong>
+という利点があります。</li>
+<li>(1) <strong>イミュニティ</strong> （immunity）といいます。 (2)
+発生源になりやすい機器としては <strong>電気メス</strong>
+・マイクロ波メス・除細動器・MRI・商用交流電源・携帯電話などが挙げられます。
+影響を受けやすい機器としては <strong>植込み型除細動器</strong>
+・心臓ペースメーカ・医療用テレメータなどが挙げられます。</li>
+<li>(1)
+導体で覆うだけでは導体の電位が外部電界の影響を受けて変動するため、地面と
+<strong>接地</strong>
+して電位を固定し、覆われた対象物が外部電界に影響を与えたり受けたりしないようにするためです。
+(2)
+磁力線は透磁率の大きい経路を優先して通りますが、抵抗の並列接続と同じように透磁率が低い内部空間にも一部が通り抜けるため、100%
+の遮蔽にはなりません。100% の磁気シールドには
+<strong>超伝導体のマイスナー効果</strong> を利用します。 (3) 導電率
+<span class="math inline">\(\sigma\)</span> や透磁率 <span
+class="math inline">\(\mu\)</span>
+が大きい金属は交流に対して見かけの屈折率 <span
+class="math inline">\(n\)</span> が大きくなるため、境界での
+<strong>反射率</strong>
+が高くなります。また、内部へ入った電磁波も表皮の厚さ <span
+class="math inline">\(\delta = \sqrt{\frac{2}{\mu\sigma\omega}}\)</span>
+が小さくなる（ <strong>表皮効果</strong>
+）ことで表面付近で急速に吸収・減衰されるため、優れた電磁波シールドになります。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input type="checkbox" />電磁波が横波であること、真空中の速さ
+<span class="math inline">\(c_0 =
+\frac{1}{\sqrt{\varepsilon_0\mu_0}}\)</span> や媒質中の速さ <span
+class="math inline">\(v =
+\frac{c_0}{\sqrt{\varepsilon_s\mu_s}}\)</span>、基本式 <span
+class="math inline">\(c = \lambda\nu\)</span>
+を説明・計算できる。</label></li>
+<li><label><input
+type="checkbox" />反射・屈折の法則・全反射（光ファイバ）・回折と、可視光や
+X 線・<span class="math inline">\(\gamma\)</span>
+線の性質を説明できる。</label></li>
+<li><label><input
+type="checkbox" />EMI・EMC・イミュニティの意味と、代表的な発生源・被影響機器を挙げられる。</label></li>
+<li><label><input
+type="checkbox" />静電シールド、磁気シールド（マイスナー効果との違い）、電磁波シールド（反射と表皮効果
+<span class="math inline">\(\delta =
+\sqrt{\frac{2}{\mu\sigma\omega}}\)</span>
+）の違いを説明できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="14_power_devices.html">&#9664; 前へ（第14回：電力装置）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><span class="nav-disabled">最終単元 &#9654;</span></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

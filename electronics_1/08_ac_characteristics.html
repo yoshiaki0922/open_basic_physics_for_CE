@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第8回：交流の特性</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第8回：交流の特性</h1>
+<p class="subtitle">電気工学1
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="07_complex_circuit_analysis.html">&#9664; 前へ（第7回：複雑な回路の解法）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="09_passive_elements_in_ac.html">次へ（第9回：交流回路における受動素子の特性） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#直流交流脈流と正弦波" id="toc-直流交流脈流と正弦波">1.
+直流・交流・脈流と正弦波</a></li>
+<li><a href="#正弦波交流の表し方瞬時値周期周波数角周波数"
+id="toc-正弦波交流の表し方瞬時値周期周波数角周波数">2.
+正弦波交流の表し方（瞬時値・周期・周波数・角周波数）</a></li>
+<li><a href="#位相と位相差進みと遅れ" id="toc-位相と位相差進みと遅れ">3.
+位相と位相差（「進み」と「遅れ」）</a></li>
+<li><a href="#交流の大きさ平均値と実効値波形の指標"
+id="toc-交流の大きさ平均値と実効値波形の指標">4.
+交流の大きさ（平均値と実効値）・波形の指標</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />直流（DC）・交流（AC）・脈流の違いを、向きと大きさの時間変化から説明できる。</label></li>
+<li><label><input type="checkbox" />正弦波交流の瞬時値の式 <span
+class="math inline">\(e = E_m \sin(\omega t + \varphi)\)</span>
+の各文字の意味を説明できる。</label></li>
+<li><label><input type="checkbox" />周期 <span
+class="math inline">\(T\)</span>、周波数 <span
+class="math inline">\(f\)</span>、角周波数 <span
+class="math inline">\(\omega\)</span> の関係と、度数法・弧度法（<span
+class="math inline">\(\mathrm{rad}\)</span>）を換算できる。</label></li>
+<li><label><input type="checkbox" />2
+つの交流波形の位相差（進み・遅れ）を式やグラフから読み取れる。</label></li>
+<li><label><input type="checkbox" />正弦波交流の平均値（<span
+class="math inline">\(E_{\mathrm{ave}} =
+\frac{2}{\pi}E_m\)</span>）と実効値（<span class="math inline">\(E =
+\frac{E_m}{\sqrt{2}}\)</span>）、および波高率・波形率を計算できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>病院の壁コンセントから供給される商用交流電源は「<span
+class="math inline">\(100\,\mathrm{V}\)</span>・<span
+class="math inline">\(50\,\mathrm{Hz}\)</span> または <span
+class="math inline">\(60\,\mathrm{Hz}\)</span>」の正弦波ですが、この
+<span class="math inline">\(100\,\mathrm{V}\)</span>
+は直流と同じ熱・仕事を生む「実効値」であり、実際のピーク電圧は約 <span
+class="math inline">\(\pm 141\,\mathrm{V}\)</span>（山から谷まで約 <span
+class="math inline">\(282\,\mathrm{V}\)</span>）に達します。機器の絶縁設計や耐圧確認では最大値の把握が欠かせません。また、電気メスの高周波電流、心電図や脳波の周波数成分、低周波治療器・除細動器の方形波や三角波など、医療機器の波形を扱ううえで周期・周波数・位相・実効値の知識が土台になります。</p>
+<h1 id="解説">解説</h1>
+<h2 id="直流交流脈流と正弦波">1. 直流・交流・脈流と正弦波</h2>
+<p>時間に対する電圧や電流の変化の仕方によって、電気は次の 3
+つに分けられます。</p>
+<ul>
+<li><strong>直流（DC：Direct Current）</strong>
+：時間が経っても大きさと向き（正負）が一定のもの（乾電池や安定化直流電源など）。</li>
+<li><strong>交流（AC：Alternating Current）</strong>
+：時間とともに大きさと向きが周期的に入れ替わるもの。</li>
+<li><strong>脈流</strong>
+：大きさは時間とともに変化するが、向き（正負の符号）が一定のまま変わらないもの（交流を整流した直後の波形など）。</li>
+</ul>
+<p>交流には、もっとも基本的な <strong>正弦波交流</strong> のほか、
+<strong>方形波</strong> ・ <strong>三角波</strong> ・
+<strong>のこぎり波</strong> などの <strong>非正弦波交流</strong>
+があります。発電機の中でコイルを一定の速さで回転させると、電磁誘導によって正弦波（<span
+class="math inline">\(\sin\)</span>
+関数）の電圧が発生するため、商用電源をはじめ多くの交流回路は正弦波を基準に考えます。</p>
+<h2 id="正弦波交流の表し方瞬時値周期周波数角周波数">2.
+正弦波交流の表し方（瞬時値・周期・周波数・角周波数）</h2>
+<p>時刻 <span class="math inline">\(t\,[\mathrm{s}]\)</span>
+における電圧や電流のその瞬間の値を <strong>瞬時値</strong>
+といい、小文字の <span class="math inline">\(e, v, i\)</span>
+で表します。正弦波の瞬時値は次の式で表されます。 <span
+class="math display">\[
+e = E_m \sin(\omega t + \varphi) = \sqrt{2} E \sin(2\pi f t + \varphi)
+\quad [\mathrm{V}]
+\]</span> この式に含まれる 4 つの要素を整理しましょう。</p>
+<ol>
+<li><strong>大きさ（最大値・振幅）</strong> <span
+class="math inline">\(E_m\)</span>：波の山の高さです。正の最大値から負の最大値までの幅
+<span class="math inline">\(2E_m\)</span> を
+<strong>ピークツーピーク値</strong> （<span
+class="math inline">\(E_{p-p}\)</span> または <span
+class="math inline">\(E_{pp}\)</span>）と呼びます。</li>
+<li><strong>波形</strong> <span
+class="math inline">\(\sin\)</span>：正弦波であることを示します。</li>
+<li><strong>変化の速さ</strong> <span
+class="math inline">\(\omega\)</span>：1 秒間に進む角度を表す
+<strong>角周波数（角速度）</strong> で、単位は <span
+class="math inline">\([\mathrm{rad/s}]\)</span> です。</li>
+<li><strong>位相（初期位相）</strong> <span
+class="math inline">\(\varphi\)</span>：時刻 <span
+class="math inline">\(t = 0\)</span>
+における波の角度（時間的なずれ）です。</li>
+</ol>
+<p>波の変化の速さを表す 3
+つの量（周期・周波数・角周波数）には、次の関係があります。</p>
+<ul>
+<li><strong>周期</strong> <span
+class="math inline">\(T\,[\mathrm{s}]\)</span> ：波 1 つ分（1
+サイクル）が完了するのにかかる時間。</li>
+<li><strong>周波数</strong> <span
+class="math inline">\(f\,[\mathrm{Hz}]\)</span> ：1
+秒間あたりに繰り返される波の数。周期とは逆数の関係です。 <span
+class="math display">\[
+f = \frac{1}{T} \quad [\mathrm{Hz}], \qquad T = \frac{1}{f} \quad
+[\mathrm{s}]
+\]</span></li>
+<li><strong>角周波数</strong> <span
+class="math inline">\(\omega\,[\mathrm{rad/s}]\)</span>
+：角度の表し方には、1 周を <span
+class="math inline">\(360^\circ\)</span> とする <strong>度数法</strong>
+と、1 周を <span class="math inline">\(2\pi\,\mathrm{rad}\)</span>
+とする <strong>弧度法（ラジアン）</strong> があります。1 周期 <span
+class="math inline">\(T\,[\mathrm{s}]\)</span> の間に角度が <span
+class="math inline">\(2\pi\,\mathrm{rad}\)</span> 進むため、 <span
+class="math display">\[
+\omega = \frac{2\pi}{T} = 2\pi f \quad [\mathrm{rad/s}]
+\]</span></li>
+</ul>
+<table>
+<tbody>
+<tr>
+<td>度数法 <span class="math inline">\([^{\circ}]\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(30\)</span></td>
+<td><span class="math inline">\(45\)</span></td>
+<td><span class="math inline">\(60\)</span></td>
+<td><span class="math inline">\(90\)</span></td>
+<td><span class="math inline">\(120\)</span></td>
+<td><span class="math inline">\(135\)</span></td>
+<td><span class="math inline">\(150\)</span></td>
+<td><span class="math inline">\(180\)</span></td>
+<td><span class="math inline">\(360\)</span></td>
+</tr>
+<tr>
+<td>弧度法 <span class="math inline">\([\mathrm{rad}]\)</span></td>
+<td><span class="math inline">\(0\)</span></td>
+<td><span class="math inline">\(\frac{\pi}{6}\)</span></td>
+<td><span class="math inline">\(\frac{\pi}{4}\)</span></td>
+<td><span class="math inline">\(\frac{\pi}{3}\)</span></td>
+<td><span class="math inline">\(\frac{\pi}{2}\)</span></td>
+<td><span class="math inline">\(\frac{2\pi}{3}\)</span></td>
+<td><span class="math inline">\(\frac{3\pi}{4}\)</span></td>
+<td><span class="math inline">\(\frac{5\pi}{6}\)</span></td>
+<td><span class="math inline">\(\pi\)</span></td>
+<td><span class="math inline">\(2\pi\)</span></td>
+</tr>
+</tbody>
+</table>
+<h3
+id="例題1瞬時値の式からの読み取り">例題1（瞬時値の式からの読み取り）</h3>
+<p>ある正弦波交流電圧が <span class="math inline">\(v(t) =
+200\sqrt{2}\sin\left(120\pi t +
+\frac{\pi}{6}\right)\,[\mathrm{V}]\)</span> と表されている。最大値 <span
+class="math inline">\(V_m\)</span>、ピークツーピーク値 <span
+class="math inline">\(V_{p-p}\)</span>、角周波数 <span
+class="math inline">\(\omega\)</span>、周波数 <span
+class="math inline">\(f\)</span>、周期 <span
+class="math inline">\(T\)</span>、初期位相 <span
+class="math inline">\(\varphi\)</span>（度数法でも表せ）を求めよ。</p>
+<p>考え方と解答： 一般式 <span class="math inline">\(v = V_m \sin(\omega
+t + \varphi)\)</span> と係数を比較します。</p>
+<ul>
+<li>最大値：<span class="math inline">\(V_m =
+\mathbf{200\sqrt{2}\,\mathrm{V}}\)</span>（約 <span
+class="math inline">\(282.8\,\mathrm{V}\)</span>）</li>
+<li>ピークツーピーク値：<span class="math inline">\(V_{p-p} = 2V_m =
+\mathbf{400\sqrt{2}\,\mathrm{V}}\)</span>（約 <span
+class="math inline">\(565.7\,\mathrm{V}\)</span>）</li>
+<li>角周波数：<span class="math inline">\(\omega =
+\mathbf{120\pi\,\mathrm{rad/s}}\)</span></li>
+<li>周波数：<span class="math inline">\(f = \frac{\omega}{2\pi} =
+\frac{120\pi}{2\pi} = \mathbf{60\,\mathrm{Hz}}\)</span></li>
+<li>周期：<span class="math inline">\(T = \frac{1}{f} = \frac{1}{60}
+\approx \mathbf{0.0167\,\mathrm{s}}\)</span>（約 <span
+class="math inline">\(16.7\,\mathrm{ms}\)</span>）</li>
+<li>初期位相：<span class="math inline">\(\varphi =
+\mathbf{\frac{\pi}{6}\,\mathrm{rad}}\)</span>（<span
+class="math inline">\(\mathbf{30^\circ}\)</span>）</li>
+</ul>
+<h2 id="位相と位相差進みと遅れ">3.
+位相と位相差（「進み」と「遅れ」）</h2>
+<p>2 つの同じ周波数の正弦波 A, B
+があるとき、時刻のずれを角度で表したものを <strong>位相差</strong>
+といいます。</p>
+<p>基準となる波 A を <span class="math inline">\(e_A = E_m \sin(\omega
+t)\)</span> とすると、</p>
+<ul>
+<li><span class="math inline">\(e_B = E_m \sin(\omega t +
+\varphi)\)</span>（<span class="math inline">\(\varphi &gt;
+0\)</span>）：同じ山やゼロ点に <strong>早い時刻</strong>
+で到達するため、グラフ上では <strong>左にずれ</strong> ます。これを「B
+は A より位相が <span class="math inline">\(\varphi\)</span>
+<strong>進んでいる</strong> 」といいます。</li>
+<li><span class="math inline">\(e_B = E_m \sin(\omega t -
+\varphi)\)</span>（<span class="math inline">\(\varphi &gt;
+0\)</span>）：同じ山やゼロ点に <strong>遅い時刻</strong>
+で到達するため、グラフ上では <strong>右にずれ</strong> ます。これを「B
+は A より位相が <span class="math inline">\(\varphi\)</span>
+<strong>遅れている</strong> 」といいます。</li>
+</ul>
+<p>波 A を基準にした波 B の位相差は、式の上では引き算で求められます。
+<span class="math display">\[
+\text{位相差} = (\text{波 B の位相}) - (\text{波 A の位相})
+\]</span> この差が正なら「B が進み」、負なら「B が遅れ」です。</p>
+<h2 id="交流の大きさ平均値と実効値波形の指標">4.
+交流の大きさ（平均値と実効値）・波形の指標</h2>
+<p>交流は 1 周期をそのまま平均すると正と負が打ち消し合って <span
+class="math inline">\(0\)</span>
+になるため、大きさを表すための特別な指標を使います。</p>
+<ol>
+<li><p><strong>平均値</strong> （<span
+class="math inline">\(E_{\mathrm{ave}}, E_a\)</span>）：1
+周期の正負をそのまま足すと <span class="math inline">\(0\)</span>
+になるため、交流の平均値は <strong>「半周期分の絶対値の平均」</strong>
+で定義します。正弦波の半周期の面積を半周期の時間 <span
+class="math inline">\(\frac{T}{2}\)</span> で割ると、 <span
+class="math display">\[
+  E_{\mathrm{ave}} = \frac{2}{\pi} E_m \approx 0.637 E_m
+  \]</span></p></li>
+<li><p><strong>実効値</strong> （<span class="math inline">\(E, V,
+I\)</span>、RMS：Root Mean Square）：交流が抵抗に発生させる 1
+周期あたりの平均電力（ジュール熱）が、
+<strong>同じ抵抗に直流を流したときの電力と等しくなるような直流の値</strong>
+です。 瞬時電圧 <span class="math inline">\(v = V_m \sin\omega
+t\)</span> の 2 乗は <span class="math inline">\(v^2 = V_m^2 \sin^2
+\omega t = \frac{V_m^2}{2}(1 - \cos 2\omega t)\)</span> と変形でき、1
+周期で <span class="math inline">\(\cos 2\omega t\)</span> の平均は
+<span class="math inline">\(0\)</span> になるため、<span
+class="math inline">\(v^2\)</span> の 1 周期平均は <span
+class="math inline">\(\frac{V_m^2}{2}\)</span>
+です。これの平方根をとると正弦波の実効値が得られます。 <span
+class="math display">\[
+  E = \frac{E_m}{\sqrt{2}} \approx 0.707 E_m \qquad \Longleftrightarrow
+\qquad E_m = \sqrt{2} E \approx 1.414 E
+  \]</span> たとえば商用交流 <span
+class="math inline">\(100\,\mathrm{V}\)</span>（実効値）の正弦波は、最大値が約
+<span
+class="math inline">\(141\,\mathrm{V}\)</span>、ピークツーピーク値が約
+<span class="math inline">\(282\,\mathrm{V}\)</span>、平均値が約 <span
+class="math inline">\(89.8\,\mathrm{V}\)</span> 〜 <span
+class="math inline">\(90.0\,\mathrm{V}\)</span> となります。</p></li>
+<li><p><strong>波高率</strong> と <strong>波形率</strong>
+：波形がどれくらい尖っているか・丸いかを表す指標です（直流や方形波ではどちらも
+<span class="math inline">\(1\)</span> です）。 <span
+class="math display">\[
+  \text{波高率} = \frac{\text{最大値}}{\text{実効値}}, \qquad
+\text{波形率} = \frac{\text{実効値}}{\text{平均値}}
+  \]</span></p></li>
+</ol>
+<table>
+<tbody>
+<tr>
+<td>波形（最大値 <span class="math inline">\(A\)</span>）</td>
+<td>実効値</td>
+<td>平均値</td>
+<td>波形率</td>
+<td>波高率</td>
+</tr>
+<tr>
+<td>方形波</td>
+<td><span class="math inline">\(A\)</span></td>
+<td><span class="math inline">\(A\)</span></td>
+<td><span class="math inline">\(1\)</span></td>
+<td><span class="math inline">\(1\)</span></td>
+</tr>
+<tr>
+<td>正弦波</td>
+<td><span class="math inline">\(\frac{A}{\sqrt{2}}\)</span></td>
+<td><span class="math inline">\(\frac{2}{\pi}A\)</span></td>
+<td><span class="math inline">\(\frac{\pi}{2\sqrt{2}} \approx
+1.111\)</span></td>
+<td><span class="math inline">\(\sqrt{2} \approx 1.414\)</span></td>
+</tr>
+<tr>
+<td>三角波</td>
+<td><span class="math inline">\(\frac{A}{\sqrt{3}}\)</span></td>
+<td><span class="math inline">\(\frac{A}{2}\)</span></td>
+<td><span class="math inline">\(\frac{2}{\sqrt{3}} \approx
+1.155\)</span></td>
+<td><span class="math inline">\(\sqrt{3} \approx 1.732\)</span></td>
+</tr>
+<tr>
+<td>半波整流波</td>
+<td><span class="math inline">\(\frac{A}{2}\)</span></td>
+<td><span class="math inline">\(\frac{A}{\pi}\)</span></td>
+<td><span class="math inline">\(\frac{\pi}{2} \approx
+1.571\)</span></td>
+<td><span class="math inline">\(2\)</span></td>
+</tr>
+<tr>
+<td>全波整流波</td>
+<td><span class="math inline">\(\frac{A}{\sqrt{2}}\)</span></td>
+<td><span class="math inline">\(\frac{2}{\pi}A\)</span></td>
+<td><span class="math inline">\(\frac{\pi}{2\sqrt{2}} \approx
+1.111\)</span></td>
+<td><span class="math inline">\(\sqrt{2} \approx 1.414\)</span></td>
+</tr>
+</tbody>
+</table>
+<h3
+id="例題2実効値平均値消費電力">例題2（実効値・平均値・消費電力）</h3>
+<p>最大値 <span class="math inline">\(V_m = 20\,\mathrm{V}\)</span>
+の正弦波交流電圧がある。この電圧の実効値 <span
+class="math inline">\(V\)</span> と平均値 <span
+class="math inline">\(V_{\mathrm{ave}}\)</span> を求めよ（<span
+class="math inline">\(\frac{2}{\pi} \approx 0.637\)</span>
+とする）。また、この電圧を <span
+class="math inline">\(10\,\Omega\)</span>
+の抵抗に加えたときの平均消費電力を求めよ。</p>
+<p>考え方と解答：</p>
+<ul>
+<li>実効値：<span class="math inline">\(V = \frac{V_m}{\sqrt{2}} =
+\frac{20}{\sqrt{2}} = \mathbf{10\sqrt{2}\,\mathrm{V}}\)</span>（約 <span
+class="math inline">\(14.1\,\mathrm{V}\)</span>）。</li>
+<li>平均値：<span class="math inline">\(V_{\mathrm{ave}} = \frac{2}{\pi}
+V_m \approx 0.637 \times 20 = \mathbf{12.7\,\mathrm{V}}\)</span>。</li>
+<li>平均消費電力は実効値を使えば直流と同じ式で計算できます。 <span
+class="math display">\[
+P = \frac{V^2}{R} = \frac{(10\sqrt{2})^2}{10} = \frac{200}{10} =
+\mathbf{20\,\mathrm{W}}
+\]</span></li>
+</ul>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>瞬時値が <span class="math inline">\(i(t) = 5\sqrt{2} \sin(80\pi
+t)\,[\mathrm{A}]\)</span>
+で表される交流電流について、実効値、最大値、周波数、周期をそれぞれ求めよ。</li>
+<li>実効値 <span class="math inline">\(200\,\mathrm{V}\)</span>、周波数
+<span class="math inline">\(50\,\mathrm{Hz}\)</span>
+の正弦波交流電圧がある。最大値 <span
+class="math inline">\(V_m\)</span>、ピークツーピーク値 <span
+class="math inline">\(V_{p-p}\)</span>、平均値 <span
+class="math inline">\(V_{\mathrm{ave}}\)</span>、角周波数 <span
+class="math inline">\(\omega\)</span> を求めよ（<span
+class="math inline">\(\sqrt{2} = 1.414\)</span>、<span
+class="math inline">\(\frac{2}{\pi} = 0.637\)</span> とし、<span
+class="math inline">\(\omega\)</span> は <span
+class="math inline">\(\pi\)</span> を用いて表せ）。</li>
+<li>次の 2 つの交流電圧について、<span
+class="math inline">\(v_1\)</span> を基準とした <span
+class="math inline">\(v_2\)</span>
+の位相差を弧度法および度数法で求め、「<span
+class="math inline">\(v_2\)</span> は <span
+class="math inline">\(v_1\)</span>
+より〜進んでいる（または遅れている）」の形で答えよ。 <span
+class="math display">\[
+  v_1(t) = 100 \sin\left(100\pi t + \frac{\pi}{4}\right)\,[\mathrm{V}],
+\qquad v_2(t) = 50 \sin\left(100\pi t -
+\frac{\pi}{12}\right)\,[\mathrm{V}]
+  \]</span></li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>最大値（波高値）がすべて <span class="math inline">\(A =
+10\,\mathrm{V}\)</span>
+である「方形波」「正弦波」「三角波」「半波整流波」について、それぞれの実効値、平均値、波高率を求めよ（<span
+class="math inline">\(\sqrt{2} = 1.414\)</span>、<span
+class="math inline">\(\sqrt{3} = 1.732\)</span>、<span
+class="math inline">\(\pi = 3.14\)</span> として小数第 2
+位まで求めよ）。</li>
+<li>電気メスから周波数 <span
+class="math inline">\(500\,\mathrm{kHz}\)</span>
+の正弦波高周波電流が出力されている。生体組織の等価抵抗を <span
+class="math inline">\(400\,\Omega\)</span> とし、電流の最大値（振幅）が
+<span class="math inline">\(I_m = 0.5\sqrt{2}\,\mathrm{A}\)</span>
+であるとき、次の問いに答えよ。 (1) この高周波電流の 1 周期 <span
+class="math inline">\(T\)</span> は何 <span
+class="math inline">\(\mu\mathrm{s}\)</span> か。 (2) 電流の実効値 <span
+class="math inline">\(I\)</span> と、生体組織で消費される平均電力 <span
+class="math inline">\(P\)</span> を求めよ。</li>
+<li>実効値 <span class="math inline">\(100\,\mathrm{V}\)</span>、周波数
+<span class="math inline">\(50\,\mathrm{Hz}\)</span>
+の商用交流電源（初期位相 <span class="math inline">\(0\)</span>
+の正弦波）について、電圧の瞬時値 <span
+class="math inline">\(e(t)\)</span>
+を式で表せ。また、この電源につなぐ機器の絶縁体は少なくとも何 <span
+class="math inline">\(\mathrm{V}\)</span>
+以上のピーク電圧に耐える必要があるか。さらに、<span
+class="math inline">\(60\,\mathrm{Hz}\)</span> の地域における 1 周期は何
+<span class="math inline">\(\mathrm{ms}\)</span> か（小数第 2
+位まで求めよ）。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>一般式 <span class="math inline">\(i(t) = \sqrt{2}I \sin(2\pi f
+t)\)</span> と見比べます。
+<ul>
+<li>実効値：<span class="math inline">\(I =
+\mathbf{5\,\mathrm{A}}\)</span></li>
+<li>最大値：<span class="math inline">\(I_m =
+\mathbf{5\sqrt{2}\,\mathrm{A}}\)</span>（約 <span
+class="math inline">\(\mathbf{7.07\,\mathrm{A}}\)</span>）</li>
+<li>角周波数 <span class="math inline">\(\omega = 2\pi f =
+80\pi\)</span> より、周波数：<span class="math inline">\(f =
+\frac{80\pi}{2\pi} = \mathbf{40\,\mathrm{Hz}}\)</span></li>
+<li>周期：<span class="math inline">\(T = \frac{1}{f} = \frac{1}{40} =
+\mathbf{0.025\,\mathrm{s}}\)</span>（<span
+class="math inline">\(\mathbf{25\,\mathrm{ms}}\)</span>）</li>
+</ul></li>
+<li>実効値 <span class="math inline">\(V =
+200\,\mathrm{V}\)</span>、周波数 <span class="math inline">\(f =
+50\,\mathrm{Hz}\)</span> より、
+<ul>
+<li>最大値：<span class="math inline">\(V_m = \sqrt{2}V = 1.414 \times
+200 = \mathbf{282.8\,\mathrm{V}}\)</span></li>
+<li>ピークツーピーク値：<span class="math inline">\(V_{p-p} = 2V_m = 2
+\times 282.8 = \mathbf{565.6\,\mathrm{V}}\)</span></li>
+<li>平均値：<span class="math inline">\(V_{\mathrm{ave}} =
+\frac{2}{\pi}V_m = 0.637 \times 282.8 \approx
+\mathbf{180.1\,\mathrm{V}}\)</span></li>
+<li>角周波数：<span class="math inline">\(\omega = 2\pi f = 2\pi \times
+50 = \mathbf{100\pi\,\mathrm{rad/s}}\)</span></li>
+</ul></li>
+<li><span class="math inline">\(v_1\)</span> を基準にした <span
+class="math inline">\(v_2\)</span> の位相差は「<span
+class="math inline">\(v_2\)</span> の位相 <span
+class="math inline">\(-\)</span> <span
+class="math inline">\(v_1\)</span> の位相」で計算します。 <span
+class="math display">\[
+  \left(-\frac{\pi}{12}\right) - \left(+\frac{\pi}{4}\right) =
+-\frac{\pi}{12} - \frac{3\pi}{12} = -\frac{4\pi}{12} =
+-\frac{\pi}{3}\,\mathrm{rad}
+  \]</span> 度数法では <span class="math inline">\(-\frac{180^\circ}{3}
+= -60^\circ\)</span> です。符号が負なので、 <strong><span
+class="math inline">\(v_2\)</span> は <span
+class="math inline">\(v_1\)</span> より <span
+class="math inline">\(\frac{\pi}{3}\,\mathrm{rad}\)</span>（<span
+class="math inline">\(60^\circ\)</span>）遅れている</strong>
+が答えです。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li><p>表の公式に <span class="math inline">\(A =
+10\,\mathrm{V}\)</span> を代入します。</p>
+<ul>
+<li>方形波：実効値 <span
+class="math inline">\(\mathbf{10.00\,\mathrm{V}}\)</span>、平均値 <span
+class="math inline">\(\mathbf{10.00\,\mathrm{V}}\)</span>、波高率 <span
+class="math inline">\(\frac{10}{10} = \mathbf{1.00}\)</span></li>
+<li>正弦波：実効値 <span class="math inline">\(\frac{10}{1.414} \approx
+\mathbf{7.07\,\mathrm{V}}\)</span>、平均値 <span
+class="math inline">\(\frac{2 \times 10}{3.14} \approx
+\mathbf{6.37\,\mathrm{V}}\)</span>、波高率 <span
+class="math inline">\(\sqrt{2} \approx \mathbf{1.41}\)</span></li>
+<li>三角波：実効値 <span class="math inline">\(\frac{10}{1.732} \approx
+\mathbf{5.77\,\mathrm{V}}\)</span>、平均値 <span
+class="math inline">\(\frac{10}{2} =
+\mathbf{5.00\,\mathrm{V}}\)</span>、波高率 <span
+class="math inline">\(\sqrt{3} \approx \mathbf{1.73}\)</span></li>
+<li>半波整流波：実効値 <span class="math inline">\(\frac{10}{2} =
+\mathbf{5.00\,\mathrm{V}}\)</span>、平均値 <span
+class="math inline">\(\frac{10}{3.14} \approx
+\mathbf{3.18\,\mathrm{V}}\)</span>、波高率 <span
+class="math inline">\(\frac{10}{5} = \mathbf{2.00}\)</span></li>
+</ul></li>
+<li><p>(1) 周波数 <span class="math inline">\(f = 500\,\mathrm{kHz} = 5
+\times 10^5\,\mathrm{Hz}\)</span> より、 <span class="math display">\[
+  T = \frac{1}{5 \times 10^5} = 2 \times 10^{-6}\,\mathrm{s} =
+\mathbf{2\,\mu\mathrm{s}}
+  \]</span> (2) 電流の実効値は <span class="math inline">\(I =
+\frac{I_m}{\sqrt{2}} = \frac{0.5\sqrt{2}}{\sqrt{2}} =
+\mathbf{0.5\,\mathrm{A}}\)</span> です。平均消費電力は <span
+class="math display">\[
+  P = I^2 R = 0.5^2 \times 400 = 0.25 \times 400 =
+\mathbf{100\,\mathrm{W}}
+  \]</span></p></li>
+<li><p>実効値 <span class="math inline">\(E =
+100\,\mathrm{V}\)</span>、<span class="math inline">\(\omega = 2\pi f =
+2\pi \times 50 = 100\pi\,\mathrm{rad/s}\)</span> より、瞬時値の式は
+<span class="math display">\[
+  \mathbf{e(t) = 100\sqrt{2}\sin(100\pi t)\,\mathrm{[V]}} \quad
+(\text{または } 141\sin(100\pi t)\,\mathrm{[V]})
+  \]</span> ピーク電圧（最大値）は <span class="math inline">\(E_m =
+100\sqrt{2} \approx \mathbf{141.4\,\mathrm{V}}\)</span>
+なので、少なくともこれ以上（実用上は安全率を見込んだ十分な耐圧）が必要です。
+また <span class="math inline">\(60\,\mathrm{Hz}\)</span> の地域の 1
+周期は <span class="math display">\[
+  T = \frac{1}{60} \approx 0.01667\,\mathrm{s} =
+\mathbf{16.67\,\mathrm{ms}}
+  \]</span></p></li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input type="checkbox" /><span class="math inline">\(e = E_m
+\sin(\omega t + \varphi)\)</span>
+から最大値・実効値・角周波数・周波数・周期・初期位相を読み取れる。</label></li>
+<li><label><input type="checkbox" />度数法（<span
+class="math inline">\(360^\circ\)</span>）と弧度法（<span
+class="math inline">\(2\pi\,\mathrm{rad}\)</span>）を素早く相互変換できる。</label></li>
+<li><label><input type="checkbox" />「<span
+class="math inline">\(\varphi &gt; 0\)</span> が進み、<span
+class="math inline">\(\varphi &lt; 0\)</span>
+が遅れ」を波形のずれと結びつけて説明できる。</label></li>
+<li><label><input type="checkbox" />正弦波の平均値（<span
+class="math inline">\(0.637 E_m\)</span>）と実効値（<span
+class="math inline">\(0.707
+E_m\)</span>）の意味と使い分けを説明できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="07_complex_circuit_analysis.html">&#9664; 前へ（第7回：複雑な回路の解法）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="09_passive_elements_in_ac.html">次へ（第9回：交流回路における受動素子の特性） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

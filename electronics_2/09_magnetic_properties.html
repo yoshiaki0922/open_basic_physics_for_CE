@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第9回：磁気の性質</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第9回：磁気の性質</h1>
+<p class="subtitle">電気工学2
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="08_combined_capacitance.html">&#9664; 前へ（第8回：キャパシタの合成静電容量）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="10_magnetic_field_by_current.html">次へ（第10回：電流による磁界） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#磁気の役割と電気磁気の対応関係"
+id="toc-磁気の役割と電気磁気の対応関係">1.
+磁気の役割と電気・磁気の対応関係</a></li>
+<li><a href="#磁極と磁気におけるクーロンの法則"
+id="toc-磁極と磁気におけるクーロンの法則">2.
+磁極と磁気におけるクーロンの法則</a></li>
+<li><a href="#磁界磁力線磁束磁束密度" id="toc-磁界磁力線磁束磁束密度">3.
+磁界・磁力線・磁束・磁束密度</a></li>
+<li><a href="#物質の磁性磁化の仕組みと磁気シールド"
+id="toc-物質の磁性磁化の仕組みと磁気シールド">4.
+物質の磁性・磁化の仕組みと磁気シールド</a></li>
+<li><a href="#強磁性体の磁化とヒステリシス曲線"
+id="toc-強磁性体の磁化とヒステリシス曲線">5.
+強磁性体の磁化とヒステリシス曲線</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />電気と磁気の対応関係（電荷と磁荷、電界と磁界、電束密度と磁束密度など）を整理して説明できる。</label></li>
+<li><label><input type="checkbox" />磁気におけるクーロンの法則 <span
+class="math inline">\(F = \frac{m_1 m_2}{4\pi \mu r^2}\)</span>
+の意味を理解し、磁荷間にはたらく力と磁界の強さ <span
+class="math inline">\(H\)</span> を計算できる。</label></li>
+<li><label><input type="checkbox" />磁力線と磁束 <span
+class="math inline">\(\Phi\,[\mathrm{Wb}]\)</span> 、磁束密度 <span
+class="math inline">\(B = \mu H\,[\mathrm{T}]\)</span>
+の関係と単位を説明できる。</label></li>
+<li><label><input type="checkbox" />磁性体の 3
+分類（反磁性体・常磁性体・強磁性体）、磁気シールド、およびヒステリシス曲線（残留磁束密度・保磁力・ヒステリシス損）を説明できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>今回から始まる磁気の学習は、発電機やモータ（血液ポンプ・輸液ポンプ）、変圧器（医用絶縁変圧器）の仕組みを理解するための土台になります。</p>
+<p>臨床現場で最も強い磁気を扱う機器が
+<strong>MRI（磁気共鳴画像診断装置）</strong> です。<span
+class="math inline">\(1.5\,\mathrm{T}\)</span> や <span
+class="math inline">\(3.0\,\mathrm{T}\)</span>
+もの強力な静磁場が発生している MRI 室に、鉄製のはさみや酸素ボンベなどの
+<strong>強磁性体</strong>
+を持ち込むと、猛烈な力で引き寄せられる吸着事故（ミサイル効果）を起こします。一方、MRI
+造影剤のガドリニウムは <strong>常磁性体</strong>
+、水や生体組織の大部分は <strong>反磁性体</strong>
+に分類されます。また、脳磁図（MEG）や心磁図（MCG）のような微弱な生体磁気を測る際には、外部の磁気ノイズを遮断する
+<strong>磁気シールド</strong> が不可欠です。</p>
+<h1 id="解説">解説</h1>
+<h2 id="磁気の役割と電気磁気の対応関係">1.
+磁気の役割と電気・磁気の対応関係</h2>
+<p>磁気の性質には、これまで学んだ電気（静電気）の性質と非常に似ている点が多くあります。両者を対応させて整理すると理解がぐっとスムーズになります。</p>
+<table>
+<thead>
+<tr>
+<th>電気の名称</th>
+<th>記号</th>
+<th>単位</th>
+<th>磁気の名称</th>
+<th>記号</th>
+<th>単位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>電荷</td>
+<td><span class="math inline">\(Q\)</span></td>
+<td><span class="math inline">\(\mathrm{C}\)</span></td>
+<td>磁荷（磁気量）</td>
+<td><span class="math inline">\(m\)</span></td>
+<td><span class="math inline">\(\mathrm{Wb}\)</span></td>
+</tr>
+<tr>
+<td>電束</td>
+<td><span class="math inline">\(\phi\)</span></td>
+<td><span class="math inline">\(\mathrm{C}\)</span></td>
+<td>磁束</td>
+<td><span class="math inline">\(\phi\)</span>（ <span
+class="math inline">\(\Phi\)</span> ）</td>
+<td><span class="math inline">\(\mathrm{Wb}\)</span></td>
+</tr>
+<tr>
+<td>電界（電場）</td>
+<td><span class="math inline">\(E\)</span></td>
+<td><span class="math inline">\(\mathrm{V/m}, \mathrm{N/C}\)</span></td>
+<td>磁界（磁場）</td>
+<td><span class="math inline">\(H\)</span></td>
+<td><span class="math inline">\(\mathrm{A/m},
+\mathrm{N/Wb}\)</span></td>
+</tr>
+<tr>
+<td>電束密度</td>
+<td><span class="math inline">\(D = \varepsilon E\)</span></td>
+<td><span class="math inline">\(\mathrm{C/m^2}\)</span></td>
+<td>磁束密度</td>
+<td><span class="math inline">\(B = \mu H\)</span></td>
+<td><span class="math inline">\(\mathrm{T},
+\mathrm{Wb/m^2}\)</span></td>
+</tr>
+<tr>
+<td>電圧</td>
+<td><span class="math inline">\(V\)</span></td>
+<td><span class="math inline">\(\mathrm{V}, \mathrm{J/C}\)</span></td>
+<td>電流</td>
+<td><span class="math inline">\(I\)</span></td>
+<td><span class="math inline">\(\mathrm{A}\)</span></td>
+</tr>
+<tr>
+<td>誘電率</td>
+<td><span class="math inline">\(\varepsilon\)</span></td>
+<td><span class="math inline">\(\mathrm{F/m}\)</span></td>
+<td>透磁率</td>
+<td><span class="math inline">\(\mu\)</span></td>
+<td><span class="math inline">\(\mathrm{H/m}\)</span></td>
+</tr>
+<tr>
+<td>キャパシタンス</td>
+<td><span class="math inline">\(C = Q/V\)</span></td>
+<td><span class="math inline">\(\mathrm{F}\)</span></td>
+<td>インダクタンス</td>
+<td><span class="math inline">\(L = \phi/I\)</span></td>
+<td><span class="math inline">\(\mathrm{H}\)</span></td>
+</tr>
+<tr>
+<td>電気力線</td>
+<td>──</td>
+<td>──</td>
+<td>磁力線</td>
+<td>──</td>
+<td>──</td>
+</tr>
+</tbody>
+</table>
+<h2 id="磁極と磁気におけるクーロンの法則">2.
+磁極と磁気におけるクーロンの法則</h2>
+<p>棒磁石や U 字磁石の先端には <strong>磁極</strong>
+があり、北極を指す極を <strong>N 極</strong> （正極、符号 <span
+class="math inline">\(+\)</span> ）、南極を指す極を <strong>S
+極</strong> （負極、符号 <span class="math inline">\(-\)</span>
+）といいます（地球自体も大きな磁石であり、地理上の北極付近が S
+極、南極付近が N 極になっているため、コンパスが南北を指します）。</p>
+<ul>
+<li>同極どうし（N–N、S–S）には <strong>斥力</strong>
+（反発力）、異極どうし（N–S）には <strong>引力</strong>
+がはたらきます。</li>
+<li>電気では正電荷だけ・負電荷だけを独立して取り出せますが、磁気では必ず
+N 極と S 極が一対の <strong>磁気双極子</strong>
+として存在します。磁石を何度半分に割っても、それぞれが新しい N 極と S
+極を持ち、N 極だけ・S 極だけの <strong>磁気単極子</strong>
+は見つかっていません。</li>
+</ul>
+<p>磁石としての性質の強さを <strong>磁荷</strong> （または
+<strong>磁気量</strong> ）といい、量記号は <span
+class="math inline">\(m\)</span> 、単位は <span
+class="math inline">\(\mathrm{Wb}\)</span>（ウェーバ）を用います。</p>
+<h3 id="磁気におけるクーロンの法則">磁気におけるクーロンの法則</h3>
+<p>真空中に磁荷 <span class="math inline">\(m_1\,[\mathrm{Wb}]\)</span>
+と <span class="math inline">\(m_2\,[\mathrm{Wb}]\)</span> の 2
+つの磁極が距離 <span class="math inline">\(r\,[\mathrm{m}]\)</span>
+だけ離れて存在するとき、その間にはたらく磁気力 <span
+class="math inline">\(F\,[\mathrm{N}]\)</span> は次式で表されます。</p>
+<p><span class="math display">\[
+F = k_m \frac{m_1 m_2}{r^2} = \frac{m_1 m_2}{4\pi \mu_0 r^2}, \qquad k_m
+= \frac{1}{4\pi \mu_0} \approx 6.33 \times 10^4\,\mathrm{N\cdot
+m^2/Wb^2}
+\]</span></p>
+<p>この式は静電気力の式 <span class="math inline">\(F = \frac{q_1
+q_2}{4\pi \varepsilon_0 r^2}\)</span> について、電荷を磁荷に、誘電率を
+<strong>透磁率</strong> <span class="math inline">\(\mu\)</span>
+に置き換えた同じ形になっています。計算結果の <span
+class="math inline">\(F\)</span> が正なら <strong>斥力</strong> 、負なら
+<strong>引力</strong> です。また分母に <span
+class="math inline">\(r^2\)</span>
+があるため、距離が離れると力は急激に弱くなります。</p>
+<p>ここで <span class="math inline">\(\mu_0 = 4\pi \times
+10^{-7}\,\mathrm{H/m}\)</span> は <strong>真空の透磁率</strong>
+です。透磁率は「磁化のしやすさを示す量」で単位は <span
+class="math inline">\(\mathrm{H/m}\)</span> です。なお、真空中の光速
+<span class="math inline">\(c = \frac{1}{\sqrt{\varepsilon_0
+\mu_0}}\)</span> 、物質中の光速 <span class="math inline">\(c =
+\frac{1}{\sqrt{\varepsilon \mu}}\)</span>
+のように、光（電磁波）の速さも誘電率と透磁率で決まります。</p>
+<p>物質中の透磁率 <span class="math inline">\(\mu\)</span>
+と真空の透磁率 <span class="math inline">\(\mu_0\)</span> の比を
+<strong>比透磁率</strong> <span class="math inline">\(\mu_r\)</span>（
+<span class="math inline">\(\mu = \mu_r \mu_0\)</span>
+）といい、物質中ではクーロンの法則の分母に <span
+class="math inline">\(\mu_r\)</span> が入ります（ <span
+class="math inline">\(F = \frac{m_1 m_2}{4\pi \mu_r \mu_0 r^2}\)</span>
+）。</p>
+<h2 id="磁界磁力線磁束磁束密度">3. 磁界・磁力線・磁束・磁束密度</h2>
+<p>電界に電荷を置くと力を受けるように、磁界（磁場） <span
+class="math inline">\(H\)</span> の中に磁荷 <span
+class="math inline">\(m_1\,[\mathrm{Wb}]\)</span> を置くと <span
+class="math inline">\(F = m_1 H\)</span>
+の力がはたらきます（よって磁界の単位は <span
+class="math inline">\([\mathrm{N/Wb}]\)</span> または <span
+class="math inline">\([\mathrm{A/m}]\)</span> ）。磁荷 <span
+class="math inline">\(m_2\)</span> が距離 <span
+class="math inline">\(r\)</span>
+の点につくる磁界の大きさは次式で表されます。</p>
+<p><span class="math display">\[
+H = k_m \frac{m_2}{r^2} = \frac{m_2}{4\pi \mu_0 r^2}
+\]</span></p>
+<p>磁界も大きさと向きを持つベクトル場であり、複数の磁極がある場合は各磁極による磁界の重ね合わせになります。その様子を表す線が
+<strong>磁力線</strong> であり、次の性質があります。</p>
+<ol>
+<li>磁力線は N 極から出て S 極に入る（ただし S
+極で消滅せず、磁石内部を通って閉じる）。</li>
+<li>途中で途切れたり、急に始まったりしない。</li>
+<li>互いに交わったり、枝分かれしたりしない。</li>
+<li>磁荷 <span class="math inline">\(m\,[\mathrm{Wb}]\)</span>
+から出る（または入る）磁力線の本数 <span
+class="math inline">\(n\)</span> は <span class="math inline">\(n =
+\frac{m}{\mu}\)</span> 本である。</li>
+<li>磁力線密度が磁界の強さ <span class="math inline">\(H\)</span>
+になる（面積 <span class="math inline">\(S\)</span> を角度 <span
+class="math inline">\(\theta\)</span> で貫く本数 <span
+class="math inline">\(N\)</span> に対して <span class="math inline">\(H
+= \frac{N}{S}\cos\theta\)</span> 、垂直なら <span
+class="math inline">\(H = \frac{N}{S}\)</span> ）。</li>
+</ol>
+<h3 id="磁束と磁束密度">磁束と磁束密度</h3>
+<p>電気力線の本数（ <span class="math inline">\(Q/\varepsilon\)</span>
+）が誘電率に左右されるのに対し、電束（本数 <span
+class="math inline">\(Q\)</span>
+）は誘電率の影響を受けませんでした。磁気でも同じように、透磁率 <span
+class="math inline">\(\mu\)</span> の影響を受ける磁力線（本数 <span
+class="math inline">\(m/\mu\)</span> ）に対し、透磁率の影響を受けない
+<strong>磁束</strong> <span
+class="math inline">\(\Phi\,[\mathrm{Wb}]\)</span> を考えます（磁荷
+<span class="math inline">\(m\,[\mathrm{Wb}]\)</span> から出る磁束は
+<span class="math inline">\(m\)</span> であり、<span
+class="math inline">\(\text{磁束の本数} = \text{磁力線の本数} \times
+\mu\)</span> の関係があります）。</p>
+<p>単位面積（ <span class="math inline">\(1\,\mathrm{m^2}\)</span>
+）を垂直に貫く磁束を <strong>磁束密度</strong> <span
+class="math inline">\(B\)</span> といい、単位は <span
+class="math inline">\(\mathrm{Wb/m^2}\)</span> または <strong><span
+class="math inline">\(\mathrm{T}\)</span>（テスラ）</strong>
+を用います。</p>
+<p><span class="math display">\[
+B = \frac{\Phi}{S} \quad \Longleftrightarrow \quad \Phi = B S, \qquad B
+= \mu H = \mu_r \mu_0 H
+\]</span></p>
+<h3
+id="例題1磁気におけるクーロンの法則と磁束密度">例題1（磁気におけるクーロンの法則と磁束密度）</h3>
+<p>真空中に <span class="math inline">\(m_1 = +2.0 \times
+10^{-3}\,\mathrm{Wb}\)</span> と <span class="math inline">\(m_2 = -5.0
+\times 10^{-3}\,\mathrm{Wb}\)</span> の磁荷が距離 <span
+class="math inline">\(r = 0.50\,\mathrm{m}\)</span>
+離れて置かれている。<span class="math inline">\(k_m = 6.33 \times
+10^4\,\mathrm{N\cdot m^2/Wb^2}\)</span> 、真空の透磁率 <span
+class="math inline">\(\mu_0 = 4\pi \times
+10^{-7}\,\mathrm{H/m}\)</span>（ <span class="math inline">\(\pi =
+3.14\)</span> ）として、(1) 2 つの磁荷の間にはたらく力 <span
+class="math inline">\(F\)</span> の大きさと向き（引力・斥力）、(2) <span
+class="math inline">\(m_1\)</span> の位置における <span
+class="math inline">\(m_2\)</span> による磁界の強さ <span
+class="math inline">\(H\)</span> の大きさ、(3) その場所の磁束密度 <span
+class="math inline">\(B\)</span> の大きさを求めよ（いずれも有効数字 2
+桁で答えよ）。</p>
+<p>考え方と解答：</p>
+<ul>
+<li>(1) クーロンの法則より、 <span class="math display">\[
+F = 6.33 \times 10^4 \times \frac{(2.0 \times 10^{-3})(-5.0 \times
+10^{-3})}{0.50^2} = 6.33 \times 10^4 \times \frac{-1.0 \times
+10^{-5}}{0.25} = -2.532\,\mathrm{N}
+\]</span> 符号が負なので <strong>引力</strong> であり、大きさは
+<strong><span class="math inline">\(2.5\,\mathrm{N}\)</span></strong>
+です。</li>
+<li>(2) <span class="math inline">\(|F| = m_1 H\)</span> より、 <span
+class="math display">\[
+H = \frac{|F|}{m_1} = \frac{2.532}{2.0 \times 10^{-3}} = 1.266 \times
+10^3 \approx \mathbf{1.3 \times 10^3\,\mathrm{A/m}} \quad
+(\mathrm{N/Wb})
+\]</span></li>
+<li>(3) <span class="math inline">\(B = \mu_0 H\)</span> より、 <span
+class="math display">\[
+B = (4 \times 3.14 \times 10^{-7}) \times (1.266 \times 10^3) \approx
+1.59 \times 10^{-3} \approx \mathbf{1.6 \times 10^{-3}\,\mathrm{T}}
+\quad (1.6\,\mathrm{mT})
+\]</span></li>
+</ul>
+<h2 id="物質の磁性磁化の仕組みと磁気シールド">4.
+物質の磁性・磁化の仕組みと磁気シールド</h2>
+<p>ふだんの鉄は磁石ではありませんが、磁石を近づけると
+<strong>磁化</strong> されて磁石になります。物質が磁化する原因は原子内の
+<strong>電子の運動</strong> （原子核のまわりの回転運動と、電子の
+<strong>スピン</strong> による磁気モーメント）にあります。つまり 1 つ 1
+つの原子が小さな <strong>原子磁石</strong>
+として働いています。磁石でない物質では各原子磁石の向きがばらばらで打ち消し合っていますが、磁界が加わって向きがそろうと磁石になります。</p>
+<p>物質は比透磁率 <span class="math inline">\(\mu_r\)</span>
+と磁界中でのふるまいによって、次の 3 種類に分類されます。なお、比誘電率
+<span class="math inline">\(\varepsilon_r\)</span>
+と異なり、比透磁率には <strong><span class="math inline">\(1\)</span>
+未満の値</strong> （反磁性体）が存在します。</p>
+<table>
+<thead>
+<tr>
+<th>分類</th>
+<th>比透磁率 <span class="math inline">\(\mu_r\)</span></th>
+<th>磁界の中でのふるまい</th>
+<th>主な物質例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>反磁性体</strong></td>
+<td><span class="math inline">\(0 &lt; \mu_r &lt; 1\)</span></td>
+<td>磁界と <strong>逆向き</strong> に弱く磁化される</td>
+<td>水、銅、木、生体組織（大部分）</td>
+</tr>
+<tr>
+<td><strong>常磁性体</strong></td>
+<td><span class="math inline">\(\mu_r &gt; 1\)</span>（ほぼ <span
+class="math inline">\(1\)</span> ）</td>
+<td>磁界の向きに <strong>弱く</strong> 磁化される</td>
+<td>アルミニウム、空気、ガドリニウム</td>
+</tr>
+<tr>
+<td><strong>強磁性体</strong></td>
+<td><span class="math inline">\(\mu_r \gg 1\)</span></td>
+<td>磁界の向きに <strong>強く</strong>
+磁化される（外部磁界により透磁率が変化）</td>
+<td>鉄、ニッケル、コバルト</td>
+</tr>
+</tbody>
+</table>
+<h3 id="磁気シールド">磁気シールド</h3>
+<ul>
+<li><strong>強磁性体による磁気シールド</strong>
+：磁力線は透磁率の非常に高い強磁性体の中を好んで通るため、強磁性体で対象物を覆うと内部を通る磁束が減少します。ただし、外部磁界が強すぎると強磁性体の透磁率が低下し、シールド効果も低下します。</li>
+<li><strong>超電導材料による磁気シールド（マイスナー効果）</strong>
+：超電導材料は磁界を内部から完全に排除する性質（
+<strong>完全反磁性</strong> ・ <strong>マイスナー効果</strong>
+）を持ちます。脳磁図や心磁図のような非常に微弱な生体磁気を計測する際は、超電導材料で囲むことで外部の磁界を遮蔽します。</li>
+</ul>
+<h2 id="強磁性体の磁化とヒステリシス曲線">5.
+強磁性体の磁化とヒステリシス曲線</h2>
+<p>強磁性体の透磁率は一定ではなく、加える磁界 <span
+class="math inline">\(H\)</span>
+の大きさによって変化します。磁界を弱から強へと増やすと、最初の
+<strong>初透磁率</strong> から <strong>最大透磁率</strong>
+まで上昇し、磁界が強くなりすぎると飽和して透磁率は低下します（例えば純鉄、方向性ケイ素鋼、スーパーマロイなどは数千〜数百万もの高い最大透磁率を持ちます）。</p>
+<p>横軸に磁界 <span class="math inline">\(H\)</span> 、縦軸に磁束密度
+<span class="math inline">\(B\)</span>
+をとって強磁性体の磁化の変化を追うと、特徴的な閉曲線（
+<strong>ヒステリシス曲線</strong> ）を描きます。</p>
+<pre><code>            B (磁束密度)
+            ▲
+   残留磁束 │    ┌─────── 飽和
+     密度   │  ╱ │    ╱
+     ───▶   ├─╱──┼───╱───
+           ╱│    │  ╱
+保磁力    ╱ │    │ ╱
+ ───▶  ──●──┼────●────────▶ H (磁界)
+        ╱   │   ╱
+       ╱    │  ╱
+  ────●─────┼─╱   ◀── 逆向きの残留磁束密度
+            │
+</code></pre>
+<ol>
+<li>最初は <span class="math inline">\(H = 0, B = 0\)</span>
+から出発し、磁界 <span class="math inline">\(H\)</span> を加えると <span
+class="math inline">\(B = \mu H\)</span>
+に従って急激に磁束密度が増えます。</li>
+<li>磁界を大きくすると、原子磁石の向きがそろいきってある程度で磁束密度が
+<strong>飽和</strong> します。</li>
+<li>磁界を <span class="math inline">\(0\)</span> に戻しても磁束密度は
+<span class="math inline">\(0\)</span> に戻らず残ります。これを
+<strong>残留磁束密度</strong>
+といいます（磁界がなくても磁石になる＝磁化された状態）。</li>
+<li>逆向きの磁界を加えて磁束密度を <span
+class="math inline">\(0\)</span> に戻すのに必要な磁界の大きさを
+<strong>保磁力</strong> といいます。</li>
+<li>さらに逆向きに飽和させたあと再び磁界を増やしても、行きと帰りで異なる経路をたどります。この性質を
+<strong>ヒステリシス</strong> といいます。</li>
+</ol>
+<p>ヒステリシス曲線の内部の面積は、内部の原子磁石の向きを磁界の方向にそろえるために消費したエネルギー（
+<strong>ヒステリシス損</strong> ）に比例します。</p>
+<ul>
+<li><strong>高い保磁力</strong>
+を持つ材料：一度磁化されると磁力が消えにくいため
+<strong>永久磁石</strong> に使われます。</li>
+<li><strong>高い透磁率と低い保磁力</strong>
+を持つ材料：磁化しやすいがヒステリシス損が小さいため
+<strong>電磁石</strong> や <strong>コイルの心棒（鉄心）</strong>
+に使われます。電動機・発電機・変圧器ではヒステリシス損が効率を低下させる要因になります。</li>
+</ul>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>電気と磁気の対応関係について、次の (a)〜(d)
+に対応する磁気の物理量と単位を答えよ。 (a) 電荷 <span
+class="math inline">\(Q\,[\mathrm{C}]\)</span>　　(b) 電界 <span
+class="math inline">\(E\,[\mathrm{V/m}]\)</span>　　(c) 電束密度 <span
+class="math inline">\(D\,[\mathrm{C/m^2}]\)</span>　　(d) 誘電率 <span
+class="math inline">\(\varepsilon\,[\mathrm{F/m}]\)</span></li>
+<li>真空中に距離 <span class="math inline">\(r =
+0.20\,\mathrm{m}\)</span> だけ離れて置かれた 2 つの磁荷 <span
+class="math inline">\(m_1 = +4.0 \times 10^{-4}\,\mathrm{Wb}\)</span>
+、<span class="math inline">\(m_2 = +4.0 \times
+10^{-4}\,\mathrm{Wb}\)</span> の間にはたらく力 <span
+class="math inline">\(F\)</span> は何 <span
+class="math inline">\(\mathrm{N}\)</span> か（ <span
+class="math inline">\(k_m = 6.33 \times 10^4\,\mathrm{N\cdot
+m^2/Wb^2}\)</span> とし、有効数字 2
+桁で答えよ）。また引力・斥力のどちらか。さらに、距離を 2 倍の <span
+class="math inline">\(0.40\,\mathrm{m}\)</span>
+にすると力は何倍になるか。</li>
+<li>面積 <span class="math inline">\(S = 4.0 \times
+10^{-2}\,\mathrm{m^2}\)</span> の平面を、磁束密度 <span
+class="math inline">\(B = 0.50\,\mathrm{T}\)</span>
+の一様な磁界が垂直に貫いている。(1) この面を通過する磁束 <span
+class="math inline">\(\Phi\)</span> は何 <span
+class="math inline">\(\mathrm{Wb}\)</span> か。(2) この空間が真空（
+<span class="math inline">\(\mu_0 = 4\pi \times
+10^{-7}\,\mathrm{H/m}\)</span> 、<span class="math inline">\(\pi =
+3.14\)</span> ）であるとき、磁界の強さ <span
+class="math inline">\(H\)</span> は約何 <span
+class="math inline">\(\mathrm{A/m}\)</span> か（有効数字 2
+桁で答えよ）。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>比透磁率 <span class="math inline">\(\mu_r\)</span>
+による磁性体の分類について答えよ。(1) <span class="math inline">\(\mu_r
+&lt; 1\)</span>
+となり、磁界と逆向きに磁化される物質（水や銅など）は何と呼ばれるか。(2)
+MRI 造影剤のガドリニウムやアルミニウムのように <span
+class="math inline">\(\mu_r\)</span> が <span
+class="math inline">\(1\)</span>
+よりわずかに大きい物質は何と呼ばれるか。(3) 鉄やニッケルなどの強磁性体を
+MRI 室に持ち込むと危険な理由を説明せよ。</li>
+<li>磁気シールドについて答えよ。(1)
+強磁性体で対象物を覆うと内部の磁束が減少する理由と、外部磁界が強すぎるとシールド効果が低下する理由を説明せよ。(2)
+脳磁図などの微弱な生体磁気計測において、超電導材料で囲むことで外部磁界を遮蔽する現象を何効果というか。</li>
+<li>強磁性体のヒステリシス曲線について答えよ。(1) 磁界を <span
+class="math inline">\(0\)</span> に戻しても残る磁束密度を何というか。(2)
+残留した磁束密度を <span class="math inline">\(0\)</span>
+にするために必要な逆向きの磁界を何というか。(3)
+電磁石や変圧器の鉄心には「高い透磁率」と「低い保磁力」の材料が用いられる理由を、ヒステリシス損の観点から説明せよ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(a) <strong>磁荷（磁気量）</strong> <span
+class="math inline">\(m\,[\mathrm{Wb}]\)</span>　　(b)
+<strong>磁界（磁場）</strong> <span
+class="math inline">\(H\,[\mathrm{A/m}, \mathrm{N/Wb}]\)</span>　　(c)
+<strong>磁束密度</strong> <span class="math inline">\(B\,[\mathrm{T},
+\mathrm{Wb/m^2}]\)</span>　　(d) <strong>透磁率</strong> <span
+class="math inline">\(\mu\,[\mathrm{H/m}]\)</span></li>
+<li><span class="math inline">\(F = 6.33 \times 10^4 \times \frac{(4.0
+\times 10^{-4})(4.0 \times 10^{-4})}{0.20^2} = 6.33 \times 10^4 \times
+\frac{16 \times 10^{-8}}{4.0 \times 10^{-2}} = 0.2532 \approx
+\mathbf{0.25\,\mathrm{N}}\)</span> 。符号が正（同極どうし）なので
+<strong>斥力</strong> です。 力は距離の 2 乗に反比例するため、距離を 2
+倍にすると力は <strong><span class="math inline">\(\frac{1}{4}\)</span>
+倍</strong> （ <span class="math inline">\(0.25\)</span>
+倍）になります。</li>
+<li>(1) <span class="math inline">\(\Phi = B S = 0.50 \times (4.0 \times
+10^{-2}) = \mathbf{2.0 \times 10^{-2}\,\mathrm{Wb}}\)</span> 。 (2)
+<span class="math inline">\(B = \mu_0 H\)</span> より、<span
+class="math inline">\(H = \frac{B}{\mu_0} = \frac{0.50}{4 \times 3.14
+\times 10^{-7}} = \frac{0.50}{12.56 \times 10^{-7}} \approx 3.98 \times
+10^5 \approx \mathbf{4.0 \times 10^5\,\mathrm{A/m}}\)</span> 。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>(1) <strong>反磁性体</strong> / (2) <strong>常磁性体</strong> (3)
+強磁性体は比透磁率が非常に大きく外部磁界で強く磁化されるため、強い磁場中で大きな吸引力を受けて装置へ飛んでいく（ミサイル効果）危険があるから。</li>
+<li>(1)
+磁力線は透磁率の高い強磁性体の中を好んで通るため、内部の空間を避けて通り抜けることで内部の磁束が減少します。外部磁界が強すぎると強磁性体が飽和して透磁率が低下するため、磁力線を迂回させる力が弱まりシールド効果が低下します。
+(2) <strong>マイスナー効果</strong>
+（超電導材料の完全反磁性を利用しています）。</li>
+<li>(1) <strong>残留磁束密度</strong> / (2) <strong>保磁力</strong> (3)
+ヒステリシス曲線の面積に比例する <strong>ヒステリシス損</strong>
+は、熱となって機器の効率を低下させます。高い透磁率で強い磁束を得つつ、低い保磁力で曲線の幅を狭くすればヒステリシス損を小さく抑えられるため、鉄心に適しています。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input type="checkbox" />電気と磁気の対応表（ <span
+class="math inline">\(Q \leftrightarrow m\)</span> 、<span
+class="math inline">\(E \leftrightarrow H\)</span> 、<span
+class="math inline">\(D \leftrightarrow B\)</span> 、<span
+class="math inline">\(\varepsilon \leftrightarrow \mu\)</span>
+）を言える。</label></li>
+<li><label><input type="checkbox" />磁気のクーロンの法則と、<span
+class="math inline">\(B = \mu H\)</span> 、<span
+class="math inline">\(\Phi = BS\)</span>
+を使って計算できる。</label></li>
+<li><label><input
+type="checkbox" />反磁性体・常磁性体・強磁性体の違いと、磁気シールド（強磁性体・超電導体）の仕組みを説明できる。</label></li>
+<li><label><input
+type="checkbox" />ヒステリシス曲線で「残留磁束密度」「保磁力」「ヒステリシス損」の場所と意味を説明できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="08_combined_capacitance.html">&#9664; 前へ（第8回：キャパシタの合成静電容量）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="10_magnetic_field_by_current.html">次へ（第10回：電流による磁界） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

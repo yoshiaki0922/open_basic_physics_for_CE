@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第1回：フィルタ回路</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第1回：フィルタ回路</h1>
+<p class="subtitle">電気工学2
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="index.html">&#9664; 前へ（全体概要）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="02_transient_response.html">次へ（第2回：過渡応答） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#フィルタ回路とは" id="toc-フィルタ回路とは">1.
+フィルタ回路とは</a></li>
+<li><a href="#cr-回路のハイパスフィルタhpf"
+id="toc-cr-回路のハイパスフィルタhpf">2. CR
+回路のハイパスフィルタ（HPF）</a></li>
+<li><a href="#cr-回路のローパスフィルタlpfと時定数"
+id="toc-cr-回路のローパスフィルタlpfと時定数">3. CR
+回路のローパスフィルタ（LPF）と時定数</a></li>
+<li><a href="#ベクトル図と複素数による表し方"
+id="toc-ベクトル図と複素数による表し方">4.
+ベクトル図と複素数による表し方</a></li>
+<li><a href="#lr-回路のフィルタとまとめ"
+id="toc-lr-回路のフィルタとまとめ">5. LR 回路のフィルタとまとめ</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />電気信号がさまざまな周波数の正弦波の重ね合わせ（フーリエ級数）で表せることと、フィルタ回路の目的を説明できる。</label></li>
+<li><label><input type="checkbox" />フィルタの 4
+つの基本分類（LPF・HPF・BPF・BEF）の違いを説明できる。</label></li>
+<li><label><input type="checkbox" />CR
+直列回路におけるハイパスフィルタ（HPF）とローパスフィルタ（LPF）の回路構成、出力電圧の式、遮断周波数
+<span class="math inline">\(f_c = \frac{1}{2\pi CR}\)</span>
+および位相差を説明できる。</label></li>
+<li><label><input
+type="checkbox" />ベクトル図と複素インピーダンスを使って、フィルタの周波数特性を導出できる。</label></li>
+<li><label><input type="checkbox" />LR 直列回路を用いた HPF・LPF
+の出力端子の位置と遮断周波数 <span class="math inline">\(f_c =
+\frac{R}{2\pi L}\)</span> を、時定数 <span
+class="math inline">\(\tau\)</span>
+と結びつけて計算できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>生体信号（心電図・脳波・筋電図・心拍変動など）は、さまざまな周波数の波が混ざり合ってできています。たとえば筋電図では筋肉の疲労によって主となる周波数成分が変化し、心拍変動では交感神経・副交感神経の活動に応じて周波数成分が変わります。これらを調べるのが
+<strong>周波数解析</strong> です。</p>
+<p>しかし実際の計測では、生体信号以外の不要な信号（ノイズ）が混入します。目的の周波数帯だけを際立たせ、ノイズを取り除くのが
+<strong>フィルタ回路</strong> です。</p>
+<ul>
+<li>呼吸や体動によるゆっくりした基線動揺（ドリフト）の除去には
+<strong>ハイパスフィルタ（HPF）</strong> を使います。</li>
+<li>筋電図などの高い周波数ノイズの除去には
+<strong>ローパスフィルタ（LPF）</strong> を使います。</li>
+<li>商用電源由来の <span class="math inline">\(50\,\mathrm{Hz}\)</span>
+や <span class="math inline">\(60\,\mathrm{Hz}\)</span>
+のハム雑音だけを狙って落とすには
+<strong>バンドストップ（ノッチ）フィルタ（BEF）</strong>
+を使います。</li>
+</ul>
+<h1 id="解説">解説</h1>
+<h2 id="フィルタ回路とは">1. フィルタ回路とは</h2>
+<p>私たちが扱う電気信号は、いろいろな周波数・大きさの正弦波を足し合わせることで表現できます（これを
+<strong>フーリエ級数</strong>
+といいます）。たとえば四角い波形（方形波）も、基本となる正弦波に 3 倍・5
+倍・7 倍……の周波数の正弦波を少しずつ足し合わせることで作られます。</p>
+<p>この性質を利用し、「雑多な電気信号」を「ろ過（フィルタリング）」して「興味のある周波数帯だけを際立たせる」回路がフィルタ回路です。通過させたい帯域と減衰させたい帯域の組み合わせによって、次の
+4 種類に分類されます。</p>
+<table>
+<thead>
+<tr>
+<th>名称（略称）</th>
+<th>特徴（働き）</th>
+<th>主な用途の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ハイパスフィルタ（HPF）</strong></td>
+<td>低い周波数成分を減衰し、高い周波数を通す</td>
+<td>基線動揺（ドリフト）除去、直流遮断</td>
+</tr>
+<tr>
+<td><strong>ローパスフィルタ（LPF）</strong></td>
+<td>高い周波数成分を減衰し、低い周波数を通す</td>
+<td>高周波ノイズ・筋電図ノイズの除去</td>
+</tr>
+<tr>
+<td><strong>バンドパスフィルタ（BPF）</strong></td>
+<td>特定の周波数帯域だけを抽出して通す</td>
+<td>特定の脳波帯域などの抽出（HPF と LPF の組み合わせ）</td>
+</tr>
+<tr>
+<td><strong>バンドストップフィルタ（BEF）</strong></td>
+<td>特定の周波数帯域だけを狙って減衰する</td>
+<td><span class="math inline">\(50\,\mathrm{Hz} /
+60\,\mathrm{Hz}\)</span> ハム雑音除去（ノッチフィルタ）</td>
+</tr>
+</tbody>
+</table>
+<p>フィルタ回路の作り方にはいくつかありますが、基本となるのは
+<strong>抵抗器（ <span class="math inline">\(R\)</span> ）</strong> と
+<strong>キャパシタ（ <span class="math inline">\(C\)</span> ）</strong>
+を直列につないだ <strong>CR 回路</strong> です。</p>
+<ul>
+<li>抵抗器 <span class="math inline">\(R\)</span>
+：抵抗値は周波数によらず <strong>一定</strong> で、電圧と電流は
+<strong>同相（位相差 <span class="math inline">\(0^\circ\)</span>
+）</strong> です。</li>
+<li>キャパシタ <span class="math inline">\(C\)</span>
+：交流に対する抵抗にあたる容量リアクタンス <span
+class="math inline">\(X_C = \frac{1}{\omega C} = \frac{1}{2\pi f
+C}\)</span> は、 <strong>周波数が高いほど小さく</strong>
+なります。電流を基準にすると、電圧の位相は <span
+class="math inline">\(-\frac{\pi}{2}\)</span>（ <span
+class="math inline">\(90^\circ\)</span> 遅れ）になります。</li>
+</ul>
+<p>CR 回路では「 <span class="math inline">\(R\)</span> は一定、 <span
+class="math inline">\(X_C\)</span>
+は周波数で変化する」という違いを利用して、入力電圧を <span
+class="math inline">\(C\)</span> と <span
+class="math inline">\(R\)</span> で <strong>分圧</strong>
+することでフィルタを実現します。</p>
+<h2 id="cr-回路のハイパスフィルタhpf">2. CR
+回路のハイパスフィルタ（HPF）</h2>
+<p><span class="math inline">\(C\)</span> と <span
+class="math inline">\(R\)</span> を直列につなぎ、 <strong>抵抗器 <span
+class="math inline">\(R\)</span> の端子間電圧 <span
+class="math inline">\(V_R\)</span> を出力</strong>
+として取り出すとハイパスフィルタになります。</p>
+<pre><code>入力 E ───||───┬─── 出力 V_out = V_R
+           C   │
+              [ R ]
+               │
+GND ───────────┴─── GND
+</code></pre>
+<p>直列回路の合成インピーダンスの大きさは <span class="math inline">\(Z
+= \sqrt{R^2 + \left(\frac{1}{\omega C}\right)^2}\)</span>
+なので、回路に流れる電流 <span class="math inline">\(I\)</span> は <span
+class="math display">\[
+I = \frac{E}{\sqrt{R^2 + \left(\frac{1}{\omega C}\right)^2}}
+\]</span> となります。出力電圧 <span
+class="math inline">\(V_{\mathrm{out}} = V_R = I R\)</span>
+を整理すると（分母・分子に <span class="math inline">\(\omega C\)</span>
+を掛けます）、次の式が得られます。 <span class="math display">\[
+V_{\mathrm{out}} = \frac{R}{\sqrt{R^2 + \left(\frac{1}{\omega
+C}\right)^2}} E = \frac{\omega C R}{\sqrt{1 + (\omega C R)^2}} E
+\]</span></p>
+<p>この式に低い周波数と高い周波数を当てはめてみましょう（ <span
+class="math inline">\(\omega = 2\pi f\)</span> ）。</p>
+<ul>
+<li><strong>低周波のとき</strong> （ <span class="math inline">\(\omega
+C R \ll 1\)</span> 、すなわち <span class="math inline">\(f \ll
+\frac{1}{2\pi CR}\)</span> ）：分母の <span
+class="math inline">\(\sqrt{1 + (\omega C R)^2} \approx 1\)</span>
+となるため、 <span class="math display">\[
+V_{\mathrm{out}} \approx \omega C R E = 2\pi f C R E
+\]</span> となり、 <strong>低い周波数ほど出力が減衰</strong>
+します（直流 <span class="math inline">\(f = 0\)</span> では <span
+class="math inline">\(0\,\mathrm{V}\)</span> ）。</li>
+<li><strong>高周波のとき</strong> （ <span class="math inline">\(\omega
+C R \gg 1\)</span> 、すなわち <span class="math inline">\(f \gg
+\frac{1}{2\pi CR}\)</span> ）：分母の <span
+class="math inline">\(\sqrt{1 + (\omega C R)^2} \approx \omega C
+R\)</span> となるため、 <span class="math display">\[
+V_{\mathrm{out}} \approx \frac{\omega C R}{\omega C R} E = E
+\]</span> となり、 <strong>高い周波数はほぼそのまま通過</strong>
+します。</li>
+</ul>
+<p>境目となる <span class="math inline">\(\omega C R = 1\)</span>
+の角周波数を <strong>遮断角周波数</strong> <span
+class="math inline">\(\omega_{CL} = \frac{1}{CR}\)</span> 、周波数を
+<strong>低域遮断周波数</strong> <span
+class="math inline">\(f_{CL}\)</span> といいます。 <span
+class="math display">\[
+f_{CL} = \frac{1}{2\pi CR}
+\]</span> <span class="math inline">\(f = f_{CL}\)</span>
+のとき出力電圧は <span class="math inline">\(V_{\mathrm{out}} =
+\frac{1}{\sqrt{2}} E \approx 0.707 E\)</span> （デシベル表記で <span
+class="math inline">\(-3\,\mathrm{dB}\)</span> 、電力は <span
+class="math inline">\(\left(\frac{1}{\sqrt{2}}\right)^2 =
+\frac{1}{2}\)</span>
+倍）になります。また、入力電圧に対する出力電圧の位相差は、低周波で <span
+class="math inline">\(+90^\circ\)</span> 、遮断周波数で <span
+class="math inline">\(+45^\circ\)</span> （ <span
+class="math inline">\(+\frac{\pi}{4}\)</span> ）、高周波で <span
+class="math inline">\(0^\circ\)</span> へと変化します。</p>
+<h2 id="cr-回路のローパスフィルタlpfと時定数">3. CR
+回路のローパスフィルタ（LPF）と時定数</h2>
+<p>同じ <span class="math inline">\(R\)</span> と <span
+class="math inline">\(C\)</span> の直列回路で、今度は順番を入れ替えて
+<strong>キャパシタ <span class="math inline">\(C\)</span> の端子間電圧
+<span class="math inline">\(V_C\)</span> を出力</strong>
+として取り出すとローパスフィルタになります。</p>
+<pre><code>入力 E ───[ R ]───┬─── 出力 V_out = V_C
+                   │
+                 ──┴── C
+                 ──┬──
+GND ───────────────┴─── GND
+</code></pre>
+<p>回路全体のインピーダンスと電流 <span class="math inline">\(I\)</span>
+は HPF とまったく同じです。出力電圧 <span
+class="math inline">\(V_{\mathrm{out}} = V_C = I X_C = I \cdot
+\frac{1}{\omega C}\)</span> を整理すると、 <span class="math display">\[
+V_{\mathrm{out}} = \frac{\frac{1}{\omega C}}{\sqrt{R^2 +
+\left(\frac{1}{\omega C}\right)^2}} E = \frac{1}{\sqrt{1 + (\omega C
+R)^2}} E
+\]</span> となります。</p>
+<ul>
+<li><strong>低周波のとき</strong> （ <span class="math inline">\(\omega
+C R \ll 1\)</span> ）：分母が約 <span class="math inline">\(1\)</span>
+になり、 <span class="math inline">\(V_{\mathrm{out}} \approx E\)</span>
+となって <strong>低い周波数は通過</strong> します。</li>
+<li><strong>高周波のとき</strong> （ <span class="math inline">\(\omega
+C R \gg 1\)</span> ）： <span class="math inline">\(V_{\mathrm{out}}
+\approx \frac{1}{\omega C R} E = \frac{1}{2\pi f C R} E\)</span>
+となり、 <strong>高い周波数ほど減衰</strong> します。</li>
+<li><strong>高域遮断周波数</strong> <span class="math inline">\(f_{CH} =
+\frac{1}{2\pi CR}\)</span> のとき、出力電圧はやはり <span
+class="math inline">\(V_{\mathrm{out}} = \frac{1}{\sqrt{2}} E\)</span>
+（ <span class="math inline">\(-3\,\mathrm{dB}\)</span>
+）となります。入力電圧に対する出力電圧の位相差は、低周波で <span
+class="math inline">\(0^\circ\)</span> 、遮断周波数で <span
+class="math inline">\(-45^\circ\)</span> （ <span
+class="math inline">\(-\frac{\pi}{4}\)</span> ）、高周波で <span
+class="math inline">\(-90^\circ\)</span> （ <span
+class="math inline">\(-\frac{\pi}{2}\)</span> ）です。</li>
+</ul>
+<p>ここで積 <span class="math inline">\(CR\)</span> を
+<strong>時定数</strong> <span
+class="math inline">\(\tau\,[\mathrm{s}]\)</span> （ <span
+class="math inline">\(\tau = CR\)</span>
+）とおくと、遮断周波数や出力電圧を統一した形で書くことができます。 <span
+class="math display">\[
+f_c = \frac{1}{2\pi \tau}, \qquad
+V_{\mathrm{HPF}} = \frac{\omega \tau}{\sqrt{1 + (\omega \tau)^2}} E,
+\qquad
+V_{\mathrm{LPF}} = \frac{1}{\sqrt{1 + (\omega \tau)^2}} E
+\]</span></p>
+<h3 id="例題1cr-ローパスフィルタの遮断周波数と出力電圧">例題1（CR
+ローパスフィルタの遮断周波数と出力電圧）</h3>
+<p><span class="math inline">\(R = 2.0\,\mathrm{k\Omega}\)</span> 、
+<span class="math inline">\(C = 0.25\,\mu\mathrm{F}\)</span> を用いた CR
+ローパスフィルタに、実効値 <span
+class="math inline">\(10\,\mathrm{V}\)</span>
+の正弦波交流電圧を入力した。 (1) この回路の時定数 <span
+class="math inline">\(\tau\)</span> と遮断周波数 <span
+class="math inline">\(f_c\)</span> を求めよ（ <span
+class="math inline">\(\pi = 3.14\)</span> とし、 <span
+class="math inline">\(f_c\)</span> は小数第 1
+位を四捨五入して整数で答えよ）。 (2)
+遮断周波数における出力電圧（実効値）と、入力電圧を基準とした出力電圧の位相差を求めよ（
+<span class="math inline">\(\sqrt{2} \approx 1.414\)</span> ）。</p>
+<p>考え方と解答： (1) 時定数は <span class="math inline">\(\tau = CR =
+(0.25 \times 10^{-6}) \times (2.0 \times 10^3) = 5.0 \times
+10^{-4}\,\mathrm{s}\)</span> （ <span
+class="math inline">\(0.50\,\mathrm{ms}\)</span> ）です。 <span
+class="math display">\[
+f_c = \frac{1}{2\pi \tau} = \frac{1}{2 \times 3.14 \times 5.0 \times
+10^{-4}} = \frac{1}{3.14 \times 10^{-3}} = \frac{1000}{3.14} \approx
+318.47 \to \mathbf{318\,\mathrm{Hz}}
+\]</span> (2) 遮断周波数では出力電圧は入力の <span
+class="math inline">\(\frac{1}{\sqrt{2}}\)</span> 倍になるので、 <span
+class="math display">\[
+V_{\mathrm{out}} = \frac{10}{\sqrt{2}} = 5\sqrt{2} \approx 5 \times
+1.414 = \mathbf{7.1\,\mathrm{V}}
+\]</span> ローパスフィルタでは出力 <span
+class="math inline">\(V_C\)</span>
+が入力より遅れるため、遮断周波数での位相差は <strong><span
+class="math inline">\(-45^\circ\)</span></strong> （ <span
+class="math inline">\(-\frac{\pi}{4}\,\mathrm{rad}\)</span> ）です。</p>
+<h2 id="ベクトル図と複素数による表し方">4.
+ベクトル図と複素数による表し方</h2>
+<p>CR 直列回路では同じ電流 <span class="math inline">\(I\)</span>
+が流れるため、電流 <span class="math inline">\(I\)</span>
+を基準（右向き）にして電圧のベクトル図を描くと関係が一目でわかります。</p>
+<ul>
+<li><span class="math inline">\(V_R\)</span> は <span
+class="math inline">\(I\)</span> と同相なので
+<strong>右向き</strong></li>
+<li><span class="math inline">\(V_C\)</span> は <span
+class="math inline">\(I\)</span> より <span
+class="math inline">\(90^\circ\)</span> 遅れるので
+<strong>下向き</strong></li>
+<li>入力電圧 <span class="math inline">\(E\)</span> は <span
+class="math inline">\(V_R\)</span> と <span
+class="math inline">\(V_C\)</span> のベクトル和（斜辺）になります。</li>
+</ul>
+<pre><code> 電流 I の向き ──→
+ ┌──────────────────→ V_R
+ │ ＼
+ │   ＼  E = √(V_R² + V_C²)
+ │     ＼
+ ↓       ↘ (遮断周波数では V_R = V_C = E/√2、角度 45°)
+V_C
+</code></pre>
+<p>ベクトル図から、遮断周波数（ <span class="math inline">\(V_R =
+V_C\)</span> ）では <span class="math inline">\(E\)</span> に対して
+<span class="math inline">\(V_R\)</span> （HPF の出力）が <span
+class="math inline">\(45^\circ\)</span> 進み、 <span
+class="math inline">\(V_C\)</span> （LPF の出力）が <span
+class="math inline">\(45^\circ\)</span>
+遅れることが直感的にわかります。</p>
+<p>また、複素数（虚数単位 <span class="math inline">\(j\)</span>
+）を使うと、キャパシタのインピーダンスは <span
+class="math inline">\(\frac{1}{j\omega C}\)</span>
+と表せます。回路の合成インピーダンスは <span class="math display">\[
+Z = R + \frac{1}{j\omega C} = \frac{1 + j\omega C R}{j\omega C}
+\]</span>
+となるので、分圧の式をそのまま使うだけで出力電圧の複素数表現が得られます。
+<span class="math display">\[
+\text{LPF：}\ V_o = \frac{\frac{1}{j\omega C}}{Z} V_i = \frac{j\omega
+C}{1 + j\omega C R} \times \frac{1}{j\omega C} V_i = \frac{1}{1 +
+j\omega C R} V_i
+\]</span> <span class="math display">\[
+\text{HPF：}\ V_o = \frac{R}{Z} V_i = \frac{j\omega C R}{1 + j\omega C
+R} V_i
+\]</span> この複素数の大きさ（絶対値）を計算すると、分母が <span
+class="math inline">\(\sqrt{1 + (\omega CR)^2}\)</span> となり、2・3
+節で求めた式と完全に一致します。</p>
+<h2 id="lr-回路のフィルタとまとめ">5. LR 回路のフィルタとまとめ</h2>
+<p>キャパシタの代わりに <strong>インダクタ（コイル） <span
+class="math inline">\(L\)</span></strong> と抵抗器 <span
+class="math inline">\(R\)</span>
+を直列につないでもフィルタを作ることができます。インダクタの誘導リアクタンスは
+<span class="math inline">\(X_L = \omega L = 2\pi f L\)</span>
+であり、キャパシタとは逆に
+<strong>周波数が高いほど大きく、低いほど小さく</strong> なります。</p>
+<ul>
+<li><strong>LR ハイパスフィルタ</strong> ：入力に <span
+class="math inline">\(R\)</span> と <span
+class="math inline">\(L\)</span> を直列につなぎ、 <strong>インダクタ
+<span class="math inline">\(L\)</span> の端子間電圧 <span
+class="math inline">\(V_L\)</span> を出力</strong>
+にします（周波数が高いほど <span class="math inline">\(X_L\)</span>
+が大きくなり、 <span class="math inline">\(V_L\)</span>
+が大きくなります）。</li>
+<li><strong>LR ローパスフィルタ</strong> ：入力に <span
+class="math inline">\(L\)</span> と <span
+class="math inline">\(R\)</span> を直列につなぎ、 <strong>抵抗器 <span
+class="math inline">\(R\)</span> の端子間電圧 <span
+class="math inline">\(V_R\)</span> を出力</strong>
+にします（周波数が低いほど <span class="math inline">\(X_L\)</span>
+が小さくなり、 <span class="math inline">\(V_R\)</span>
+が入力に近づきます）。</li>
+</ul>
+<pre><code>【LR ハイパスフィルタ】              【LR ローパスフィルタ】
+  入力 ───[ R ]───┬─── 出力 V_L        入力 ───( L )───┬─── 出力 V_R
+                  │                                   │
+                ( L )                               [ R ]
+                  │                                   │
+  GND ────────────┴─── GND             GND ───────────┴─── GND
+</code></pre>
+<p>LR 回路の時定数は <span class="math inline">\(\tau =
+\frac{L}{R}\,[\mathrm{s}]\)</span>
+です。これを用いると、遮断周波数と出力電圧の大きさは CR
+回路とまったく同じ形になります。 <span class="math display">\[
+f_c = \frac{1}{2\pi \tau} = \frac{R}{2\pi L}, \qquad
+V_{\mathrm{HPF}} = \frac{\omega \tau}{\sqrt{1 + (\omega \tau)^2}}
+V_{\mathrm{in}}, \qquad
+V_{\mathrm{LPF}} = \frac{1}{\sqrt{1 + (\omega \tau)^2}} V_{\mathrm{in}}
+\]</span></p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>CR ハイパス</th>
+<th>CR ローパス</th>
+<th>LR ハイパス</th>
+<th>LR ローパス</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>出力端子</td>
+<td><span class="math inline">\(V_R\)</span></td>
+<td><span class="math inline">\(V_C\)</span></td>
+<td><span class="math inline">\(V_L\)</span></td>
+<td><span class="math inline">\(V_R\)</span></td>
+</tr>
+<tr>
+<td>時定数 <span class="math inline">\(\tau\)</span></td>
+<td><span class="math inline">\(CR\)</span></td>
+<td><span class="math inline">\(CR\)</span></td>
+<td><span class="math inline">\(\frac{L}{R}\)</span></td>
+<td><span class="math inline">\(\frac{L}{R}\)</span></td>
+</tr>
+<tr>
+<td>遮断周波数 <span class="math inline">\(f_c\)</span></td>
+<td><span class="math inline">\(\frac{1}{2\pi CR}\)</span></td>
+<td><span class="math inline">\(\frac{1}{2\pi CR}\)</span></td>
+<td><span class="math inline">\(\frac{R}{2\pi L}\)</span></td>
+<td><span class="math inline">\(\frac{R}{2\pi L}\)</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="例題2lr-フィルタの遮断周波数">例題2（LR
+フィルタの遮断周波数）</h3>
+<p><span class="math inline">\(R = 500\,\Omega\)</span> 、 <span
+class="math inline">\(L = 25\,\mathrm{mH}\)</span> を用いた LR
+直列回路について、次の問いに答えよ。 (1) 時定数 <span
+class="math inline">\(\tau\)</span> と遮断周波数 <span
+class="math inline">\(f_c\)</span> を求めよ（ <span
+class="math inline">\(\pi = 3.14\)</span> とし、 <span
+class="math inline">\(f_c\)</span> は有効数字 2 桁で答えよ）。 (2)
+この回路をローパスフィルタとして使うとき、出力は <span
+class="math inline">\(R\)</span> と <span
+class="math inline">\(L\)</span>
+のどちらの端子間電圧を取り出せばよいか。</p>
+<p>考え方と解答： (1) 時定数は <span class="math inline">\(\tau =
+\frac{L}{R} = \frac{25 \times 10^{-3}}{500} = \mathbf{5.0 \times
+10^{-5}\,\mathrm{s}}\)</span> （ <span
+class="math inline">\(50\,\mu\mathrm{s}\)</span> ）です。 <span
+class="math display">\[
+f_c = \frac{R}{2\pi L} = \frac{1}{2\pi \tau} = \frac{1}{2 \times 3.14
+\times 5.0 \times 10^{-5}} = \frac{1}{3.14 \times 10^{-4}} \approx 3185
+\to \mathbf{3.2 \times 10^3\,\mathrm{Hz}}\ (\mathbf{3.2\,\mathrm{kHz}})
+\]</span> (2) LR ローパスフィルタの出力は <strong>抵抗器 <span
+class="math inline">\(R\)</span> の端子間電圧 <span
+class="math inline">\(V_R\)</span></strong> です（低い周波数ほど <span
+class="math inline">\(X_L\)</span> が小さくなり、 <span
+class="math inline">\(R\)</span> に電圧がかかるため）。</p>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>次の目的に適したフィルタの種類（LPF / HPF / BPF /
+BEF）をそれぞれ答えよ。 (a)
+心電図の記録中に混入する、呼吸や体動によるゆっくりした基線動揺（低い周波数成分）を減衰させたい。
+(b) 高い周波数の雑音をカットし、低い周波数の信号だけを通過させたい。 (c)
+特定の狭い周波数帯域だけを抽出して取り出したい。 (d) 商用電源による
+<span class="math inline">\(50\,\mathrm{Hz}\)</span> または <span
+class="math inline">\(60\,\mathrm{Hz}\)</span>
+のハム雑音だけを狙って減衰させたい。</li>
+<li>フィルタの回路構成について、次の (a)〜(c) に答えよ。 (a) CR
+直列回路をハイパスフィルタとして使うとき、出力は <span
+class="math inline">\(C\)</span> と <span
+class="math inline">\(R\)</span> のどちらの端子間電圧を取り出すか。 (b)
+LR 直列回路をハイパスフィルタとして使うとき、出力は <span
+class="math inline">\(L\)</span> と <span
+class="math inline">\(R\)</span> のどちらの端子間電圧を取り出すか。 (c)
+CR 直列回路において、抵抗の電圧 <span class="math inline">\(V_R\)</span>
+とキャパシタの電圧 <span class="math inline">\(V_C\)</span>
+の位相差は何度か。</li>
+<li>ある RC フィルタに振幅 <span
+class="math inline">\(12\,\mathrm{V}\)</span>
+の正弦波交流電圧を入力した。周波数が遮断周波数 <span
+class="math inline">\(f_c\)</span> に等しいとき、次の (a)〜(c)
+に答えよ（ <span class="math inline">\(\sqrt{2} \approx 1.414\)</span>
+）。 (a) 出力電圧の振幅は何 <span
+class="math inline">\(\mathrm{V}\)</span> か（小数第 2
+位を四捨五入して答えよ）。 (b)
+出力電力は、通過域（減衰しない周波数帯）の最大値と比べて何倍になるか。また利得はおよそ何
+<span class="math inline">\(\mathrm{dB}\)</span> か。 (c)
+入力電圧を基準とした出力電圧の位相差は、LPF と HPF
+でそれぞれ何度か。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>CR ハイパスフィルタ（ <span class="math inline">\(R =
+1.5\,\mathrm{k\Omega}\)</span> 、 <span class="math inline">\(C =
+0.25\,\mu\mathrm{F}\)</span> ）に、実効値 <span
+class="math inline">\(10\,\mathrm{V}\)</span> ・角周波数 <span
+class="math inline">\(\omega = 2.0 \times 10^3\,\mathrm{rad/s}\)</span>
+の正弦波交流電圧を入力した。このときの出力電圧の実効値は何 <span
+class="math inline">\(\mathrm{V}\)</span> か。</li>
+<li>生体計測装置において、高周波ノイズを除去するために <span
+class="math inline">\(R = 4.0\,\mathrm{k\Omega}\)</span> 、 <span
+class="math inline">\(C = 0.25\,\mu\mathrm{F}\)</span> の CR
+ローパスフィルタを設計した（ <span class="math inline">\(\pi =
+3.14\)</span> とする）。 (1) 時定数 <span
+class="math inline">\(\tau\)</span> と遮断周波数 <span
+class="math inline">\(f_c\)</span> （小数第 1
+位を四捨五入して整数）を求めよ。 (2) キャパシタ <span
+class="math inline">\(C\)</span> を交換せず抵抗 <span
+class="math inline">\(R\)</span> だけを変更して、遮断周波数 <span
+class="math inline">\(f_c\)</span> を現在の 2 倍にしたい。 <span
+class="math inline">\(R\)</span> を何 <span
+class="math inline">\(\mathrm{k\Omega}\)</span> にすればよいか。</li>
+<li>インダクタ <span class="math inline">\(L = 50\,\mathrm{mH}\)</span>
+と抵抗 <span class="math inline">\(R = 250\,\Omega\)</span>
+を直列につないだ LR フィルタがある（ <span class="math inline">\(\pi =
+3.14\)</span> とする）。 (1) 時定数 <span
+class="math inline">\(\tau\)</span> と遮断周波数 <span
+class="math inline">\(f_c\)</span> （有効数字 2 桁）を求めよ。 (2) <span
+class="math inline">\(10\,\mathrm{kHz}\)</span> の高周波を通過させ、
+<span class="math inline">\(50\,\mathrm{Hz}\)</span>
+の低周波を減衰させたいとき、出力は <span
+class="math inline">\(L\)</span> と <span
+class="math inline">\(R\)</span>
+のどちらの両端から取り出せばよいか。誘導リアクタンス <span
+class="math inline">\(X_L = 2\pi f L\)</span>
+の性質に触れて説明せよ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(a) <strong>HPF</strong> （ハイパスフィルタ）、 (b)
+<strong>LPF</strong> （ローパスフィルタ）、 (c) <strong>BPF</strong>
+（バンドパスフィルタ）、 (d) <strong>BEF</strong>
+（バンドストップフィルタ／ノッチフィルタ）</li>
+<li>(a) <strong><span class="math inline">\(R\)</span> の端子間電圧
+<span class="math inline">\(V_R\)</span></strong> 、 (b) <strong><span
+class="math inline">\(L\)</span> の端子間電圧 <span
+class="math inline">\(V_L\)</span></strong> 、 (c) <strong><span
+class="math inline">\(90^\circ\)</span></strong> （ <span
+class="math inline">\(\frac{\pi}{2}\,\mathrm{rad}\)</span> 。 <span
+class="math inline">\(V_C\)</span> は <span
+class="math inline">\(V_R\)</span> より <span
+class="math inline">\(90^\circ\)</span> 遅れます）</li>
+<li>(a) <span class="math inline">\(V_{\mathrm{out}} =
+\frac{12}{\sqrt{2}} \approx \frac{12}{1.414} \approx 8.49 \to
+\mathbf{8.5\,\mathrm{V}}\)</span> （ <span
+class="math inline">\(6\sqrt{2}\,\mathrm{V}\)</span> ）。 (b) 電力は
+<span class="math inline">\(\left(\frac{1}{\sqrt{2}}\right)^2 =
+\mathbf{\frac{1}{2}}\)</span> 倍。利得は <strong><span
+class="math inline">\(-3\,\mathrm{dB}\)</span></strong> 。 (c) LPF は
+<strong><span class="math inline">\(-45^\circ\)</span></strong> 、HPF は
+<strong><span class="math inline">\(＋45^\circ\)</span></strong> （
+<span class="math inline">\(+45^\circ\)</span> ）。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>まず <span class="math inline">\(\omega CR\)</span> を計算します。
+<span class="math display">\[
+  \omega CR = (2.0 \times 10^3) \times (0.25 \times 10^{-6}) \times (1.5
+\times 10^3) = 0.75 = \frac{3}{4}
+  \]</span> HPF の出力電圧の式に代入すると、分母は <span
+class="math inline">\(\sqrt{1 + \left(\frac{3}{4}\right)^2} =
+\sqrt{\frac{25}{16}} = \frac{5}{4}\)</span> となります。 <span
+class="math display">\[
+  V_{\mathrm{out}} = \frac{\omega CR}{\sqrt{1 + (\omega CR)^2}} E =
+\frac{3/4}{5/4} \times 10 = \frac{3}{5} \times 10 =
+\mathbf{6.0\,\mathrm{V}}
+  \]</span></li>
+<li>(1) 時定数 <span class="math inline">\(\tau = CR = (0.25 \times
+10^{-6}) \times (4.0 \times 10^3) = \mathbf{1.0 \times
+10^{-3}\,\mathrm{s}}\)</span> （ <span
+class="math inline">\(1.0\,\mathrm{ms}\)</span> ）。 <span
+class="math display">\[
+      f_c = \frac{1}{2\pi \tau} = \frac{1}{2 \times 3.14 \times 1.0
+\times 10^{-3}} = \frac{1000}{6.28} \approx 159.2 \to
+\mathbf{159\,\mathrm{Hz}}
+      \]</span> (2) <span class="math inline">\(f_c = \frac{1}{2\pi
+CR}\)</span> より <span class="math inline">\(f_c\)</span> は <span
+class="math inline">\(R\)</span> に反比例するため、 <span
+class="math inline">\(f_c\)</span> を 2 倍にするには <span
+class="math inline">\(R\)</span> を <span
+class="math inline">\(\frac{1}{2}\)</span> 倍の <strong><span
+class="math inline">\(2.0\,\mathrm{k\Omega}\)</span></strong>
+にします。</li>
+<li>(1) 時定数 <span class="math inline">\(\tau = \frac{L}{R} = \frac{50
+\times 10^{-3}}{250} = \mathbf{2.0 \times 10^{-4}\,\mathrm{s}}\)</span>
+（ <span class="math inline">\(0.20\,\mathrm{ms}\)</span> ）。 <span
+class="math display">\[
+      f_c = \frac{R}{2\pi L} = \frac{1}{2\pi \tau} = \frac{1}{2 \times
+3.14 \times 2.0 \times 10^{-4}} = \frac{1}{1.256 \times 10^{-3}} \approx
+796 \to \mathbf{8.0 \times 10^2\,\mathrm{Hz}}
+      \]</span> (2) 遮断周波数が約 <span
+class="math inline">\(800\,\mathrm{Hz}\)</span> なので、 <span
+class="math inline">\(50\,\mathrm{Hz}\)</span> を減衰させて <span
+class="math inline">\(10\,\mathrm{kHz}\)</span>
+を通すのはハイパスフィルタです。インダクタの誘導リアクタンス <span
+class="math inline">\(X_L = 2\pi f L\)</span>
+は周波数が高いほど大きくなるため、 <strong><span
+class="math inline">\(L\)</span> の両端（ <span
+class="math inline">\(V_L\)</span> ）</strong>
+を出力とすれば高周波が通過し低周波が減衰します。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input type="checkbox" />LPF・HPF・BPF・BEF の 4
+種類の働きと、生体信号計測におけるノイズ除去の対応を説明できる。</label></li>
+<li><label><input type="checkbox" />CR 回路・LR
+回路それぞれについて、HPF と LPF
+の回路図（出力を取り出す素子）を描き分けられる。</label></li>
+<li><label><input type="checkbox" />遮断周波数 <span
+class="math inline">\(f_c = \frac{1}{2\pi \tau}\)</span> における振幅（
+<span class="math inline">\(\frac{1}{\sqrt{2}}\)</span> 倍）・電力（
+<span class="math inline">\(\frac{1}{2}\)</span> 倍）・利得（ <span
+class="math inline">\(-3\,\mathrm{dB}\)</span> ）・位相差（ <span
+class="math inline">\(\pm 45^\circ\)</span>
+）を答えられる。</label></li>
+<li><label><input type="checkbox" /><span
+class="math inline">\(\frac{\omega CR}{\sqrt{1+(\omega CR)^2}}
+E\)</span> や <span class="math inline">\(\frac{1}{\sqrt{1+(\omega
+CR)^2}} E\)</span> を使って出力電圧を計算できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="index.html">&#9664; 前へ（全体概要）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="02_transient_response.html">次へ（第2回：過渡応答） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

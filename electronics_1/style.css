@@ -1,0 +1,298 @@
+/* 臨床工学技士養成校 電気工学1 補講・予習教材 スタイルシート */
+:root {
+  --primary: #0f4c81;
+  --primary-light: #e8f1f8;
+  --accent: #0077b6;
+  --text: #222831;
+  --muted: #5c6773;
+  --border: #d8e0e8;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --code-bg: #f1f5f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0 auto;
+  padding: 1.2rem 1rem 3rem;
+  max-width: 880px;
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", system-ui, -apple-system, sans-serif;
+  line-height: 1.75;
+  color: var(--text);
+  background-color: var(--bg);
+}
+
+main, article {
+  background: var(--card-bg);
+}
+
+/* タイトルヘッダ */
+header#title-block-header {
+  background: var(--card-bg);
+  border-left: 6px solid var(--primary);
+  border-radius: 8px;
+  padding: 1.2rem 1.4rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+header#title-block-header h1.title {
+  margin: 0 0 0.35rem;
+  font-size: 1.55rem;
+  line-height: 1.35;
+  color: var(--primary);
+}
+
+header#title-block-header p.subtitle {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* ナビゲーションバー */
+nav.unit-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.65rem 0.9rem;
+  margin: 1rem 0 1.4rem;
+  font-size: 0.9rem;
+}
+
+nav.unit-nav a {
+  display: inline-block;
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--primary);
+  background: var(--primary-light);
+  font-weight: 600;
+}
+
+nav.unit-nav a:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+nav.unit-nav .nav-disabled {
+  color: #9aa5b1;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.85rem;
+}
+
+/* 目次 */
+nav#TOC {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9rem 1.2rem;
+  margin-bottom: 1.6rem;
+}
+
+nav#TOC::before {
+  content: "目次";
+  display: block;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+}
+
+nav#TOC ul {
+  margin: 0.25rem 0;
+  padding-left: 1.25rem;
+}
+
+nav#TOC a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+nav#TOC a:hover {
+  text-decoration: underline;
+}
+
+/* 見出し */
+h1, h2, h3, h4 {
+  color: var(--primary);
+  line-height: 1.4;
+}
+
+h1 {
+  font-size: 1.35rem;
+  margin-top: 2.2rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 2px solid var(--primary);
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin-top: 1.6rem;
+  padding-left: 0.6rem;
+  border-left: 4px solid var(--accent);
+}
+
+h3 {
+  font-size: 1.03rem;
+  margin-top: 1.25rem;
+  color: #1f3a52;
+}
+
+/* リンク */
+a {
+  color: var(--accent);
+}
+
+/* 箇条書き・チェックリスト */
+ul, ol {
+  padding-left: 1.5rem;
+}
+
+li {
+  margin: 0.3rem 0;
+}
+
+input[type="checkbox"] {
+  transform: scale(1.15);
+  margin-right: 0.35rem;
+  accent-color: var(--primary);
+}
+
+/* テーブル（スマホ横スクロール対応） */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.4rem;
+  background: var(--card-bg);
+  font-size: 0.93rem;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+thead th {
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  white-space: nowrap;
+}
+
+tbody td {
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.75rem;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(even) {
+  background: #f4f7fa;
+}
+
+/* コード・ASCII図ブロック */
+pre, pre.example {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  font-family: "Cascadia Mono", "Consolas", "MS Gothic", monospace;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #1e293b;
+}
+
+code {
+  background: var(--code-bg);
+  padding: 0.12rem 0.35rem;
+  border-radius: 4px;
+  font-family: "Cascadia Mono", "Consolas", monospace;
+  font-size: 0.9em;
+}
+
+pre code {
+  background: transparent;
+  padding: 0;
+}
+
+/* 解答トグル */
+.answer-controls {
+  margin: 1rem 0 0.75rem;
+}
+
+.answer-toggle-btn {
+  display: inline-block;
+  cursor: pointer;
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.55rem 1.1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.answer-toggle-btn:hover {
+  background: var(--accent);
+}
+
+.answer-body.is-hidden {
+  display: none;
+}
+
+/* MathJax 数式のはみ出し防止 */
+mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+/* モバイル調整 */
+@media (max-width: 600px) {
+  body {
+    padding: 0.75rem 0.75rem 2.5rem;
+  }
+  header#title-block-header h1.title {
+    font-size: 1.3rem;
+  }
+  nav.unit-nav {
+    font-size: 0.83rem;
+  }
+}
+
+/* 印刷用スタイル */
+@media print {
+  body {
+    background: #ffffff;
+    max-width: none;
+    padding: 0;
+    font-size: 11pt;
+  }
+  nav.unit-nav,
+  .answer-controls {
+    display: none !important;
+  }
+  .answer-body.is-hidden {
+    display: block !important;
+  }
+  header#title-block-header,
+  nav#TOC {
+    box-shadow: none;
+  }
+  pre, pre.example, table {
+    page-break-inside: avoid;
+  }
+}

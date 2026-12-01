@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第4回：抵抗・電圧・電流の測定方法</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第4回：抵抗・電圧・電流の測定方法</h1>
+<p class="subtitle">電気工学1
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="03_kirchhoff_and_superposition.html">&#9664; 前へ（第3回：キルヒホッフの法則と重ねの理）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="05_bridge_and_internal_resistance.html">次へ（第5回：ブリッジ回路と電圧源の内部抵抗） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#電流計電圧計の仕組みと内部抵抗"
+id="toc-電流計電圧計の仕組みと内部抵抗">1.
+電流計・電圧計の仕組みと内部抵抗</a></li>
+<li><a href="#電流計の測定範囲の拡大分流器"
+id="toc-電流計の測定範囲の拡大分流器">2.
+電流計の測定範囲の拡大（分流器）</a></li>
+<li><a href="#電圧計の測定範囲の拡大倍率器"
+id="toc-電圧計の測定範囲の拡大倍率器">3.
+電圧計の測定範囲の拡大（倍率器）</a></li>
+<li><a href="#電流計を電圧計として使う内部抵抗を考慮した抵抗測定"
+id="toc-電流計を電圧計として使う内部抵抗を考慮した抵抗測定">4.
+電流計を電圧計として使う・内部抵抗を考慮した抵抗測定</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />電流計は回路に直列、電圧計は回路に並列に接続する理由を説明できる。</label></li>
+<li><label><input
+type="checkbox" />電流計と電圧計のそれぞれについて、望ましい内部抵抗の大小と理想値を説明できる。</label></li>
+<li><label><input
+type="checkbox" />電流計の測定範囲を拡大する「分流器（シャント抵抗）」の計算式
+<span class="math inline">\(R_s = \frac{r}{n-1}\)</span>
+を導き、計算できる。</label></li>
+<li><label><input
+type="checkbox" />電圧計の測定範囲を拡大する「倍率器」の計算式 <span
+class="math inline">\(R_m = (n-1)r\)</span>
+を導き、計算できる。</label></li>
+<li><label><input
+type="checkbox" />電流計に直列抵抗をつないで電圧計として使う方法、および計器の内部抵抗を考慮した抵抗の測定値を計算できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>臨床工学技士が機器の保守点検で使うディジタルマルチメータ（テスター）や、生体情報モニタの計測回路には、今回学ぶ電流計・電圧計の原理がそのまま使われています。たとえば、心臓や脳の微弱な電位を測る心電計や脳波計は「皮膚から電流をほとんど奪わずに電圧だけを測る」必要があるため、理想的な電圧計と同じように
+<strong>入力抵抗（内部抵抗）が非常に大きく</strong>
+設計されています。逆に、人工心肺や電源回路の電流を監視するときは、回路の邪魔をしない小さな抵抗（シャント抵抗）を用いて電流を測ります。測定器の仕組みを知ることは、正しい計測とトラブル回避の基本です。</p>
+<h1 id="解説">解説</h1>
+<h2 id="電流計電圧計の仕組みと内部抵抗">1.
+電流計・電圧計の仕組みと内部抵抗</h2>
+<p>電気を測る計器には、針の振れで読む <strong>アナログ式</strong>
+と、数字で表示する <strong>デジタル式</strong>
+があります。アナログ式の多くは <strong>可動コイル計器</strong>
+と呼ばれ、計器の内部に流れる電流の大きさに応じて磁石の力で針が振れる仕組みになっています。</p>
+<p>実際の電流計や電圧計の内部には、コイルの導線などによる抵抗成分が必ず存在します。これを
+1 つの抵抗にまとめたものを <strong>内部抵抗</strong> <span
+class="math inline">\(r\)</span>
+と呼びます。理想的な計器は「つないでも元の回路を邪魔しない計器」ですが、実際には内部抵抗があるため回路にわずかな影響を与えます。</p>
+<h3
+id="電流計の特徴直列に接続内部抵抗は小さく">電流計の特徴（直列に接続・内部抵抗は小さく）</h3>
+<p>電流計は、測りたい部分に流れる電流をそのまま通すため、回路に
+<strong>直列</strong> に接続します。内部抵抗 <span
+class="math inline">\(r\)</span> があると回路全体の抵抗が <span
+class="math inline">\(R\)</span> から <span class="math inline">\(R +
+r\)</span> に増えるため、電流が <span class="math display">\[
+I = \frac{E}{R} \quad \longrightarrow \quad I&#39; = \frac{E}{R + r}
+\]</span> と元の値より減少してしまいます（抵抗 <span
+class="math inline">\(R\)</span> での電圧降下も減ります）。</p>
+<ul>
+<li>たとえば <span class="math inline">\(E =
+6.0\,\mathrm{V}\)</span>、<span class="math inline">\(R =
+300\,\Omega\)</span> の回路（元の電流 <span
+class="math inline">\(20\,\mathrm{mA}\)</span>）に <span
+class="math inline">\(r = 300\,\Omega\)</span> の電流計をつなぐと電流は
+<span class="math inline">\(10\,\mathrm{mA}\)</span>
+に半減しますが、<span class="math inline">\(r = 0.5\,\Omega\)</span>
+なら <span class="math inline">\(I&#39; = \frac{6.0}{300.5} \approx
+19.97\,\mathrm{mA}\)</span> となり元の回路をほとんど乱しません。</li>
+<li>したがって、電流計は <strong>内部抵抗 <span
+class="math inline">\(r\)</span> が小さいほど良い</strong>
+計器であり、理想的な電流計は <span class="math inline">\(\mathbf{r =
+0\,\Omega}\)</span> です。</li>
+</ul>
+<h3
+id="電圧計の特徴並列に接続内部抵抗は大きく">電圧計の特徴（並列に接続・内部抵抗は大きく）</h3>
+<p>電圧計は、測りたい抵抗 <span class="math inline">\(R\)</span>
+の両端の電位差を測るため、抵抗 <span class="math inline">\(R\)</span> に
+<strong>並列</strong> に接続します。電圧計の内部にも電流 <span
+class="math inline">\(I_2\)</span>
+が分流して針を動かすため、回路全体の電流 <span class="math inline">\(I =
+I_1 + I_2\)</span>
+が増え、電源や配線に抵抗がある場合は元の回路の電圧まで狂ってしまいます。</p>
+<ul>
+<li>仮に <span class="math inline">\(E = 12\,\mathrm{V}\)</span>、<span
+class="math inline">\(R = 200\,\Omega\)</span>（元の電流 <span
+class="math inline">\(I_1 = 60\,\mathrm{mA}\)</span>）の回路に内部抵抗
+<span class="math inline">\(r = 2\,\Omega\)</span>
+の電圧計をつなぐと、電圧計側に <span class="math inline">\(I_2 =
+\frac{12}{2} = 6\,\mathrm{A}\)</span>
+もの大電流が流れてしまいます。一方、<span class="math inline">\(r =
+20\,\mathrm{k}\Omega\)</span> なら <span class="math inline">\(I_2 =
+\frac{12}{20000} = 0.6\,\mathrm{mA}\)</span> とごくわずかです。</li>
+<li>したがって、電圧計は <strong>内部抵抗 <span
+class="math inline">\(r\)</span> が大きいほど良い</strong>
+計器であり、理想的な電圧計は <span class="math inline">\(\mathbf{r =
+\infty}\)</span>（電流 <span class="math inline">\(I_2 =
+0\)</span>）です。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>計器</th>
+<th>回路へのつなぎ方</th>
+<th>望ましい内部抵抗</th>
+<th>理想値</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>電流計</td>
+<td>直列</td>
+<td>測定対象より十分 <strong>小さい</strong> （<span
+class="math inline">\(r \ll R\)</span>）</td>
+<td><span class="math inline">\(r = 0\,\Omega\)</span></td>
+</tr>
+<tr>
+<td>電圧計</td>
+<td>並列</td>
+<td>測定対象より十分 <strong>大きい</strong> （<span
+class="math inline">\(r \gg R\)</span>）</td>
+<td><span class="math inline">\(r = \infty\)</span></td>
+</tr>
+</tbody>
+</table>
+<h2 id="電流計の測定範囲の拡大分流器">2.
+電流計の測定範囲の拡大（分流器）</h2>
+<p>アナログ電流計は針の動く範囲が決まっているため、フルスケール（最大目盛）<span
+class="math inline">\(I_0\)</span>
+を超える電流を直接流すと針が振り切れて故障してしまいます。</p>
+<p>そこで、最大目盛 <span class="math inline">\(I_0\)</span> の <span
+class="math inline">\(n\)</span> 倍の電流 <span
+class="math inline">\(nI_0\)</span> まで測りたいときは、電流計と
+<strong>並列</strong> に抵抗 <span class="math inline">\(R_s\)</span>
+を接続して、余分な電流 <span class="math inline">\((n-1)I_0\)</span>
+をバイパス（迂回）させます。この並列抵抗 <span
+class="math inline">\(R_s\)</span> を <strong>分流器</strong> または
+<strong>シャント抵抗器</strong> といいます。</p>
+<pre><code>             ┌──( A )──[ r ]──┐  ← I_0 （電流計本体）
+全体の電流   │                │
+I = nI_0 ──●─┤                ├─●──
+             └───[ R_s ]──────┘  ← (n - 1)I_0 （分流器へ逃がす）
+</code></pre>
+<p>電流計本体と分流器 <span class="math inline">\(R_s\)</span>
+は並列に接続されているため、両端にかかる電圧が等しくなります。 <span
+class="math display">\[
+r I_0 = R_s (n - 1) I_0
+\]</span> 両辺を <span class="math inline">\(I_0\)</span>
+で割ると、分流器 <span class="math inline">\(R_s\)</span>
+の式が得られます。 <span class="math display">\[
+R_s = \frac{r}{n - 1}
+\]</span> 測定範囲を <span class="math inline">\(n\)</span>
+倍に広げたいときは、電流計の内部抵抗 <span
+class="math inline">\(r\)</span> を <span class="math inline">\(n -
+1\)</span> で割った <strong>小さな抵抗を並列</strong>
+につなぐのがポイントです。</p>
+<h3 id="例題1分流器の計算">例題1（分流器の計算）</h3>
+<p>最大目盛 <span
+class="math inline">\(5\,\mathrm{mA}\)</span>、内部抵抗 <span
+class="math inline">\(18\,\Omega\)</span> の電流計を使って、最大 <span
+class="math inline">\(50\,\mathrm{mA}\)</span>
+まで測定できるようにしたい。接続する分流器のつなぎ方と抵抗値を求めよ。</p>
+<p>考え方と解答 : 測定範囲を <span class="math inline">\(\frac{50}{5} =
+10\)</span> 倍にするので、<span class="math inline">\(n = 10\)</span>
+です。電流計本体に流せる最大電流は <span
+class="math inline">\(5\,\mathrm{mA}\)</span> なので、残りの <span
+class="math inline">\(45\,\mathrm{mA}\)</span>（<span
+class="math inline">\(9\)</span> 倍分）を分流器に流します。 <span
+class="math display">\[
+R_s = \frac{r}{n - 1} = \frac{18}{10 - 1} = \frac{18}{9} =
+\mathbf{2.0\,\Omega}
+\]</span> したがって、<span
+class="math inline">\(\mathbf{2.0\,\Omega}\)</span> の抵抗を
+<strong>電流計に並列に接続</strong> します。</p>
+<h2 id="電圧計の測定範囲の拡大倍率器">3.
+電圧計の測定範囲の拡大（倍率器）</h2>
+<p>最大目盛 <span class="math inline">\(V_0\)</span>、内部抵抗 <span
+class="math inline">\(r\)</span> の電圧計で、その <span
+class="math inline">\(n\)</span> 倍の電圧 <span
+class="math inline">\(nV_0\)</span> まで測りたいときは、電圧計と
+<strong>直列</strong> に抵抗 <span class="math inline">\(R_m\)</span>
+を接続し、余分な電圧 <span class="math inline">\((n-1)V_0\)</span>
+を分担してもらいます（分圧）。この直列抵抗 <span
+class="math inline">\(R_m\)</span> を <strong>倍率器</strong>
+といいます。</p>
+<pre><code>   ┌───────[ 全体の電圧 nV_0 ]───────┐
+   │                                 │
+───┴──( V )──[ r ]───[ R_m ]─────────┴───  ← 同じ電流 I_v が流れる
+       ←── V_0 ──→  ← (n - 1)V_0 →
+</code></pre>
+<p>電圧計本体と倍率器 <span class="math inline">\(R_m\)</span>
+は直列に接続されているため、流れる電流 <span
+class="math inline">\(I_v\)</span>
+が共通です。それぞれのオームの法則より <span class="math display">\[
+I_v = \frac{V_0}{r} = \frac{(n - 1) V_0}{R_m}
+\]</span> 両辺の <span class="math inline">\(V_0\)</span>
+を消去して整理すると、倍率器 <span class="math inline">\(R_m\)</span>
+の式が得られます。 <span class="math display">\[
+R_m = (n - 1) r
+\]</span> 測定範囲を <span class="math inline">\(n\)</span>
+倍に広げたいときは、電圧計の内部抵抗 <span
+class="math inline">\(r\)</span> に <span class="math inline">\(n -
+1\)</span> を掛けた <strong>大きな抵抗を直列</strong> につなぎます。</p>
+<h3 id="例題2倍率器の計算">例題2（倍率器の計算）</h3>
+<p>最大目盛 <span class="math inline">\(3\,\mathrm{V}\)</span>、内部抵抗
+<span class="math inline">\(5\,\mathrm{k}\Omega\)</span>
+の電圧計を使って、最大 <span
+class="math inline">\(15\,\mathrm{V}\)</span>
+まで測定できるようにしたい。接続する倍率器のつなぎ方と抵抗値を求めよ。</p>
+<p>考え方と解答 : 測定範囲を <span class="math inline">\(\frac{15}{3} =
+5\)</span> 倍にするので、<span class="math inline">\(n = 5\)</span>
+です。電圧計に <span class="math inline">\(3\,\mathrm{V}\)</span>
+がかかるとき、倍率器には残りの <span
+class="math inline">\(12\,\mathrm{V}\)</span>（<span
+class="math inline">\(4\)</span> 倍分）を分担させます。 <span
+class="math display">\[
+R_m = (n - 1) r = (5 - 1) \times 5\,\mathrm{k}\Omega =
+\mathbf{20\,\mathrm{k}\Omega}
+\]</span> したがって、<span
+class="math inline">\(\mathbf{20\,\mathrm{k}\Omega}\)</span> の抵抗を
+<strong>電圧計に直列に接続</strong> します。</p>
+<h2 id="電流計を電圧計として使う内部抵抗を考慮した抵抗測定">4.
+電流計を電圧計として使う・内部抵抗を考慮した抵抗測定</h2>
+<h3 id="電流計を電圧計として使う">電流計を電圧計として使う</h3>
+<p>内部抵抗 <span class="math inline">\(r_a\)</span>、最大目盛 <span
+class="math inline">\(I_{\max}\)</span> の電流計は、そのままでも最大
+<span class="math inline">\(V_0 = r_a I_{\max}\,[\mathrm{V}]\)</span>
+まで測れる電圧計とみなせます。ただし <span
+class="math inline">\(r_a\)</span> は小さいため、大きな抵抗 <span
+class="math inline">\(R\)</span> を <strong>直列</strong>
+に挿入して電圧計として使います。</p>
+<p>希望する最大測定電圧を <span class="math inline">\(V_{\max}\)</span>
+とすると、直列回路全体の抵抗は <span class="math inline">\(r_a +
+R\)</span> なので、 <span class="math display">\[
+V_{\max} = (r_a + R) I_{\max} \qquad \Longrightarrow \qquad R =
+\frac{V_{\max}}{I_{\max}} - r_a
+\]</span> となります（<span class="math inline">\(V_0 = r_a
+I_{\max}\)</span> として倍率器の式 <span class="math inline">\(R =
+(n-1)r_a\)</span> を使っても同じ答えになります）。</p>
+<h3 id="内部抵抗を考慮した抵抗の測定">内部抵抗を考慮した抵抗の測定</h3>
+<p>オームの法則 <span class="math inline">\(R = \frac{V}{I}\)</span>
+を用いて抵抗値 <span class="math inline">\(R\)</span>
+を測定するとき、計器の内部抵抗が無視できない場合は回路のつなぎ方に注意が必要です。</p>
+<pre><code> ┌─────●──────( A: 内部抵抗 r_a )───┐
+ │     │                             │
+(E)  ( V: 内部抵抗 r_v )           [ R ]
+ │     │                             │
+ └─────●─────────────────────────────┘
+</code></pre>
+<p>上図のように電圧計が「電流計 <span class="math inline">\(A\)</span>
+と抵抗 <span class="math inline">\(R\)</span>
+の直列部分」の両端につながっている場合、電圧計の読み <span
+class="math inline">\(V\)</span> には電流計の内部抵抗 <span
+class="math inline">\(r_a\)</span> での電圧降下も含まれます。したがって
+<span class="math inline">\(V = I(r_a + R)\)</span> となり、真の抵抗
+<span class="math inline">\(R\)</span> は <span class="math display">\[
+R = \frac{V}{I} - r_a
+\]</span> で求められます（<span class="math inline">\(r_a\)</span> が
+<span class="math inline">\(R\)</span> に比べて十分小さいときは <span
+class="math inline">\(R \approx \frac{V}{I}\)</span>
+と近似できます）。また、電圧計の内部抵抗 <span
+class="math inline">\(r_v\)</span>
+が十分大きければ電圧計へ分流する電流を無視でき、電源電圧 <span
+class="math inline">\(E\)</span> と <span
+class="math inline">\(V\)</span> は一致します。</p>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>電流計と電圧計について、次の (a)・(b) にそれぞれ答えよ。 (a)
+測定対象に対する接続方法（直列・並列の別） (b) 理想的な内部抵抗の値</li>
+<li>最大目盛 <span
+class="math inline">\(2\,\mathrm{mA}\)</span>、内部抵抗 <span
+class="math inline">\(27\,\Omega\)</span> の電流計を用いて、最大 <span
+class="math inline">\(20\,\mathrm{mA}\)</span>
+までの電流を測定したい。どの抵抗をどのように接続すればよいか。</li>
+<li>最大目盛 <span
+class="math inline">\(5\,\mathrm{V}\)</span>、内部抵抗 <span
+class="math inline">\(4\,\mathrm{k}\Omega\)</span>
+の電圧計を用いて、最大 <span
+class="math inline">\(30\,\mathrm{V}\)</span>
+までの電圧を測定したい。どの抵抗をどのように接続すればよいか。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li><p>最大目盛 <span
+class="math inline">\(2\,\mathrm{mA}\)</span>、内部抵抗 <span
+class="math inline">\(50\,\Omega\)</span> の直流電流計を使って、最大
+<span class="math inline">\(12\,\mathrm{V}\)</span>
+まで測定できる直流電圧計を構成したい。何 <span
+class="math inline">\(\mathrm{k}\Omega\)</span>
+の抵抗をどのように接続すればよいか。</p></li>
+<li><p>電圧計・電流計を次の回路のようにつないで未知の抵抗 <span
+class="math inline">\(R\)</span> を測定したところ、電圧計の読みは <span
+class="math inline">\(4.5\,\mathrm{V}\)</span>、電流計の読みは <span
+class="math inline">\(50\,\mathrm{mA}\)</span>
+であった。電流計の内部抵抗を <span
+class="math inline">\(4\,\Omega\)</span>、電圧計の内部抵抗を無限大とするとき、抵抗
+<span class="math inline">\(R\,[\Omega]\)</span> を求めよ。</p>
+<pre><code> ┌─────●──────( A: r_a = 4Ω )───┐
+ │     │                          │
+(E)  ( V )                      [ R ]
+ │     │                          │
+ └─────●──────────────────────────┘
+</code></pre></li>
+<li><p>医療機器の電源ラインや生体計測では、シャント抵抗や高入力抵抗の考え方が使われる。次の
+(1)・(2) に答えよ。 (1) 内部抵抗 <span
+class="math inline">\(0.90\,\Omega\)</span>、最大目盛 <span
+class="math inline">\(50\,\mathrm{mA}\)</span> の電流計で <span
+class="math inline">\(500\,\mathrm{mA}\)</span> まで測定するには、何
+<span class="math inline">\(\Omega\)</span>
+のシャント抵抗（分流器）を並列に接続すればよいか。 (2)
+心電計の入力部（電圧を測る部分）の内部抵抗を数 <span
+class="math inline">\(\mathrm{M}\Omega\)</span>
+以上と非常に大きく設計する理由を、皮膚と電極の接触抵抗の影響に着目して簡潔に説明せよ。</p></li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(a) 電流計は <strong>直列</strong> に、電圧計は
+<strong>並列</strong> に接続します。 (b) 電流計は <span
+class="math inline">\(\mathbf{0\,\Omega}\)</span>（小さいほど良い）、電圧計は
+<span
+class="math inline">\(\mathbf{\infty}\)</span>（大きいほど良い）。</li>
+<li>倍率は <span class="math inline">\(n = \frac{20}{2} = 10\)</span>
+倍。分流器の抵抗値は <span class="math display">\[
+  R_s = \frac{r}{n - 1} = \frac{27}{10 - 1} = \frac{27}{9} =
+\mathbf{3.0\,\Omega}
+  \]</span> よって、<span
+class="math inline">\(\mathbf{3.0\,\Omega}\)</span> の抵抗を
+<strong>電流計に並列に接続</strong> する。 （検算：電流計側の電圧 <span
+class="math inline">\(2\,\mathrm{mA} \times 27\,\Omega =
+54\,\mathrm{mV}\)</span>、分流器側の電圧 <span
+class="math inline">\(18\,\mathrm{mA} \times 3.0\,\Omega =
+54\,\mathrm{mV}\)</span> で一致。）</li>
+<li>倍率は <span class="math inline">\(n = \frac{30}{5} = 6\)</span>
+倍。倍率器の抵抗値は <span class="math display">\[
+  R_m = (n - 1) r = (6 - 1) \times 4\,\mathrm{k}\Omega =
+\mathbf{20\,\mathrm{k}\Omega}
+  \]</span> よって、<span
+class="math inline">\(\mathbf{20\,\mathrm{k}\Omega}\)</span> の抵抗を
+<strong>電圧計に直列に接続</strong> する。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li><span class="math inline">\(12\,\mathrm{V}\)</span>
+を測るとき、回路全体に <span class="math inline">\(I_{\max} =
+2\,\mathrm{mA} = 2 \times 10^{-3}\,\mathrm{A}\)</span>
+が流れるようにすればよいので、全体の抵抗は <span class="math display">\[
+  r_a + R = \frac{V_{\max}}{I_{\max}} = \frac{12}{2 \times 10^{-3}} =
+6000\,\Omega = 6.0\,\mathrm{k}\Omega
+  \]</span> よって直列につなぐ抵抗は <span class="math display">\[
+  R = 6000 - 50 = 5950\,\Omega = \mathbf{5.95\,\mathrm{k}\Omega}
+  \]</span> したがって、<span
+class="math inline">\(\mathbf{5.95\,\mathrm{k}\Omega}\)</span> の抵抗を
+<strong>電流計に直列に接続</strong> する。</li>
+<li>電圧計が示している <span
+class="math inline">\(4.5\,\mathrm{V}\)</span> は、電流計（<span
+class="math inline">\(r_a = 4\,\Omega\)</span>）と抵抗 <span
+class="math inline">\(R\)</span>
+を直列にした部分の両端の電圧である。電流は <span class="math inline">\(I
+= 50\,\mathrm{mA} = 0.050\,\mathrm{A}\)</span> なので、 <span
+class="math display">\[
+  r_a + R = \frac{4.5}{0.050} = 90\,\Omega \qquad \Longrightarrow \qquad
+R = 90 - 4 = \mathbf{86\,\Omega}
+  \]</span></li>
+<li>(1) 倍率は <span class="math inline">\(n = \frac{500}{50} =
+10\)</span> 倍なので、 <span class="math display">\[
+  R_s = \frac{0.90}{10 - 1} = \frac{0.90}{9} = \mathbf{0.10\,\Omega}
+  \]</span> (2)
+入力抵抗が小さいと生体側から心電計へ電流が流れ込んでしまい、
+<strong>皮膚と電極の接触抵抗による電圧降下</strong>
+が大きくなって、正確な生体電位（電圧）が測れなくなるためです（電流がほとんど流れない理想的な電圧計に近づけるため）。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input type="checkbox" />電流計は「直列・内部抵抗小（理想は
+0）」、電圧計は「並列・内部抵抗大（理想は <span
+class="math inline">\(\infty\)</span>）」と即答できる。</label></li>
+<li><label><input type="checkbox" />分流器は「並列で <span
+class="math inline">\(R_s = \frac{r}{n-1}\)</span>」、倍率器は「直列で
+<span class="math inline">\(R_m =
+(n-1)r\)</span>」と区別して計算できる。</label></li>
+<li><label><input type="checkbox" />電流計に直列抵抗 <span
+class="math inline">\(R = \frac{V_{\max}}{I_{\max}} - r_a\)</span>
+をつなぐと電圧計として使えることを説明できる。</label></li>
+<li><label><input
+type="checkbox" />電流計・電圧計の内部抵抗があるときの測定誤差（電圧降下や分流）を考慮して計算できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="03_kirchhoff_and_superposition.html">&#9664; 前へ（第3回：キルヒホッフの法則と重ねの理）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="05_bridge_and_internal_resistance.html">次へ（第5回：ブリッジ回路と電圧源の内部抵抗） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

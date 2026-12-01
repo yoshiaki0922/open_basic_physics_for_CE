@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第5回：ブリッジ回路と電圧源の内部抵抗</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第5回：ブリッジ回路と電圧源の内部抵抗</h1>
+<p class="subtitle">電気工学1
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="04_measurement_methods.html">&#9664; 前へ（第4回：抵抗・電圧・電流の測定方法）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="06_dc_power.html">次へ（第6回：直流回路の電力） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#電源の種類等電位開放と短絡"
+id="toc-電源の種類等電位開放と短絡">1.
+電源の種類・等電位・開放と短絡</a></li>
+<li><a href="#電池の種類と電圧源の内部抵抗"
+id="toc-電池の種類と電圧源の内部抵抗">2.
+電池の種類と電圧源の内部抵抗</a></li>
+<li><a href="#電池の直列並列接続と電源の等価変換"
+id="toc-電池の直列並列接続と電源の等価変換">3.
+電池の直列・並列接続と電源の等価変換</a></li>
+<li><a href="#ホイートストーンブリッジ回路"
+id="toc-ホイートストーンブリッジ回路">4.
+ホイートストーンブリッジ回路</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />電圧源と電流源の違い、およびそれぞれで「開放」と「短絡」のどちらが危険かを説明できる。</label></li>
+<li><label><input
+type="checkbox" />一次電池と二次電池の違いと、代表的な電池の種類を区別できる。</label></li>
+<li><label><input type="checkbox" />電池の内部抵抗 <span
+class="math inline">\(r\)</span> による端子電圧の式 <span
+class="math inline">\(V = E - rI\)</span> と、<span
+class="math inline">\(V\text{-}I\)</span> グラフから <span
+class="math inline">\(E\)</span> と <span
+class="math inline">\(r\)</span> を求める方法を理解する。</label></li>
+<li><label><input
+type="checkbox" />電池の直列・並列接続、および電圧源と電流源の等価変換（<span
+class="math inline">\(E = I_0 r\)</span>）を計算できる。</label></li>
+<li><label><input
+type="checkbox" />ホイートストーンブリッジの平衡条件を使って、未知の抵抗や平衡時の合成抵抗を求められる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>観血的血圧モニタ（動脈圧ライン）や輸液ポンプの圧力センサの多くは、加わった力でわずかに抵抗値が変化する「ひずみゲージ」と、そのわずかな変化を精密に検出する「ホイートストーンブリッジ」を組み合わせて作られています。また、除細動器・人工呼吸器・シリンジポンプなどの医療機器には非常用・携帯用の二次電池が内蔵されています。電池が劣化すると「電圧計で測った無負荷時の電圧は正常なのに、負荷をかけた瞬間に内部抵抗で電圧が急降下して機器が停止する」という重大なトラブルが起きるため、内部抵抗の理解は臨床工学技士の保守点検業務に直結します。</p>
+<h1 id="解説">解説</h1>
+<h2 id="電源の種類等電位開放と短絡">1.
+電源の種類・等電位・開放と短絡</h2>
+<h3 id="電圧源と電流源">電圧源と電流源</h3>
+<p>回路に電力を供給する装置（起電力をもつもの）を <strong>電源</strong>
+といいます。電源には大きく分けて次の 2 種類があります。</p>
+<ul>
+<li><strong>電圧源</strong>
+：つなぐ負荷に関わらず一定の電圧を生じさせる電源（化学電池や定電圧電源など）。</li>
+<li><strong>電流源</strong>
+：つなぐ負荷に関わらず一定の電流を流そうとする電源（定電流電源。太陽電池が近い性質をもちます）。</li>
+</ul>
+<h3 id="等電位電圧降下がない場所">等電位（電圧降下がない場所）</h3>
+<p>オームの法則 <span class="math inline">\(V = IR\)</span> から、2
+点間の電位差 <span class="math inline">\(V\)</span> が <span
+class="math inline">\(0\)</span> になる条件、すなわち
+<strong>等電位</strong> になる条件は、<span
+class="math inline">\(\mathbf{I =
+0}\)</span>（電流が流れていない）または <span
+class="math inline">\(\mathbf{R =
+0}\)</span>（抵抗がゼロ）のどちらかです。回路図の配線部分は <span
+class="math inline">\(R = 0\,\Omega\)</span> とみなすため、1
+本の導線でつながれた部分はすべて等電位になります。また、片側が切り離された枝（開放端）には電流が流れないので、その枝に抵抗があっても電圧降下は起きません。</p>
+<h3 id="開放と短絡ショート">開放と短絡（ショート）</h3>
+<p>回路の端子を切り離して電流が流れない状態を <strong>開放</strong>
+、抵抗のほぼ <span class="math inline">\(0\,\Omega\)</span>
+の導線で直接つないでしまう状態を
+<strong>短絡（ショートサーキット）</strong>
+といいます。電圧源と電流源では、危険な状態がちょうど逆になります。</p>
+<table>
+<thead>
+<tr>
+<th>電源の種類</th>
+<th>短絡（端子を直結）</th>
+<th>開放（端子を切り離す）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>電圧源</td>
+<td><strong>厳禁（危険）</strong>
+：電圧を保とうとして膨大な電流が流れ、発熱・破損につながる</td>
+<td><strong>安全</strong> ：電流が流れないだけで、電圧が保たれる</td>
+</tr>
+<tr>
+<td>電流源</td>
+<td><strong>安全</strong> ：端子間電圧が <span
+class="math inline">\(0\,\mathrm{V}\)</span>
+になるだけで、電流は一定に保たれる</td>
+<td><strong>厳禁（危険）</strong>
+：電流を流そうとして極端な高電圧が発生し、放電などを起こす</td>
+</tr>
+</tbody>
+</table>
+<h2 id="電池の種類と電圧源の内部抵抗">2.
+電池の種類と電圧源の内部抵抗</h2>
+<h3 id="身近な電源電池の分類">身近な電源：電池の分類</h3>
+<p>化学反応を利用する <strong>化学電池</strong> には、使い切りの
+<strong>一次電池</strong> と、充電して繰り返し使える
+<strong>二次電池</strong>
+（蓄電池）があります（このほか燃料電池や、物理電池の太陽電池、生物電池の酵素電池などがあります）。</p>
+<table>
+<thead>
+<tr>
+<th>分類</th>
+<th>代表的な電池の名称</th>
+<th>公称電圧（目安）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一次電池（使い切り）</td>
+<td>マンガン乾電池、アルカリ乾電池</td>
+<td><span class="math inline">\(1.5\,\mathrm{V}\)</span></td>
+</tr>
+<tr>
+<td>一次電池（使い切り）</td>
+<td>酸化銀電池（銀酸化銀電池）</td>
+<td><span class="math inline">\(1.55\,\mathrm{V}\)</span></td>
+</tr>
+<tr>
+<td>一次電池（使い切り）</td>
+<td>空気亜鉛電池</td>
+<td><span class="math inline">\(1.65\,\mathrm{V}\)</span></td>
+</tr>
+<tr>
+<td>一次電池（使い切り）</td>
+<td>二酸化マンガンリチウム電池／塩化チオニルリチウム電池</td>
+<td><span class="math inline">\(3.0\,\mathrm{V}\)</span> ／ <span
+class="math inline">\(3.6\,\mathrm{V}\)</span></td>
+</tr>
+<tr>
+<td>二次電池（充電可能）</td>
+<td>ニッケル水素電池、ニッケルカドミウム電池</td>
+<td><span class="math inline">\(1.2\,\mathrm{V}\)</span></td>
+</tr>
+<tr>
+<td>二次電池（充電可能）</td>
+<td>鉛蓄電池</td>
+<td><span class="math inline">\(2.0\,\mathrm{V}\)</span></td>
+</tr>
+<tr>
+<td>二次電池（充電可能）</td>
+<td>リチウムイオン電池／リチウムイオンポリマー電池</td>
+<td><span class="math inline">\(3.6\,\mathrm{V}\)</span> ／ <span
+class="math inline">\(3.7\,\mathrm{V}\)</span></td>
+</tr>
+</tbody>
+</table>
+<h3 id="起電力と端子電圧内部抵抗">起電力と端子電圧・内部抵抗</h3>
+<p>電池に何もつないでいない状態（開放状態）で端子間に現れる電圧を
+<strong>起電力</strong> <span
+class="math inline">\(E\)</span>（開放電圧）といいます（ほかに通常使用時の目安である公称電圧、新品時の初期電圧、安全に放電できる下限の終止電圧などの用語があります）。</p>
+<p>理想的な電池では内部抵抗が <span
+class="math inline">\(0\,\Omega\)</span>
+ですが、実際の電池では電極表面への気泡の付着や反応物質の減少などにより、電気の流れを妨げる
+<strong>内部抵抗</strong> <span class="math inline">\(r\)</span>
+が存在します。起電力 <span class="math inline">\(E\)</span>、内部抵抗
+<span class="math inline">\(r\)</span> の電池に負荷抵抗 <span
+class="math inline">\(R\)</span> をつなぐと、次の式が成り立ちます。</p>
+<p><span class="math display">\[
+I = \frac{E}{r + R}, \qquad V = E - rI
+\]</span></p>
+<p>ここで <span class="math inline">\(V\)</span>
+は電池の端子間に実際に出力される <strong>端子電圧</strong> です（<span
+class="math inline">\(V = IR\)</span> でもあります）。電流 <span
+class="math inline">\(I\)</span> を取り出すほど内部抵抗での電圧降下
+<span class="math inline">\(rI\)</span> が大きくなり、端子電圧 <span
+class="math inline">\(V\)</span> は起電力 <span
+class="math inline">\(E\)</span> より下がります。また、電池が劣化すると
+<strong>内部抵抗が大きく増大する</strong> ため、無負荷時は <span
+class="math inline">\(E\)</span>
+に近い値が出ても、負荷をつなぐと電圧が大きく落ち込むようになります。</p>
+<pre><code> ┌──[ r ]──┐         V [V]
+ │ 電池内部│         ▲
+(E)        ├───●    E ┼───＼  (傾き = -r)
+ │         │   │      │       ＼
+ └─────────┘  [R]     │         ＼───► I [A]
+               │      0
+               ●
+ V = E - rI            r = -ΔV / ΔI
+</code></pre>
+<p>横軸に電流 <span class="math inline">\(I\)</span>、縦軸に端子電圧
+<span class="math inline">\(V\)</span> をとった <span
+class="math inline">\(V\text{-}I\)</span>
+グラフは右下がりの直線になり、縦軸の切片が起電力 <span
+class="math inline">\(E\)</span>、傾きの大きさが内部抵抗 <span
+class="math inline">\(r = -\frac{\Delta V}{\Delta I} = \frac{E -
+V}{I}\)</span> を表します。</p>
+<h3 id="例題1vtext-i-グラフと内部抵抗">例題1（<span
+class="math inline">\(V\text{-}I\)</span> グラフと内部抵抗）</h3>
+<p>ある電池に可変負荷抵抗 <span class="math inline">\(R\)</span>
+を接続して電流 <span class="math inline">\(I\)</span> と端子電圧 <span
+class="math inline">\(V\)</span> を測定したところ、開放時（<span
+class="math inline">\(I = 0\,\mathrm{A}\)</span>）の電圧は <span
+class="math inline">\(6.0\,\mathrm{V}\)</span>、電流 <span
+class="math inline">\(I = 2.0\,\mathrm{A}\)</span> のときの端子電圧は
+<span class="math inline">\(5.2\,\mathrm{V}\)</span> であった。(1)
+この電池の起電力 <span class="math inline">\(E\)</span> と内部抵抗 <span
+class="math inline">\(r\)</span> を求めよ。(2) <span
+class="math inline">\(I = 2.0\,\mathrm{A}\)</span> のときの負荷抵抗
+<span class="math inline">\(R\)</span> を求めよ。</p>
+<p>考え方と解答 : (1) <span class="math inline">\(I =
+0\,\mathrm{A}\)</span> のときの端子電圧が起電力なので、<span
+class="math inline">\(\mathbf{E = 6.0\,\mathrm{V}}\)</span> です。<span
+class="math inline">\(V = E - rI\)</span> に代入すると、 <span
+class="math display">\[
+r = \frac{E - V}{I} = \frac{6.0 - 5.2}{2.0} = \frac{0.8}{2.0} =
+\mathbf{0.40\,\Omega}
+\]</span> (2) 端子電圧 <span class="math inline">\(V =
+5.2\,\mathrm{V}\)</span> がそのまま負荷抵抗 <span
+class="math inline">\(R\)</span> にかかっているので、オームの法則より
+<span class="math display">\[
+R = \frac{V}{I} = \frac{5.2}{2.0} = \mathbf{2.6\,\Omega}
+\]</span></p>
+<h2 id="電池の直列並列接続と電源の等価変換">3.
+電池の直列・並列接続と電源の等価変換</h2>
+<h3 id="電池の直列接続と並列接続">電池の直列接続と並列接続</h3>
+<p>起電力 <span class="math inline">\(E\)</span>、内部抵抗 <span
+class="math inline">\(r\)</span> の同じ電池を <span
+class="math inline">\(n\)</span>
+個接続した場合の合成電源（等価回路）は次のようになります。</p>
+<ul>
+<li><strong>直列接続</strong> ：電池を同じ向きに直列につなぐと、起電力は
+<span class="math inline">\(\mathbf{nE}\)</span>
+に、内部抵抗も直列合成で <span
+class="math inline">\(\mathbf{nr}\)</span>
+になります（高い電圧を得たいときに使います）。</li>
+<li><strong>並列接続</strong>
+：同じ電池を並列につなぐと、負荷に流れる電流 <span
+class="math inline">\(I\)</span> を <span
+class="math inline">\(n\)</span> 個で分担する（1 個あたり <span
+class="math inline">\(\frac{I}{n}\)</span>）ため、電池 1
+個あたりの負担が減って使用時間（容量）が <span
+class="math inline">\(n\)</span> 倍になります。等価な 1
+個の電池に直すと、起電力は <span
+class="math inline">\(\mathbf{E}\)</span>
+のまま、内部抵抗は並列合成により <span
+class="math inline">\(\mathbf{\frac{r}{n}}\)</span> になります。</li>
+</ul>
+<h3 id="電圧源と電流源の等価変換">電圧源と電流源の等価変換</h3>
+<p>実際の電源回路は、理想電圧源 <span class="math inline">\(E\)</span>
+と <strong>直列</strong> の内部抵抗 <span
+class="math inline">\(r_V\)</span>
+で表す「定電圧電源モデル」と、理想電流源 <span
+class="math inline">\(I_0\)</span> と <strong>並列</strong> の内部抵抗
+<span class="math inline">\(r_I\)</span>
+で表す「定電流電源モデル」のどちらでも表現でき、次の関係で互いに変換できます。</p>
+<ul>
+<li>定電圧電源では内部抵抗 <span class="math inline">\(r_V\)</span>
+が小さいほど理想的、定電流電源では内部抵抗 <span
+class="math inline">\(r_I\)</span> が大きいほど理想的です。</li>
+<li>両者を等価変換するとき、内部抵抗は共通（<span
+class="math inline">\(\mathbf{r_V = r_I =
+r}\)</span>）であり、次の式で変換します。</li>
+</ul>
+<p><span class="math display">\[
+\text{電圧源} \rightarrow \text{電流源}: \; I_0 = \frac{E}{r}, \qquad
+\text{電流源} \rightarrow \text{電圧源}: \; E = I_0 r
+\]</span>
+また、電流源が複数並列に接続されているときは、電流源どうしを足し合わせ、内部抵抗は並列に合成して
+1 つの電源にまとめることができます。</p>
+<h2 id="ホイートストーンブリッジ回路">4.
+ホイートストーンブリッジ回路</h2>
+<p>未知の抵抗 <span class="math inline">\(R_x\)</span> を測る際、電源
+<span class="math inline">\(E\)</span> と電流計だけで <span
+class="math inline">\(R_x = \frac{E}{I} - r_A\)</span>
+と計算する方法では、電源電圧 <span class="math inline">\(E\)</span>
+が少しでも変動すると誤差が出てしまいます。この電源電圧の影響を受けずに抵抗を精密に測定できるのが
+<strong>ホイートストーンブリッジ</strong> です。</p>
+<pre><code>            a
+         ／   ＼
+       R1       R3 (可変：平衡辺)
+      ／         ＼
+┌──●─────( G )─────●──┐
+│    ＼    b    ／    │
+│     R2       Rx     │
+│       ＼   ／       │
+│                     │
+└───────( E )─────────┘
+</code></pre>
+<p>（図では左の節点から上枝 <span class="math inline">\(R_1 \to a \to
+R_3\)</span>、下枝 <span class="math inline">\(R_2 \to b \to
+R_x\)</span> が右の節点へ合流し、<span
+class="math inline">\(a\text{-}b\)</span> 間に検流計 G
+が接続されています）</p>
+<p>ここで <span class="math inline">\(R_1, R_2\)</span>
+は既知の抵抗（比例辺）、<span class="math inline">\(R_3\)</span>
+は可変抵抗（平衡辺）、<span class="math inline">\(R_x\)</span>
+は知りたい未知抵抗、G は感度の良い電流計である <strong>検流計</strong>
+です。</p>
+<p>可変抵抗 <span class="math inline">\(R_3\)</span> を調整して、検流計
+G に電流がまったく流れない状態（針の振れが <span
+class="math inline">\(0\)</span>）になったとき、ブリッジは
+<strong>平衡</strong> しているといいます。このとき <span
+class="math inline">\(a\)</span> 点と <span
+class="math inline">\(b\)</span> 点は <strong>等電位（<span
+class="math inline">\(V_a = V_b\)</span>）</strong> です。</p>
+<p>G に電流が流れないので、上枝（<span
+class="math inline">\(R_1\)</span> と <span
+class="math inline">\(R_3\)</span> の直列）と下枝（<span
+class="math inline">\(R_2\)</span> と <span
+class="math inline">\(R_x\)</span> の直列）それぞれに電源電圧 <span
+class="math inline">\(E\)</span>
+が分圧されます。電源の負極（右側）を基準 <span
+class="math inline">\(0\,\mathrm{V}\)</span> とすると、 <span
+class="math display">\[
+V_a = \frac{R_3}{R_1 + R_3} E, \qquad V_b = \frac{R_x}{R_2 + R_x} E
+\]</span> <span class="math inline">\(V_a = V_b\)</span>
+とおくと、両辺から電源電圧 <span class="math inline">\(E\)</span>
+が消去できます。 <span class="math display">\[
+\frac{R_3}{R_1 + R_3} = \frac{R_x}{R_2 + R_x} \quad \Longrightarrow
+\quad R_3(R_2 + R_x) = R_x(R_1 + R_3)
+\]</span> 展開して両辺の <span class="math inline">\(R_3 R_x\)</span>
+を消すと、次の <strong>ブリッジの平衡条件</strong> が得られます。 <span
+class="math display">\[
+R_1 R_x = R_2 R_3 \qquad \Longrightarrow \qquad R_x = \frac{R_2
+R_3}{R_1}
+\]</span> これは <strong>向かい合う（対角の）抵抗の積が等しい</strong>
+と覚えると便利です。式の中に電源電圧 <span
+class="math inline">\(E\)</span>
+が含まれないため、電源が不安定でも高精度に <span
+class="math inline">\(R_x\)</span>
+を求められます。さらに、ひずみゲージ（加わった力や圧力による変形に応じて抵抗値が変化するセンサ）をブリッジの
+1
+辺に組み込むことで、圧力・トルク・加速度の精密計測にも広く応用されています。</p>
+<h3
+id="例題2ホイートストーンブリッジの平衡と合成抵抗">例題2（ホイートストーンブリッジの平衡と合成抵抗）</h3>
+<p>上のホイートストーンブリッジにおいて、<span class="math inline">\(R_1
+= 200\,\Omega\)</span>、<span class="math inline">\(R_2 =
+400\,\Omega\)</span>、<span class="math inline">\(R_3 =
+100\,\Omega\)</span> としたとき検流計 G の電流が <span
+class="math inline">\(0\)</span> になった。(1) 未知抵抗 <span
+class="math inline">\(R_x\)</span> を求めよ。(2)
+この平衡状態における電源から見た回路全体の合成抵抗を求めよ。</p>
+<p>考え方と解答 : (1) 平衡条件「対角の積が等しい」より <span
+class="math inline">\(R_1 R_x = R_2 R_3\)</span> なので、 <span
+class="math display">\[
+200 R_x = 400 \times 100 \qquad \Longrightarrow \qquad R_x = \frac{400
+\times 100}{200} = \mathbf{200\,\Omega}
+\]</span> (2) 検流計 G には電流が流れていないので、中央の G
+の枝を切り離して考えても回路全体の電流は変わりません。上枝は <span
+class="math inline">\(200 + 100 = 300\,\Omega\)</span>、下枝は <span
+class="math inline">\(400 + 200 = 600\,\Omega\)</span>
+の並列接続になるため、合成抵抗 <span
+class="math inline">\(R_{\text{total}}\)</span> は <span
+class="math display">\[
+R_{\text{total}} = \frac{300 \times 600}{300 + 600} = \frac{180000}{900}
+= \mathbf{200\,\Omega}
+\]</span></p>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>電源と電池について、次の (a)〜(c) に答えよ。 (a)
+電圧源は「開放」と「短絡」のどちらが危険か。 (b)
+電流源は「開放」と「短絡」のどちらが危険か。 (c)
+一次電池と二次電池をそれぞれ 1 つずつ挙げよ。</li>
+<li>起電力 <span
+class="math inline">\(1.5\,\mathrm{V}\)</span>、内部抵抗 <span
+class="math inline">\(0.5\,\Omega\)</span> の電池に、<span
+class="math inline">\(2.5\,\Omega\)</span>
+の負荷抵抗を接続した。回路に流れる電流 <span
+class="math inline">\(I\)</span> と、電池の端子電圧 <span
+class="math inline">\(V\)</span> を求めよ。</li>
+<li>起電力 <span class="math inline">\(12\,\mathrm{V}\)</span>、内部抵抗
+<span class="math inline">\(2\,\Omega\)</span>
+の電圧源を、等価な定電流電源（電流源 <span
+class="math inline">\(I_0\)</span> と並列の内部抵抗 <span
+class="math inline">\(r\)</span>）に変換せよ。また、同じ電池（起電力
+<span class="math inline">\(3.0\,\mathrm{V}\)</span>、内部抵抗 <span
+class="math inline">\(0.6\,\Omega\)</span>）を 3
+個並列に接続したときの、全体の起電力と合成内部抵抗を求めよ。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li><p>ホイートストーンブリッジ回路において、上枝に <span
+class="math inline">\(R_1 = 12\,\mathrm{k}\Omega\)</span> と可変抵抗
+<span class="math inline">\(R_3\)</span>、下枝に <span
+class="math inline">\(R_2 = 4\,\mathrm{k}\Omega\)</span> と未知抵抗
+<span class="math inline">\(R_x\)</span> を配置した。<span
+class="math inline">\(R_3 = 6.0\,\mathrm{k}\Omega\)</span>
+のときに検流計の電流が <span class="math inline">\(0\)</span>
+になった。<span class="math inline">\(R_x\)</span>
+の値と、このとき電源から見たブリッジ全体の合成抵抗を求めよ。</p></li>
+<li><p>次の図のように 5 個の抵抗をブリッジ状に接続した。端子 <span
+class="math inline">\(a\text{-}b\)</span> 間の合成抵抗を求めよ。</p>
+<pre><code>      ┌──[ 6Ω ]───●───[ 9Ω ]──┐
+      │            │            │
+a ──●─┤         [ 50Ω ]         ├─●── b
+      │            │            │
+      └──[ 12Ω ]──●──[ 18Ω ]──┘
+</code></pre></li>
+<li><p>携帯型シリンジポンプに使う電池（新品時と劣化時の比較）について、スイッチを開放した無負荷状態で端子電圧を測ると
+<span class="math inline">\(10.0\,\mathrm{V}\)</span>、<span
+class="math inline">\(4.0\,\Omega\)</span>
+の試験用負荷抵抗をつないだ状態では端子電圧が <span
+class="math inline">\(8.0\,\mathrm{V}\)</span>
+に下がった（電圧計の内部抵抗は無限大とする）。 (1) この電池の起電力
+<span class="math inline">\(E\)</span> と内部抵抗 <span
+class="math inline">\(r\)</span> を求めよ。 (2)
+さらに劣化が進んで内部抵抗が <span
+class="math inline">\(4.0\,\Omega\)</span> まで増えた場合、同じ <span
+class="math inline">\(4.0\,\Omega\)</span> の負荷をつなぐと端子電圧は何
+<span class="math inline">\(\mathrm{V}\)</span>
+まで低下するか。</p></li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(a) <strong>短絡</strong> （膨大な電流が流れるため）。 (b)
+<strong>開放</strong> （極端な高電圧が発生するため）。 (c)
+一次電池の例：アルカリ乾電池・マンガン乾電池・酸化銀電池など。二次電池の例：リチウムイオン電池・ニッケル水素電池・鉛蓄電池など。</li>
+<li>全抵抗は <span class="math inline">\(r + R = 0.5 + 2.5 =
+3.0\,\Omega\)</span> なので、電流は <span class="math display">\[
+  I = \frac{E}{r + R} = \frac{1.5}{3.0} = \mathbf{0.50\,\mathrm{A}}
+  \]</span> 端子電圧は <span class="math inline">\(V = E - rI = 1.5 -
+0.5 \times 0.50 = \mathbf{1.25\,\mathrm{V}}\)</span>（または <span
+class="math inline">\(V = IR = 0.50 \times 2.5 =
+1.25\,\mathrm{V}\)</span>）。</li>
+<li>電圧源から電流源への変換は内部抵抗 <span
+class="math inline">\(r\)</span> が共通で <span
+class="math inline">\(I_0 = \frac{E}{r}\)</span> なので、 <span
+class="math display">\[
+  I_0 = \frac{12}{2} = \mathbf{6.0\,\mathrm{A}}, \qquad r =
+\mathbf{2\,\Omega}
+  \]</span> また、同じ電池を 3
+個並列に接続すると、全体の起電力はそのまま <span
+class="math inline">\(\mathbf{3.0\,\mathrm{V}}\)</span> 、合成内部抵抗は
+<span class="math inline">\(\frac{0.6}{3} =
+\mathbf{0.2\,\Omega}\)</span> となる。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>平衡条件 <span class="math inline">\(R_1 R_x = R_2 R_3\)</span>
+より、 <span class="math display">\[
+  12 R_x = 4 \times 6.0 \qquad \Longrightarrow \qquad R_x =
+\frac{24}{12} = \mathbf{2.0\,\mathrm{k}\Omega}
+  \]</span>
+平衡時は中央の検流計に電流が流れないので切り離して計算できる。上枝の合計は
+<span class="math inline">\(12 + 6.0 =
+18\,\mathrm{k}\Omega\)</span>、下枝の合計は <span
+class="math inline">\(4 + 2.0 = 6.0\,\mathrm{k}\Omega\)</span>
+であり、これらの並列合成は <span class="math display">\[
+  R_{\text{total}} = \frac{18 \times 6.0}{18 + 6.0} = \frac{108}{24} =
+\mathbf{4.5\,\mathrm{k}\Omega}
+  \]</span></li>
+<li>対角の積を確かめると <span class="math inline">\(6 \times 18 =
+108\)</span>、<span class="math inline">\(12 \times 9 = 108\)</span>
+であり等しい。よって <strong>ブリッジが平衡している</strong> ため中央の
+<span class="math inline">\(50\,\Omega\)</span>
+には電流が流れない。中央の枝を外して考えると、上枝 <span
+class="math inline">\(6 + 9 = 15\,\Omega\)</span> と下枝 <span
+class="math inline">\(12 + 18 = 30\,\Omega\)</span>
+の並列接続になるので、 <span class="math display">\[
+  R_{ab} = \frac{15 \times 30}{15 + 30} = \frac{450}{45} =
+\mathbf{10\,\Omega}
+  \]</span></li>
+<li>(1) 開放電圧がそのまま起電力なので <span
+class="math inline">\(\mathbf{E = 10.0\,\mathrm{V}}\)</span>
+である。負荷 <span class="math inline">\(4.0\,\Omega\)</span>
+をつないだとき端子電圧が <span
+class="math inline">\(8.0\,\mathrm{V}\)</span>
+なので、回路を流れる電流は <span class="math display">\[
+  I = \frac{V}{R} = \frac{8.0}{4.0} = 2.0\,\mathrm{A}
+  \]</span> よって内部抵抗は <span class="math display">\[
+  r = \frac{E - V}{I} = \frac{10.0 - 8.0}{2.0} = \frac{2.0}{2.0} =
+\mathbf{1.0\,\Omega}
+  \]</span> (2) 内部抵抗が <span class="math inline">\(r&#39; =
+4.0\,\Omega\)</span> になると、回路全体の抵抗は <span
+class="math inline">\(4.0 + 4.0 = 8.0\,\Omega\)</span>、電流は <span
+class="math inline">\(I&#39; = \frac{10.0}{8.0} =
+1.25\,\mathrm{A}\)</span> となる。したがって端子電圧は <span
+class="math display">\[
+  V&#39; = I&#39; R = 1.25 \times 4.0 = \mathbf{5.0\,\mathrm{V}}
+  \]</span> このように内部抵抗が増大すると、無負荷電圧が <span
+class="math inline">\(10.0\,\mathrm{V}\)</span>
+であっても動作中の端子電圧が大きく低下する。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />「電圧源は短絡禁止・電流源は開放禁止」と理由を即答できる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(V = E -
+rI\)</span>
+を使って起電力・内部抵抗・端子電圧を計算できる。</label></li>
+<li><label><input type="checkbox" />電池の直列（起電力 <span
+class="math inline">\(nE\)</span>、内部抵抗 <span
+class="math inline">\(nr\)</span>）と並列（起電力 <span
+class="math inline">\(E\)</span>、内部抵抗 <span
+class="math inline">\(r/n\)</span>）、および電源の等価変換 <span
+class="math inline">\(E = I_0 r\)</span> を区別できる。</label></li>
+<li><label><input type="checkbox" />ホイートストーンブリッジの平衡条件
+<span class="math inline">\(R_1 R_x = R_2 R_3\)</span>
+を使って未知抵抗や平衡時の合成抵抗を求められる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="04_measurement_methods.html">&#9664; 前へ（第4回：抵抗・電圧・電流の測定方法）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="06_dc_power.html">次へ（第6回：直流回路の電力） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

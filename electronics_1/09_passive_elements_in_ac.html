@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第9回：交流回路における受動素子の特性</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第9回：交流回路における受動素子の特性</h1>
+<p class="subtitle">電気工学1
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="08_ac_characteristics.html">&#9664; 前へ（第8回：交流の特性）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="10_series_ac_circuits.html">次へ（第10回：受動素子を直列に接続した交流回路の特性） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#交流のベクトル表示大きさと位相の表現"
+id="toc-交流のベクトル表示大きさと位相の表現">1.
+交流のベクトル表示（大きさと位相の表現）</a></li>
+<li><a href="#抵抗器rの交流特性" id="toc-抵抗器rの交流特性">2.
+抵抗器（<span class="math inline">\(R\)</span>）の交流特性</a></li>
+<li><a href="#インダクタコイル-lの交流特性"
+id="toc-インダクタコイル-lの交流特性">3. インダクタ（コイル <span
+class="math inline">\(L\)</span>）の交流特性</a></li>
+<li><a href="#キャパシタコンデンサ-cの交流特性"
+id="toc-キャパシタコンデンサ-cの交流特性">4. キャパシタ（コンデンサ
+<span class="math inline">\(C\)</span>）の交流特性</a></li>
+<li><a href="#インピーダンスアドミタンスと-3-素子の比較"
+id="toc-インピーダンスアドミタンスと-3-素子の比較">5.
+インピーダンス・アドミタンスと 3 素子の比較</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />正弦波交流を「実効値」と「位相角」によるベクトル表示（<span
+class="math inline">\(\dot{E} =
+E\angle\varphi\)</span>）で表せる。</label></li>
+<li><label><input type="checkbox" />抵抗 <span
+class="math inline">\(R\)</span>、インダクタ <span
+class="math inline">\(L\)</span>、キャパシタ <span
+class="math inline">\(C\)</span>
+が直流と交流でそれぞれどのように振る舞うか説明できる。</label></li>
+<li><label><input type="checkbox" />誘導リアクタンス <span
+class="math inline">\(X_L = \omega L = 2\pi f L\)</span>
+と容量リアクタンス <span class="math inline">\(X_C = \frac{1}{\omega C}
+= \frac{1}{2\pi f C}\)</span> を計算できる。</label></li>
+<li><label><input
+type="checkbox" />抵抗・インダクタ・キャパシタにおける電圧と電流の位相差（同相、<span
+class="math inline">\(\frac{\pi}{2}\)</span> 遅れ、<span
+class="math inline">\(\frac{\pi}{2}\)</span>
+進み）をベクトル図で表せる。</label></li>
+<li><label><input type="checkbox" />インピーダンス <span
+class="math inline">\(Z\,[\Omega]\)</span> とアドミタンス <span
+class="math inline">\(Y\,[\mathrm{S}]\)</span>
+の意味を説明できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>生体信号（心電図や脳波など）からノイズを取り除くフィルタ回路や、患者を電撃から守る安全設計では、抵抗器（<span
+class="math inline">\(R\)</span>）・インダクタ（<span
+class="math inline">\(L\)</span>）・キャパシタ（<span
+class="math inline">\(C\)</span>）の周波数ごとの性質が主役になります。たとえばコンデンサは「直流は遮断し、交流は周波数が高いほどよく通す」ため、生体アンプの直流オフセット除去に使われる一方、電源線と機器外装のわずかな静電容量（浮遊容量）を通じて高周波の漏れ電流が生じる原因にもなります。インダクタやキャパシタのリアクタンスと位相差を理解することは、医療機器の信号処理と電気的安全管理の基礎になります。</p>
+<h1 id="解説">解説</h1>
+<h2 id="交流のベクトル表示大きさと位相の表現">1.
+交流のベクトル表示（大きさと位相の表現）</h2>
+<p>大きさと向きをもつ量を <strong>ベクトル量</strong>
+といいます。同じ周波数の正弦波交流回路では、すべての波で波形（<span
+class="math inline">\(\sin\)</span>）と角周波数（<span
+class="math inline">\(\omega\)</span>）が共通しているため、「大きさ（
+<strong>実効値</strong> <span
+class="math inline">\(E\)</span>）」と「向き（基準からの角度＝
+<strong>偏角</strong> <span class="math inline">\(\varphi\)</span>）」の
+2 つだけを取り出して矢印（ベクトル）で表すことができます。</p>
+<p><span class="math display">\[
+e = \sqrt{2} E \sin(\omega t + \varphi) \quad \Longleftrightarrow \quad
+\dot{E} = E \angle \varphi
+\]</span></p>
+<p>ここで注意すべき大切なルールが 2 つあります。</p>
+<ul>
+<li>ベクトルの長さは最大値 <span class="math inline">\(E_m\)</span>
+ではなく <strong>実効値</strong> <span class="math inline">\(E\)</span>
+を使うこと。</li>
+<li>偏角 <span class="math inline">\(\varphi\)</span>
+は基準線（水平右向き）から <strong>反時計回りを正（進み）</strong> 、
+<strong>時計回りを負（遅れ）</strong> とすること。</li>
+</ul>
+<p>このように表すと、交流電圧や電流の足し算・引き算（<span
+class="math inline">\(\dot{E}_1 + \dot{E}_2\)</span> や <span
+class="math inline">\(\dot{E}_1 -
+\dot{E}_2\)</span>）も矢印の合成として視覚的に扱えるようになります。</p>
+<h2 id="抵抗器rの交流特性">2. 抵抗器（<span
+class="math inline">\(R\)</span>）の交流特性</h2>
+<p>電源を必要としない回路素子（抵抗器・インダクタ・キャパシタ）を
+<strong>受動素子</strong> といいます。</p>
+<p>抵抗値 <span class="math inline">\(R\,[\Omega]\)</span> の
+<strong>抵抗器</strong> に正弦波交流電圧 <span class="math inline">\(e =
+\sqrt{2} E \sin(\omega t + \varphi)\)</span>
+を加えると、どの瞬間でもオームの法則 <span class="math inline">\(i =
+\frac{e}{R}\)</span> が成り立ちます。 <span class="math display">\[
+i = \frac{\sqrt{2}E}{R}\sin(\omega t + \varphi) = \sqrt{2}I \sin(\omega
+t + \varphi), \qquad I = \frac{E}{R}
+\]</span> 抵抗器には次の特徴があります。</p>
+<ul>
+<li>抵抗値 <span class="math inline">\(R\)</span> は
+<strong>周波数に無関係</strong>
+で、直流でも交流でも電流の妨げ方は同じです。</li>
+<li>電圧と電流に位相差がなく、 <strong>同相</strong> です（基準 <span
+class="math inline">\(\dot{E} = E\angle 0\)</span> なら <span
+class="math inline">\(\dot{I} = \frac{E}{R}\angle 0\)</span>）。</li>
+</ul>
+<h2 id="インダクタコイル-lの交流特性">3. インダクタ（コイル <span
+class="math inline">\(L\)</span>）の交流特性</h2>
+<p>導線を円筒状などに巻いた素子をコイルといい、電気工学では
+<strong>インダクタ</strong>
+と呼びます。インダクタは電流の変化に逆らう性質（
+<strong>自己インダクタンス</strong> ）をもち、量記号は <span
+class="math inline">\(L\)</span>、単位は <strong>ヘンリー <span
+class="math inline">\([\mathrm{H}]\)</span></strong> です。</p>
+<ul>
+<li>直流回路（定常状態）：電流が変化しないため、インダクタは単なる導線（
+<strong>短絡</strong> ）とみなせます。</li>
+<li>交流回路：電流が絶えず変化するため、交流電流を妨げる働きが現れます。この大きさを
+<strong>誘導リアクタンス</strong> <span
+class="math inline">\(X_L\,[\Omega]\)</span> といいます。</li>
+</ul>
+<p><span class="math display">\[
+X_L = \omega L = 2\pi f L \quad [\Omega], \qquad I = \frac{E}{X_L} =
+\frac{E}{2\pi f L} \quad [\mathrm{A}]
+\]</span> 誘導リアクタンスは <strong>周波数 <span
+class="math inline">\(f\)</span> に比例</strong>
+します。周波数が高いほど電流を強く妨げ（通しにくくなり）、逆に直流（<span
+class="math inline">\(f = 0\)</span>）では <span
+class="math inline">\(X_L = 0\,\Omega\)</span>（短絡）になります。</p>
+<p>また、インダクタでは電圧と電流の間にちょうど <span
+class="math inline">\(\frac{\pi}{2}\,\mathrm{rad}\)</span>（<span
+class="math inline">\(90^\circ\)</span>）の位相差が生じます。</p>
+<ul>
+<li>電圧を基準にすると、 <strong>電流は電圧より <span
+class="math inline">\(\frac{\pi}{2}\)</span> 遅れる</strong> ：<span
+class="math inline">\(\dot{E} = E\angle 0\)</span> のとき <span
+class="math inline">\(\dot{I} = \frac{E}{\omega L}\angle
+-\frac{\pi}{2}\)</span></li>
+<li>電流を基準にすると、 <strong>電圧は電流より <span
+class="math inline">\(\frac{\pi}{2}\)</span> 進む</strong> ：<span
+class="math inline">\(\dot{I} = I\angle 0\)</span> のとき <span
+class="math inline">\(\dot{E} = \omega L I \angle
++\frac{\pi}{2}\)</span></li>
+</ul>
+<h3
+id="例題1インダクタのリアクタンスと電流">例題1（インダクタのリアクタンスと電流）</h3>
+<p>自己インダクタンス <span class="math inline">\(L =
+50\,\mathrm{mH}\)</span> のインダクタに、実効値 <span
+class="math inline">\(E = 31.4\,\mathrm{V}\)</span>、周波数 <span
+class="math inline">\(f = 100\,\mathrm{Hz}\)</span>
+の交流電源を接続した。誘導リアクタンス <span
+class="math inline">\(X_L\)</span> と流れる電流の実効値 <span
+class="math inline">\(I\)</span> を求めよ（<span
+class="math inline">\(\pi = 3.14\)</span>
+とする）。また、電圧を基準（位相 <span
+class="math inline">\(0\)</span>）としたときの電流のベクトル表示を書け。</p>
+<p>考え方と解答： <span class="math inline">\(L = 50\,\mathrm{mH} =
+0.05\,\mathrm{H}\)</span> なので、誘導リアクタンスは <span
+class="math display">\[
+X_L = 2\pi f L = 2 \times 3.14 \times 100 \times 0.05 =
+\mathbf{31.4\,\Omega}
+\]</span> 電流の実効値は <span class="math display">\[
+I = \frac{E}{X_L} = \frac{31.4}{31.4} = \mathbf{1.0\,\mathrm{A}}
+\]</span> インダクタでは電圧に対して電流が <span
+class="math inline">\(\frac{\pi}{2}\)</span>
+遅れるため、電流のベクトル表示は <span
+class="math inline">\(\mathbf{\dot{I} = 1.0\angle
+-\frac{\pi}{2}\,\mathrm{[A]}}\)</span> です。</p>
+<h2 id="キャパシタコンデンサ-cの交流特性">4. キャパシタ（コンデンサ
+<span class="math inline">\(C\)</span>）の交流特性</h2>
+<p>2 枚の導体板の間に絶縁体を挟んだ素子をコンデンサといい、電気工学では
+<strong>キャパシタ</strong> と呼びます。電荷を蓄える性質（
+<strong>静電容量</strong> 、キャパシタンス）をもち、量記号は <span
+class="math inline">\(C\)</span>、単位は <strong>ファラド <span
+class="math inline">\([\mathrm{F}]\)</span></strong> （実際には <span
+class="math inline">\(\mu\mathrm{F}\)</span> や <span
+class="math inline">\(\mathrm{nF}\)</span>、<span
+class="math inline">\(\mathrm{pF}\)</span> などをよく使う）です。</p>
+<ul>
+<li>直流回路（定常状態）：間に絶縁体があるため電流を遮断（
+<strong>開放</strong> ）します。</li>
+<li>交流回路：電圧の向きが周期的に反転するため、充放電を繰り返すことで交流電流が流れます。交流電流を妨げる大きさを
+<strong>容量リアクタンス</strong> <span
+class="math inline">\(X_C\,[\Omega]\)</span> といいます。</li>
+</ul>
+<p><span class="math display">\[
+X_C = \frac{1}{\omega C} = \frac{1}{2\pi f C} \quad [\Omega], \qquad I =
+\frac{E}{X_C} = 2\pi f C E \quad [\mathrm{A}]
+\]</span> 容量リアクタンスは <strong>周波数 <span
+class="math inline">\(f\)</span> に反比例</strong>
+します。周波数が高いほどリアクタンスが小さくなって電流を通しやすくなり、直流（<span
+class="math inline">\(f = 0\)</span>）では無限大（開放）になります。</p>
+<p>キャパシタでも電圧と電流に <span
+class="math inline">\(\frac{\pi}{2}\,\mathrm{rad}\)</span>（<span
+class="math inline">\(90^\circ\)</span>）の位相差が生じますが、向きはインダクタと逆です。</p>
+<ul>
+<li>電圧を基準にすると、 <strong>電流は電圧より <span
+class="math inline">\(\frac{\pi}{2}\)</span> 進む</strong> ：<span
+class="math inline">\(\dot{E} = E\angle 0\)</span> のとき <span
+class="math inline">\(\dot{I} = \omega C E \angle
++\frac{\pi}{2}\)</span></li>
+<li>電流を基準にすると、 <strong>電圧は電流より <span
+class="math inline">\(\frac{\pi}{2}\)</span> 遅れる</strong> ：<span
+class="math inline">\(\dot{I} = I\angle 0\)</span> のとき <span
+class="math inline">\(\dot{E} = \frac{I}{\omega C} \angle
+-\frac{\pi}{2}\)</span></li>
+</ul>
+<h3
+id="例題2キャパシタのリアクタンスと電流">例題2（キャパシタのリアクタンスと電流）</h3>
+<p>静電容量 <span class="math inline">\(C = 2.0\,\mu\mathrm{F}\)</span>
+のキャパシタに、実効値 <span class="math inline">\(E =
+10\,\mathrm{V}\)</span>、周波数 <span class="math inline">\(f =
+500\,\mathrm{Hz}\)</span> の正弦波交流電圧を加えた。容量リアクタンス
+<span class="math inline">\(X_C\)</span> と流れる電流の実効値 <span
+class="math inline">\(I\)</span> を求めよ（<span
+class="math inline">\(\pi = 3.14\)</span> とする）。</p>
+<p>考え方と解答： <span class="math inline">\(C = 2.0 \times
+10^{-6}\,\mathrm{F}\)</span>、<span class="math inline">\(\omega = 2\pi
+f = 2 \times 3.14 \times 500 = 3140\,\mathrm{rad/s}\)</span> なので、
+<span class="math display">\[
+X_C = \frac{1}{\omega C} = \frac{1}{3140 \times 2.0 \times 10^{-6}} =
+\frac{1}{6.28 \times 10^{-3}} \approx \mathbf{159.2\,\Omega}
+\]</span> 流れる電流の実効値は <span class="math inline">\(I = \omega C
+E\)</span> を使うと分数計算なしで簡単に求まります。 <span
+class="math display">\[
+I = (6.28 \times 10^{-3}) \times 10 = 6.28 \times 10^{-2}\,\mathrm{A} =
+\mathbf{62.8\,\mathrm{mA}}
+\]</span></p>
+<h2 id="インピーダンスアドミタンスと-3-素子の比較">5.
+インピーダンス・アドミタンスと 3 素子の比較</h2>
+<p>抵抗とリアクタンスのように、交流電源からの電流の流れを妨げるものをまとめて
+<strong>インピーダンス</strong> <span
+class="math inline">\(Z\,[\Omega]\)</span>
+といいます（直流の抵抗の拡張）。また、インピーダンスの逆数を
+<strong>アドミタンス</strong> <span
+class="math inline">\(Y\,[\mathrm{S}]\)</span>（ジーメンス）といい、交流における電流の流れやすさを表します（直流のコンダクタンスの拡張）。
+<span class="math display">\[
+Z = \frac{E}{I} \quad [\Omega], \qquad Y = \frac{1}{Z} = \frac{I}{E}
+\quad [\mathrm{S}]
+\]</span></p>
+<p>3 つの受動素子の性質を一覧表とベクトル図で整理しておきましょう。</p>
+<table>
+<tbody>
+<tr>
+<td>項目</td>
+<td>抵抗器（<span class="math inline">\(R\)</span>）</td>
+<td>インダクタ（<span class="math inline">\(L\)</span>）</td>
+<td>キャパシタ（<span class="math inline">\(C\)</span>）</td>
+</tr>
+<tr>
+<td>直流定常状態</td>
+<td>抵抗 <span class="math inline">\(R\)</span> のまま</td>
+<td>短絡（導線）</td>
+<td>開放（電流 <span class="math inline">\(0\)</span>）</td>
+</tr>
+<tr>
+<td>交流での妨げ</td>
+<td><span class="math inline">\(R\,[\Omega]\)</span></td>
+<td><span class="math inline">\(X_L = 2\pi f L\,[\Omega]\)</span></td>
+<td><span class="math inline">\(X_C = \frac{1}{2\pi f
+C}\,[\Omega]\)</span></td>
+</tr>
+<tr>
+<td>周波数 <span class="math inline">\(f\)</span> を増やすと</td>
+<td>変化しない</td>
+<td><span class="math inline">\(X_L\)</span> 大（電流減）</td>
+<td><span class="math inline">\(X_C\)</span> 小（電流増）</td>
+</tr>
+<tr>
+<td>電流の大きさ</td>
+<td><span class="math inline">\(I = \frac{E}{R}\)</span></td>
+<td><span class="math inline">\(I = \frac{E}{2\pi f L}\)</span></td>
+<td><span class="math inline">\(I = 2\pi f C E\)</span></td>
+</tr>
+<tr>
+<td>電圧基準の電流位相</td>
+<td>同相（<span class="math inline">\(0\)</span>）</td>
+<td><span class="math inline">\(\frac{\pi}{2}\)</span> 遅れ（<span
+class="math inline">\(-\frac{\pi}{2}\)</span>）</td>
+<td><span class="math inline">\(\frac{\pi}{2}\)</span> 進み（<span
+class="math inline">\(+\frac{\pi}{2}\)</span>）</td>
+</tr>
+</tbody>
+</table>
+<pre><code>電圧 Ė を基準（右向き）にしたベクトル図
+
+[抵抗 R]                 [インダクタ L]            [キャパシタ C]
+                         Ė                           İ ↑
+───İ──→Ė───→             ─────→                   │
+（同相）                 │                         │
+                         ↓ İ （90°遅れ）           ───┼──→ Ė （90°進み）
+</code></pre>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>次の 2 つの交流電圧をベクトル表示（<span
+class="math inline">\(\dot{E} =
+E\angle\varphi\)</span>）で表せ。また、<span
+class="math inline">\(e_1\)</span> を基準とした <span
+class="math inline">\(e_2\)</span> の位相差を答えよ。 <span
+class="math display">\[
+  e_1(t) = 10\sqrt{2}\sin(100\pi t)\,[\mathrm{V}], \qquad e_2(t) =
+20\sqrt{2}\sin\left(100\pi t - \frac{\pi}{3}\right)\,[\mathrm{V}]
+  \]</span></li>
+<li>自己インダクタンス <span class="math inline">\(L =
+20\,\mathrm{mH}\)</span> のインダクタに、周波数 <span
+class="math inline">\(f = 1\,\mathrm{kHz}\)</span>、実効値 <span
+class="math inline">\(E = 62.8\,\mathrm{V}\)</span>
+の正弦波交流電圧を加えた。誘導リアクタンス <span
+class="math inline">\(X_L\)</span> と流れる電流の実効値 <span
+class="math inline">\(I\)</span> を求めよ（<span
+class="math inline">\(\pi = 3.14\)</span>
+とする）。また、電圧に対する電流の位相関係はどうなるか。</li>
+<li>静電容量 <span class="math inline">\(C = 5.0\,\mu\mathrm{F}\)</span>
+のキャパシタに、周波数 <span class="math inline">\(f =
+100\,\mathrm{Hz}\)</span>、実効値 <span class="math inline">\(E =
+20\,\mathrm{V}\)</span> の正弦波交流電圧を加えた。容量リアクタンス <span
+class="math inline">\(X_C\)</span> と流れる電流の実効値 <span
+class="math inline">\(I\)</span> を求めよ（<span
+class="math inline">\(\pi = 3.14\)</span>
+とする）。また、電圧に対する電流の位相関係はどうなるか。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>抵抗 <span class="math inline">\(R =
+100\,\Omega\)</span>、インダクタ <span class="math inline">\(L =
+100\,\mathrm{mH}\)</span>、キャパシタ <span class="math inline">\(C =
+10\,\mu\mathrm{F}\)</span> のそれぞれに、実効値 <span
+class="math inline">\(10\,\mathrm{V}\)</span>
+の交流電源を単独で接続する。電源周波数を <span
+class="math inline">\(50\,\mathrm{Hz}\)</span> から <span
+class="math inline">\(500\,\mathrm{Hz}\)</span>（10
+倍）に上げたとき、各素子を流れる電流とアドミタンスはそれぞれ何倍になるか。また直流（<span
+class="math inline">\(f =
+0\,\mathrm{Hz}\)</span>）では各素子はどのように振る舞うか。</li>
+<li>医用機器の電源ケーブルと金属外装の間に存在する浮遊容量（静電容量）を
+<span class="math inline">\(C = 200\,\mathrm{pF}\)</span>
+とする。商用電源 <span
+class="math inline">\(100\,\mathrm{V}\)</span>・<span
+class="math inline">\(50\,\mathrm{Hz}\)</span>
+が加わったときの容量リアクタンス（<span
+class="math inline">\(\mathrm{M}\Omega\)</span> 単位）と漏れ電流（<span
+class="math inline">\(\mu\mathrm{A}\)</span> 単位）を求めよ（<span
+class="math inline">\(\pi = 3.14\)</span> とする）。また、同じ <span
+class="math inline">\(100\,\mathrm{V}\)</span> で周波数が電気メス相当の
+<span class="math inline">\(500\,\mathrm{kHz}\)</span>
+に上がった場合、漏れ電流は何 <span
+class="math inline">\(\mathrm{mA}\)</span> になるか。</li>
+<li>ある単一の受動素子に交流電圧 <span class="math inline">\(v(t) =
+50\sqrt{2}\sin(200\pi t)\,[\mathrm{V}]\)</span> を加えたところ、電流
+<span class="math inline">\(i(t) = 2\sqrt{2}\sin\left(200\pi t +
+\frac{\pi}{2}\right)\,[\mathrm{A}]\)</span> が流れた。 (1)
+この素子は抵抗・インダクタ・キャパシタのうちどれか。理由とともに答えよ。
+(2) この素子のインピーダンス（リアクタンス）を求めよ。 (3)
+この素子の素子値（<span class="math inline">\(R, L, C\)</span>
+のいずれか）を求めよ（<span class="math inline">\(\pi = 3.14\)</span>
+とする）。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li><p>ベクトル表示の大きさには最大値ではなく <strong>実効値</strong>
+を使います。</p>
+<ul>
+<li><span class="math inline">\(\mathbf{\dot{E}_1 = 10\angle
+0\,\mathrm{[V]}}\)</span></li>
+<li><span class="math inline">\(\mathbf{\dot{E}_2 = 20\angle
+-\frac{\pi}{3}\,\mathrm{[V]}}\)</span></li>
+</ul>
+<p>位相差は <span class="math inline">\(-\frac{\pi}{3} - 0 =
+-\frac{\pi}{3}\)</span> なので、<span class="math inline">\(e_2\)</span>
+は <span class="math inline">\(e_1\)</span> より <strong><span
+class="math inline">\(\frac{\pi}{3}\,\mathrm{rad}\)</span>（<span
+class="math inline">\(60^\circ\)</span>）遅れている</strong>
+となります。</p></li>
+<li><p><span class="math inline">\(L = 20 \times
+10^{-3}\,\mathrm{H}\)</span>、<span class="math inline">\(f =
+1000\,\mathrm{Hz}\)</span> より、 <span class="math display">\[
+  X_L = 2\pi f L = 2 \times 3.14 \times 1000 \times (20 \times 10^{-3})
+= \mathbf{125.6\,\Omega}
+  \]</span> <span class="math display">\[
+  I = \frac{E}{X_L} = \frac{62.8}{125.6} = \mathbf{0.50\,\mathrm{A}}
+  \]</span> インダクタでは <strong>電圧に対して電流が <span
+class="math inline">\(\frac{\pi}{2}\,\mathrm{rad}\)</span>（<span
+class="math inline">\(90^\circ\)</span>）遅れ</strong> ます。</p></li>
+<li><p><span class="math inline">\(C = 5.0 \times
+10^{-6}\,\mathrm{F}\)</span>、<span class="math inline">\(f =
+100\,\mathrm{Hz}\)</span> より、<span class="math inline">\(2\pi f C = 2
+\times 3.14 \times 100 \times 5.0 \times 10^{-6} = 3.14 \times
+10^{-3}\,\mathrm{S}\)</span> です。 <span class="math display">\[
+  X_C = \frac{1}{2\pi f C} = \frac{1}{3.14 \times 10^{-3}} \approx
+\mathbf{318.5\,\Omega}
+  \]</span> <span class="math display">\[
+  I = 2\pi f C E = (3.14 \times 10^{-3}) \times 20 = 0.0628\,\mathrm{A}
+= \mathbf{62.8\,\mathrm{mA}}
+  \]</span> キャパシタでは <strong>電圧に対して電流が <span
+class="math inline">\(\frac{\pi}{2}\,\mathrm{rad}\)</span>（<span
+class="math inline">\(90^\circ\)</span>）進み</strong> ます。</p></li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li><p>周波数を 10 倍にしたときの変化は次のとおりです。</p>
+<ul>
+<li><strong>抵抗器 <span class="math inline">\(R\)</span></strong>
+：抵抗値は周波数に依存しないため、電流・アドミタンスともに <strong>1
+倍（変化しない）</strong> です。直流でも <span class="math inline">\(I =
+\frac{10}{100} = 0.1\,\mathrm{A}\)</span> が流れます。</li>
+<li><strong>インダクタ <span class="math inline">\(L\)</span></strong>
+：<span class="math inline">\(X_L = 2\pi f L\)</span> が 10
+倍になるため、電流 <span class="math inline">\(I =
+\frac{E}{X_L}\)</span> とアドミタンス <span class="math inline">\(Y =
+\frac{1}{X_L}\)</span> はともに <strong><span
+class="math inline">\(\frac{1}{10}\)</span> 倍</strong>
+になります。直流（<span class="math inline">\(f = 0\)</span>）では <span
+class="math inline">\(X_L = 0\)</span> となり <strong>短絡</strong>
+状態になります。</li>
+<li><strong>キャパシタ <span class="math inline">\(C\)</span></strong>
+：<span class="math inline">\(X_C = \frac{1}{2\pi f C}\)</span> が <span
+class="math inline">\(\frac{1}{10}\)</span> 倍になるため、電流 <span
+class="math inline">\(I = 2\pi f C E\)</span> とアドミタンス <span
+class="math inline">\(Y = 2\pi f C\)</span> はともに <strong>10
+倍</strong> になります。直流（<span class="math inline">\(f =
+0\)</span>）では <span class="math inline">\(X_C \to \infty\)</span>
+となり <strong>開放（遮断）</strong> 状態になります。</li>
+</ul></li>
+<li><p><span class="math inline">\(50\,\mathrm{Hz}\)</span>
+のとき、<span class="math inline">\(C = 200\,\mathrm{pF} = 2.0 \times
+10^{-10}\,\mathrm{F}\)</span>、<span class="math inline">\(\omega = 2
+\times 3.14 \times 50 = 314\,\mathrm{rad/s}\)</span> より、<span
+class="math inline">\(\omega C = 314 \times 2.0 \times 10^{-10} = 6.28
+\times 10^{-8}\,\mathrm{S}\)</span> です。 <span class="math display">\[
+  X_C = \frac{1}{6.28 \times 10^{-8}} \approx 1.59 \times 10^7\,\Omega =
+\mathbf{15.9\,\mathrm{M}\Omega}
+  \]</span> <span class="math display">\[
+  I = \omega C E = (6.28 \times 10^{-8}) \times 100 = 6.28 \times
+10^{-6}\,\mathrm{A} = \mathbf{6.28\,\mu\mathrm{A}}
+  \]</span> 周波数が <span
+class="math inline">\(500\,\mathrm{kHz}\)</span>（<span
+class="math inline">\(50\,\mathrm{Hz}\)</span> の <span
+class="math inline">\(10^4\)</span> 倍）になると容量リアクタンスは <span
+class="math inline">\(\frac{1}{10^4}\)</span> 倍、電流は <span
+class="math inline">\(10^4\)</span> 倍になるため、 <span
+class="math display">\[
+  I&#39; = 6.28\,\mu\mathrm{A} \times 10^4 = 6.28 \times
+10^4\,\mu\mathrm{A} = \mathbf{62.8\,\mathrm{mA}}
+  \]</span>
+（わずかな浮遊容量でも高周波では危険な大きさの漏れ電流が流れることがわかります）。</p></li>
+<li><p>(1) 電圧 <span class="math inline">\(v(t)\)</span> の位相 <span
+class="math inline">\(0\)</span> に対して、電流 <span
+class="math inline">\(i(t)\)</span> の位相が <span
+class="math inline">\(+\frac{\pi}{2}\)</span>
+と進んでいるため、この素子は <strong>キャパシタ</strong> です。 (2)
+実効値は <span class="math inline">\(V = 50\,\mathrm{V}\)</span>、<span
+class="math inline">\(I = 2\,\mathrm{A}\)</span>
+なので、インピーダンス（容量リアクタンス）は <span
+class="math display">\[
+  X_C = Z = \frac{V}{I} = \frac{50}{2} = \mathbf{25\,\Omega}
+  \]</span> (3) 式より <span class="math inline">\(\omega = 200\pi = 200
+\times 3.14 = 628\,\mathrm{rad/s}\)</span> です。<span
+class="math inline">\(X_C = \frac{1}{\omega C}\)</span> を <span
+class="math inline">\(C\)</span> について解くと、 <span
+class="math display">\[
+  C = \frac{1}{\omega X_C} = \frac{1}{628 \times 25} = \frac{1}{15700}
+\approx 6.37 \times 10^{-5}\,\mathrm{F} = \mathbf{63.7\,\mu\mathrm{F}}
+  \]</span></p></li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />正弦波のベクトル表示で大きさに「実効値」を用い、反時計回りを正の位相として図示できる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(X_L =
+2\pi f L\)</span> と <span class="math inline">\(X_C = \frac{1}{2\pi f
+C}\)</span> の周波数依存性を言える（直流 <span
+class="math inline">\(f=0\)</span> での短絡・開放も含む）。</label></li>
+<li><label><input type="checkbox" />インダクタは「電圧基準で電流が <span
+class="math inline">\(\frac{\pi}{2}\)</span>
+遅れ」、キャパシタは「電圧基準で電流が <span
+class="math inline">\(\frac{\pi}{2}\)</span>
+進み」と即答できる。</label></li>
+<li><label><input type="checkbox" />インピーダンス <span
+class="math inline">\(Z\,[\Omega]\)</span> とアドミタンス <span
+class="math inline">\(Y\,[\mathrm{S}]\)</span> の関係 <span
+class="math inline">\(Y = 1/Z\)</span> を説明できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="08_ac_characteristics.html">&#9664; 前へ（第8回：交流の特性）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="10_series_ac_circuits.html">次へ（第10回：受動素子を直列に接続した交流回路の特性） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第2回：オームの法則と抵抗の性質</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第2回：オームの法則と抵抗の性質</h1>
+<p class="subtitle">電気工学1
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="01_electrical_basics.html">&#9664; 前へ（第1回：電気工学の基礎）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="03_kirchhoff_and_superposition.html">次へ（第3回：キルヒホッフの法則と重ねの理） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#閉回路の電圧降下とオームの法則"
+id="toc-閉回路の電圧降下とオームの法則">1.
+閉回路の電圧降下とオームの法則</a></li>
+<li><a href="#抵抗の性質材質形状温度" id="toc-抵抗の性質材質形状温度">2.
+抵抗の性質（材質・形状・温度）</a></li>
+<li><a href="#直列接続と並列接続の合成抵抗"
+id="toc-直列接続と並列接続の合成抵抗">3.
+直列接続と並列接続の合成抵抗</a></li>
+<li><a href="#直並列接続の計算手順" id="toc-直並列接続の計算手順">4.
+直並列接続の計算手順</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />オームの法則 <span
+class="math inline">\(V = IR\)</span> とコンダクタンス <span
+class="math inline">\(G = \frac{1}{R}\)</span>
+の関係を説明し、計算できる。</label></li>
+<li><label><input
+type="checkbox" />導体の抵抗が抵抗率・長さ・断面積によってどう変わるか（
+<span class="math inline">\(R = \rho \frac{l}{A}\)</span>
+）を計算できる。</label></li>
+<li><label><input
+type="checkbox" />温度変化による金属（導体）と半導体の抵抗値の違いを説明できる。</label></li>
+<li><label><input
+type="checkbox" />抵抗の直列接続・並列接続・直並列接続における合成抵抗を計算できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>臨床工学技士が扱う医療機器や安全管理では、「流れにくさ（電気抵抗）」の考え方がいたるところに現れます。たとえば、患者さんの皮膚と電極の間の接触抵抗が高いと心電図にノイズが乗りやすくなり、逆に病院の保護接地線（アース線）の抵抗は漏れ電流を安全に逃がすために極めて小さく保つ必要があります。また、血液や生理食塩水などの液体も電気を通す抵抗体であり、導線の太さや長さによって抵抗が変わる性質は生体インピーダンス計測や電気安全の基礎そのものです。</p>
+<h1 id="解説">解説</h1>
+<h2 id="閉回路の電圧降下とオームの法則">1.
+閉回路の電圧降下とオームの法則</h2>
+<p>電池（起電力 <span class="math inline">\(E\)</span> ）と電気抵抗器
+<span class="math inline">\(R\)</span> をつないだ 1
+つの閉回路を考えます。導線部分の抵抗は <span
+class="math inline">\(0\,\Omega\)</span> とみなします。</p>
+<pre><code>       I →
+  ┌──────────┐
+  │          │  ↑
+ (＋)        [ R ]  V = I R （電圧降下）
+E │          │  ↓
+ (－)        │
+  ●────←─I───┘
+  │
+ ═╧═ GND (0 V)
+</code></pre>
+<p>電池の＋極で電位が <span
+class="math inline">\(E\,[\mathrm{V}]\)</span> だけ持ち上げられ、電流
+<span class="math inline">\(I\,[\mathrm{A}]\)</span> が抵抗器 <span
+class="math inline">\(R\,[\Omega]\)</span>
+を通ると、ここで電圧が下がります。この電圧の低下を
+<strong>電圧降下</strong> といいます。閉回路を 1
+周すると電位は元の高さ（ <span
+class="math inline">\(0\,\mathrm{V}\)</span>
+）に戻らなければならないので、電源で発生した電圧 <span
+class="math inline">\(E\)</span> と抵抗器での電圧降下 <span
+class="math inline">\(V\)</span> は等しくなります（ <span
+class="math inline">\(E = V\)</span> ）。</p>
+<p>抵抗器に流れる電流 <span class="math inline">\(I\)</span>
+と、その両端に生じる電圧降下 <span class="math inline">\(V\)</span>
+の間には次の比例関係が成り立ちます。これを <strong>オームの法則</strong>
+といいます。 <span class="math display">\[
+V = IR, \qquad I = \frac{V}{R}, \qquad R = \frac{V}{I}
+\]</span></p>
+<ul>
+<li><strong>電気抵抗</strong>
+（レジスタンス）：導体における「電流の流れにくさ」を表す量です。記号は
+<span class="math inline">\(R\)</span> 、単位は <strong>オーム</strong>
+（単位記号：<span class="math inline">\(\Omega\)</span>
+）を使います。同じ電圧 <span class="math inline">\(V\)</span>
+を加えたとき、<span class="math inline">\(R\)</span> が大きいほど電流
+<span class="math inline">\(I\)</span> は流れにくくなります。</li>
+<li><strong>コンダクタンス</strong>
+：電気抵抗の逆数で、「電流の流れやすさ」を表す量です。記号は <span
+class="math inline">\(G\)</span> 、単位は <strong>ジーメンス</strong>
+（単位記号：<span class="math inline">\(\mathrm{S}\)</span>
+）を使います。</li>
+</ul>
+<p><span class="math display">\[
+G = \frac{1}{R} \quad [\mathrm{S}], \qquad I = GV, \qquad V =
+\frac{I}{G}
+\]</span></p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>記号</th>
+<th>単位</th>
+<th>単位の読み方</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>電気抵抗（レジスタンス）</td>
+<td><span class="math inline">\(R\)</span></td>
+<td><span class="math inline">\(\Omega\)</span></td>
+<td>オーム</td>
+<td>電流の流れにくさ</td>
+</tr>
+<tr>
+<td>コンダクタンス</td>
+<td><span class="math inline">\(G\)</span></td>
+<td><span class="math inline">\(\mathrm{S}\)</span></td>
+<td>ジーメンス</td>
+<td>電流の流れやすさ（ <span class="math inline">\(G = 1/R\)</span>
+）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="抵抗の性質材質形状温度">2. 抵抗の性質（材質・形状・温度）</h2>
+<p>同じ温度のとき、導体の抵抗 <span class="math inline">\(R\)</span>
+は「材質」「長さ」「断面積」の 3 つで決まります。</p>
+<p><span class="math display">\[
+R = \rho \frac{l}{A} \quad [\Omega]
+\]</span></p>
+<ul>
+<li><span class="math inline">\(\rho\,[\Omega\cdot\mathrm{m}]\)</span>
+： <strong>抵抗率</strong>
+。材質ごとに決まっている「電気の通しにくさ」の基準値です。逆数 <span
+class="math inline">\(\sigma = \frac{1}{\rho}\,[\mathrm{S/m}]\)</span>
+を <strong>導電率</strong> といいます。</li>
+<li><span class="math inline">\(l\,[\mathrm{m}]\)</span>
+：導体の長さ。抵抗 <span class="math inline">\(R\)</span> は長さ <span
+class="math inline">\(l\)</span> に <strong>比例</strong> します（ 2
+倍長くなれば抵抗は 2 倍）。</li>
+<li><span class="math inline">\(A\,[\mathrm{m}^2]\)</span>
+：導体の断面積。抵抗 <span class="math inline">\(R\)</span> は断面積
+<span class="math inline">\(A\)</span> に <strong>反比例</strong>
+します（ 2 倍太くなれば抵抗は <span
+class="math inline">\(\frac{1}{2}\)</span> 倍）。</li>
+</ul>
+<p>円柱状の導線（半径 <span class="math inline">\(r\)</span> 、直径
+<span class="math inline">\(d\)</span> ）では断面積が <span
+class="math inline">\(A = \pi r^2 = \frac{\pi d^2}{4}\)</span>
+となるため <strong>半径や直径が <span class="math inline">\(2\)</span>
+倍になると断面積は <span class="math inline">\(2^2 = 4\)</span>
+倍になり、抵抗は <span class="math inline">\(\frac{1}{4}\)</span>
+倍になる</strong> 点に注意しましょう。</p>
+<h3 id="温度による抵抗の変化">温度による抵抗の変化</h3>
+<p>温度が <span class="math inline">\(1\,^\circ\mathrm{C}\)</span>
+上昇したときに抵抗値が増える割合を <strong>温度係数</strong> <span
+class="math inline">\(\alpha_1\)</span> といいます。基準温度 <span
+class="math inline">\(T_1\)</span> での抵抗値を <span
+class="math inline">\(R_1\)</span> とすると、温度 <span
+class="math inline">\(T_2\)</span> での抵抗値 <span
+class="math inline">\(R_2\)</span> は次式で表されます。 <span
+class="math display">\[
+R_2 = R_1 \{ 1 + \alpha_1 (T_2 - T_1) \}
+\]</span></p>
+<ul>
+<li><strong>金属（導体）</strong>
+：温度が上がると原子の振動が激しくなり自由電子がぶつかりやすくなるため
+<strong>抵抗は大きくなる</strong> （ <span
+class="math inline">\(\alpha_1 &gt; 0\)</span> ）。</li>
+<li><strong>半導体</strong>
+：温度が上がると電気を運ぶ自由電子などが増えるため
+<strong>抵抗は小さくなる</strong> （ <span
+class="math inline">\(\alpha_1 &lt; 0\)</span> ）。</li>
+</ul>
+<h3 id="例題1導線の形状と抵抗">例題1（導線の形状と抵抗）</h3>
+<p>断面積 <span class="math inline">\(A_1 = 2.0\,\mathrm{mm}^2\)</span>
+、長さ <span class="math inline">\(l_1 = 10\,\mathrm{m}\)</span> 、抵抗
+<span class="math inline">\(R_1 = 0.80\,\Omega\)</span>
+の銅線がある。同じ材質の銅線で、直径を元の <span
+class="math inline">\(2\)</span> 倍にし、長さを <span
+class="math inline">\(30\,\mathrm{m}\)</span> にしたときの抵抗 <span
+class="math inline">\(R_2\,[\Omega]\)</span> を求めよ。</p>
+<p>【考え方と解答】 長さが <span
+class="math inline">\(10\,\mathrm{m}\)</span> から <span
+class="math inline">\(30\,\mathrm{m}\)</span> へと <span
+class="math inline">\(3\)</span> 倍になっているので、抵抗は <span
+class="math inline">\(3\)</span> 倍になります。一方、直径が <span
+class="math inline">\(2\)</span> 倍になると断面積 <span
+class="math inline">\(A = \frac{\pi d^2}{4}\)</span> は <span
+class="math inline">\(2^2 = 4\)</span> 倍になるため、抵抗は <span
+class="math inline">\(\frac{1}{4}\)</span> 倍になります。 <span
+class="math display">\[
+R_2 = R_1 \times \frac{3}{4} = 0.80 \times \frac{3}{4} =
+\mathbf{0.60\,\Omega}
+\]</span></p>
+<h2 id="直列接続と並列接続の合成抵抗">3.
+直列接続と並列接続の合成抵抗</h2>
+<p>市販の抵抗器は E 系列（E3、E6、E12
+など）と呼ばれる規格の値しか作られていません。そのため、必要な抵抗値を得るには複数の抵抗器を組み合わせて使います。複数の抵抗器を
+1 つの抵抗とみなしたものを <strong>合成抵抗</strong> といいます。</p>
+<h3 id="直列接続">直列接続</h3>
+<p>抵抗器を 1 本の道に順番につなぐ方法が <strong>直列接続</strong>
+です。</p>
+<pre><code> ┌──[ R1 ]──[ R2 ]── ・・・ ──[ Rn ]──┐
+(＋)                                     │
+E │                                      │
+(－)                                     │
+ └───────────────────────────────────────┘
+</code></pre>
+<ul>
+<li>道が枝分かれしないので、すべての抵抗に <strong>同じ電流 <span
+class="math inline">\(I\)</span> が流れます</strong> （ <span
+class="math inline">\(I = I_1 = I_2 = \dots = I_n\)</span> ）。</li>
+<li>電源電圧 <span class="math inline">\(E\)</span>
+は各抵抗での電圧降下の和になります（ <span class="math inline">\(E = V_1
++ V_2 + \dots + V_n\)</span> ）。</li>
+<li><span class="math inline">\(E = I R_1 + I R_2 + \dots + I R_n = I
+(R_1 + R_2 + \dots + R_n) = I R_s\)</span> より、直列合成抵抗 <span
+class="math inline">\(R_s\)</span>
+は単純な足し算になります（導線が長くなるのと同じイメージです）。</li>
+</ul>
+<p><span class="math display">\[
+R_s = R_1 + R_2 + \dots + R_n
+\]</span> コンダクタンスで表すと <span
+class="math inline">\(\frac{1}{G_s} = \frac{1}{G_1} + \frac{1}{G_2} +
+\dots + \frac{1}{G_n}\)</span> となります。</p>
+<h3 id="並列接続">並列接続</h3>
+<p>抵抗器の両端を共通の 2 点につなぐ方法が <strong>並列接続</strong>
+です。</p>
+<pre><code>      ┌──[ R1 ]──┐
+ ┌────┼──[ R2 ]──┼────┐
+(＋)  └──[ Rn ]──┘    │
+E │                    │
+(－)                   │
+ └─────────────────────┘
+</code></pre>
+<ul>
+<li>すべての抵抗の両端が同じ電位差につながれているため、<strong>各抵抗に加わる電圧
+<span class="math inline">\(V\)</span> が等しくなります</strong> （
+<span class="math inline">\(E = V_1 = V_2 = \dots = V_n\)</span>
+）。</li>
+<li>本線の電流 <span class="math inline">\(I\)</span>
+は各枝に分かれて合流するため <strong>全体の電流は各枝の電流の和</strong>
+になります（ <span class="math inline">\(I = I_1 + I_2 + \dots +
+I_n\)</span> ）。</li>
+<li><span class="math inline">\(I = \frac{V}{R_1} + \frac{V}{R_2} +
+\dots + \frac{V}{R_n} = V \left( \frac{1}{R_1} + \frac{1}{R_2} + \dots +
+\frac{1}{R_n} \right) = \frac{V}{R_p}\)</span> より、並列合成抵抗 <span
+class="math inline">\(R_p\)</span>
+は逆数の和で表されます（導線が太くなるのと同じなので、元のどの抵抗より小さくなります）。</li>
+</ul>
+<p><span class="math display">\[
+\frac{1}{R_p} = \frac{1}{R_1} + \frac{1}{R_2} + \dots + \frac{1}{R_n}
+\]</span> 特に 2 つの抵抗 <span class="math inline">\(R_1\)</span> と
+<span class="math inline">\(R_2\)</span> の並列では、次の
+<strong>和分の積</strong> の公式が便利です。 <span
+class="math display">\[
+R_p = \frac{R_1 R_2}{R_1 + R_2}
+\]</span> コンダクタンスでは <span class="math inline">\(G_p = G_1 + G_2
++ \dots + G_n\)</span>
+となり、並列接続ではコンダクタンスの足し算で計算できます。</p>
+<h2 id="直並列接続の計算手順">4. 直並列接続の計算手順</h2>
+<p>直列と並列が混ざった回路（ <strong>直並列接続</strong>
+）では、まとまりやすい内側の部分（直列だけの部分、または並列だけの部分）から順番に
+1 つの抵抗に置き換えていくと簡単に解けます。</p>
+<h3
+id="例題2直並列回路の合成抵抗と電流">例題2（直並列回路の合成抵抗と電流）</h3>
+<p><span class="math inline">\(R_1 = 4.0\,\Omega\)</span> と <span
+class="math inline">\(R_2 = 12\,\Omega\)</span> を並列に接続し、これに
+<span class="math inline">\(R_3 = 5.0\,\Omega\)</span>
+を直列に接続した回路がある。全体の合成抵抗 <span
+class="math inline">\(R\,[\Omega]\)</span> を求めよ。また、この回路に
+<span class="math inline">\(16\,\mathrm{V}\)</span>
+の直流電源をつないだとき、電源から流れ出る電流 <span
+class="math inline">\(I\,[\mathrm{A}]\)</span> を求めよ。</p>
+<p>【考え方と解答】 まず <span class="math inline">\(R_1\)</span> と
+<span class="math inline">\(R_2\)</span> の並列部分の合成抵抗 <span
+class="math inline">\(R_{12}\)</span> を「和分の積」で求めます。 <span
+class="math display">\[
+R_{12} = \frac{4.0 \times 12}{4.0 + 12} = \frac{48}{16} = 3.0\,\Omega
+\]</span> これと <span class="math inline">\(R_3\)</span>
+が直列につながっているので、全体の合成抵抗 <span
+class="math inline">\(R\)</span> は次のようになります。 <span
+class="math display">\[
+R = R_{12} + R_3 = 3.0 + 5.0 = \mathbf{8.0\,\Omega}
+\]</span> したがって、電源から流れ出る電流 <span
+class="math inline">\(I\)</span> はオームの法則より <span
+class="math display">\[
+I = \frac{E}{R} = \frac{16}{8.0} = \mathbf{2.0\,\mathrm{A}}
+\]</span></p>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li><span class="math inline">\(25\,\Omega\)</span> の抵抗器に <span
+class="math inline">\(0.40\,\mathrm{A}\)</span>
+の電流を流すために必要な電圧 <span
+class="math inline">\(V\,[\mathrm{V}]\)</span>
+と、この抵抗器のコンダクタンス <span
+class="math inline">\(G\,[\mathrm{S}]\)</span> を求めよ。</li>
+<li><span class="math inline">\(10\,\Omega\)</span> と <span
+class="math inline">\(15\,\Omega\)</span> の 2 本の抵抗器について、(a)
+直列に接続したときの合成抵抗、(b)
+並列に接続したときの合成抵抗、をそれぞれ求めよ。</li>
+<li>温度が上昇したとき、金属（導体）と半導体の抵抗値はそれぞれどのように変化するか。また、<span
+class="math inline">\(20\,^\circ\mathrm{C}\)</span> で抵抗値が <span
+class="math inline">\(50\,\Omega\)</span> 、温度係数が <span
+class="math inline">\(\alpha_1 = 0.0040\,/\mathrm{^\circ C}\)</span>
+の金属線がある。温度が <span
+class="math inline">\(70\,^\circ\mathrm{C}\)</span>
+になったときの抵抗値は何 <span class="math inline">\(\Omega\)</span>
+か。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>生体計測用ケーブルに用いる導線（長さ <span
+class="math inline">\(4.0\,\mathrm{m}\)</span> 、断面積 <span
+class="math inline">\(0.50\,\mathrm{mm}^2\)</span> ）の抵抗は <span
+class="math inline">\(0.16\,\Omega\)</span> であった。(1) 同じ材質で長さ
+<span class="math inline">\(12\,\mathrm{m}\)</span> 、断面積 <span
+class="math inline">\(1.5\,\mathrm{mm}^2\)</span>
+の導線を作ったときの抵抗値は何 <span
+class="math inline">\(\Omega\)</span> か。(2) さらに、この (1)
+の導線と同じ長さと抵抗値をもち、抵抗率が <span
+class="math inline">\(2\)</span> 倍の別素材で作る場合、断面積は何 <span
+class="math inline">\(\mathrm{mm}^2\)</span> にすればよいか。</li>
+<li>コンダクタンスがそれぞれ <span class="math inline">\(G_1 =
+0.10\,\mathrm{S}\)</span> 、<span class="math inline">\(G_2 =
+0.40\,\mathrm{S}\)</span> の 2
+つの抵抗器を並列に接続した。全体の合成コンダクタンス <span
+class="math inline">\(G_p\,[\mathrm{S}]\)</span> と合成抵抗 <span
+class="math inline">\(R_p\,[\Omega]\)</span>
+を求めよ。さらに、この並列回路に <span
+class="math inline">\(10\,\mathrm{V}\)</span>
+の電圧を加えたときの全体の電流 <span
+class="math inline">\(I\,[\mathrm{A}]\)</span> を求めよ。</li>
+<li>下図の直並列回路において、<span class="math inline">\(R_1 =
+6.0\,\Omega\)</span> 、<span class="math inline">\(R_2 =
+12\,\Omega\)</span> 、<span class="math inline">\(R_3 =
+9.0\,\Omega\)</span> 、<span class="math inline">\(R_4 =
+4.0\,\Omega\)</span> 、電源電圧 <span class="math inline">\(E =
+20\,\mathrm{V}\)</span> とする。回路全体の合成抵抗、電源から流れ出る電流
+<span class="math inline">\(I\)</span> 、および <span
+class="math inline">\(R_4\)</span> における電圧降下 <span
+class="math inline">\(V_4\)</span> を求めよ。</li>
+</ol>
+<pre><code>               ┌──[ R1 ]──[ R2 ]──┐
+ ┌──[ R4 ]─────┤                   ├───┐
+(＋)           └──────[ R3 ]───────┘   │
+E=20V                                   │
+(－)                                    │
+ └──────────────────────────────────────┘
+</code></pre>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>オームの法則より <span class="math inline">\(V = IR = 0.40 \times 25
+= \mathbf{10\,\mathrm{V}}\)</span> 。コンダクタンスは抵抗の逆数なので
+<span class="math inline">\(G = \frac{1}{R} = \frac{1}{25} =
+\mathbf{0.040\,\mathrm{S}}\)</span> （ <span
+class="math inline">\(40\,\mathrm{mS}\)</span> ）。</li>
+<li>(a) 直列接続：<span class="math inline">\(R_s = 10 + 15 =
+\mathbf{25\,\Omega}\)</span> 。 (b) 並列接続：<span
+class="math inline">\(R_p = \frac{10 \times 15}{10 + 15} =
+\frac{150}{25} = \mathbf{6.0\,\Omega}\)</span> 。</li>
+<li>温度上昇に伴い、<strong>金属（導体）は抵抗が大きくなり、半導体は抵抗が小さくなる</strong>
+。 <span class="math inline">\(R_2 = R_1 \{ 1 + \alpha_1 (T_2 - T_1) \}
+= 50 \times \{ 1 + 0.0040 \times (70 - 20) \} = 50 \times (1 + 0.20) =
+\mathbf{60\,\Omega}\)</span> 。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>(1) 長さが <span class="math inline">\(\frac{12}{4.0} = 3\)</span>
+倍、断面積が <span class="math inline">\(\frac{1.5}{0.50} = 3\)</span>
+倍になっているため、<span class="math inline">\(R = \rho
+\frac{l}{A}\)</span> より抵抗は <span class="math inline">\(0.16 \times
+\frac{3}{3} = \mathbf{0.16\,\Omega}\)</span> と変わらない。 (2) 長さ
+<span class="math inline">\(l\)</span> と抵抗 <span
+class="math inline">\(R\)</span> を同じに保ったまま抵抗率 <span
+class="math inline">\(\rho\)</span> が <span
+class="math inline">\(2\)</span> 倍になるなら、断面積 <span
+class="math inline">\(A\)</span> も <span
+class="math inline">\(2\)</span> 倍にする必要がある。よって <span
+class="math inline">\(1.5 \times 2 =
+\mathbf{3.0\,\mathrm{mm}^2}\)</span> 。</li>
+<li>並列接続では合成コンダクタンスは和になる。 <span
+class="math display">\[
+  G_p = G_1 + G_2 = 0.10 + 0.40 = \mathbf{0.50\,\mathrm{S}}
+  \]</span> 合成抵抗はその逆数なので <span class="math inline">\(R_p =
+\frac{1}{G_p} = \frac{1}{0.50} = \mathbf{2.0\,\Omega}\)</span> 。
+全電流は <span class="math inline">\(I = G_p V = 0.50 \times 10 =
+\mathbf{5.0\,\mathrm{A}}\)</span> （ <span class="math inline">\(I =
+\frac{V}{R_p} = \frac{10}{2.0} = 5.0\,\mathrm{A}\)</span>
+でも一致）。</li>
+<li>まず <span class="math inline">\(R_1\)</span> と <span
+class="math inline">\(R_2\)</span> の直列部分をまとめる：<span
+class="math inline">\(R_{12} = 6.0 + 12 = 18\,\Omega\)</span> 。 次に
+<span class="math inline">\(R_{12}\)</span> と <span
+class="math inline">\(R_3\)</span> の並列部分をまとめる： <span
+class="math display">\[
+  R_{123} = \frac{18 \times 9.0}{18 + 9.0} = \frac{162}{27} =
+6.0\,\Omega
+  \]</span> これに <span class="math inline">\(R_4\)</span>
+が直列につながるため、回路全体の合成抵抗は <span class="math display">\[
+  R = R_{123} + R_4 = 6.0 + 4.0 = \mathbf{10\,\Omega}
+  \]</span> 電源から流れ出る電流は <span class="math inline">\(I =
+\frac{E}{R} = \frac{20}{10} = \mathbf{2.0\,\mathrm{A}}\)</span> 。 <span
+class="math inline">\(R_4\)</span> にはこの全電流 <span
+class="math inline">\(2.0\,\mathrm{A}\)</span>
+がそのまま流れるので、電圧降下は <span class="math inline">\(V_4 = I R_4
+= 2.0 \times 4.0 = \mathbf{8.0\,\mathrm{V}}\)</span> 。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input type="checkbox" /><span class="math inline">\(V =
+IR\)</span> と <span class="math inline">\(G = 1/R\)</span>
+を自在に行き来して計算できる。</label></li>
+<li><label><input
+type="checkbox" />導線の長さ・直径（断面積）・温度が変化したときの抵抗値の変化を計算・説明できる。</label></li>
+<li><label><input type="checkbox" />直列と並列の合成抵抗（特に 2
+抵抗の和分の積）を間違えずに計算できる。</label></li>
+<li><label><input
+type="checkbox" />直並列回路を内側から順番に合成して全体の電流や各部の電圧降下を求められる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="01_electrical_basics.html">&#9664; 前へ（第1回：電気工学の基礎）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="03_kirchhoff_and_superposition.html">次へ（第3回：キルヒホッフの法則と重ねの理） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

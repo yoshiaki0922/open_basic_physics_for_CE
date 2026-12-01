@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第7回：キャパシタの性質</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第7回：キャパシタの性質</h1>
+<p class="subtitle">電気工学2
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="06_electrostatic_field.html">&#9664; 前へ（第6回：静電界の性質）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="08_combined_capacitance.html">次へ（第8回：キャパシタの合成静電容量） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#電流の定義とキルヒホッフの電流則"
+id="toc-電流の定義とキルヒホッフの電流則">1.
+電流の定義とキルヒホッフの電流則</a></li>
+<li><a href="#電流密度電子のドリフト速度オームの法則"
+id="toc-電流密度電子のドリフト速度オームの法則">2.
+電流密度・電子のドリフト速度・オームの法則</a></li>
+<li><a href="#キャパシタの役割と静電容量-q-cv"
+id="toc-キャパシタの役割と静電容量-q-cv">3. キャパシタの役割と静電容量
+<span class="math inline">\(Q = CV\)</span></a></li>
+<li><a href="#平行平板キャパシタの静電容量の算出"
+id="toc-平行平板キャパシタの静電容量の算出">4.
+平行平板キャパシタの静電容量の算出</a></li>
+<li><a href="#キャパシタの種類と静電容量の表示方法"
+id="toc-キャパシタの種類と静電容量の表示方法">5.
+キャパシタの種類と静電容量の表示方法</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />電流の定義 <span
+class="math inline">\(I = \frac{dQ}{dt}\)</span>
+とキルヒホッフの電流則、電流密度 <span
+class="math inline">\(j\,[\mathrm{A/m^2}]\)</span>
+の意味を説明できる。</label></li>
+<li><label><input type="checkbox" />電子の見かけの速度（ドリフト速度
+<span class="math inline">\(v_d\)</span> ）と電流密度の関係 <span
+class="math inline">\(j = -n e v_d\)</span> 、およびオームの法則 <span
+class="math inline">\(j = \sigma E\)</span>
+を使って計算できる。</label></li>
+<li><label><input
+type="checkbox" />キャパシタ（コンデンサ）が電荷を蓄える仕組みと、<span
+class="math inline">\(Q = CV\)</span>
+の関係をバケツの比喩で説明できる。</label></li>
+<li><label><input type="checkbox" />平行平板キャパシタの公式 <span
+class="math inline">\(C = \varepsilon_r \varepsilon_0
+\frac{S}{d}\)</span>
+を導き、面積・電極間隔・比誘電率の影響を説明できる。</label></li>
+<li><label><input
+type="checkbox" />キャパシタの種類（極性の有無、可変・チップ）と容量表示（E3/E6
+系列、3 桁表示）を読み取れる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>臨床現場で使う電気メスでは、「メスの先端電極 → 患者の人体 →
+対極板」を同じ大きさの <strong>電流</strong>
+が流れます。しかし、メスの先端は接触面積が非常に小さいため
+<strong>電流密度</strong>
+（単位面積あたりの電流）が極めて高くなり、その熱で組織の切開や凝固ができます。一方、対極板は接触面積を広くとることで電流密度を下げ、やけど（熱傷）を防いでいます。</p>
+<p>また、除細動器（AED）は <strong>キャパシタ</strong>
+に蓄えた電荷を一気に放出することで心臓の電気的なリズムを整えます。医療機器の基板上には多数のチップコンデンサが組み込まれており、さらに人体と地面のように離れた導体どうしのあいだにも意図しない静電容量（
+<strong>浮遊容量</strong>
+）が生じるため、電気の安全管理にはキャパシタの理解が欠かせません。</p>
+<h1 id="解説">解説</h1>
+<h2 id="電流の定義とキルヒホッフの電流則">1.
+電流の定義とキルヒホッフの電流則</h2>
+<p>導線の中を電荷が移動する流れを <strong>電流</strong>
+といいます。時間がたっても流れる量が変化しない一定の電流を
+<strong>定常電流</strong> と呼びます。</p>
+<p>短い時間 <span class="math inline">\(\Delta t\,[\mathrm{s}]\)</span>
+のあいだに導線の断面を通過する電荷量を <span
+class="math inline">\(\Delta Q\,[\mathrm{C}]\)</span> とすると、電流
+<span class="math inline">\(I\,[\mathrm{A}]\)</span>
+は次のように定義されます。</p>
+<p><span class="math display">\[
+I = \frac{dQ}{dt} \quad \text{（瞬間的な変化）}, \qquad I \approx
+\frac{\Delta Q}{\Delta t} \quad \text{（平均的な変化）}
+\]</span></p>
+<p>定常電流では瞬間的な変化と平均的な変化が等しくなり、1 秒あたり <span
+class="math inline">\(1\,\mathrm{C}\)</span> の電荷が通過する流れが
+<span class="math inline">\(1\,\mathrm{A}\)</span> です。</p>
+<p>回路図では電流の向きを矢印で描きますが、電流そのものはベクトル量ではなく大きさ（と符号）で表すスカラー量です。定常電流が導線を流れるとき、分岐点では「流れ込む電流の和」と「出て行く電流の和」が等しくなります（
+<strong>キルヒホッフの電流則</strong> ）。</p>
+<pre><code>      I1                  I3 = I1 - I2
+──────▶──────●───────────────▶──────
+             │
+             ▼ I2       分岐点では I1 = I2 + I3
+             │
+</code></pre>
+<h2 id="電流密度電子のドリフト速度オームの法則">2.
+電流密度・電子のドリフト速度・オームの法則</h2>
+<h3 id="電流密度-j-と電気メス">電流密度 <span
+class="math inline">\(j\)</span> と電気メス</h3>
+<p>導体内部の電界が強いほど、電荷にはたらく力は強くなり、単位時間あたりに移動する電荷（電流）は大きくなります。場所ごとの電流と電界の関係を詳しく表すために、
+<strong>電流密度</strong> <span
+class="math inline">\(j\,[\mathrm{A/m^2}]\)</span>
+という量を導入します。</p>
+<p>電流密度とは、「電流と垂直な断面 <span
+class="math inline">\(1\,\mathrm{m^2}\)</span> あたりを、<span
+class="math inline">\(1\,\mathrm{s}\)</span>
+あたりに通過する電荷量」のことで、大きさと向きを持つ
+<strong>ベクトル量</strong> です。断面積 <span
+class="math inline">\(S\,[\mathrm{m^2}]\)</span> に一様な電流 <span
+class="math inline">\(I\,[\mathrm{A}]\)</span>
+が流れているとき、電流密度の大きさは次式で表されます。</p>
+<p><span class="math display">\[
+j = \frac{I}{S} \quad [\mathrm{A/m^2}]
+\]</span></p>
+<ul>
+<li>断面積 <span class="math inline">\(S\)</span> が同じなら、流れる電流
+<span class="math inline">\(I\)</span> が多いほど電流密度は
+<strong>大きく</strong> なります。</li>
+<li>流れる電流 <span class="math inline">\(I\)</span> が同じなら、断面積
+<span class="math inline">\(S\)</span> が小さいほど電流密度は
+<strong>大きく</strong> なります。</li>
+</ul>
+<p>直流電流は導線の断面を均一に流れますが、交流電流では導線の中心部よりも表面付近の方が流れやすくなる現象（
+<strong>表皮効果</strong>
+）が起きます。このように、現実の導体や人体では場所によって電流の集中度合いが異なるため、電流密度で考えることが重要になります。</p>
+<h3
+id="電子の見かけの速度ドリフト速度">電子の見かけの速度（ドリフト速度）</h3>
+<p>金属導体の中で電流の担い手となる自由電子は、1 個あたり <span
+class="math inline">\(-e\)</span>（<span class="math inline">\(e \approx
+1.6 \times 10^{-19}\,\mathrm{C}\)</span>
+）の負の電荷を持っています。導体 <span
+class="math inline">\(1\,\mathrm{m^3}\)</span>
+あたりの電子の数（体積密度）を <span
+class="math inline">\(n\,[\mathrm{個/m^3}]\)</span>
+、電子が断面を通過する平均の速度を <span
+class="math inline">\(v_d\,[\mathrm{m/s}]\)</span> とすると、電流密度
+<span class="math inline">\(j\)</span>
+とのあいだに次の関係が成り立ちます。</p>
+<p><span class="math display">\[
+j = -n e v_d, \qquad v_d = -\frac{j}{n e}
+\]</span></p>
+<p>単位を確認すると、<span class="math inline">\([\mathrm{個/m^3}]
+\times [\mathrm{C/個}] \times [\mathrm{m/s}] = [\mathrm{C/(s\cdot m^2)}]
+= [\mathrm{A/m^2}]\)</span>
+となり一致します（電子は負の電荷なので、電流の向きと電子の移動方向は逆向きになります。速さの大きさだけを求めるときは
+<span class="math inline">\(|v_d| = \frac{j}{ne}\)</span>
+を使います）。</p>
+<p>この速度 <span class="math inline">\(v_d\)</span> を電子の
+<strong>ドリフト速度</strong>
+（見かけの速度）といいます。電子は金属内の原子核の熱運動などにぶつかりながら進むため、<span
+class="math inline">\(v_d\)</span> は 1 秒あたり数十〜数百 <span
+class="math inline">\(\mu\mathrm{m}\)</span>（1 時間に数十 <span
+class="math inline">\(\mathrm{cm}\)</span>
+程度）と非常に遅いです。それでもスイッチを入れた瞬間に遠く離れた場所まで電流が伝わるのは、導線の中にぎっしり詰まった電子が
+<strong>ところてん方式</strong> で次々と押し出されるためです。</p>
+<h3 id="オームの法則と電流密度">オームの法則と電流密度</h3>
+<p>導線の両端電圧を <span class="math inline">\(V\,[\mathrm{V}]\)</span>
+、電気抵抗を <span class="math inline">\(R\,[\Omega]\)</span>
+とすると、オームの法則は <span class="math inline">\(I =
+\frac{V}{R}\)</span> です。また、導線の長さ <span
+class="math inline">\(L\,[\mathrm{m}]\)</span> 、断面積 <span
+class="math inline">\(S\,[\mathrm{m^2}]\)</span> 、抵抗率 <span
+class="math inline">\(\rho\,[\Omega\cdot\mathrm{m}]\)</span>
+を用いると抵抗は <span class="math inline">\(R = \rho
+\frac{L}{S}\)</span> と表せます。抵抗率の逆数を <strong>導電率</strong>
+<span class="math inline">\(\sigma =
+\frac{1}{\rho}\,[\frac{1}{\Omega\cdot\mathrm{m}}]\)</span>
+といいます。</p>
+<p><span class="math inline">\(I = \frac{V}{R}\)</span> に <span
+class="math inline">\(R = \rho \frac{L}{S}\)</span> と <span
+class="math inline">\(\frac{1}{\rho} = \sigma\)</span>
+を代入して整理すると、電流密度と電界の関係式が得られます。</p>
+<p><span class="math display">\[
+I = \frac{VS}{\rho L} = \sigma \frac{VS}{L} \quad \Longrightarrow \quad
+\frac{I}{S} = \sigma \frac{V}{L}
+\]</span></p>
+<p>一様な導線では <span class="math inline">\(\frac{I}{S} = j\)</span>
+、<span class="math inline">\(\frac{V}{L} = E\)</span>
+なので、次式が成り立ちます。</p>
+<p><span class="math display">\[
+j = \sigma E
+\]</span></p>
+<h3
+id="例題1電流密度と電子のドリフト速度">例題1（電流密度と電子のドリフト速度）</h3>
+<p>断面積 <span class="math inline">\(S = 2.0 \times
+10^{-6}\,\mathrm{m^2}\)</span> の金属導線に、<span
+class="math inline">\(I = 3.2\,\mathrm{A}\)</span>
+の定常電流が流れている。この金属の自由電子の体積密度を <span
+class="math inline">\(n = 5.0 \times 10^{28}\,\mathrm{個/m^3}\)</span>
+、電気素量を <span class="math inline">\(e = 1.6 \times
+10^{-19}\,\mathrm{C}\)</span> として、(1) 電流密度 <span
+class="math inline">\(j\,[\mathrm{A/m^2}]\)</span> 、(2)
+電子のドリフト速度の大きさ <span
+class="math inline">\(|v_d|\,[\mathrm{m/s}]\)</span> を求めよ。</p>
+<p>考え方と解答：</p>
+<ul>
+<li>(1) 定義式より、 <span class="math display">\[
+j = \frac{I}{S} = \frac{3.2}{2.0 \times 10^{-6}} = \mathbf{1.6 \times
+10^6\,\mathrm{A/m^2}}
+\]</span></li>
+<li>(2) <span class="math inline">\(|v_d| = \frac{j}{ne}\)</span> より、
+<span class="math display">\[
+|v_d| = \frac{1.6 \times 10^6}{(5.0 \times 10^{28}) \times (1.6 \times
+10^{-19})} = \frac{1.6 \times 10^6}{8.0 \times 10^9} = 0.20 \times
+10^{-3} = \mathbf{2.0 \times 10^{-4}\,\mathrm{m/s}} \quad
+(200\,\mu\mathrm{m/s})
+\]</span></li>
+</ul>
+<h2 id="キャパシタの役割と静電容量-q-cv">3. キャパシタの役割と静電容量
+<span class="math inline">\(Q = CV\)</span></h2>
+<p>電気回路における <strong>キャパシタ</strong> （
+<strong>コンデンサ</strong> ともいいます）とは、2
+つの導体のあいだを絶縁体（誘電体）で挟んだ構造を持ち、電荷を蓄えることができる受動素子です。電気回路ではフィルタ回路や電源回路の部品として使われ、臨床工学分野では除細動器（AED）が蓄えた電気を放出する仕組みに利用されています。</p>
+<p>電荷を蓄える能力の大きさを <strong>静電容量</strong> （
+<strong>キャパシタンス</strong> ）といい、量記号は <span
+class="math inline">\(C\)</span> 、単位は <span
+class="math inline">\(\mathrm{F}\)</span>（ファラッド）を用います。<span
+class="math inline">\(1\,\mathrm{F}\)</span>
+は非常に大きな容量であるため、実際には <span
+class="math inline">\(\mu\mathrm{F}\)</span>（<span
+class="math inline">\(10^{-6}\,\mathrm{F}\)</span> ）、<span
+class="math inline">\(\mathrm{nF}\)</span>（<span
+class="math inline">\(10^{-9}\,\mathrm{F}\)</span> ）、<span
+class="math inline">\(\mathrm{pF}\)</span>（<span
+class="math inline">\(10^{-12}\,\mathrm{F}\)</span>
+）がよく使われます。</p>
+<p>静電容量の考え方は、水をためるバケツに例えると直感的にわかります。</p>
+<table>
+<thead>
+<tr>
+<th>バケツのたとえ</th>
+<th>キャパシタ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>たまる水量</td>
+<td>蓄えられる電荷量 <span
+class="math inline">\(Q\,[\mathrm{C}]\)</span></td>
+</tr>
+<tr>
+<td>バケツの底面積</td>
+<td>静電容量 <span class="math inline">\(C\,[\mathrm{F}]\)</span></td>
+</tr>
+<tr>
+<td>水位（高さ）</td>
+<td>電極間の電位差（電圧） <span
+class="math inline">\(V\,[\mathrm{V}]\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>バケツにたまる水量が「底面積 <span
+class="math inline">\(\times\)</span>
+水位」であるのと同じように、キャパシタに蓄えられる電荷量は「静電容量
+<span class="math inline">\(\times\)</span>
+電位差」で決まります。同じ水量を入れたとき底面積が小さいバケツほど水位が高くなるように、同じ電荷
+<span class="math inline">\(Q\)</span> でも静電容量 <span
+class="math inline">\(C\)</span> が小さいキャパシタほど電位差 <span
+class="math inline">\(V\)</span> は高くなります。</p>
+<p><span class="math display">\[
+Q = C V, \qquad C = \frac{Q}{V}, \qquad V = \frac{Q}{C}
+\]</span></p>
+<p>実際のキャパシタの内部は絶縁体で隔てられた開回路ですが、直流電圧源
+<span class="math inline">\(E\)</span>
+を接続した直後には導線を通じて電荷が移動し、見かけ上の電流（
+<strong>変位電流</strong> ）が流れます。そして導体板に <span
+class="math inline">\(+Q\)</span> と <span
+class="math inline">\(-Q\)</span> の電荷が蓄えられ、極板間の電位差 <span
+class="math inline">\(V\)</span> が電源電圧 <span
+class="math inline">\(E\)</span> と同じ値になると電流は止まります。</p>
+<p>また、2
+つの導体が絶縁体を挟んで向かい合っていれば、部品としてのキャパシタでなくても静電容量が存在します。例えば「人体（導体）−
+空気（誘電体）−
+地面（導体）」のあいだにも静電容量が生じます。このような予期しない静電容量を
+<strong>浮遊容量</strong> （ <strong>寄生容量</strong>
+）といい、回路の意図しない動作や漏れ電流の原因となります。</p>
+<h2 id="平行平板キャパシタの静電容量の算出">4.
+平行平板キャパシタの静電容量の算出</h2>
+<p>面積 <span class="math inline">\(S\,[\mathrm{m^2}]\)</span> の 2
+枚の平行な導体板を距離 <span
+class="math inline">\(d\,[\mathrm{m}]\)</span>
+で向かい合わせ、その間を誘電率 <span class="math inline">\(\varepsilon =
+\varepsilon_r \varepsilon_0\)</span>
+の誘電体で満たしたキャパシタを考えます（<span
+class="math inline">\(\varepsilon_0 \approx 8.85 \times
+10^{-12}\,\mathrm{F/m}\)</span> は真空の誘電率、<span
+class="math inline">\(\varepsilon_r\)</span> は比誘電率）。</p>
+<pre><code>    面積 S の導体板 (+Q)
+┌────────────────────────┐
+│  ↓      ↓      ↓      ↓ │  電界 E = Q / (εr ε0 S)
+│  ↓      ↓      ↓      ↓ │  間隔 d （誘電率 ε = εr ε0）
+└────────────────────────┘
+    面積 S の導体板 (-Q)       電位差 V = E d
+</code></pre>
+<p>極板に <span class="math inline">\(+Q\)</span> と <span
+class="math inline">\(-Q\)</span>
+の電荷が蓄えられているとき、極板間には一様な電界 <span
+class="math inline">\(E\)</span> が生じます。電気力線の本数は <span
+class="math inline">\(\frac{Q}{\varepsilon}\)</span>
+本であり、電界の強さ <span class="math inline">\(E\)</span>
+は単位面積あたりの電気力線の本数（電気力線密度）なので、</p>
+<p><span class="math display">\[
+E = \frac{Q}{\varepsilon S} = \frac{Q}{\varepsilon_r \varepsilon_0 S}
+\]</span></p>
+<p>一様な電界では電位差 <span class="math inline">\(V\)</span> が <span
+class="math inline">\(V = Ed\)</span> となるため、</p>
+<p><span class="math display">\[
+V = E d = \frac{Q d}{\varepsilon_r \varepsilon_0 S}
+\]</span></p>
+<p>これを静電容量の定義 <span class="math inline">\(C =
+\frac{Q}{V}\)</span> に代入すると、<span
+class="math inline">\(Q\)</span> が消えて次の公式が得られます。</p>
+<p><span class="math display">\[
+C = \frac{Q}{V} = \frac{Q}{\frac{Q d}{\varepsilon_r \varepsilon_0 S}} =
+\varepsilon_r \varepsilon_0 \frac{S}{d} = \varepsilon \frac{S}{d}
+\]</span></p>
+<p>したがって、平行平板キャパシタの静電容量 <span
+class="math inline">\(C\)</span> は、面積 <span
+class="math inline">\(S\)</span> に <strong>比例</strong> し、比誘電率
+<span class="math inline">\(\varepsilon_r\)</span> に
+<strong>比例</strong> し、電極間隔 <span
+class="math inline">\(d\)</span> に <strong>反比例</strong> します。</p>
+<h3
+id="例題2平行平板キャパシタの静電容量と電荷">例題2（平行平板キャパシタの静電容量と電荷）</h3>
+<p>電極の面積 <span class="math inline">\(S =
+0.040\,\mathrm{m^2}\)</span> 、電極間隔 <span class="math inline">\(d =
+2.0 \times 10^{-4}\,\mathrm{m}\)</span>（<span
+class="math inline">\(0.20\,\mathrm{mm}\)</span>
+）の平行平板キャパシタがあり、極板間は比誘電率 <span
+class="math inline">\(\varepsilon_r = 5.0\)</span>
+の誘電体で満たされている。真空の誘電率を <span
+class="math inline">\(\varepsilon_0 = 8.85 \times
+10^{-12}\,\mathrm{F/m}\)</span> とするとき、(1) 静電容量 <span
+class="math inline">\(C\)</span> は何 <span
+class="math inline">\(\mathrm{nF}\)</span> か、(2) このキャパシタに
+<span class="math inline">\(V = 20\,\mathrm{V}\)</span>
+の直流電圧を加えて充電を完了したとき、蓄えられる電荷 <span
+class="math inline">\(Q\)</span> は何 <span
+class="math inline">\(\mu\mathrm{C}\)</span> か。</p>
+<p>考え方と解答：</p>
+<ul>
+<li>(1) <span class="math inline">\(\frac{S}{d} = \frac{0.040}{2.0
+\times 10^{-4}} = 200\,\mathrm{m}\)</span> より、 <span
+class="math display">\[
+C = \varepsilon_r \varepsilon_0 \frac{S}{d} = 5.0 \times (8.85 \times
+10^{-12}) \times 200 = 8.85 \times 10^{-9}\,\mathrm{F} =
+\mathbf{8.85\,\mathrm{nF}}
+\]</span></li>
+<li>(2) <span class="math inline">\(Q = CV\)</span> より、 <span
+class="math display">\[
+Q = (8.85 \times 10^{-9}) \times 20 = 177 \times 10^{-9}\,\mathrm{C} =
+\mathbf{0.177\,\mu\mathrm{C}}
+\]</span></li>
+</ul>
+<h2 id="キャパシタの種類と静電容量の表示方法">5.
+キャパシタの種類と静電容量の表示方法</h2>
+<p>キャパシタは、使用する誘電体の種類や構造、使用目的によって分類されます。回路に組み込む際は、プラスとマイナスの向き（
+<strong>極性の有無</strong> ）を確認することが不可欠です。</p>
+<table>
+<thead>
+<tr>
+<th>名称</th>
+<th>極性の有無</th>
+<th>特徴など</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>マイカコンデンサ</td>
+<td>無し</td>
+<td>高周波特性や安定性に優れる</td>
+</tr>
+<tr>
+<td>スチロールコンデンサ</td>
+<td>無し</td>
+<td>損失が小さく温度安定性が高い</td>
+</tr>
+<tr>
+<td>フィルムコンデンサ</td>
+<td>無し</td>
+<td>耐圧や信頼性が高く広く使われる</td>
+</tr>
+<tr>
+<td>（積層）セラミックコンデンサ</td>
+<td>有る場合もある</td>
+<td>小型で高周波特性がよい（多くは無極性だが極性をもつ種類もある）</td>
+</tr>
+<tr>
+<td>電解コンデンサ</td>
+<td>有り</td>
+<td>静電容量が大きい。逆電圧に注意</td>
+</tr>
+<tr>
+<td>電気二重層コンデンサ</td>
+<td>有り</td>
+<td>極めて大きな静電容量が得られる</td>
+</tr>
+</tbody>
+</table>
+<p>また、構造や目的に応じて次のようなキャパシタもあります。</p>
+<ul>
+<li><strong>可変コンデンサ</strong>
+：可変抵抗のように静電容量を一定の範囲で変えられる素子です。大きく値を変えるものを
+<strong>バリコン</strong> 、微調整用の半固定コンデンサを
+<strong>トリマ</strong> といいます。</li>
+<li><strong>チップコンデンサ</strong>
+：プリント基板に直接はんだ付けされる、非常に小さなチップ型のコンデンサです。</li>
+</ul>
+<p>市販されているキャパシタの値は抵抗器と同様に規格化されており、代表的な規格として
+<strong>E3 系列</strong> （10, 22, 47 を基数とする値）と <strong>E6
+系列</strong> （10, 15, 22, 33, 47, 68
+を基数とする値）があります。これ以外の任意の容量を得たい場合は、次の単元で学ぶ「合成」を行って作ります。</p>
+<p>容量の表示方法は種類によって異なります。</p>
+<ul>
+<li><strong>電解コンデンサや電気二重層コンデンサ</strong>
+：本体に静電容量（例：<span
+class="math inline">\(470\,\mu\mathrm{F}\)</span>
+）と定格電圧（耐圧電圧、例：<span
+class="math inline">\(50\,\mathrm{V}\)</span>
+）が直接表示されています。</li>
+<li><strong>セラミックコンデンサなど（3 桁表示）</strong> ：3
+桁の数値で「はじめの 2 桁 <span class="math inline">\(\times 10^{\text{3
+桁目}}\)</span>」を表し、単位は <strong><span
+class="math inline">\(\mathrm{pF}\)</span></strong> になります。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>3 桁表示</th>
+<th>計算式（ <span class="math inline">\(\mathrm{pF}\)</span> ）</th>
+<th><span class="math inline">\(\mu\mathrm{F}\)</span> への換算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>`101`</td>
+<td><span class="math inline">\(10 \times 10^1 =
+100\,\mathrm{pF}\)</span></td>
+<td><span class="math inline">\(0.0001\,\mu\mathrm{F}\)</span></td>
+</tr>
+<tr>
+<td>`102`</td>
+<td><span class="math inline">\(10 \times 10^2 =
+1000\,\mathrm{pF}\)</span></td>
+<td><span class="math inline">\(0.001\,\mu\mathrm{F}\)</span></td>
+</tr>
+<tr>
+<td>`103`</td>
+<td><span class="math inline">\(10 \times 10^3 =
+10000\,\mathrm{pF}\)</span></td>
+<td><span class="math inline">\(0.01\,\mu\mathrm{F}\)</span></td>
+</tr>
+<tr>
+<td>`104`</td>
+<td><span class="math inline">\(10 \times 10^4 =
+100000\,\mathrm{pF}\)</span></td>
+<td><span class="math inline">\(0.1\,\mu\mathrm{F}\)</span></td>
+</tr>
+<tr>
+<td>`223`</td>
+<td><span class="math inline">\(22 \times 10^3 =
+22000\,\mathrm{pF}\)</span></td>
+<td><span class="math inline">\(0.022\,\mu\mathrm{F}\)</span></td>
+</tr>
+<tr>
+<td>`473`</td>
+<td><span class="math inline">\(47 \times 10^3 =
+47000\,\mathrm{pF}\)</span></td>
+<td><span class="math inline">\(0.047\,\mu\mathrm{F}\)</span></td>
+</tr>
+<tr>
+<td>`474`</td>
+<td><span class="math inline">\(47 \times 10^4 =
+470000\,\mathrm{pF}\)</span></td>
+<td><span class="math inline">\(0.47\,\mu\mathrm{F}\)</span></td>
+</tr>
+</tbody>
+</table>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>導線のある断面に <span
+class="math inline">\(4.0\,\mathrm{s}\)</span> のあいだに <span
+class="math inline">\(12\,\mathrm{C}\)</span>
+の電荷が一定の割合で通過した。このとき流れている定常電流 <span
+class="math inline">\(I\)</span> は何 <span
+class="math inline">\(\mathrm{A}\)</span> か。また、この導線の断面積が
+<span class="math inline">\(3.0 \times 10^{-6}\,\mathrm{m^2}\)</span>
+のとき、電流密度 <span class="math inline">\(j\)</span> は何 <span
+class="math inline">\(\mathrm{A/m^2}\)</span> か。</li>
+<li>長さ <span class="math inline">\(L = 5.0\,\mathrm{m}\)</span>
+、断面積 <span class="math inline">\(S = 2.0 \times
+10^{-6}\,\mathrm{m^2}\)</span> の導体に <span class="math inline">\(V =
+0.50\,\mathrm{V}\)</span> の電圧を加えたところ、<span
+class="math inline">\(I = 10\,\mathrm{A}\)</span>
+の電流が流れた。導体内部の一様な電界 <span
+class="math inline">\(E\,[\mathrm{V/m}]\)</span> 、電流密度 <span
+class="math inline">\(j\,[\mathrm{A/m^2}]\)</span>
+、およびこの導体の導電率 <span
+class="math inline">\(\sigma\,[\mathrm{1/(\Omega\cdot m)}]\)</span>
+を求めよ。</li>
+<li>静電容量 <span class="math inline">\(C = 22\,\mu\mathrm{F}\)</span>
+のキャパシタを電圧 <span class="math inline">\(V =
+50\,\mathrm{V}\)</span> で充電したとき、蓄えられる電荷 <span
+class="math inline">\(Q\)</span> は何 <span
+class="math inline">\(\mathrm{mC}\)</span>
+か。また、セラミックコンデンサに「`333`」と表示されているとき、その静電容量は何
+<span class="math inline">\(\mathrm{pF}\)</span> か（ <span
+class="math inline">\(\mu\mathrm{F}\)</span> でも答えよ）。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>電気メスを用いて手術を行う際、出力電流 <span class="math inline">\(I
+= 0.50\,\mathrm{A}\)</span> を流している。(1) メスの先端の接触面積が
+<span class="math inline">\(S_1 = 2.0\,\mathrm{mm^2}\)</span>（<span
+class="math inline">\(2.0 \times 10^{-6}\,\mathrm{m^2}\)</span>
+）のとき、先端部の電流密度 <span class="math inline">\(j_1\)</span> は何
+<span class="math inline">\(\mathrm{A/m^2}\)</span> か。(2)
+患者の体表に貼る対極板の接触面積が <span class="math inline">\(S_2 =
+100\,\mathrm{cm^2}\)</span>（<span class="math inline">\(1.0 \times
+10^{-2}\,\mathrm{m^2}\)</span> ）のとき、対極板部の電流密度 <span
+class="math inline">\(j_2\)</span> は何 <span
+class="math inline">\(\mathrm{A/m^2}\)</span> か。(3) <span
+class="math inline">\(j_1\)</span> は <span
+class="math inline">\(j_2\)</span>
+の何倍になるか。また、この違いが臨床上なぜ重要か一言で述べよ。</li>
+<li>断面積 <span class="math inline">\(S = 4.0 \times
+10^{-6}\,\mathrm{m^2}\)</span> の導体に <span class="math inline">\(I =
+6.4\,\mathrm{A}\)</span> の定常電流が流れている。自由電子の体積密度を
+<span class="math inline">\(n = 8.0 \times
+10^{28}\,\mathrm{個/m^3}\)</span> 、電気素量を <span
+class="math inline">\(e = 1.6 \times 10^{-19}\,\mathrm{C}\)</span>
+として、電子のドリフト速度の大きさ <span
+class="math inline">\(|v_d|\,[\mathrm{m/s}]\)</span> を求めよ。</li>
+<li>元の静電容量が <span class="math inline">\(C_0 =
+0.025\,\mu\mathrm{F}\)</span> の平行平板空気キャパシタについて、極板面積
+<span class="math inline">\(S\)</span> を <span
+class="math inline">\(3\)</span> 倍にし、電極間隔 <span
+class="math inline">\(d\)</span> を <span
+class="math inline">\(\frac{1}{2}\)</span> 倍にし、極板間を比誘電率
+<span class="math inline">\(\varepsilon_r = 4.0\)</span>
+の絶縁フィルムで満たした。(1) 変更後の静電容量 <span
+class="math inline">\(C\)</span> は元の何倍になり、何 <span
+class="math inline">\(\mu\mathrm{F}\)</span> になるか。(2)
+極性のないコンデンサと極性のあるコンデンサの例をそれぞれ 1
+つずつ挙げよ。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>定常電流は <span class="math inline">\(I = \frac{\Delta Q}{\Delta t}
+= \frac{12}{4.0} = \mathbf{3.0\,\mathrm{A}}\)</span> 。 電流密度は <span
+class="math inline">\(j = \frac{I}{S} = \frac{3.0}{3.0 \times 10^{-6}} =
+\mathbf{1.0 \times 10^6\,\mathrm{A/m^2}}\)</span> 。</li>
+<li>一様な電界は <span class="math inline">\(E = \frac{V}{L} =
+\frac{0.50}{5.0} = \mathbf{0.10\,\mathrm{V/m}}\)</span> 。 電流密度は
+<span class="math inline">\(j = \frac{I}{S} = \frac{10}{2.0 \times
+10^{-6}} = \mathbf{5.0 \times 10^6\,\mathrm{A/m^2}}\)</span> 。 <span
+class="math inline">\(j = \sigma E\)</span> より、導電率は <span
+class="math inline">\(\sigma = \frac{j}{E} = \frac{5.0 \times
+10^6}{0.10} = \mathbf{5.0 \times 10^7\,\mathrm{1/(\Omega\cdot
+m)}}\)</span> 。</li>
+<li>電荷量は <span class="math inline">\(Q = CV = (22 \times 10^{-6})
+\times 50 = 1100 \times 10^{-6}\,\mathrm{C} = 1.1 \times
+10^{-3}\,\mathrm{C} = \mathbf{1.1\,\mathrm{mC}}\)</span> 。
+「`333`」の表示は <span class="math inline">\(33 \times
+10^3\,\mathrm{pF} = \mathbf{33000\,\mathrm{pF}}\)</span> であり、<span
+class="math inline">\(1\,\mu\mathrm{F} = 10^6\,\mathrm{pF}\)</span> より
+<span class="math inline">\(\mathbf{0.033\,\mu\mathrm{F}}\)</span>
+となります。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>(1) <span class="math inline">\(j_1 = \frac{0.50}{2.0 \times
+10^{-6}} = \mathbf{2.5 \times 10^5\,\mathrm{A/m^2}}\)</span> 。 (2)
+<span class="math inline">\(j_2 = \frac{0.50}{1.0 \times 10^{-2}} =
+\mathbf{50\,\mathrm{A/m^2}}\)</span> 。 (3) <span
+class="math inline">\(\frac{j_1}{j_2} = \frac{2.5 \times 10^5}{50} =
+\mathbf{5000}\)</span> 倍（ <span class="math inline">\(5.0 \times
+10^3\)</span>
+倍）。同じ電流が流れていても、対極板の面積を広くして電流密度を下げることで
+<strong>対極板側での熱傷を防ぎつつメスの先端だけで切開・凝固を行える</strong>
+ため重要です。</li>
+<li>電流密度は <span class="math inline">\(j = \frac{6.4}{4.0 \times
+10^{-6}} = 1.6 \times 10^6\,\mathrm{A/m^2}\)</span> 。 <span
+class="math inline">\(|v_d| = \frac{j}{n e} = \frac{1.6 \times
+10^6}{(8.0 \times 10^{28}) \times (1.6 \times 10^{-19})} = \frac{1.0
+\times 10^6}{8.0 \times 10^9} = 0.125 \times 10^{-3} = \mathbf{1.25
+\times 10^{-4}\,\mathrm{m/s}}\)</span>（ <span
+class="math inline">\(125\,\mu\mathrm{m/s}\)</span> ）。</li>
+<li>(1) <span class="math inline">\(C = \varepsilon_r \varepsilon_0
+\frac{S}{d}\)</span> より、<span
+class="math inline">\(\varepsilon_r\)</span> が <span
+class="math inline">\(4.0\)</span> 倍、<span
+class="math inline">\(S\)</span> が <span
+class="math inline">\(3\)</span> 倍、<span
+class="math inline">\(d\)</span> が <span
+class="math inline">\(\frac{1}{2}\)</span> 倍なので、全体の倍率は <span
+class="math inline">\(4.0 \times \frac{3}{1/2} = \mathbf{24}\)</span>
+倍。したがって静電容量は <span class="math inline">\(C = 0.025 \times 24
+= \mathbf{0.60\,\mu\mathrm{F}}\)</span> 。 (2) 極性なしは
+<strong>フィルムコンデンサ</strong>
+（マイカコンデンサ、スチロールコンデンサでも可）、極性ありは
+<strong>電解コンデンサ</strong>
+（電気二重層コンデンサでも可）です。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input type="checkbox" />電流密度 <span
+class="math inline">\(j = \frac{I}{S}\)</span>
+の意味と、電気メスで面積の違いが重要な理由を説明できる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(j = -n e
+v_d\)</span> と <span class="math inline">\(j = \sigma E\)</span>
+の式を使って計算できる。</label></li>
+<li><label><input type="checkbox" />バケツの比喩で <span
+class="math inline">\(Q = CV\)</span>
+を説明でき、充電と変位電流・浮遊容量の意味がわかる。</label></li>
+<li><label><input type="checkbox" /><span class="math inline">\(C =
+\varepsilon_r \varepsilon_0 \frac{S}{d}\)</span>
+の導出と、コンデンサの極性・E3/E6 系列・3
+桁表示を読み取れる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="06_electrostatic_field.html">&#9664; 前へ（第6回：静電界の性質）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="08_combined_capacitance.html">次へ（第8回：キャパシタの合成静電容量） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

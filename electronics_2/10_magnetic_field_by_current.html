@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第10回：電流による磁界</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第10回：電流による磁界</h1>
+<p class="subtitle">電気工学2
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="09_magnetic_properties.html">&#9664; 前へ（第9回：磁気の性質）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="11_electromagnetic_induction.html">次へ（第11回：電磁誘導） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#電流による磁界とアンペールの法則"
+id="toc-電流による磁界とアンペールの法則">1.
+電流による磁界とアンペールの法則</a></li>
+<li><a href="#円電流がつくる磁界ビオサバールの法則とコイル"
+id="toc-円電流がつくる磁界ビオサバールの法則とコイル">2.
+円電流がつくる磁界（ビオ・サバールの法則とコイル）</a></li>
+<li><a href="#ローレンツ力" id="toc-ローレンツ力">3.
+ローレンツ力</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />電子の移動によって磁界が発生する仕組みと、アンペールの右ネジの法則による磁界の向きの決め方を説明できる。</label></li>
+<li><label><input
+type="checkbox" />アンペールの周回路の法則の考え方と、直線電流がつくる磁界
+<span class="math inline">\(H = \frac{I}{2\pi
+r}\,[\mathrm{A/m}]\)</span> を説明・計算できる。</label></li>
+<li><label><input
+type="checkbox" />ビオ・サバールの法則と、円形コイル中心 <span
+class="math inline">\(H = N\frac{I}{2r}\)</span>、環状コイル <span
+class="math inline">\(H = \frac{NI}{2\pi R}\)</span>、ソレノイド内部
+<span class="math inline">\(H = n_0 I\)</span>
+の磁界を計算できる。</label></li>
+<li><label><input
+type="checkbox" />磁界中を運動する荷電粒子にはたらくローレンツ力 <span
+class="math inline">\(F = qvB\sin\theta\)</span>
+の大きさと向き（正電荷と負電荷の違い）を説明・計算できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>第9回では永久磁石の性質を学びましたが、導線に
+<strong>電流を流す</strong>
+（電荷を移動させる）ことでも磁界が発生します。</p>
+<ul>
+<li>MRI
+の超電導磁石：液体ヘリウムで極低温に冷やして電気抵抗をゼロにしたソレノイドコイルに大電流を流し続けることで、<span
+class="math inline">\(1.5\,\mathrm{T}\)</span> や <span
+class="math inline">\(3.0\,\mathrm{T}\)</span>
+といった強力で一様な静磁場をつくっています。</li>
+<li>心磁図・脳磁図：心臓や脳が活動するときに流れる微弱な生体電流は、体の周囲に極めて小さな磁界をつくります。これを高感度の磁気センサで捉えて診断に役立てます。</li>
+<li>ホール素子（磁気センサ）：後ほど学ぶ <strong>ローレンツ力</strong>
+を利用して磁界の強さを電圧に変換する素子です。血液ポンプの回転数検出や非接触の電流センサなど、ME
+機器の内部で広く使われています。</li>
+</ul>
+<h1 id="解説">解説</h1>
+<h2 id="電流による磁界とアンペールの法則">1.
+電流による磁界とアンペールの法則</h2>
+<h3 id="電子の移動と直線電流の磁界">(1) 電子の移動と直線電流の磁界</h3>
+<p>物質が磁石になるもとは、原子の中で電子が原子核の周りを回る動き（原子磁石）にあります。つまり、電子などの電荷が移動すると、その周囲に磁界が発生します。</p>
+<p>無限に長く真っ直ぐな導線に直流電流 <span
+class="math inline">\(I\,[\mathrm{A}]\)</span>
+を流すと、導線を中心とした <strong>同心円状の磁力線</strong>
+が発生します。各場所での磁界の向きは、その点を通る磁力線の接線方向です。</p>
+<p>電流の向きと磁界の向きの関係は
+<strong>アンペールの右ネジの法則</strong> で決まります。</p>
+<ul>
+<li>直線電流の場合：右手の親指を電流の向きに立てたとき（右ねじが進む向き）、残りの
+4 本の指が曲がる向き（右ねじを回す向き）が磁界の向きになります。</li>
+</ul>
+<pre><code>【直線電流の右ネジの法則】      【紙面に垂直な記号の約束】
+       ▲ 電流 I
+       │                              ⊙ ：手前に向かう向き
+    ╭──┼──╮                          ⊗ ：奥へ向かう向き
+    │  │  ╰─► 磁界 H（反時計回り）
+    ╰─────╯
+</code></pre>
+<h3 id="アンペールの周回路の法則と直線電流がつくる磁界の強さ">(2)
+アンペールの周回路の法則と直線電流がつくる磁界の強さ</h3>
+<p>電流がつくる磁界の中を、ある閉じた輪（閉曲線）に沿って一定方向に 1
+周したとき、各場所の「磁界の強さ <span class="math inline">\(H\)</span>
+と磁界に沿った微小長さ <span class="math inline">\(\Delta l\)</span>
+の積」をすべて足し合わせた値は、その閉曲線の中を貫く電流の合計に等しくなります。これを
+<strong>アンペールの周回路の法則</strong> といいます。</p>
+<p><span class="math display">\[
+H_1 \Delta l_1 + H_2 \Delta l_2 + \cdots + H_n \Delta l_n = I_1 + I_2 +
+\cdots + I_m
+\]</span></p>
+<p>無限に長い直線導線に電流 <span
+class="math inline">\(I\,[\mathrm{A}]\)</span>
+が流れているとき、導線を中心とする半径 <span
+class="math inline">\(r\,[\mathrm{m}]\)</span>
+の円周上ではどの場所でも磁界の大きさ <span
+class="math inline">\(H\)</span> が等しくなります。1 周の長さの合計が
+<span class="math inline">\(\Delta l_1 + \cdots + \Delta l_n = 2\pi
+r\)</span> なので、上式は <span class="math inline">\(2\pi r H =
+I\)</span> となり、次の公式が得られます。</p>
+<p><span class="math display">\[
+H = \frac{I}{2\pi r} \quad [\mathrm{A/m}]
+\]</span></p>
+<p>第9回で学んだ <span class="math inline">\([\mathrm{N/Wb}]\)</span>
+に加えて、この式から磁界の強さの単位は <strong><span
+class="math inline">\(\mathrm{A/m}\)</span></strong>
+（アンペア毎メートル）でも表せることがわかります。距離 <span
+class="math inline">\(r\)</span> に反比例するため、導線から 2
+倍離れると磁界の強さは <span class="math inline">\(\frac{1}{2}\)</span>
+倍になります。</p>
+<h2 id="円電流がつくる磁界ビオサバールの法則とコイル">2.
+円電流がつくる磁界（ビオ・サバールの法則とコイル）</h2>
+<h3 id="ビオサバールの法則">(1) ビオ・サバールの法則</h3>
+<p>真っ直ぐな導線だけでなく、曲がった導線がつくる磁界も計算できるようにする基本法則が
+<strong>ビオ・サバールの法則</strong> です。導線上の微小部分 <span
+class="math inline">\(\Delta l\,[\mathrm{m}]\)</span>（<span
+class="math inline">\(ds\)</span> と表すこともあります）に電流 <span
+class="math inline">\(I\,[\mathrm{A}]\)</span>
+が流れているとき、導線の接線と角度 <span
+class="math inline">\(\theta\)</span> をなす向きに距離 <span
+class="math inline">\(R\,[\mathrm{m}]\)</span>
+だけ離れた点につくる微小磁界 <span class="math inline">\(\Delta
+H\)</span> は次式で与えられます。</p>
+<p><span class="math display">\[
+\Delta H = \frac{I\,\Delta l\,\sin\theta}{4\pi R^2} \quad [\mathrm{A/m}]
+\]</span></p>
+<h3 id="円形コイルの中心の磁界">(2) 円形コイルの中心の磁界</h3>
+<p>導線を半径 <span class="math inline">\(r\,[\mathrm{m}]\)</span>
+の円形に <span class="math inline">\(N\)</span> 回巻いた
+<strong>円形コイル</strong> に電流 <span
+class="math inline">\(I\,[\mathrm{A}]\)</span>
+を流したとき、円の中心での磁界を考えます。</p>
+<p>円周上のどの微小部分 <span class="math inline">\(\Delta l\)</span>
+をとっても、中心までの距離は常に <span
+class="math inline">\(r\)</span>、接線と中心を結ぶ線の角度は <span
+class="math inline">\(\theta = 90^\circ\)</span>（<span
+class="math inline">\(\sin 90^\circ = 1\)</span>）です。したがって、1
+周分（長さ <span class="math inline">\(2\pi
+r\)</span>）を足し合わせると、1 回巻きあたり <span
+class="math inline">\(H = \frac{I \cdot 2\pi r}{4\pi r^2} =
+\frac{I}{2r}\)</span> になります。<span class="math inline">\(N\)</span>
+回巻きならその <span class="math inline">\(N\)</span> 倍になります。</p>
+<p><span class="math display">\[
+H = N\frac{I}{2r} \quad [\mathrm{A/m}]
+\]</span></p>
+<p>磁界の向きは <strong>右ネジの法則</strong> で決まります。右手の 4
+本の指を円電流の向きに回すと、親指が指す向きがコイルの中心における磁界の向きになります。</p>
+<h3 id="環状コイルとソレノイド">(3) 環状コイルとソレノイド</h3>
+<p>導線をドーナツ状の芯に一様に <span class="math inline">\(N\)</span>
+回巻きつけたものを <strong>環状コイル</strong>
+（トロイダルコイル）といいます。環の平均半径 <span
+class="math inline">\(R\,[\mathrm{m}]\)</span> がコイル断面の半径 <span
+class="math inline">\(r\)</span> に比べて十分大きいとき（<span
+class="math inline">\(R \gg r\)</span>）、中心を通る長さ <span
+class="math inline">\(l = 2\pi R\)</span>
+の円周にアンペールの周回路の法則を適用すると <span
+class="math inline">\(Hl = NI\)</span>
+となり、内部の磁界は次の式で表されます。</p>
+<p><span class="math display">\[
+H = \frac{NI}{l} = \frac{NI}{2\pi R} \quad [\mathrm{A/m}]
+\]</span></p>
+<p>この環状コイルを一直線上に伸ばしたような円筒形のコイルが
+<strong>ソレノイド</strong>
+です。ソレノイドの内部には、右ネジの進行方向（4
+本指を電流の向きに合わせたときの親指の向き）に磁界が発生します。</p>
+<ul>
+<li><strong>理想的なソレノイド</strong>
+（隙間なく密に巻かれ、無限に長いもの）：内部には軸方向に
+<strong>一様な磁界</strong> <span class="math inline">\(H\)</span>
+が生じ、外部には磁界が生じません。単位長さ（<span
+class="math inline">\(1\,\mathrm{m}\)</span>）あたりの巻き数を <span
+class="math inline">\(n_0\,[\mathrm{回/m}]\)</span>（長さ <span
+class="math inline">\(l\,[\mathrm{m}]\)</span>、総巻き数 <span
+class="math inline">\(N\,[\mathrm{回}]\)</span> なら <span
+class="math inline">\(n_0 =
+\frac{N}{l}\)</span>）とすると、内部の磁界の強さは次式になります。 <span
+class="math display">\[
+H = n_0 I = \frac{N}{l}I \quad [\mathrm{A/m}]
+\]</span></li>
+<li><strong>実際のソレノイド</strong>
+：長さは有限で巻き線にも隙間があるため、隙間から磁界が漏れて外部にも磁界が発生し、出入り口付近では内部の磁界が一様でなくなります。しかし、巻き線を密にし、ソレノイドの長さが半径に比べて大きくなるほど理想的なソレノイドに近づきます。実際のソレノイドに電流を流すと、棒磁石と同じような磁力線がつくられ
+<strong>電磁石</strong> になります。</li>
+</ul>
+<pre><code>【ソレノイドの磁界】
+      電流 ──► ╭─╮╭─╮╭─╮╭─╮╭─╮
+               │ ││ ││ ││ ││ │
+     S極 ◄───── 内部の一様な磁界 H ─────► N極
+               ╰─╯╰─╯╰─╯╰─╯╰─╯ ──► 電流
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>導線・コイルの形</th>
+<th>磁界を求める場所</th>
+<th>磁界の強さ <span
+class="math inline">\(H\,[\mathrm{A/m}]\)</span></th>
+<th>特徴</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>無限長直線電流</td>
+<td>導線から距離 <span class="math inline">\(r\)</span></td>
+<td><span class="math inline">\(H = \frac{I}{2\pi r}\)</span></td>
+<td>距離 <span class="math inline">\(r\)</span> に反比例</td>
+</tr>
+<tr>
+<td>円形コイル（巻数 <span class="math inline">\(N\)</span>）</td>
+<td>円の中心（半径 <span class="math inline">\(r\)</span>）</td>
+<td><span class="math inline">\(H = N\frac{I}{2r}\)</span></td>
+<td>式に <span class="math inline">\(\pi\)</span> が含まれない</td>
+</tr>
+<tr>
+<td>環状コイル（平均半径 <span class="math inline">\(R\)</span>）</td>
+<td>コイルの内部（<span class="math inline">\(R \gg r\)</span>）</td>
+<td><span class="math inline">\(H = \frac{NI}{2\pi R}\)</span></td>
+<td>周長 <span class="math inline">\(2\pi R\)</span> で <span
+class="math inline">\(NI\)</span> を割る</td>
+</tr>
+<tr>
+<td>理想的なソレノイド</td>
+<td>コイルの内部</td>
+<td><span class="math inline">\(H = n_0 I = \frac{N}{l}I\)</span></td>
+<td>内部は一様、外部は <span class="math inline">\(0\)</span></td>
+</tr>
+</tbody>
+</table>
+<h3
+id="例題1直線電流円形コイルソレノイドの磁界">例題1（直線電流・円形コイル・ソレノイドの磁界）</h3>
+<p>次の各問に答えよ（<span class="math inline">\(\pi = 3.14\)</span>
+とする）。 (1) 長い直線導線に <span class="math inline">\(I =
+3.14\,\mathrm{A}\)</span> の直流電流を流したとき、導線から <span
+class="math inline">\(r = 0.25\,\mathrm{m}\)</span> 離れた点の磁界の強さ
+<span class="math inline">\(H\)</span> は何 <span
+class="math inline">\(\mathrm{A/m}\)</span> か。 (2) 半径 <span
+class="math inline">\(r = 0.050\,\mathrm{m}\)</span>、巻き数 <span
+class="math inline">\(N = 15\)</span> 回の円形コイルに <span
+class="math inline">\(I = 2.0\,\mathrm{A}\)</span>
+の電流を流したとき、中心の磁界の強さ <span
+class="math inline">\(H\)</span> は何 <span
+class="math inline">\(\mathrm{A/m}\)</span> か。 (3) 長さ <span
+class="math inline">\(l = 0.40\,\mathrm{m}\)</span>、総巻き数 <span
+class="math inline">\(N = 800\)</span> 回の長いソレノイドに <span
+class="math inline">\(I = 1.5\,\mathrm{A}\)</span>
+の電流を流したとき、内部の磁界の強さ <span
+class="math inline">\(H\)</span> は何 <span
+class="math inline">\(\mathrm{A/m}\)</span> か。</p>
+<p>考え方と解答：</p>
+<ul>
+<li>(1) 直線電流の公式より <span class="math display">\[
+H = \frac{I}{2\pi r} = \frac{3.14}{2 \times 3.14 \times 0.25} =
+\frac{1}{0.50} = \mathbf{2.0\,\mathrm{A/m}}
+\]</span></li>
+<li>(2) 円形コイル中心の公式より <span class="math display">\[
+H = N\frac{I}{2r} = 15 \times \frac{2.0}{2 \times 0.050} = 15 \times 20
+= \mathbf{3.0 \times 10^2\,\mathrm{A/m}} \quad (300\,\mathrm{A/m})
+\]</span></li>
+<li>(3) 単位長さあたりの巻き数は <span class="math inline">\(n_0 =
+\frac{N}{l} = \frac{800}{0.40} = 2000\,\mathrm{回/m}\)</span> なので
+<span class="math display">\[
+H = n_0 I = 2000 \times 1.5 = \mathbf{3.0 \times 10^3\,\mathrm{A/m}}
+\quad (3000\,\mathrm{A/m})
+\]</span></li>
+</ul>
+<h2 id="ローレンツ力">3. ローレンツ力</h2>
+<h3 id="ローレンツ力の大きさと向き">(1) ローレンツ力の大きさと向き</h3>
+<p>電荷 <span class="math inline">\(q\,[\mathrm{C}]\)</span>
+をもつ粒子（荷電粒子）が、磁束密度 <span
+class="math inline">\(B\,[\mathrm{Wb/m^2}]\)</span>（<span
+class="math inline">\([\mathrm{T}]\)</span>）の磁界中を速さ <span
+class="math inline">\(v\,[\mathrm{m/s}]\)</span>
+で運動するとき、荷電粒子は磁界から力を受けます。この力を
+<strong>ローレンツ力</strong> といいます。</p>
+<p>磁界の向きと荷電粒子の進行方向のなす角を <span
+class="math inline">\(\theta\)</span> とすると、ローレンツ力の大きさ
+<span class="math inline">\(F\,[\mathrm{N}]\)</span>
+は次式で表されます。</p>
+<p><span class="math display">\[
+F = qvB\sin\theta \quad [\mathrm{N}]
+\]</span></p>
+<ul>
+<li>進行方向と磁界が平行（<span class="math inline">\(\theta =
+0^\circ\)</span> または <span
+class="math inline">\(180^\circ\)</span>）のとき、<span
+class="math inline">\(\sin\theta = 0\)</span>
+となるため力ははたらきません。</li>
+<li>進行方向と磁界が垂直（<span class="math inline">\(\theta =
+90^\circ\)</span>）のとき、<span class="math inline">\(\sin 90^\circ =
+1\)</span> となり、ローレンツ力は最大の <span class="math inline">\(F =
+qvB\)</span> になります。</li>
+</ul>
+<p>ローレンツ力の向きは、速度ベクトル <span
+class="math inline">\(\vec{v}\)</span> と磁界ベクトル <span
+class="math inline">\(\vec{B}\)</span>
+の外積で決まり、次のルールで確認できます。</p>
+<ul>
+<li><strong>正電荷（<span class="math inline">\(q &gt;
+0\)</span>）のとき</strong> ： <strong>フレミングの左手の法則</strong>
+を使います。左手の親指・人差し指・中指を互いに直角に開いたとき、中指を「正電荷の進行方向（電流の向き）」、人差し指を「磁界の向き」に合わせると、
+<strong>親指の向きがローレンツ力の向き</strong> になります（<span
+class="math inline">\(\vec{v}\)</span> から <span
+class="math inline">\(\vec{B}\)</span>
+へ右ねじを回したときのねじの進む向きと同じです）。</li>
+<li><strong>負電荷（<span class="math inline">\(q &lt;
+0\)</span>、電子など）のとき</strong>
+：電子が動く向きは電流の向きと逆になるため、受けるローレンツ力の向きは
+<strong>正電荷のときと逆向き</strong> になります。</li>
+</ul>
+<h3 id="ローレンツ力の応用">(2) ローレンツ力の応用</h3>
+<p>ローレンツ力は、磁界中の導線（内部を移動する自由電子の集まり）にはたらいて
+<strong>モータを回転させる電磁力</strong>
+（第13回）の基礎となります。</p>
+<p>また、半導体や導体の板に電流を流した状態で板に垂直な磁界を加えると、移動するキャリアがローレンツ力を受けて板の片側に偏り、電流と磁界の両方に垂直な向きに電圧が生じます（ホール効果）。これを利用して磁界を電圧に変換して検出する磁気センサが
+<strong>ホール素子</strong> です。</p>
+<h3 id="例題2ローレンツ力の計算">例題2（ローレンツ力の計算）</h3>
+<p>磁束密度 <span class="math inline">\(B = 0.50\,\mathrm{T}\)</span>
+の一様な磁界に対して垂直（<span class="math inline">\(\theta =
+90^\circ\)</span>）に、電荷 <span class="math inline">\(q = 1.6 \times
+10^{-19}\,\mathrm{C}\)</span> の陽子（正電荷）が速さ <span
+class="math inline">\(v = 2.0 \times 10^5\,\mathrm{m/s}\)</span>
+で飛び込んだ。 (1) この陽子が受けるローレンツ力の大きさ <span
+class="math inline">\(F\)</span> は何 <span
+class="math inline">\(\mathrm{N}\)</span> か。 (2) 電子（電荷 <span
+class="math inline">\(-1.6 \times
+10^{-19}\,\mathrm{C}\)</span>）が同じ向き・同じ速さで飛び込んだ場合、受ける力の大きさと向きは陽子のときと比べてどうなるか。</p>
+<p>考え方と解答：</p>
+<ul>
+<li>(1) <span class="math inline">\(\theta = 90^\circ\)</span> なので
+<span class="math inline">\(\sin 90^\circ = 1\)</span> より <span
+class="math display">\[
+F = qvB\sin 90^\circ = (1.6 \times 10^{-19}) \times (2.0 \times 10^5)
+\times 0.50 \times 1 = \mathbf{1.6 \times 10^{-14}\,\mathrm{N}}
+\]</span></li>
+<li>(2) 電荷の絶対値は同じなので力の大きさは同じく <strong><span
+class="math inline">\(1.6 \times 10^{-14}\,\mathrm{N}\)</span></strong>
+ですが、負電荷であるため向きは陽子のときと <strong>逆向き</strong>
+になります。</li>
+</ul>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>まっすぐな導線に、紙面の手前から奥（裏）向きに直流電流を流している。手前から導線を見たとき、導線の周囲の磁力線の向きは時計回り・反時計回りのどちらか。また、導線の真上の位置における磁界の向きは上下左右のどちらか。</li>
+<li>無限に長い直線導線に <span class="math inline">\(I =
+12.56\,\mathrm{A}\)</span> の直流電流を流したとき、導線から距離 <span
+class="math inline">\(r = 0.40\,\mathrm{m}\)</span>
+離れた点での磁界の強さ <span class="math inline">\(H\)</span> は何 <span
+class="math inline">\(\mathrm{A/m}\)</span> か（<span
+class="math inline">\(\pi = 3.14\)</span> とする）。</li>
+<li>電荷 <span class="math inline">\(q = 4.0 \times
+10^{-6}\,\mathrm{C}\)</span> の正の荷電粒子が、磁束密度 <span
+class="math inline">\(B = 0.25\,\mathrm{T}\)</span>
+の一様な磁界中を、磁界の向きと <span class="math inline">\(\theta =
+30^\circ\)</span> の角をなす方向に速さ <span class="math inline">\(v =
+500\,\mathrm{m/s}\)</span>
+で運動している。この粒子が受けるローレンツ力の大きさ <span
+class="math inline">\(F\)</span> は何 <span
+class="math inline">\(\mathrm{N}\)</span> か（<span
+class="math inline">\(\sin 30^\circ = 0.50\)</span>）。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>平均半径 <span class="math inline">\(R =
+0.10\,\mathrm{m}\)</span>、総巻き数 <span class="math inline">\(N =
+500\)</span> 回の環状コイル（断面半径は <span
+class="math inline">\(R\)</span> より十分小さい）に <span
+class="math inline">\(I = 0.628\,\mathrm{A}\)</span>
+の直流電流を流した。コイル内部の磁界の強さ <span
+class="math inline">\(H\)</span> は何 <span
+class="math inline">\(\mathrm{A/m}\)</span> か（<span
+class="math inline">\(\pi = 3.14\)</span> とする）。</li>
+<li>実際のソレノイドコイルでは隙間から磁界が漏れ、両端付近で内部の磁界が一様でなくなる。内部の磁界を「理想的なソレノイド」に近づけるには、巻き方とコイルの寸法（長さと半径）をどのようにすればよいか。</li>
+<li>医療機器の電源電流を非接触で監視するため、ホール素子（磁気センサ）を直線導線の近くに配置した。ホール素子に流す制御電流（キャリアの速さ
+<span class="math inline">\(v\)</span>）を一定にしたまま導線の電流を 3
+倍にすると、(1) ホール素子の位置での磁界の強さ <span
+class="math inline">\(H\)</span> と磁束密度 <span
+class="math inline">\(B\)</span> はそれぞれ元の何倍になるか。(2)
+ホール素子内部のキャリアが受けるローレンツ力 <span
+class="math inline">\(F\)</span> は何倍になるか。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>右手の親指を紙面の手前から奥へ向けると、残りの 4 本の指は
+<strong>時計回り</strong>
+に回ります。導線の真上では時計回りの円の接線が右を向くため、磁界の向きは
+<strong>右向き</strong> です。</li>
+<li>直線電流がつくる磁界の公式より <span class="math display">\[
+  H = \frac{I}{2\pi r} = \frac{12.56}{2 \times 3.14 \times 0.40} =
+\frac{2.0}{0.40} = \mathbf{5.0\,\mathrm{A/m}}
+  \]</span></li>
+<li>ローレンツ力の公式 <span class="math inline">\(F =
+qvB\sin\theta\)</span> より <span class="math display">\[
+  F = (4.0 \times 10^{-6}) \times 500 \times 0.25 \times 0.50 = 2.0
+\times 10^{-3} \times 0.125 = \mathbf{2.5 \times 10^{-4}\,\mathrm{N}}
+  \]</span></li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>環状コイルの公式より、磁路の長さは <span class="math inline">\(l =
+2\pi R = 2 \times 3.14 \times 0.10 = 0.628\,\mathrm{m}\)</span> です。
+<span class="math display">\[
+  H = \frac{NI}{2\pi R} = \frac{500 \times 0.628}{0.628} =
+\mathbf{500\,\mathrm{A/m}} \quad (5.0 \times 10^2\,\mathrm{A/m})
+  \]</span></li>
+<li>巻き線を隙間なく <strong>密に巻き</strong> 、ソレノイドの
+<strong>長さを半径に比べて十分長く</strong>
+することで、端や隙間からの漏れ磁束が減り、理想的なソレノイドに近づきます。</li>
+<li>(1) 直線電流がつくる磁界は <span class="math inline">\(H =
+\frac{I}{2\pi r}\)</span> なので、距離 <span
+class="math inline">\(r\)</span> が一定なら電流が 3 倍になると <span
+class="math inline">\(H\)</span> は <strong>3 倍</strong> になり、<span
+class="math inline">\(B = \mu H\)</span> より磁束密度 <span
+class="math inline">\(B\)</span> も <strong>3 倍</strong> になります。
+(2) ローレンツ力は <span class="math inline">\(F =
+qvB\)</span>（垂直配置）で表されるため、<span
+class="math inline">\(v\)</span> が一定で <span
+class="math inline">\(B\)</span> が 3 倍になると力 <span
+class="math inline">\(F\)</span> も <strong>3 倍</strong>
+になります（その結果、検出されるホール電圧も 3 倍になります）。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />アンペールの右ネジの法則で、直線電流・円形コイル・ソレノイドがつくる磁界の向きを決められる。</label></li>
+<li><label><input type="checkbox" />直線電流 <span
+class="math inline">\(H = \frac{I}{2\pi r}\)</span>、円形コイル <span
+class="math inline">\(H = N\frac{I}{2r}\)</span>、環状コイル <span
+class="math inline">\(H = \frac{NI}{2\pi R}\)</span>、ソレノイド <span
+class="math inline">\(H = n_0 I\)</span> を使い分けられる。</label></li>
+<li><label><input
+type="checkbox" />実際のソレノイドと理想的なソレノイドの違いを説明できる。</label></li>
+<li><label><input type="checkbox" />ローレンツ力 <span
+class="math inline">\(F = qvB\sin\theta\)</span>
+の計算ができ、正電荷と負電荷で力の向きが逆になる理由を説明できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="09_magnetic_properties.html">&#9664; 前へ（第9回：磁気の性質）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="11_electromagnetic_induction.html">次へ（第11回：電磁誘導） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

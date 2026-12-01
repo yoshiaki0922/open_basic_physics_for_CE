@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第6回：静電界の性質</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第6回：静電界の性質</h1>
+<p class="subtitle">電気工学2
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="05_voltage_and_potential.html">&#9664; 前へ（第5回：電圧と電位）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="07_capacitor_properties.html">次へ（第7回：キャパシタの性質） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#導体絶縁体真空" id="toc-導体絶縁体真空">1.
+導体・絶縁体・真空</a></li>
+<li><a href="#導体と静電界-静電誘導と静電シールド"
+id="toc-導体と静電界-静電誘導と静電シールド">2. 導体と静電界 ──
+静電誘導と静電シールド</a></li>
+<li><a href="#誘電体と静電界-誘電分極と真電荷分極電荷"
+id="toc-誘電体と静電界-誘電分極と真電荷分極電荷">3. 誘電体と静電界 ──
+誘電分極と真電荷・分極電荷</a></li>
+<li><a href="#誘電率と比誘電率" id="toc-誘電率と比誘電率">4.
+誘電率と比誘電率</a></li>
+<li><a href="#静電界の性質のまとめ" id="toc-静電界の性質のまとめ">5.
+静電界の性質のまとめ</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input
+type="checkbox" />導体・絶縁体（誘電体）・真空・半導体の違いを、電荷が動けるかどうかで説明できる。</label></li>
+<li><label><input type="checkbox" />静電誘導と、導体内部の電界が <span
+class="math inline">\(0\,\mathrm{V/m}\)</span>・導体全体が等電位になる理由を説明できる。</label></li>
+<li><label><input
+type="checkbox" />静電シールド（静電遮蔽）と接地の役割（外部からの保護・外部への漏洩防止）を説明できる。</label></li>
+<li><label><input
+type="checkbox" />誘電分極と「真電荷・分極電荷」の違い、および誘電率
+<span class="math inline">\(\varepsilon = \varepsilon_r
+\varepsilon_0\)</span>
+を用いて誘電体中のクーロン力・電界・電位を計算できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>心電計や脳波計は、体表の数 <span
+class="math inline">\(\mathrm{mV}\)</span>〜数 <span
+class="math inline">\(\mu\mathrm{V}\)</span>
+という非常に小さな電位を測ります。周囲の電源コードや蛍光灯がつくる電界の影響を防ぐため、誘導コードには
+<strong>シールド線</strong> が使われ、機器の金属ケースは
+<strong>接地（アース）</strong>
+されています。これは今回学ぶ「静電シールド」そのものです。また、人体は水分が多く、水は比誘電率が約
+80
+と非常に大きい物質です。電界が物質によってどう変わるかを知ることは、電極・絶縁材料・キャパシタ（次回）を理解する土台になります。</p>
+<h1 id="解説">解説</h1>
+<h2 id="導体絶縁体真空">1. 導体・絶縁体・真空</h2>
+<p>物質を「電気の通しやすさ（電荷が自由に動けるか）」で分類します。</p>
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>特徴</th>
+<th>例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>導体</td>
+<td>電子の保持力が弱く、自由に動ける電子（自由電子）が大量にある（金属で
+1 <span class="math inline">\(\mathrm{cm^3}\)</span> あたり約 <span
+class="math inline">\(10^{23}\)</span> 個）</td>
+<td>銅、アルミニウム、生理食塩水</td>
+</tr>
+<tr>
+<td>絶縁体（不導体）</td>
+<td>電子の保持力が強く、移動可能な電荷がない</td>
+<td>ゴム、ガラス、プラスチック、空気</td>
+</tr>
+<tr>
+<td>真空</td>
+<td>絶縁体の特殊例。物質がなく、電荷そのものが存在しない</td>
+<td>宇宙空間</td>
+</tr>
+</tbody>
+</table>
+<p>※ このほか、電気・磁気・熱などの条件で電気的特性が大きく変化する
+<strong>半導体</strong>
+があり、電子工学で詳しく学びます。電界の中に置いたとき、こうした性質の違いが「電界のでき方の違い」となって現れます。</p>
+<h2 id="導体と静電界-静電誘導と静電シールド">2. 導体と静電界 ──
+静電誘導と静電シールド</h2>
+<h3 id="静電誘導">静電誘導</h3>
+<p>帯電した物体を導体に近づけると、導体内の自由電子が引き寄せられたり押しのけられたりして、近い側に異符号、遠い側に同符号の電荷が現れます。これを
+<strong>静電誘導</strong>
+といいます。外部に電荷がある場合だけでなく、一様な電界の中に導体を置いた場合にも同様に起こります。</p>
+<p>自由電子は、導体内部に電界が残っている限り動き続けます。動きが止まって落ち着いた状態（静電平衡）では、次の性質が成り立ちます。</p>
+<ul>
+<li>導体内部の電界は <strong><span
+class="math inline">\(0\,\mathrm{V/m}\)</span></strong>
+です（内部に電気力線はない）。</li>
+<li>導体全体が <strong>等電位</strong>
+です（表面も内部も同じ電位）。</li>
+<li>電気力線は <strong>導体表面に垂直</strong> に出入りします。</li>
+<li>余分な電荷は <strong>導体の表面だけ</strong> に分布します。</li>
+</ul>
+<pre><code>外部の電界 →→→      ┌───────────┐
+→→→→→→→→→→→→→→→→→→ │−         +│ →→→→→→
+→→→→→→→→→→→→→→→→→→ │−  E = 0  +│ →→→→→→
+→→→→→→→→→→→→→→→→→→ │−         +│ →→→→→→
+                     └───────────┘
+    左面に負、右面に正の電荷が誘導され、内部の電界を打ち消す
+</code></pre>
+<p>正と負に同じ量だけ帯電した 2
+枚の平行導体板でも、それぞれの板が相手を静電誘導し、その電界を重ね合わせの理で足し合わせると、板の内部は
+<span class="math inline">\(0\,\mathrm{V/m}\)</span>、2
+枚の板のあいだには <strong>一様な電界</strong>
+ができることがわかります（次回のキャパシタの仕組みにつながります）。</p>
+<p>また、身近な静電誘導の例が <strong>落雷と避雷針</strong>
+です。雷雲の地面側が負に帯電すると、静電誘導によって地面側が正に帯電し、クーロン力で雷雲が降下します。両者の間の電界が強くなりすぎると空気中で放電（落雷）が起こり、接地された避雷針があれば放電はそこに集まります。</p>
+<h3 id="静電シールド静電遮蔽">静電シールド（静電遮蔽）</h3>
+<p>電気機器を外部の電磁気的な影響から守ったり、内部のノイズが外に漏れるのを防いだりすることを
+<strong>シールド（遮蔽）</strong> といいます。対象によって
+<strong>静電シールド</strong> （静電気・静電界）、
+<strong>磁気シールド</strong> （磁気）、 <strong>電磁シールド</strong>
+（電磁波）に分かれ、今回学ぶのは静電シールドです。</p>
+<p>導体の内部は電界が <span
+class="math inline">\(0\,\mathrm{V/m}\)</span> になるので、
+<strong>対象物を導体で囲む</strong>
+と、外部の電界が内部に入り込みません。</p>
+<ul>
+<li><strong>外部からの影響を防ぐ</strong> ─ 囲んだだけでは導体と中身の
+<strong>電位</strong> は外部の電界の影響で変化します。そこで導体を
+<strong>接地</strong> すると、導体と中身の電位が大地（<span
+class="math inline">\(0\,\mathrm{V}\)</span>）に固定され、外部の影響をほぼ完全に受けなくなります。</li>
+<li><strong>外部への漏れを防ぐ</strong> ─
+逆に、内部に帯電した物体（例：ノイズを出すケーブル）があっても、接地した導体で囲めば外側に誘導された電荷が接地先へ逃げるため、外部へ電界が漏れません。</li>
+</ul>
+<h2 id="誘電体と静電界-誘電分極と真電荷分極電荷">3. 誘電体と静電界 ──
+誘電分極と真電荷・分極電荷</h2>
+<p>絶縁体を「電界中で分極する材料」として扱うときは
+<strong>誘電体</strong>
+と呼びます。誘電体の中の電荷は自由に動けませんが、電界を受けると原子・分子の中で電子の軌道がわずかに偏ります。これを
+<strong>誘電分極</strong> といいます。誘電体には次の 2
+種類があります。</p>
+<ul>
+<li><strong>極性誘電体</strong> ─
+外部電界がなくても分子自体がもともと偏っているもの（代表例：水分子 <span
+class="math inline">\(\mathrm{H_2O}\)</span>）。外部電界があると電界の向きにそろって並びます。</li>
+<li><strong>非極性誘電体</strong> ─
+普段は偏りがなく、外部から電界をかけたときに初めて分極するもの。キャパシタなどの絶縁材料としては主にこちらが使われます。</li>
+</ul>
+<p>誘電分極が起きると、誘電体の内部では隣り合う正負が打ち消し合い、表面にだけ電荷（分極電荷）が現れたように見えます。この分極電荷は外部の電界と逆向きの電界をつくるので、誘電体内部の電界は
+<strong>弱く</strong>
+なります。ただし電荷が自由に動けないので、導体のように内部の電界を <span
+class="math inline">\(0\)</span> にすることはできません。</p>
+<p>表面に電荷が現れる点は導体（静電誘導）と同じですが、その電荷の性質には決定的な違いがあります。</p>
+<table>
+<thead>
+<tr>
+<th>物質と現象</th>
+<th>表面に現れる電荷の名称</th>
+<th>接地したとき電荷を取り出せるか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>導体（静電誘導）</td>
+<td><strong>真電荷</strong></td>
+<td>自由に動けるため <strong>取り出せる</strong></td>
+</tr>
+<tr>
+<td>誘電体（誘電分極）</td>
+<td><strong>分極電荷</strong></td>
+<td>分子に束縛されており <strong>取り出せない</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="誘電率と比誘電率">4. 誘電率と比誘電率</h2>
+<p>分極のしやすさを表す量が <strong>誘電率</strong> <span
+class="math inline">\(\varepsilon\,[\mathrm{F/m}]\)</span>
+です。真空の誘電率 <span class="math inline">\(\varepsilon_0\)</span>
+との比を <strong>比誘電率</strong> <span
+class="math inline">\(\varepsilon_r\)</span>（または <span
+class="math inline">\(\varepsilon_s\)</span>、単位なし）といいます。</p>
+<p><span class="math display">\[
+\varepsilon = \frac{D}{E} = \varepsilon_r \varepsilon_0, \qquad
+\varepsilon_r = \frac{\varepsilon}{\varepsilon_0}, \qquad \varepsilon_0
+\approx 8.85 \times 10^{-12}\,\mathrm{F/m}
+\]</span></p>
+<p>真空は原子が存在せず分極しない（<span
+class="math inline">\(\varepsilon_r =
+1\)</span>）ことに注意しましょう。<span
+class="math inline">\(\varepsilon_0\)</span>
+は「分極のしやすさ」ではなく、真空中の電気的な性質を決める基本定数です。</p>
+<table>
+<thead>
+<tr>
+<th>物質</th>
+<th>比誘電率 <span
+class="math inline">\(\varepsilon_r\)</span>（おおよそ）</th>
+<th>誘電破壊強さ（目安）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>空気</td>
+<td>1.00054</td>
+<td>約 <span class="math inline">\(3\,\mathrm{kV/mm}\)</span></td>
+</tr>
+<tr>
+<td>紙</td>
+<td>2.0〜3.0</td>
+<td></td>
+</tr>
+<tr>
+<td>ポリエチレン</td>
+<td>2.3〜3.0</td>
+<td></td>
+</tr>
+<tr>
+<td>天然ゴム</td>
+<td>2.4</td>
+<td>約 <span class="math inline">\(25\,\mathrm{kV/mm}\)</span></td>
+</tr>
+<tr>
+<td>耐熱ガラス</td>
+<td>7.0</td>
+<td>約 <span class="math inline">\(14\,\mathrm{kV/mm}\)</span></td>
+</tr>
+<tr>
+<td>水（20℃）</td>
+<td>80</td>
+<td></td>
+</tr>
+<tr>
+<td>チタン酸バリウム（セラミック）</td>
+<td>1,200〜5,000</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>1 <span class="math inline">\(\mathrm{mm}\)</span>
+あたりどれだけの電圧まで絶縁を保てるかの目安を
+<strong>誘電破壊強さ</strong>
+（絶縁破壊の強さ）といいます。これを超えると放電が起きて絶縁が破れます。</p>
+<h2 id="静電界の性質のまとめ">5. 静電界の性質のまとめ</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>真空</th>
+<th>導体</th>
+<th>誘電体</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>電荷の移動</td>
+<td>電荷がない</td>
+<td>自由に移動（真電荷）</td>
+<td>分子内でわずかにずれるだけ（分極電荷）</td>
+</tr>
+<tr>
+<td>内部の電界</td>
+<td>外部の電界そのまま</td>
+<td><span class="math inline">\(0\)</span></td>
+<td>真空より弱い（<span class="math inline">\(1/\varepsilon_r\)</span>
+倍）</td>
+</tr>
+</tbody>
+</table>
+<p>誘電体中では、真空の式の <span
+class="math inline">\(\varepsilon_0\)</span> を <span
+class="math inline">\(\varepsilon_r \varepsilon_0\)</span>
+に置き換えます。</p>
+<p><span class="math display">\[
+F = \frac{Q_1 Q_2}{4\pi \varepsilon_r \varepsilon_0 r^2}, \qquad
+E = \frac{Q}{4\pi \varepsilon_r \varepsilon_0 r^2}, \qquad
+\phi = \frac{Q}{4\pi \varepsilon_r \varepsilon_0 r}
+\]</span></p>
+<p>つまり、同じ電荷・同じ距離なら、力・電界・電位はどれも
+<strong>真空のときの <span
+class="math inline">\(\frac{1}{\varepsilon_r}\)</span> 倍</strong>
+になります。裏返すと、比誘電率が大きい物質中で真空と同じ電界をつくるには、<span
+class="math inline">\(\varepsilon_r\)</span> 倍の電荷が必要です。</p>
+<p>また、一定の電圧 <span class="math inline">\(V_{\mathrm{in}}\)</span>
+をかけた平行平板電極の途中に物質を挟むと、内部の電界 <span
+class="math inline">\(E\)</span> と電位 <span
+class="math inline">\(V\)</span> の分布は次のようになります。</p>
+<ul>
+<li><strong>導体板を途中に挟んだ場合</strong> ─ 導体内部は電界 <span
+class="math inline">\(E = 0\)</span>
+となるため、その区間では電位が水平（等電位）になります。残りの真空部分に電圧が集中するため、真空部分の電界は元の真空だけの場合より強くなります。</li>
+<li><strong>誘電体板を途中に挟んだ場合</strong> ─
+誘電体内部の電界は真空部分の <span
+class="math inline">\(\frac{1}{\varepsilon_r}\)</span>
+倍に弱まるため、誘電体の区間では電位の傾きが緩やかになります。</li>
+<li><strong>極板間すべてを誘電体で満たした場合</strong> ─ 電圧 <span
+class="math inline">\(V_{\mathrm{in}}\)</span>
+が一定に保たれている電源のもとでは電界 <span class="math inline">\(E =
+V_{\mathrm{in}}/d\)</span>
+も保たれるため、分極を補うために極板上の電荷が <span
+class="math inline">\(\varepsilon_r\)</span>
+倍に増えます。これがキャパシタの静電容量を増やす原理です（次回）。</li>
+</ul>
+<h3 id="例題1誘電体中の電界と電位">例題1（誘電体中の電界と電位）</h3>
+<p><span class="math inline">\(Q = 2.0 \times
+10^{-9}\,\mathrm{C}\)</span> の点電荷から <span class="math inline">\(r
+= 0.30\,\mathrm{m}\)</span> の点について、(1)
+真空中の電界の強さと電位、(2) 比誘電率 <span
+class="math inline">\(\varepsilon_r = 2.5\)</span>
+の油の中での電界の強さと電位を求めよ（<span
+class="math inline">\(\frac{1}{4\pi\varepsilon_0} = 9.0 \times
+10^9\,\mathrm{N\cdot m^2/C^2}\)</span>）。</p>
+<p>考え方と解答は次のとおりです。</p>
+<ul>
+<li>(1) 真空中：</li>
+</ul>
+<p><span class="math display">\[
+E_0 = 9.0 \times 10^9 \times \frac{2.0 \times 10^{-9}}{0.30^2} =
+\frac{18}{0.090} = \mathbf{200\,\mathrm{V/m}}, \qquad
+V_0 = 9.0 \times 10^9 \times \frac{2.0 \times 10^{-9}}{0.30} =
+\mathbf{60\,\mathrm{V}}
+\]</span></p>
+<ul>
+<li>(2) 油の中ではどちらも <span
+class="math inline">\(\frac{1}{2.5}\)</span> 倍になります。</li>
+</ul>
+<p><span class="math display">\[
+E = \frac{200}{2.5} = \mathbf{80\,\mathrm{V/m}}, \qquad V =
+\frac{60}{2.5} = \mathbf{24\,\mathrm{V}}
+\]</span></p>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>静電平衡にある金属球について、次の (a)〜(c) に答えよ。(a)
+内部の電界の強さ、(b) 球の表面と中心の電位の関係、(c)
+表面に出入りする電気力線の向き。</li>
+<li>比誘電率 <span class="math inline">\(\varepsilon_r = 4.0\)</span>
+の物質の誘電率 <span class="math inline">\(\varepsilon\)</span> は何
+<span class="math inline">\(\mathrm{F/m}\)</span> か（<span
+class="math inline">\(\varepsilon_0 = 8.85 \times
+10^{-12}\,\mathrm{F/m}\)</span>）。</li>
+<li>真空中で 2 つの点電荷の間に <span
+class="math inline">\(2.0\,\mathrm{N}\)</span>
+の力がはたらいている。電荷と距離はそのままで、全体を比誘電率 <span
+class="math inline">\(5.0\)</span> の液体中に移すと、力は何 <span
+class="math inline">\(\mathrm{N}\)</span> になるか。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>ある点電荷が真空中のある点につくる電界の強さは <span
+class="math inline">\(1.6 \times 10^4\,\mathrm{V/m}\)</span>
+である。同じ配置を水（<span class="math inline">\(\varepsilon_r =
+80\)</span>）の中で考えると、その点の電界の強さは何 <span
+class="math inline">\(\mathrm{V/m}\)</span>
+か。また、この結果から、水分の多い生体組織の中で電界がどうなるか一言で述べよ。</li>
+<li>脳波計の本体を金属ケースに収め、そのケースを接地する。(1)
+金属ケースで囲むことで何が防げるか、(2)
+さらに接地する理由を、それぞれ説明せよ。</li>
+<li>ある電極の端子間の絶縁を考える。(1) 空気（誘電破壊強さ <span
+class="math inline">\(3\,\mathrm{kV/mm}\)</span>）のすき間 <span
+class="math inline">\(2.5\,\mathrm{mm}\)</span> は何 <span
+class="math inline">\(\mathrm{kV}\)</span> まで耐えられるか。(2) 厚さ
+<span class="math inline">\(0.40\,\mathrm{mm}\)</span> の天然ゴム（<span
+class="math inline">\(25\,\mathrm{kV/mm}\)</span>）では何 <span
+class="math inline">\(\mathrm{kV}\)</span> まで耐えられるか。(3) <span
+class="math inline">\(8\,\mathrm{kV}\)</span>
+が加わる場合、どちらが絶縁を保てるか。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>(a) <span
+class="math inline">\(\mathbf{0\,\mathrm{V/m}}\)</span>（自由電子が移動して外部の電界を打ち消すため）。(b)
+表面と中心の電位は <strong>等しい</strong> （導体全体が等電位）。(c)
+表面に <strong>垂直</strong> である。</li>
+<li><span class="math inline">\(\varepsilon = \varepsilon_r
+\varepsilon_0 = 4.0 \times 8.85 \times 10^{-12} = \mathbf{3.54 \times
+10^{-11}\,\mathrm{F/m}}\)</span>。</li>
+<li>力は <span class="math inline">\(\frac{1}{\varepsilon_r}\)</span>
+倍になるので <span class="math inline">\(F = \frac{2.0}{5.0} =
+\mathbf{0.40\,\mathrm{N}}\)</span>。</li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li><span class="math inline">\(E = \frac{1.6 \times 10^4}{80} =
+\mathbf{2.0 \times 10^2\,\mathrm{V/m}}\)</span>（<span
+class="math inline">\(200\,\mathrm{V/m}\)</span>）。水は分極しやすいため、
+<strong>生体組織の内部では電界が真空（空気）中よりずっと弱められる</strong>
+ことがわかる。</li>
+<li>(1) 導体の内部は電界が <span class="math inline">\(0\)</span>
+になるので、電源コードなど
+<strong>外部の電界が本体内部に入り込むのを防げる</strong>
+（静電シールド）。(2)
+囲んだだけではケースと内部の電位が外部の電界によって変動してしまう。接地すると
+<strong>電位が <span class="math inline">\(0\,\mathrm{V}\)</span>
+に固定され</strong> て外部の影響をほぼ受けなくなる。</li>
+<li>(1) <span class="math inline">\(3 \times 2.5 =
+\mathbf{7.5\,\mathrm{kV}}\)</span>。(2) <span class="math inline">\(25
+\times 0.40 = \mathbf{10\,\mathrm{kV}}\)</span>。(3) 空気は <span
+class="math inline">\(7.5\,\mathrm{kV} &lt; 8\,\mathrm{kV}\)</span>
+なので絶縁破壊（放電）が起こる。 <strong>天然ゴム（<span
+class="math inline">\(10\,\mathrm{kV}\)</span>）が絶縁を保てる</strong>
+ため、薄くても誘電体を挟むと耐電圧を大きくできる。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input type="checkbox" />導体内部の電界が <span
+class="math inline">\(0\)</span>、導体が等電位、電気力線が表面に垂直、の
+3 点を説明できる。</label></li>
+<li><label><input
+type="checkbox" />静電シールドで「囲む」ことと「接地する」ことの役割の違いを説明できる。</label></li>
+<li><label><input
+type="checkbox" />誘電分極と「真電荷・分極電荷」の違い、および誘電体内部の電界が弱くなる理由を説明できる。</label></li>
+<li><label><input type="checkbox" />誘電体中では <span
+class="math inline">\(F, E, \phi\)</span> がすべて <span
+class="math inline">\(\frac{1}{\varepsilon_r}\)</span>
+倍になることを計算に使える。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="05_voltage_and_potential.html">&#9664; 前へ（第5回：電圧と電位）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="07_capacitor_properties.html">次へ（第7回：キャパシタの性質） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ja" xml:lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第12回：インダクタ</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="style.css" />
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第12回：インダクタ</h1>
+<p class="subtitle">電気工学2
+補講・予習テキスト（臨床工学技士養成校向け）</p>
+</header>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="11_electromagnetic_induction.html">&#9664; 前へ（第11回：電磁誘導）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="13_electromagnetic_force.html">次へ（第13回：電磁力） &#9654;</a></div>
+</nav>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#この単元の目標と臨床工学とのつながり"
+id="toc-この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</a>
+<ul>
+<li><a href="#学習目標" id="toc-学習目標">学習目標</a></li>
+<li><a href="#臨床工学とのつながり"
+id="toc-臨床工学とのつながり">臨床工学とのつながり</a></li>
+</ul></li>
+<li><a href="#解説" id="toc-解説">解説</a>
+<ul>
+<li><a href="#インダクタンスと自己誘導"
+id="toc-インダクタンスと自己誘導">1. インダクタンスと自己誘導</a></li>
+<li><a href="#ソレノイドの自己インダクタンス"
+id="toc-ソレノイドの自己インダクタンス">2.
+ソレノイドの自己インダクタンス</a></li>
+<li><a href="#相互誘導と磁気結合係数" id="toc-相互誘導と磁気結合係数">3.
+相互誘導と磁気結合係数</a></li>
+<li><a href="#インダクタに蓄えられるエネルギー"
+id="toc-インダクタに蓄えられるエネルギー">4.
+インダクタに蓄えられるエネルギー</a></li>
+</ul></li>
+<li><a href="#練習問題" id="toc-練習問題">練習問題</a>
+<ul>
+<li><a href="#a基礎問題" id="toc-a基礎問題">〔A〕基礎問題</a></li>
+<li><a href="#b応用臨床工学接続問題"
+id="toc-b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</a></li>
+</ul></li>
+<li><a href="#解答と解説" id="toc-解答と解説">解答と解説</a>
+<ul>
+<li><a href="#a基礎問題の解答"
+id="toc-a基礎問題の解答">〔A〕基礎問題の解答</a></li>
+<li><a href="#b応用臨床工学接続問題の解答"
+id="toc-b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</a></li>
+</ul></li>
+<li><a href="#単元セルフチェック確認テストの前に"
+id="toc-単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</a></li>
+</ul>
+</nav>
+<h1
+id="この単元の目標と臨床工学とのつながり">この単元の目標と臨床工学とのつながり</h1>
+<h2 id="学習目標">学習目標</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" />自己インダクタンス <span
+class="math inline">\(L\,[\mathrm{H}]\)</span>（ヘンリー）の定義と、自己誘導による逆起電力
+<span class="math inline">\(V = -L\frac{\Delta I}{\Delta t}\)</span>
+を説明・計算できる。</label></li>
+<li><label><input type="checkbox" />ソレノイドの自己インダクタンスの式
+<span class="math inline">\(L = \frac{\mu N^2 S}{l}\)</span>
+を導き、巻き数や鉄心による変化を判断できる。</label></li>
+<li><label><input type="checkbox" />相互誘導、相互インダクタンス <span
+class="math inline">\(M\,[\mathrm{H}]\)</span>、磁気結合係数 <span
+class="math inline">\(k\)</span>（<span class="math inline">\(M =
+k\sqrt{L_1
+L_2}\)</span>）、和動接続・差動接続の合成インダクタンスを説明・計算できる。</label></li>
+<li><label><input type="checkbox" />インダクタに蓄えられる磁気エネルギー
+<span class="math inline">\(W = \frac{1}{2}LI^2\,[\mathrm{J}]\)</span>
+を計算できる。</label></li>
+</ul>
+<h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
+<p>キャパシタ（<span
+class="math inline">\(C\)</span>）が「電界」の形でエネルギーを蓄えて電圧の急激な変化を妨げる部品であるのに対し、
+<strong>インダクタ（コイル：<span
+class="math inline">\(L\)</span>）</strong> は「 <strong>磁界</strong>
+」の形でエネルギーを蓄えて <strong>電流の急激な変化を妨げる</strong>
+部品です。</p>
+<ul>
+<li>除細動器の波形整形：キャパシタに蓄えた高電圧をそのまま放電すると、最初の電流ピークが鋭く立ち上がりすぎて心筋を傷める恐れがあります。そこで放電回路にインダクタを直列に入れると、
+<strong>自己誘導</strong>
+によって電流の急激な増加が抑えられ、安全で除細動効果の高いなだらかな波形に整形できます。</li>
+<li>医用絶縁電源（変圧器）：2 つのコイルを近づけて
+<strong>相互誘導</strong>
+を利用した装置が変圧器（トランス）です。手術室や ICU
+では、商用電源と患者側の回路を電気的に切り離して感電リスクを防ぐ非接地配線方式（アイソレーショントランス）に利用されています。</li>
+<li>過渡応答とノイズ対策：インダクタは誘導リアクタンス <span
+class="math inline">\(X_L = \omega L\)</span>
+により高周波ほど通しにくい性質があるため、高周波ノイズを遮断するチョークコイルにも使われます。</li>
+</ul>
+<h1 id="解説">解説</h1>
+<h2 id="インダクタンスと自己誘導">1. インダクタンスと自己誘導</h2>
+<h3 id="自己インダクタンス-l">(1) 自己インダクタンス <span
+class="math inline">\(L\)</span></h3>
+<p>インダクタ（円形コイルやソレノイド）に電流 <span
+class="math inline">\(I\,[\mathrm{A}]\)</span>
+を流すと、コイルを貫く磁界 <span
+class="math inline">\(H\)</span>（ソレノイドなら <span
+class="math inline">\(H = n_0 I =
+\frac{N}{l}I\)</span>）が発生します。コイル内部の透磁率 <span
+class="math inline">\(\mu\)</span> や断面積 <span
+class="math inline">\(S\)</span>
+が一定であれば、インダクタと鎖交する磁束は電流 <span
+class="math inline">\(I\)</span> に比例します。</p>
+<p>1 回巻きのコイル（または全鎖交磁束数 <span
+class="math inline">\(N\Phi\)</span> をまとめて <span
+class="math inline">\(\phi\)</span> と書くとき）では <span
+class="math inline">\(\phi = LI\)</span>、巻き数 <span
+class="math inline">\(N\)</span> を明記すると次式で表されます。</p>
+<p><span class="math display">\[
+N\Phi = LI \quad [\mathrm{Wb}]
+\]</span></p>
+<p>この比例定数 <span class="math inline">\(L\)</span> を
+<strong>自己インダクタンス</strong> といい、単位には <strong><span
+class="math inline">\(\mathrm{H}\)</span>（ヘンリー）</strong> または
+<strong><span class="math inline">\(\mathrm{Wb/A}\)</span></strong>
+を用います。</p>
+<h3 id="自己誘導と逆起電力">(2) 自己誘導と逆起電力</h3>
+<p>インダクタに流れる電流が時間とともに変化すると、自分自身がつくる磁界・磁束も変化します。すると第11回で学んだ電磁誘導が起こり、インダクタは
+<strong>電流（磁束）の変化を妨げる向き</strong>
+に起電力を生じて電流を流そうとします。これを <strong>自己誘導</strong>
+といい、このとき生じる起電力を <strong>逆起電力</strong>
+といいます。</p>
+<p>ファラデーの電磁誘導の法則に <span class="math inline">\(N\Delta\Phi
+= L\Delta I\)</span> を当てはめると、逆起電力 <span
+class="math inline">\(V\,[\mathrm{V}]\)</span>
+は次のように表せます。</p>
+<p><span class="math display">\[
+V = -N\frac{\Delta\Phi}{\Delta t} = -L\frac{\Delta I}{\Delta t} \quad
+[\mathrm{V}]
+\]</span></p>
+<p>大きさだけを求めるときは絶対値を取り、<span class="math inline">\(|V|
+= L\left|\frac{\Delta I}{\Delta t}\right|\)</span>
+として計算します。また、交流回路でインダクタが示す流れにくさ（誘導リアクタンス）は
+<span class="math inline">\(X_L = \omega L = 2\pi f L\,[\Omega]\)</span>
+となります。</p>
+<h3 id="実際の例rl-回路の過渡応答">(3) 実際の例：RL 回路の過渡応答</h3>
+<p>直流電源 <span class="math inline">\(E\)</span>、抵抗 <span
+class="math inline">\(R\)</span>、インダクタ <span
+class="math inline">\(L\)</span>
+を直列につないだ回路でスイッチを電源側に切り替えると、切り替えた瞬間は自己誘導によって電流の急増が妨げられるため電流
+<span class="math inline">\(i = 0\,\mathrm{A}\)</span> となり、電源電圧
+<span class="math inline">\(E\)</span> はすべてインダクタの両端（<span
+class="math inline">\(V_L =
+E\)</span>）にかかります。その後、時間とともに電流 <span
+class="math inline">\(i\)</span> と抵抗の電圧 <span
+class="math inline">\(V_R = Ri\)</span>
+が少しずつ増え、電流が一定に落ち着くと <span
+class="math inline">\(\frac{\Delta I}{\Delta t} = 0\)</span> となるため
+<span class="math inline">\(V_L = 0\,\mathrm{V}\)</span>
+になります。</p>
+<h2 id="ソレノイドの自己インダクタンス">2.
+ソレノイドの自己インダクタンス</h2>
+<p>長さ <span class="math inline">\(l\,[\mathrm{m}]\)</span>、断面積
+<span class="math inline">\(S\,[\mathrm{m^2}]\)</span>、巻き数 <span
+class="math inline">\(N\,[\mathrm{回}]\)</span>、内部の透磁率 <span
+class="math inline">\(\mu\,[\mathrm{H/m}]\)</span>
+をもつ理想的なソレノイドの自己インダクタンス <span
+class="math inline">\(L\)</span> を求めてみましょう。</p>
+<ol>
+<li>ソレノイド内部の磁界の強さ <span
+class="math inline">\(H\)</span>（<span class="math inline">\(n_0 =
+\frac{N}{l}\)</span>）： <span class="math display">\[
+  H = n_0 I = \frac{NI}{l}
+  \]</span></li>
+<li>内部の磁束密度 <span class="math inline">\(B\)</span>： <span
+class="math display">\[
+  B = \mu H = \mu \frac{N}{l}I
+  \]</span> （※ 内部に透磁率 <span class="math inline">\(\mu\)</span>
+の大きい強磁性体（鉄心など）を挿入すると、磁束密度 <span
+class="math inline">\(B\)</span>
+が大きく増加します。これが電磁石での応用です。）</li>
+<li>断面積 <span class="math inline">\(S\)</span> を貫く 1
+回あたりの磁束 <span class="math inline">\(\Phi\)</span> と、電流が
+<span class="math inline">\(\Delta I\)</span> 変化したときの磁束変化
+<span class="math inline">\(\Delta\Phi\)</span>： <span
+class="math display">\[
+  \Phi = BS = \frac{\mu N S}{l}I, \qquad \Delta\Phi = \frac{\mu N
+S}{l}\Delta I
+  \]</span></li>
+<li>逆起電力の式に代入して、<span class="math inline">\(V =
+-L\frac{\Delta I}{\Delta t}\)</span> と比較します： <span
+class="math display">\[
+  V = -N\frac{\Delta\Phi}{\Delta t} = -N\frac{\mu N S\,\Delta
+I}{l\,\Delta t} = -\frac{\mu N^2 S}{l}\frac{\Delta I}{\Delta t}
+  \]</span></li>
+</ol>
+<p>したがって、ソレノイドの自己インダクタンス <span
+class="math inline">\(L\,[\mathrm{H}]\)</span> は次式で決まります。</p>
+<p><span class="math display">\[
+L = \frac{\mu N^2 S}{l} \quad [\mathrm{H}]
+\]</span></p>
+<p>この式から、<span class="math inline">\(L\)</span> は <strong>巻き数
+<span class="math inline">\(N\)</span> の 2 乗</strong> 、透磁率 <span
+class="math inline">\(\mu\)</span>、断面積 <span
+class="math inline">\(S\)</span> に比例し、長さ <span
+class="math inline">\(l\)</span> に反比例することがわかります。</p>
+<h3
+id="例題1ソレノイドの自己インダクタンスと逆起電力">例題1（ソレノイドの自己インダクタンスと逆起電力）</h3>
+<p>(1) 長さ <span class="math inline">\(l =
+0.50\,\mathrm{m}\)</span>、断面積 <span class="math inline">\(S = 2.0
+\times 10^{-3}\,\mathrm{m^2}\)</span>、巻き数 <span
+class="math inline">\(N = 1000\)</span> 回の空心ソレノイド（内部の透磁率
+<span class="math inline">\(\mu_0 = 4\pi \times
+10^{-7}\,\mathrm{H/m}\)</span>）の自己インダクタンス <span
+class="math inline">\(L\)</span> は約何 <span
+class="math inline">\(\mathrm{mH}\)</span> か（<span
+class="math inline">\(\pi = 3.14\)</span> とし、有効数字 2
+桁で答えよ）。 (2) 自己インダクタンス <span class="math inline">\(L =
+0.25\,\mathrm{H}\)</span> のコイルに流れる電流を、<span
+class="math inline">\(0.050\,\mathrm{s}\)</span> の間に <span
+class="math inline">\(1.0\,\mathrm{A}\)</span> から <span
+class="math inline">\(5.0\,\mathrm{A}\)</span>
+まで一定の割合で増加させた。この間にコイルに生じる逆起電力の大きさ <span
+class="math inline">\(|V|\)</span> は何 <span
+class="math inline">\(\mathrm{V}\)</span> か。</p>
+<p>考え方と解答：</p>
+<ul>
+<li>(1) <span class="math inline">\(L = \frac{\mu_0 N^2 S}{l}\)</span>
+に代入します。 <span class="math display">\[
+L = \frac{(4 \times 3.14 \times 10^{-7}) \times 1000^2 \times (2.0
+\times 10^{-3})}{0.50}
+   = 12.56 \times 10^{-7} \times 10^6 \times 4.0 \times 10^{-3}
+   = 5.024 \times 10^{-3}\,\mathrm{H} \approx \mathbf{5.0\,\mathrm{mH}}
+\]</span></li>
+<li>(2) 電流の変化量は <span class="math inline">\(\Delta I = 5.0 - 1.0
+= 4.0\,\mathrm{A}\)</span> なので <span class="math display">\[
+|V| = L\left|\frac{\Delta I}{\Delta t}\right| = 0.25 \times
+\frac{4.0}{0.050} = 0.25 \times 80 = \mathbf{20\,\mathrm{V}}
+\]</span></li>
+</ul>
+<h2 id="相互誘導と磁気結合係数">3. 相互誘導と磁気結合係数</h2>
+<h3 id="相互誘導と相互インダクタンス">(1)
+相互誘導と相互インダクタンス</h3>
+<p>2 つのインダクタ（インダクタ 1 とインダクタ
+2）を近くに並べて配置し、インダクタ 1 に電流 <span
+class="math inline">\(I_1\)</span> を流すと、インダクタ 1
+がつくる磁束の一部がインダクタ 2
+も貫きます（すべての磁束が貫くわけではありません）。</p>
+<pre><code>【相互誘導のしくみ】
+   ┌──[可変抵抗]──(電池)──┐        ┌─────( V 電圧計 )─────┐
+   │  ╭─╮╭─╮╭─╮╭─╮  │        │  ╭─╮╭─╮╭─╮╭─╮  │
+   └──┤ インダクタ1 ├──┘        └──┤ インダクタ2 ├──┘
+      ╰─╯╰─╯╰─╯╰─╯  ══磁束══►     ╰─╯╰─╯╰─╯╰─╯
+        I1 が変化すると……           磁束の変化を妨げる誘導起電力 V2 が発生
+</code></pre>
+<p>インダクタ 1 の電流を <span class="math inline">\(\Delta I_1\)</span>
+だけ増加させると、インダクタ 1 の全鎖交磁束 <span
+class="math inline">\(N_1 \Delta\Phi_1 = L_1 \Delta I_1\)</span>
+が増え、それに比例してインダクタ 2 に鎖交する磁束 <span
+class="math inline">\(\Delta\Phi_2\)</span> も増加します。この増分は
+<span class="math inline">\(\Delta I_1\)</span> に比例し、その比例定数
+<span class="math inline">\(M_{21}\,[\mathrm{H}]\)</span>
+を用いて次のように表せます。</p>
+<p><span class="math display">\[
+\Delta\Phi_2 = M_{21}\Delta I_1
+\]</span></p>
+<p>この <span class="math inline">\(M_{21}\)</span>（単位：
+<strong><span class="math inline">\(\mathrm{H}\)</span></strong> ）を
+<strong>相互インダクタンス</strong> といいます。インダクタ 2
+にはこの磁束の増加を妨げるように誘導起電力 <span
+class="math inline">\(V_2\)</span>
+が発生します。このように、一方の電流変化によって他方のインダクタに誘導起電力が生じる現象を
+<strong>相互誘導</strong> といいます。</p>
+<p><span class="math display">\[
+V_2 = -M_{21}\frac{\Delta I_1}{\Delta t}, \qquad V_1 =
+-M_{12}\frac{dI_2}{dt}
+\]</span></p>
+<p>相互インダクタンスは 2
+つのインダクタの距離や向きなどの位置関係によって決まりますが、同じ配置であればどちらからどちらへ作用しても値は等しくなります（
+<strong>相互インダクタンスの相反定理</strong> ：<span
+class="math inline">\(M_{21} = M_{12} = M\)</span>）。</p>
+<h3 id="磁気結合係数と和動接続差動接続">(2)
+磁気結合係数と和動接続・差動接続</h3>
+<p>自己インダクタンス <span
+class="math inline">\(L_1\,[\mathrm{H}]\)</span> のコイルと <span
+class="math inline">\(L_2\,[\mathrm{H}]\)</span>
+のコイルが磁気的に結合しているとき、一方のつくった磁束が漏れなくすべて他方を貫く理想的な場合では
+<span class="math inline">\(L_1 L_2 = M^2\)</span>、すなわち <span
+class="math inline">\(M = \sqrt{L_1 L_2}\)</span> が成り立ちます。</p>
+<p>現実にはすべての磁束が相手を貫くわけではないため、結合の度合いを表す
+<strong>磁気結合係数</strong> <span
+class="math inline">\(k\)</span>（<span class="math inline">\(0 \le k
+\le 1\)</span>）を用いて次のように表します。</p>
+<p><span class="math display">\[
+M = k\sqrt{L_1 L_2}
+\]</span></p>
+<p>また、相互誘導がある 2
+つのコイルを直列に接続する場合、互いの磁束の向きによって合成インダクタンスは次の
+2 通りになります。</p>
+<ul>
+<li><strong>和動接続</strong> （互いの磁束を強め合う向きに直列接続）：
+<span class="math display">\[
+L = L_1 + L_2 + 2M
+\]</span></li>
+<li><strong>差動接続</strong>
+（互いの磁束を打ち消し合う向きに直列接続）： <span
+class="math display">\[
+L = L_1 + L_2 - 2M
+\]</span></li>
+</ul>
+<p>（※ 2 つのコイルが十分離れていて相互誘導がない <span
+class="math inline">\(M = 0\)</span> のときは、通常の直列接続 <span
+class="math inline">\(L = L_1 + L_2\)</span> になります。）</p>
+<h2 id="インダクタに蓄えられるエネルギー">4.
+インダクタに蓄えられるエネルギー</h2>
+<p>インダクタに電流を流し始めるには、自己誘導による逆起電力に逆らって外部（電源）から仕事をする必要があります。このときインダクタにされた仕事は、
+<strong>磁気エネルギー（電磁エネルギー）</strong>
+としてインダクタの磁界の中に蓄えられます。</p>
+<p>自己インダクタンス <span
+class="math inline">\(L\,[\mathrm{H}]\)</span> のインダクタに電流 <span
+class="math inline">\(I\,[\mathrm{A}]\)</span>
+が流れているとき、蓄積されるエネルギー <span
+class="math inline">\(W\,[\mathrm{J}]\)</span>
+は次式で与えられます。</p>
+<p><span class="math display">\[
+W = \frac{1}{2}LI^2 \quad [\mathrm{J}]
+\]</span></p>
+<p>（※ 第7回で学んだキャパシタの静電エネルギー <span
+class="math inline">\(W = \frac{1}{2}CV^2\)</span>
+とよく似た形なので、セットで覚えておくと便利です。）</p>
+<p>抵抗 <span class="math inline">\(R\)</span>
+と直列につないだ回路でスイッチを電源側から短絡（放電）側へ切り替えると、インダクタは蓄えたエネルギーを使って電流を流し続けようとします。そのため電流
+<span class="math inline">\(i\)</span> はすぐにはゼロにならず、抵抗
+<span class="math inline">\(R\)</span>
+でエネルギーを熱として消費しながらゆっくりとゼロへ減衰していきます。</p>
+<h3
+id="例題2相互誘導磁気結合係数と磁気エネルギー">例題2（相互誘導・磁気結合係数と磁気エネルギー）</h3>
+<p>自己インダクタンスが <span class="math inline">\(L_1 =
+4.0\,\mathrm{mH}\)</span>、<span class="math inline">\(L_2 =
+9.0\,\mathrm{mH}\)</span> の 2 つのコイルを近くに置き、磁気結合係数
+<span class="math inline">\(k = 0.50\)</span> で結合させた。 (1) 2
+つのコイル間の相互インダクタンス <span class="math inline">\(M\)</span>
+は何 <span class="math inline">\(\mathrm{mH}\)</span> か。 (2) この 2
+つのコイルを和動接続したときと、差動接続したときの合成インダクタンスをそれぞれ求めよ。
+(3) コイル 1 だけに <span class="math inline">\(I_1 =
+2.0\,\mathrm{A}\)</span> の電流が流れているとき、コイル 1
+に蓄えられている磁気エネルギー <span class="math inline">\(W\)</span>
+は何 <span class="math inline">\(\mathrm{mJ}\)</span> か。</p>
+<p>考え方と解答：</p>
+<ul>
+<li>(1) <span class="math inline">\(M = k\sqrt{L_1 L_2} = 0.50 \times
+\sqrt{4.0 \times 9.0} = 0.50 \times 6.0 =
+\mathbf{3.0\,\mathrm{mH}}\)</span>。</li>
+<li>(2) 和動接続：<span class="math inline">\(L_{\text{和}} = L_1 + L_2
++ 2M = 4.0 + 9.0 + 2 \times 3.0 = \mathbf{19\,\mathrm{mH}}\)</span>。
+差動接続：<span class="math inline">\(L_{\text{差}} = L_1 + L_2 - 2M =
+4.0 + 9.0 - 2 \times 3.0 = \mathbf{7.0\,\mathrm{mH}}\)</span>。</li>
+<li>(3) <span class="math inline">\(L_1 = 4.0 \times
+10^{-3}\,\mathrm{H}\)</span> なので <span class="math display">\[
+W = \frac{1}{2}L_1 I_1^2 = \frac{1}{2} \times (4.0 \times 10^{-3})
+\times 2.0^2 = 8.0 \times 10^{-3}\,\mathrm{J} =
+\mathbf{8.0\,\mathrm{mJ}}
+\]</span></li>
+</ul>
+<h1 id="練習問題">練習問題</h1>
+<h2 id="a基礎問題">〔A〕基礎問題</h2>
+<ol>
+<li>自己インダクタンス <span class="math inline">\(L =
+0.60\,\mathrm{H}\)</span> のコイルに流れる電流が、<span
+class="math inline">\(0.20\,\mathrm{s}\)</span> の間に <span
+class="math inline">\(5.0\,\mathrm{A}\)</span> から <span
+class="math inline">\(1.0\,\mathrm{A}\)</span>
+まで一定の割合で減少した。この間にコイルに生じる自己誘導起電力の大きさは何
+<span class="math inline">\(\mathrm{V}\)</span> か。</li>
+<li>自己インダクタンス <span class="math inline">\(L =
+0.50\,\mathrm{H}\)</span> のインダクタに <span class="math inline">\(I =
+4.0\,\mathrm{A}\)</span>
+の直流電流が流れている。このインダクタの磁界内に蓄えられているエネルギー
+<span class="math inline">\(W\)</span> は何 <span
+class="math inline">\(\mathrm{J}\)</span> か。</li>
+<li>2 つのコイル間の相互インダクタンスが <span class="math inline">\(M =
+0.20\,\mathrm{H}\)</span> である。一方のコイルの電流が <span
+class="math inline">\(0.050\,\mathrm{s}\)</span> の間に <span
+class="math inline">\(0\,\mathrm{A}\)</span> から <span
+class="math inline">\(2.5\,\mathrm{A}\)</span>
+まで一定の割合で増加するとき、他方のコイルに生じる誘導起電力の大きさは何
+<span class="math inline">\(\mathrm{V}\)</span> か。</li>
+</ol>
+<h2 id="b応用臨床工学接続問題">〔B〕応用・臨床工学接続問題</h2>
+<ol>
+<li>空心のソレノイドコイル（自己インダクタンス <span
+class="math inline">\(L_0 = 2.0\,\mathrm{mH}\)</span>）がある。長さ
+<span class="math inline">\(l\)</span> と断面積 <span
+class="math inline">\(S\)</span> を変えずに巻き数 <span
+class="math inline">\(N\)</span> だけを 2 倍にし、さらに内部に比透磁率
+<span class="math inline">\(\mu_r = 50\)</span>
+の鉄心を隙間なく挿入すると、自己インダクタンス <span
+class="math inline">\(L\)</span> は何 <span
+class="math inline">\(\mathrm{mH}\)</span> になるか。</li>
+<li>自己インダクタンスが <span class="math inline">\(L_1 =
+20\,\mathrm{mH}\)</span>、<span class="math inline">\(L_2 =
+5.0\,\mathrm{mH}\)</span> の 2
+つのコイルを直列に接続して合成インダクタンスを測ったところ、和動接続では
+<span class="math inline">\(37\,\mathrm{mH}\)</span>、差動接続では <span
+class="math inline">\(13\,\mathrm{mH}\)</span> であった。(1) 2
+つのコイル間の相互インダクタンス <span class="math inline">\(M\)</span>
+は何 <span class="math inline">\(\mathrm{mH}\)</span> か。(2)
+磁気結合係数 <span class="math inline">\(k\)</span> はいくらか。</li>
+<li>除細動器の放電回路において、インダクタを直列に入れると電流の急激な立ち上がりを抑えられるのはなぜか。「自己誘導」と「逆起電力」の
+2 つの語句を用いて説明せよ。また、直流電源 <span
+class="math inline">\(E\)</span>、抵抗 <span
+class="math inline">\(R\)</span>、インダクタ <span
+class="math inline">\(L\)</span>
+を直列につないだ回路でスイッチを入れた瞬間、電流 <span
+class="math inline">\(i\)</span> とインダクタの両端電圧 <span
+class="math inline">\(V_L\)</span> はそれぞれいくらになるか。</li>
+</ol>
+<h1 id="解答と解説">解答と解説</h1>
+<div class="answer-controls">
+  <button type="button" class="answer-toggle-btn" aria-expanded="false" onclick="toggleAnswerSection(this)">解答と解説を表示する</button>
+</div>
+<div class="answer-body is-hidden">
+
+<h2 id="a基礎問題の解答">〔A〕基礎問題の解答</h2>
+<ol>
+<li>電流の変化の大きさは <span class="math inline">\(|\Delta I| = |1.0 -
+5.0| = 4.0\,\mathrm{A}\)</span> なので <span class="math display">\[
+  |V| = L\left|\frac{\Delta I}{\Delta t}\right| = 0.60 \times
+\frac{4.0}{0.20} = 0.60 \times 20 = \mathbf{12\,\mathrm{V}}
+  \]</span></li>
+<li>磁気エネルギーの公式より <span class="math display">\[
+  W = \frac{1}{2}LI^2 = \frac{1}{2} \times 0.50 \times 4.0^2 = 0.25
+\times 16 = \mathbf{4.0\,\mathrm{J}}
+  \]</span></li>
+<li>相互誘導の公式 <span class="math inline">\(|V_2| =
+M\left|\frac{\Delta I_1}{\Delta t}\right|\)</span> より <span
+class="math display">\[
+  |V_2| = 0.20 \times \frac{2.5 - 0}{0.050} = 0.20 \times 50 =
+\mathbf{10\,\mathrm{V}}
+  \]</span></li>
+</ol>
+<h2
+id="b応用臨床工学接続問題の解答">〔B〕応用・臨床工学接続問題の解答</h2>
+<ol>
+<li>ソレノイドの自己インダクタンスは <span class="math inline">\(L =
+\frac{\mu N^2 S}{l} = \frac{\mu_r \mu_0 N^2 S}{l}\)</span> です。巻き数
+<span class="math inline">\(N\)</span> が 2 倍になると <span
+class="math inline">\(N^2\)</span> は <span class="math inline">\(2^2 =
+4\)</span> 倍になり、さらに比透磁率 <span class="math inline">\(\mu_r =
+50\)</span> の鉄心を入れると <span class="math inline">\(\mu\)</span> が
+<span class="math inline">\(50\)</span> 倍になります。したがって <span
+class="math inline">\(L\)</span> は元の <span class="math inline">\(4
+\times 50 = 200\)</span> 倍となり <span class="math display">\[
+  L = 2.0\,\mathrm{mH} \times 200 = \mathbf{400\,\mathrm{mH}} \quad
+(0.40\,\mathrm{H})
+  \]</span></li>
+<li>(1) 和動接続 <span class="math inline">\(L_{\text{和}} = L_1 + L_2 +
+2M\)</span> と差動接続 <span class="math inline">\(L_{\text{差}} = L_1 +
+L_2 - 2M\)</span> の差をとると、<span
+class="math inline">\(L_{\text{和}} - L_{\text{差}} = 4M\)</span>
+になります。 <span class="math display">\[
+  4M = 37 - 13 = 24\,\mathrm{mH} \quad \Longrightarrow \quad M =
+\mathbf{6.0\,\mathrm{mH}}
+  \]</span> （<span class="math inline">\(L_1 + L_2 =
+25\,\mathrm{mH}\)</span> より <span class="math inline">\(25 + 12 =
+37\,\mathrm{mH}\)</span>、<span class="math inline">\(25 - 12 =
+13\,\mathrm{mH}\)</span> で一致します。） (2) <span
+class="math inline">\(M = k\sqrt{L_1 L_2}\)</span> より <span
+class="math display">\[
+  k = \frac{M}{\sqrt{L_1 L_2}} = \frac{6.0}{\sqrt{20 \times 5.0}} =
+\frac{6.0}{\sqrt{100}} = \frac{6.0}{10} = \mathbf{0.60}
+  \]</span></li>
+<li>放電開始時に電流が急に増加しようとすると、インダクタに
+<strong>自己誘導</strong> によってその変化を妨げる向きの
+<strong>逆起電力</strong>
+が発生するため、電流の立ち上がりがゆるやかになります。直流 <span
+class="math inline">\(RL\)</span>
+回路にスイッチを入れた瞬間は、自己誘導によって電流の急変が妨げられるため
+<strong><span class="math inline">\(i = 0\,\mathrm{A}\)</span></strong>
+であり、抵抗での電圧降下が <span
+class="math inline">\(0\,\mathrm{V}\)</span>
+なので電源電圧がすべてインダクタにかかり <strong><span
+class="math inline">\(V_L = E\)</span></strong> となります。</li>
+</ol>
+
+</div><h1
+id="単元セルフチェック確認テストの前に">単元セルフチェック（確認テストの前に）</h1>
+<ul class="task-list">
+<li><label><input type="checkbox" /><span class="math inline">\(|V| =
+L\left|\frac{\Delta I}{\Delta t}\right|\)</span> と <span
+class="math inline">\(L = \frac{\mu N^2 S}{l}\)</span>
+を使って自己インダクタンスや逆起電力を計算できる。</label></li>
+<li><label><input type="checkbox" />相互誘導の式 <span
+class="math inline">\(|V_2| = M\left|\frac{\Delta I_1}{\Delta
+t}\right|\)</span> と磁気結合係数 <span class="math inline">\(M =
+k\sqrt{L_1 L_2}\)</span> を説明・計算できる。</label></li>
+<li><label><input type="checkbox" />和動接続（<span
+class="math inline">\(L_1 + L_2 + 2M\)</span>）と差動接続（<span
+class="math inline">\(L_1 + L_2 -
+2M\)</span>）の式の違いを説明できる。</label></li>
+<li><label><input type="checkbox" />インダクタに蓄えられる磁気エネルギー
+<span class="math inline">\(W = \frac{1}{2}LI^2\)</span>
+を計算できる。</label></li>
+</ul>
+<nav class="unit-nav" aria-label="単元ナビゲーション">
+  <div><a href="11_electromagnetic_induction.html">&#9664; 前へ（第11回：電磁誘導）</a></div>
+  <div><a href="index.html">目次（全体概要）へ</a></div>
+  <div><a href="13_electromagnetic_force.html">次へ（第13回：電磁力） &#9654;</a></div>
+</nav>
+<script>
+function toggleAnswerSection(btn) {
+  var box = btn.parentElement.nextElementSibling;
+  var hidden = box.classList.toggle('is-hidden');
+  btn.setAttribute('aria-expanded', String(!hidden));
+  btn.textContent = hidden ? '解答と解説を表示する' : '解答と解説を隠す';
+}
+</script>
+</body>
+</html>
