@@ -202,6 +202,24 @@ tbody tr:nth-child(even) {
   background: #f4f7fa;
 }
 
+/* 単語・公式表のチェックボックス列 */
+th.check-col,
+td.check-cell {
+  text-align: center;
+  width: 3.2rem;
+  white-space: nowrap;
+}
+
+td.check-cell input[type="checkbox"] {
+  margin: 0;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+tbody tr:has(input.study-check:checked) {
+  background-color: #edf7ed;
+}
+
 /* コード・ASCII図ブロック */
 pre, pre.example {
   background: var(--code-bg);

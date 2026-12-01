@@ -144,13 +144,15 @@ type="checkbox" />試験や国家試験で混同しやすい対比（電流計�
 </ul>
 <h2 id="臨床工学とのつながり">臨床工学とのつながり</h2>
 <p>ここまで第1〜15回で学んできた知識は、個別の単元だけで完結するものではありません。臨床現場の
-ME 機器では、心電計の
-*高入力抵抗と接触抵抗*（直流・計測）、輸液ポンプや除細動器の
-*内蔵電池の内部抵抗と電力*（電池・電力）、商用交流電源や電気メスの
-*実効値・高周波漏れ電流*（交流・受動素子）、無停電電源装置（UPS）の
-*皮相電力（VA）と力率*（交流電力）、医療用テレメータや MRI コイルの
-*同調と Q
-値*（共振回路）のように、複数の単元の知識が同時に組み合わさって使われます。本単元は、定期試験や臨床工学技士国家試験に向けた
+ME 機器では、心電計の <strong>高入力抵抗と接触抵抗</strong>
+（直流・計測）、輸液ポンプや除細動器の
+<strong>内蔵電池の内部抵抗と電力</strong>
+（電池・電力）、商用交流電源や電気メスの
+<strong>実効値・高周波漏れ電流</strong>
+（交流・受動素子）、無停電電源装置（UPS）の
+<strong>皮相電力（VA）と力率</strong> （交流電力）、医療用テレメータや
+MRI コイルの <strong>同調と Q 値</strong>
+（共振回路）のように、複数の単元の知識が同時に組み合わさって使われます。本単元は、定期試験や臨床工学技士国家試験に向けた
 <strong>総復習リファレンス</strong> として活用してください。</p>
 <h1 id="電気工学1-必須単語まとめ">電気工学1 必須単語まとめ</h1>
 <h2 id="電気の基礎と直流回路第13回">1.
@@ -158,6 +160,7 @@ ME 機器では、心電計の
 <table>
 <thead>
 <tr>
+<th class="check-col">確認</th>
 <th>用語</th>
 <th>記号・単位</th>
 <th>意味・ポイント</th>
@@ -166,42 +169,49 @@ ME 機器では、心電計の
 </thead>
 <tbody>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>静電気・帯電</td>
 <td>──</td>
 <td>電気が物質の表面にとどまる現象と、その状態</td>
 <td><a href="01_electrical_basics.html">第1回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>原子（陽子・中性子・電子）</td>
 <td>──</td>
 <td>陽子（＋）と中性子からなる原子核の周囲を電子（－）が回る</td>
 <td><a href="01_electrical_basics.html">第1回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>陽イオン・陰イオン</td>
 <td>──</td>
 <td>電子を失って正に帯電（陽イオン）／受け取り負に帯電（陰イオン）</td>
 <td><a href="01_electrical_basics.html">第1回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>自由電子</td>
 <td>──</td>
 <td>原子から離れて物質内を自由に動き回れる電子（金属導線の電気の担い手）</td>
 <td><a href="01_electrical_basics.html">第1回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>電気量（電荷量）</td>
 <td><span class="math inline">\(Q\,[\mathrm{C}]\)</span></td>
 <td>物質や粒子がもつ電気の量（単位：クーロン）</td>
 <td><a href="01_electrical_basics.html">第1回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>導体・半導体・絶縁体（不導体）</td>
 <td>──</td>
 <td>電気の通しやすさによる分類（導体：銅・生理食塩水、半導体：Si、絶縁体：ゴム・空気）</td>
 <td><a href="01_electrical_basics.html">第1回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>開回路・閉回路・短絡（ショート）</td>
 <td>──</td>
 <td>途切れた回路（電流 <span
@@ -210,18 +220,21 @@ class="math inline">\(0\)</span> で電源を直結する危険な状態</td>
 <td><a href="01_electrical_basics.html">第1回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>電流</td>
 <td><span class="math inline">\(I\,[\mathrm{A}]\)</span></td>
 <td>電荷の移動（単位：アンペア）。向きは＋→－で、自由電子の向きとは逆</td>
 <td><a href="01_electrical_basics.html">第1回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>電位・電位差（電圧）・起電力</td>
 <td><span class="math inline">\(V, E\,[\mathrm{V}]\)</span></td>
 <td>回路内の電気的な高さ（電位）、2点間の高さの差（電圧）、電源が電位差を作る能力（起電力）</td>
 <td><a href="01_electrical_basics.html">第1回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>アース（接地）・グランド（GND）</td>
 <td>──</td>
 <td>地面を <span class="math inline">\(0\,\mathrm{V}\)</span>
@@ -231,30 +244,35 @@ class="math inline">\(0\,\mathrm{V}\)</span>
 <td><a href="01_electrical_basics.html">第1回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>直流（DC）・交流（AC）・脈流</td>
 <td>──</td>
 <td>向き・大きさ一定（DC）／周期的に向きが反転（AC）／向き一定で大きさ変化（脈流）</td>
 <td><a href="01_electrical_basics.html">第1回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>オームの法則・電圧降下</td>
 <td><span class="math inline">\(V = IR\)</span></td>
 <td>抵抗を通過すると電流に比例して電位が下がる現象とその法則</td>
 <td><a href="02_ohms_law_and_resistance.html">第2回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>電気抵抗（レジスタンス）</td>
 <td><span class="math inline">\(R\,[\Omega]\)</span></td>
 <td>電流の流れにくさ（単位：オーム）</td>
 <td><a href="02_ohms_law_and_resistance.html">第2回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>コンダクタンス</td>
 <td><span class="math inline">\(G\,[\mathrm{S}]\)</span></td>
 <td>電気抵抗の逆数で、電流の流れやすさ（単位：ジーメンス）</td>
 <td><a href="02_ohms_law_and_resistance.html">第2回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>抵抗率・導電率</td>
 <td><span class="math inline">\(\rho\,[\Omega\cdot\mathrm{m}],\
 \sigma\,[\mathrm{S/m}]\)</span></td>
@@ -262,6 +280,7 @@ class="math inline">\(0\,\mathrm{V}\)</span>
 <td><a href="02_ohms_law_and_resistance.html">第2回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>温度係数</td>
 <td><span
 class="math inline">\(\alpha_1\,[/^\circ\mathrm{C}]\)</span></td>
@@ -270,6 +289,7 @@ class="math inline">\(\alpha_1\,[/^\circ\mathrm{C}]\)</span></td>
 <td><a href="02_ohms_law_and_resistance.html">第2回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>合成抵抗（直列・並列）・E系列</td>
 <td><span class="math inline">\(R_s, R_p\,[\Omega]\)</span></td>
 <td>複数抵抗を1つにまとめた抵抗／市販抵抗器などの標準値系列（E3, E6,
@@ -277,12 +297,14 @@ E12）</td>
 <td><a href="02_ohms_law_and_resistance.html">第2回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>分圧・分流（shunt）</td>
 <td>──</td>
 <td>直列接続で電圧を分けること／並列接続で電流を分けること</td>
 <td><a href="03_kirchhoff_and_superposition.html">第3回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>キルヒホッフの第1法則（KCL）</td>
 <td>──</td>
 <td>任意の節点に流入する電流の和＝流出する電流の和（代数和 <span
@@ -290,6 +312,7 @@ class="math inline">\(0\)</span>）</td>
 <td><a href="03_kirchhoff_and_superposition.html">第3回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>キルヒホッフの第2法則（KVL）</td>
 <td>──</td>
 <td>任意の閉回路において起電力の和＝電圧降下の和（代数和 <span
@@ -297,18 +320,21 @@ class="math inline">\(0\)</span>）</td>
 <td><a href="03_kirchhoff_and_superposition.html">第3回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>重ねの理（重ね合わせの理）</td>
 <td>──</td>
 <td>線形回路で各電源を単独にした結果の和で解く手法（電圧源は短絡、電流源は開放して除く）</td>
 <td><a href="03_kirchhoff_and_superposition.html">第3回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>線形な回路・非線形な素子</td>
 <td>──</td>
 <td>電圧と電流が比例する回路／豆電球など比例せず重ねの理が使えない素子</td>
 <td><a href="03_kirchhoff_and_superposition.html">第3回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>ミルマンの定理</td>
 <td>──</td>
 <td>電源と抵抗の直列枝が複数並列になった節点電圧を1式で求める定理</td>
@@ -321,6 +347,7 @@ class="math inline">\(0\)</span>）</td>
 <table>
 <thead>
 <tr>
+<th class="check-col">確認</th>
 <th>用語</th>
 <th>記号・単位</th>
 <th>意味・ポイント</th>
@@ -329,24 +356,28 @@ class="math inline">\(0\)</span>）</td>
 </thead>
 <tbody>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>可動コイル計器・DMM</td>
 <td>──</td>
 <td>電流の磁力で針を振るアナログ計器／ディジタルマルチメータ（テスター）</td>
 <td><a href="04_measurement_methods.html">第4回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>内部抵抗</td>
 <td><span class="math inline">\(r, r_a, r_v\,[\Omega]\)</span></td>
 <td>計器や電源自身が内部にもつ抵抗成分</td>
 <td><a href="04_measurement_methods.html">第4回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>フルスケール（最大目盛）</td>
 <td><span class="math inline">\(I_0, V_0\)</span></td>
 <td>計器が直接測れる最大値</td>
 <td><a href="04_measurement_methods.html">第4回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>分流器（シャント抵抗器）</td>
 <td><span class="math inline">\(R_s\,[\Omega]\)</span></td>
 <td>電流計の測定範囲を広げるため <strong>並列</strong>
@@ -354,6 +385,7 @@ class="math inline">\(0\)</span>）</td>
 <td><a href="04_measurement_methods.html">第4回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>倍率器</td>
 <td><span class="math inline">\(R_m\,[\Omega]\)</span></td>
 <td>電圧計の測定範囲を広げるため <strong>直列</strong>
@@ -361,6 +393,7 @@ class="math inline">\(0\)</span>）</td>
 <td><a href="04_measurement_methods.html">第4回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>高入力抵抗（高入力インピーダンス）</td>
 <td>──</td>
 <td>心電計・脳波計で皮膚の接触抵抗による電圧低下を防ぐための高い入力抵抗（数
@@ -368,6 +401,7 @@ class="math inline">\(0\)</span>）</td>
 <td><a href="04_measurement_methods.html">第4回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>電圧源・電流源</td>
 <td><span class="math inline">\(E\,[\mathrm{V}],\
 I_0\,[\mathrm{A}]\)</span></td>
@@ -375,6 +409,7 @@ I_0\,[\mathrm{A}]\)</span></td>
 <td><a href="05_bridge_and_internal_resistance.html">第5回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>等電位・開放・短絡</td>
 <td>──</td>
 <td>2点の電位差 <span
@@ -385,12 +420,14 @@ class="math inline">\(V=0\)</span>）</td>
 <td><a href="05_bridge_and_internal_resistance.html">第5回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>一次電池・二次電池（蓄電池）</td>
 <td>──</td>
 <td>使い切り（乾電池・リチウム一次電池）／充電して再利用可能（鉛・ニッケル水素・リチウムイオン）</td>
 <td><a href="05_bridge_and_internal_resistance.html">第5回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>起電力（開放電圧）・端子電圧</td>
 <td><span class="math inline">\(E, V\,[\mathrm{V}]\)</span></td>
 <td>無負荷時の電圧（<span
@@ -399,6 +436,7 @@ class="math inline">\(V = E - rI\)</span>）</td>
 <td><a href="05_bridge_and_internal_resistance.html">第5回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>ホイートストーンブリッジ・検流計</td>
 <td>──</td>
 <td>電源電圧に依存せず未知抵抗を精密測定する回路と、平衡（電流 <span
@@ -406,6 +444,7 @@ class="math inline">\(0\)</span>）を調べる高感度計器</td>
 <td><a href="05_bridge_and_internal_resistance.html">第5回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>ひずみゲージ</td>
 <td>──</td>
 <td>圧力や変形による微細な抵抗変化をブリッジ回路で検出するセンサ（観血的血圧モニタなど）</td>
@@ -418,6 +457,7 @@ class="math inline">\(0\)</span>）を調べる高感度計器</td>
 <table>
 <thead>
 <tr>
+<th class="check-col">確認</th>
 <th>用語</th>
 <th>記号・単位</th>
 <th>意味・ポイント</th>
@@ -426,6 +466,7 @@ class="math inline">\(0\)</span>）を調べる高感度計器</td>
 </thead>
 <tbody>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>仕事・エネルギー・電力量</td>
 <td><span class="math inline">\(W\,[\mathrm{J}],\
 [\mathrm{kWh}]\)</span></td>
@@ -434,6 +475,7 @@ class="math inline">\(0\)</span>）を調べる高感度計器</td>
 <td><a href="06_dc_power.html">第6回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>電力</td>
 <td><span class="math inline">\(P\,[\mathrm{W}]\)</span></td>
 <td>1秒あたりの仕事・エネルギー消費速度（<span
@@ -441,6 +483,7 @@ class="math inline">\(1\,\mathrm{W} = 1\,\mathrm{J/s}\)</span>）</td>
 <td><a href="06_dc_power.html">第6回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>ジュールの法則・ジュール熱</td>
 <td><span class="math inline">\(Q\,[\mathrm{J}]\)</span></td>
 <td>抵抗に電流が流れると <span class="math inline">\(Q = I^2 R
@@ -448,6 +491,7 @@ t\)</span> の熱が発生する法則とその熱エネルギー</td>
 <td><a href="06_dc_power.html">第6回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>最大電力の定理（整合）</td>
 <td><span class="math inline">\(R = r\)</span></td>
 <td>内部抵抗 <span class="math inline">\(r\)</span> の電源から負荷 <span
@@ -456,6 +500,7 @@ class="math inline">\(R\)</span>
 <td><a href="06_dc_power.html">第6回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>出力抵抗・入力抵抗</td>
 <td><span class="math inline">\(r_o, r_i\,[\Omega]\)</span></td>
 <td>前段回路の出力側内部抵抗と後段回路の入力側抵抗（電圧を正確に伝える条件は
@@ -463,6 +508,7 @@ class="math inline">\(R\)</span>
 <td><a href="06_dc_power.html">第6回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>送電損失</td>
 <td><span
 class="math inline">\(P_{\text{loss}}\,[\mathrm{W}]\)</span></td>
@@ -472,12 +518,14 @@ class="math inline">\(\frac{1}{n^2}\)</span> に低減</td>
 <td><a href="06_dc_power.html">第6回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>対称回路・等電位点</td>
 <td>──</td>
 <td>構造の対称性から電位が等しい点を見つけ、結合または切り離して簡単化する手法</td>
 <td><a href="07_complex_circuit_analysis.html">第7回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>テブナンの定理</td>
 <td><span class="math inline">\(V_0, R_0\)</span></td>
 <td>対象抵抗以外を「開放電圧 <span class="math inline">\(V_0\)</span>
@@ -486,6 +534,7 @@ class="math inline">\(\frac{1}{n^2}\)</span> に低減</td>
 <td><a href="07_complex_circuit_analysis.html">第7回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>ノートンの定理</td>
 <td><span class="math inline">\(I_0, G_0\)</span></td>
 <td>対象抵抗以外を「短絡電流 <span class="math inline">\(I_0\)</span>
@@ -494,6 +543,7 @@ class="math inline">\(\frac{1}{n^2}\)</span> に低減</td>
 <td><a href="07_complex_circuit_analysis.html">第7回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>4端子法（対 2端子法）</td>
 <td>──</td>
 <td>電流端子と電圧端子を分離し、リード線・接触抵抗を除いて微小抵抗を精密測定する方法</td>
@@ -506,6 +556,7 @@ class="math inline">\(\frac{1}{n^2}\)</span> に低減</td>
 <table>
 <thead>
 <tr>
+<th class="check-col">確認</th>
 <th>用語</th>
 <th>記号・単位</th>
 <th>意味・ポイント</th>
@@ -514,6 +565,7 @@ class="math inline">\(\frac{1}{n^2}\)</span> に低減</td>
 </thead>
 <tbody>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>正弦波交流・非正弦波交流</td>
 <td>──</td>
 <td><span class="math inline">\(\sin\)</span>
@@ -521,6 +573,7 @@ class="math inline">\(\frac{1}{n^2}\)</span> に低減</td>
 <td><a href="08_ac_characteristics.html">第8回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>瞬時値・最大値・ピークツーピーク値</td>
 <td><span class="math inline">\(e,\ E_m,\
 E_{p-p}\,[\mathrm{V}]\)</span></td>
@@ -529,6 +582,7 @@ class="math inline">\(2E_m\)</span>）</td>
 <td><a href="08_ac_characteristics.html">第8回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>周期・周波数・角周波数</td>
 <td><span class="math inline">\(T\,[\mathrm{s}],\ f\,[\mathrm{Hz}],\
 \omega\,[\mathrm{rad/s}]\)</span></td>
@@ -537,6 +591,7 @@ class="math inline">\(\omega = 2\pi f\)</span>）</td>
 <td><a href="08_ac_characteristics.html">第8回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>度数法・弧度法（ラジアン）</td>
 <td><span class="math inline">\([^{\circ}],\
 [\mathrm{rad}]\)</span></td>
@@ -546,6 +601,7 @@ class="math inline">\(\omega = 2\pi f\)</span>）</td>
 <td><a href="08_ac_characteristics.html">第8回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>位相・位相差（進み・遅れ・同相）</td>
 <td><span class="math inline">\(\varphi\,[\mathrm{rad}]\)</span></td>
 <td>波形の時間的なずれ。<span class="math inline">\(+\varphi\)</span>
@@ -554,6 +610,7 @@ class="math inline">\(\omega = 2\pi f\)</span>）</td>
 <td><a href="08_ac_characteristics.html">第8回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>平均値・実効値（RMS）</td>
 <td><span class="math inline">\(E_{\mathrm{ave}},\
 E\,[\mathrm{V}]\)</span></td>
@@ -562,12 +619,14 @@ E\,[\mathrm{V}]\)</span></td>
 <td><a href="08_ac_characteristics.html">第8回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>波高率・波形率</td>
 <td>──</td>
 <td>波高率＝最大値/実効値、波形率＝実効値/平均値（波形の尖り具合の指標）</td>
 <td><a href="08_ac_characteristics.html">第8回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>ベクトル表示</td>
 <td><span class="math inline">\(\dot{E} = E\angle\varphi\)</span></td>
 <td>長さに <strong>実効値</strong> 、角度に <strong>偏角</strong> <span
@@ -575,12 +634,14 @@ class="math inline">\(\varphi\)</span>（反時計回りが正）をとる交流
 <td><a href="09_passive_elements_in_ac.html">第9回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>受動素子</td>
 <td><span class="math inline">\(R, L, C\)</span></td>
 <td>電源を必要としない素子（抵抗器・インダクタ・キャパシタ）</td>
 <td><a href="09_passive_elements_in_ac.html">第9回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>自己インダクタンス・誘導リアクタンス</td>
 <td><span class="math inline">\(L\,[\mathrm{H}],\
 X_L\,[\Omega]\)</span></td>
@@ -589,6 +650,7 @@ class="math inline">\(X_L = \omega L\)</span>、周波数に比例）</td>
 <td><a href="09_passive_elements_in_ac.html">第9回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>静電容量・容量リアクタンス</td>
 <td><span class="math inline">\(C\,[\mathrm{F}],\
 X_C\,[\Omega]\)</span></td>
@@ -598,6 +660,7 @@ C}\)</span>、周波数に反比例）</td>
 <td><a href="09_passive_elements_in_ac.html">第9回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>浮遊容量・高周波漏れ電流</td>
 <td>──</td>
 <td>配線と金属筐体等の間の意図しない容量。<span
@@ -606,6 +669,7 @@ class="math inline">\(X_C\)</span>
 <td><a href="09_passive_elements_in_ac.html">第9回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>インピーダンス・アドミタンス</td>
 <td><span class="math inline">\(Z\,[\Omega],\
 Y\,[\mathrm{S}]\)</span></td>
@@ -615,12 +679,14 @@ E/I\)</span>）とその逆数である流れやすさ（<span class="math inlin
 <td><a href="09_passive_elements_in_ac.html">第9回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>誘導性・容量性</td>
 <td>──</td>
 <td>電流が電圧より遅れる性質（誘導性）／電流が電圧より進む性質（容量性）</td>
 <td><a href="10_series_ac_circuits.html">第10回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>生体インピーダンス法（BIA法）</td>
 <td>──</td>
 <td>体組織を細胞外液 <span class="math inline">\(R\)</span> と細胞膜
@@ -635,6 +701,7 @@ E/I\)</span>）とその逆数である流れやすさ（<span class="math inlin
 <table>
 <thead>
 <tr>
+<th class="check-col">確認</th>
 <th>用語</th>
 <th>記号・単位</th>
 <th>意味・ポイント</th>
@@ -643,6 +710,7 @@ E/I\)</span>）とその逆数である流れやすさ（<span class="math inlin
 </thead>
 <tbody>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>虚数単位</td>
 <td><span class="math inline">\(j\)</span></td>
 <td><span class="math inline">\(j^2 = -1\)</span>（電流 <span
@@ -653,6 +721,7 @@ class="math inline">\(90^\circ\)</span> 回転）</td>
 <td><a href="12_series_complex_notation.html">第12回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>複素数・実部・虚部・複素平面</td>
 <td><span class="math inline">\(z = x + jy\)</span></td>
 <td>実軸（横軸）<span class="math inline">\(x\)</span>
@@ -662,6 +731,7 @@ class="math inline">\(90^\circ\)</span> 回転）</td>
 <td><a href="12_series_complex_notation.html">第12回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>直交座標形式・極形式（極座標形式）</td>
 <td><span class="math inline">\(x+jy,\ r\angle\theta,\
 re^{j\theta}\)</span></td>
@@ -669,6 +739,7 @@ re^{j\theta}\)</span></td>
 <td><a href="12_series_complex_notation.html">第12回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>共役複素数</td>
 <td><span class="math inline">\(z^* = x - jy\)</span></td>
 <td>虚部の符号を反転した複素数（<span class="math inline">\(zz^* = x^2 +
@@ -676,6 +747,7 @@ y^2\)</span> で割り算の分母実数化に使う）</td>
 <td><a href="12_series_complex_notation.html">第12回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>オイラーの公式</td>
 <td><span class="math inline">\(e^{j\theta} = \cos\theta +
 j\sin\theta\)</span></td>
@@ -683,6 +755,7 @@ j\sin\theta\)</span></td>
 <td><a href="12_series_complex_notation.html">第12回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>複素インピーダンス・複素アドミタンス</td>
 <td><span class="math inline">\(\dot{Z}\,[\Omega],\
 \dot{Y}\,[\mathrm{S}]\)</span></td>
@@ -693,6 +766,7 @@ class="math inline">\(\dot{Y} =
 <td><a href="12_series_complex_notation.html">第12回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>瞬時電力・平均電力</td>
 <td><span class="math inline">\(p(t) = e(t)i(t)\)</span></td>
 <td>時刻ごとの電力とその1周期平均値（<span class="math inline">\(L,
@@ -701,6 +775,7 @@ class="math inline">\(0\,\mathrm{W}\)</span>）</td>
 <td><a href="14_ac_power.html">第14回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>皮相電力・有効電力・無効電力</td>
 <td><span class="math inline">\(S\,[\mathrm{VA}],\ P\,[\mathrm{W}],\
 Q\,[\mathrm{var}]\)</span></td>
@@ -712,6 +787,7 @@ class="math inline">\(VI\sin\varphi\)</span>）</td>
 <td><a href="14_ac_power.html">第14回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>力率・無効率・電力三角形</td>
 <td><span class="math inline">\(\cos\varphi,\ \sin\varphi\)</span></td>
 <td>皮相電力に対する有効電力の比（<span
@@ -721,6 +797,7 @@ class="math inline">\(S\)</span> の直角三角形</td>
 <td><a href="14_ac_power.html">第14回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>無停電電源装置（UPS）</td>
 <td><span class="math inline">\([\mathrm{VA}],\
 [\mathrm{kVA}]\)</span></td>
@@ -729,6 +806,7 @@ class="math inline">\(S\)</span> の直角三角形</td>
 <td><a href="14_ac_power.html">第14回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>共振（直列共振・並列共振）</td>
 <td>──</td>
 <td><span class="math inline">\(L\)</span> と <span
@@ -737,6 +815,7 @@ class="math inline">\(C\)</span>
 <td><a href="15_resonance_circuits.html">第15回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>共振周波数・共振角周波数</td>
 <td><span class="math inline">\(f_r\,[\mathrm{Hz}],\
 \omega_r\,[\mathrm{rad/s}]\)</span></td>
@@ -745,6 +824,7 @@ C}\)</span> を満たす周波数（直列・並列とも共通）</td>
 <td><a href="15_resonance_circuits.html">第15回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>Q値（Quality Factor）</td>
 <td><span class="math inline">\(Q\)</span>（無次元）</td>
 <td>直列共振では <strong>電圧拡大率</strong> （<span
@@ -754,6 +834,7 @@ class="math inline">\(I_L/I_R\)</span>）</td>
 <td><a href="15_resonance_circuits.html">第15回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>共振曲線・周波数帯域幅・選択度</td>
 <td><span class="math inline">\(B\,[\mathrm{Hz}],\ S\)</span></td>
 <td>電流がピークの <span
@@ -771,6 +852,7 @@ class="math inline">\(S=\frac{f_r}{B}\)</span></td>
 <table>
 <thead>
 <tr>
+<th class="check-col">確認</th>
 <th>項目・法則</th>
 <th>公式・値</th>
 <th>記号・単位・適用条件</th>
@@ -779,6 +861,7 @@ class="math inline">\(S=\frac{f_r}{B}\)</span></td>
 </thead>
 <tbody>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>電気素量・<span class="math inline">\(1\,\mathrm{C}\)</span>
 の電子数</td>
 <td><span class="math inline">\(\lvert e \rvert \approx 1.602 \times
@@ -790,6 +873,7 @@ class="math inline">\(N = \frac{Q}{\lvert e \rvert}\)</span></td>
 <td><a href="01_electrical_basics.html">第1回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>電流と電気量</td>
 <td><span class="math inline">\(I = \frac{Q}{t}\,[\mathrm{A}],\quad Q =
 It\,[\mathrm{C}]\)</span></td>
@@ -800,6 +884,7 @@ class="math inline">\([\mathrm{A}]\)</span> に換算する</td>
 <td><a href="01_electrical_basics.html">第1回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>オームの法則・コンダクタンス</td>
 <td><span class="math inline">\(V = IR,\quad G =
 \frac{1}{R}\,[\mathrm{S}],\quad I = GV\)</span></td>
@@ -807,6 +892,7 @@ class="math inline">\([\mathrm{A}]\)</span> に換算する</td>
 <td><a href="02_ohms_law_and_resistance.html">第2回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>導体の抵抗と抵抗率・温度変化</td>
 <td><span class="math inline">\(R = \rho\frac{l}{A},\quad \sigma =
 \frac{1}{\rho},\quad R_2 = R_1\{1 + \alpha_1(T_2 - T_1)\}\)</span></td>
@@ -815,6 +901,7 @@ d^2}{4}\)</span></td>
 <td><a href="02_ohms_law_and_resistance.html">第2回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>直列・並列の合成抵抗</td>
 <td>直列：<span class="math inline">\(R_s = R_1 + R_2 + \cdots\)</span>
 ／ 並列：<span class="math inline">\(\frac{1}{R_p} = \frac{1}{R_1} +
@@ -825,6 +912,7 @@ class="math inline">\(G_p = G_1 + G_2 + \cdots\)</span></td>
 <td><a href="02_ohms_law_and_resistance.html">第2回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>分圧・分流（2抵抗）</td>
 <td><span class="math inline">\(V_1 = \frac{R_1}{R_1 + R_2}E,\quad I_1 =
 \frac{R_2}{R_1 + R_2}I\)</span></td>
@@ -833,6 +921,7 @@ class="math inline">\(G_p = G_1 + G_2 + \cdots\)</span></td>
 <td><a href="03_kirchhoff_and_superposition.html">第3回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>ミルマンの定理</td>
 <td><span class="math inline">\(V_{ab} = \frac{\frac{V_1}{R_1} +
 \frac{V_2}{R_2} + \cdots + \frac{V_n}{R_n}}{\frac{1}{R_1} +
@@ -843,6 +932,7 @@ class="math inline">\(G_p = G_1 + G_2 + \cdots\)</span></td>
 href="07_complex_circuit_analysis.html">第7回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>分流器・倍率器（測定範囲 <span class="math inline">\(n\)</span>
 倍）</td>
 <td>分流器（並列）：<span class="math inline">\(R_s = \frac{r}{n -
@@ -854,6 +944,7 @@ href="07_complex_circuit_analysis.html">第7回</a></td>
 <td><a href="04_measurement_methods.html">第4回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>電池の端子電圧・直並列接続</td>
 <td><span class="math inline">\(V = E - rI = IR,\quad I = \frac{E}{r +
 R}\)</span></td>
@@ -863,6 +954,7 @@ class="math inline">\((E,\ r/n)\)</span></td>
 <td><a href="05_bridge_and_internal_resistance.html">第5回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>電圧源と電流源の等価変換</td>
 <td><span class="math inline">\(I_0 = \frac{E}{r} \iff E = I_0
 r\)</span></td>
@@ -871,6 +963,7 @@ r\)</span></td>
 <td><a href="05_bridge_and_internal_resistance.html">第5回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>ホイートストーンブリッジ平衡条件</td>
 <td><span class="math inline">\(R_1 R_x = R_2 R_3 \implies R_x =
 \frac{R_2 R_3}{R_1}\)</span></td>
@@ -879,6 +972,7 @@ r\)</span></td>
 <td><a href="05_bridge_and_internal_resistance.html">第5回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>直流電力・電力量・ジュール熱</td>
 <td><span class="math inline">\(P = VI = I^2 R =
 \frac{V^2}{R}\,[\mathrm{W}],\quad W = Pt = VIt\,[\mathrm{J}],\quad Q =
@@ -889,6 +983,7 @@ mc\Delta T\)</span></td>
 <td><a href="06_dc_power.html">第6回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>最大電力の定理・電圧伝達条件</td>
 <td><span class="math inline">\(R = r\)</span> のとき <span
 class="math inline">\(P_{\max} = \frac{E^2}{4r}\)</span> ／
@@ -899,6 +994,7 @@ r\)</span>、信号電圧伝達は <span class="math inline">\(v =
 <td><a href="06_dc_power.html">第6回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>送電損失</td>
 <td><span class="math inline">\(P_{\text{loss}} = I^2 r =
 \left(\frac{P}{V}\right)^2 r\)</span></td>
@@ -907,6 +1003,7 @@ r\)</span>、信号電圧伝達は <span class="math inline">\(v =
 <td><a href="06_dc_power.html">第6回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>テブナン・ノートンの定理</td>
 <td>テブナン：<span class="math inline">\(I = \frac{V_0}{R_0 +
 R_L}\)</span> ／ ノートン：<span class="math inline">\(V =
@@ -923,6 +1020,7 @@ R_L}\)</span> ／ ノートン：<span class="math inline">\(V =
 <table>
 <thead>
 <tr>
+<th class="check-col">確認</th>
 <th>項目・法則</th>
 <th>公式・値</th>
 <th>記号・単位・適用条件</th>
@@ -931,6 +1029,7 @@ R_L}\)</span> ／ ノートン：<span class="math inline">\(V =
 </thead>
 <tbody>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>正弦波交流の瞬時値・周期・角周波数</td>
 <td><span class="math inline">\(e = E_m\sin(\omega t + \varphi),\quad f
 = \frac{1}{T},\quad \omega = 2\pi f = \frac{2\pi}{T}\)</span></td>
@@ -939,6 +1038,7 @@ class="math inline">\(E_m = \sqrt{2}E\)</span></td>
 <td><a href="08_ac_characteristics.html">第8回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>正弦波の実効値・平均値・商用電源</td>
 <td><span class="math inline">\(E = \frac{E_m}{\sqrt{2}} \approx
 0.707E_m,\quad E_{\mathrm{ave}} = \frac{2}{\pi}E_m \approx
@@ -950,6 +1050,7 @@ class="math inline">\(E_m \approx 141.4\,\mathrm{V},\ E_{p-p} \approx
 <td><a href="08_ac_characteristics.html">第8回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>波形別の代表値（最大値 <span class="math inline">\(A\)</span>）</td>
 <td>方形波（実効 <span class="math inline">\(A\)</span>、平均 <span
 class="math inline">\(A\)</span>）／正弦波（<span
@@ -964,6 +1065,7 @@ class="math inline">\(\frac{\text{実効値}}{\text{平均値}}\)</span></td>
 <td><a href="08_ac_characteristics.html">第8回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>リアクタンス・インピーダンス・アドミタンス</td>
 <td><span class="math inline">\(X_L = \omega L = 2\pi f L,\quad X_C =
 \frac{1}{\omega C} = \frac{1}{2\pi f C},\quad Z = \frac{E}{I},\quad Y =
@@ -975,6 +1077,7 @@ class="math inline">\([\mathrm{S}]\)</span></td>
 <td><a href="09_passive_elements_in_ac.html">第9回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>RLC 直列回路の大きさ・位相差</td>
 <td><span class="math inline">\(\lvert Z \rvert = \sqrt{R^2 + (X_L -
 X_C)^2},\quad \varphi = \tan^{-1}\left(\frac{X_L -
@@ -984,6 +1087,7 @@ X_C}{R}\right)\)</span></td>
 <td><a href="10_series_ac_circuits.html">第10回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>RLC 並列回路の大きさ・位相差</td>
 <td><span class="math inline">\(\lvert Y \rvert =
 \sqrt{\left(\frac{1}{R}\right)^2 + \left(\omega C - \frac{1}{\omega
@@ -995,6 +1099,7 @@ L}\right)^2},\quad \varphi = \tan^{-1}\left\{R\left(\omega C -
 <td><a href="11_parallel_ac_circuits.html">第11回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>座標変換・虚数単位 <span
 class="math inline">\(j\)</span>・共役複素数</td>
 <td><span class="math inline">\(x = r\cos\theta,\ y = r\sin\theta,\ r =
@@ -1006,6 +1111,7 @@ j\sin\theta\)</span>、極形式の乗除：角度は足し算・引き算</td>
 href="13_parallel_complex_notation.html">第13回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>複素インピーダンス・複素アドミタンス</td>
 <td>直列：<span class="math inline">\(\dot{Z} = R + j\left(\omega L -
 \frac{1}{\omega C}\right)\)</span> ／ 並列：<span
@@ -1017,6 +1123,7 @@ class="math inline">\(\dot{Y} = \frac{1}{R} + j\left(\omega C -
 href="13_parallel_complex_notation.html">第13回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>交流電力・電力三角形</td>
 <td><span class="math inline">\(S = VI\,[\mathrm{VA}],\quad P =
 VI\cos\varphi\,[\mathrm{W}],\quad Q =
@@ -1027,6 +1134,7 @@ class="math inline">\(\cos\varphi = \frac{P}{S}\)</span></td>
 <td><a href="14_ac_power.html">第14回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>共振条件・共振周波数（直並列共通）</td>
 <td><span class="math inline">\(\omega_r L = \frac{1}{\omega_r C} \iff
 \omega_r = \frac{1}{\sqrt{LC}},\quad f_r =
@@ -1036,6 +1144,7 @@ class="math inline">\(\cos\varphi = \frac{P}{S}\)</span></td>
 <td><a href="15_resonance_circuits.html">第15回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>直列共振の Q 値・帯域幅・選択度</td>
 <td><span class="math inline">\(Q = \frac{\omega_r L}{R} =
 \frac{1}{\omega_r C R} = \frac{1}{R}\sqrt{\frac{L}{C}},\quad B = f_2 -
@@ -1045,6 +1154,7 @@ E\)</span>（電源電圧の <span class="math inline">\(Q\)</span> 倍）</td>
 <td><a href="15_resonance_circuits.html">第15回</a></td>
 </tr>
 <tr>
+<td class="check-cell"><input type="checkbox" class="study-check" aria-label="確認済み" /></td>
 <td>並列共振の Q 値</td>
 <td><span class="math inline">\(Q = \omega_r C R = \frac{R}{\omega_r L}
 = R\sqrt{\frac{C}{L}}\)</span></td>
@@ -1139,7 +1249,8 @@ class="math inline">\(f\)</span> 無関係）</td>
 </tr>
 <tr>
 <td>インダクタ <span class="math inline">\(L\)</span></td>
-<td>*短絡*（<span class="math inline">\(X_L = 0\)</span>）</td>
+<td><strong>短絡</strong> （<span class="math inline">\(X_L =
+0\)</span>）</td>
 <td><span class="math inline">\(X_L = 2\pi f L\)</span>（<span
 class="math inline">\(f\)</span> に比例）</td>
 <td><span class="math inline">\(j\omega L\)</span></td>
@@ -1151,7 +1262,8 @@ class="math inline">\(0\,\mathrm{W}\)</span></strong></td>
 </tr>
 <tr>
 <td>キャパシタ <span class="math inline">\(C\)</span></td>
-<td>*開放*（<span class="math inline">\(X_C = \infty\)</span>）</td>
+<td><strong>開放</strong> （<span class="math inline">\(X_C =
+\infty\)</span>）</td>
 <td><span class="math inline">\(X_C = \frac{1}{2\pi f C}\)</span>（<span
 class="math inline">\(f\)</span> に反比例）</td>
 <td><span class="math inline">\(-j\frac{1}{\omega C}\)</span></td>
@@ -1190,29 +1302,33 @@ j(\omega C - \frac{1}{\omega L})\)</span></td>
 </tr>
 <tr>
 <td><span class="math inline">\(X_L &gt; X_C\)</span> のとき</td>
-<td>*誘導性*（電流が電圧より遅れる）</td>
-<td>*容量性*（<span class="math inline">\(X_C\)</span> が小さく <span
-class="math inline">\(I_C &gt; I_L\)</span> で電流が進む）</td>
+<td><strong>誘導性</strong> （電流が電圧より遅れる）</td>
+<td><strong>容量性</strong> （<span class="math inline">\(X_C\)</span>
+が小さく <span class="math inline">\(I_C &gt; I_L\)</span>
+で電流が進む）</td>
 </tr>
 <tr>
 <td><span class="math inline">\(X_L &lt; X_C\)</span> のとき</td>
-<td>*容量性*（電流が電圧より進む）</td>
-<td>*誘導性*（<span class="math inline">\(X_L\)</span> が小さく <span
-class="math inline">\(I_L &gt; I_C\)</span> で電流が遅れる）</td>
+<td><strong>容量性</strong> （電流が電圧より進む）</td>
+<td><strong>誘導性</strong> （<span class="math inline">\(X_L\)</span>
+が小さく <span class="math inline">\(I_L &gt; I_C\)</span>
+で電流が遅れる）</td>
 </tr>
 <tr>
 <td>共振時の全体インピーダンス</td>
-<td>*最小*（<span class="math inline">\(\lvert Z \rvert =
-R\)</span>）</td>
-<td>*最大*（<span class="math inline">\(\lvert Z \rvert = R\)</span>、LC
-のみなら <span class="math inline">\(\infty\)</span>）</td>
+<td><strong>最小</strong> （<span class="math inline">\(\lvert Z \rvert
+= R\)</span>）</td>
+<td><strong>最大</strong> （<span class="math inline">\(\lvert Z \rvert
+= R\)</span>、LC のみなら <span
+class="math inline">\(\infty\)</span>）</td>
 </tr>
 <tr>
 <td>共振時の電源電流</td>
-<td>*最大*（<span class="math inline">\(I_r =
+<td><strong>最大</strong> （<span class="math inline">\(I_r =
 \frac{E}{R}\)</span>）</td>
-<td>*最小*（<span class="math inline">\(I = \frac{E}{R}\)</span>、LC
-のみなら <span class="math inline">\(0\)</span>）</td>
+<td><strong>最小</strong> （<span class="math inline">\(I =
+\frac{E}{R}\)</span>、LC のみなら <span
+class="math inline">\(0\)</span>）</td>
 </tr>
 <tr>
 <td>共振時の Q 値（拡大率）</td>
